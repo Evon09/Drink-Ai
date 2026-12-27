@@ -19,16 +19,13 @@ part "Laguinho do copo" {
   lingua = extrude(lingua_plano, 3.8 mm)
   m3 = hole(lingua.bottom, at: [[-12 mm, 47 mm], [12 mm, 47 mm]], d: 3.4 mm, countersink_d: 6.2 mm)
   // Espiga onde o primeiro gomo encaixa.
-  sketch espiga_plano on xy(5.8 mm) { outline = rect(37 mm, 11.8 mm, center: [0, -81 mm], corner: 3.8 mm) - rect(32 mm, 7.4 mm, center: [0, -81 mm], corner: 2 mm) - rect(20.6 mm, 8 mm, center: [0, -72 mm]) }
+  sketch espiga_plano on xy(5.8 mm) { outline = rect(37 mm, 11.8 mm, center: [0, -81 mm], corner: 3.8 mm) - rect(32 mm, 7.4 mm, center: [0, -81 mm], corner: 2 mm) - rect(20.6 mm, 10 mm, center: [0, -73 mm]) }
   espiga = extrude(espiga_plano, 30.2 mm)
-  frame espiga_d0 = place(origin: [18.5 mm, -80.5 mm, 11 mm], z: [1, 0, 0])
-  frame espiga_e0 = place(origin: [-18.5 mm, -80.5 mm, 11 mm], z: [-1, 0, 0])
-  espiga_md0 = hole(espiga_d0, at: [0, 0], d: 2.6 mm, depth: 4 mm)
-  espiga_me0 = hole(espiga_e0, at: [0, 0], d: 2.6 mm, depth: 4 mm)
-  frame espiga_d1 = place(origin: [18.5 mm, -80.5 mm, 21 mm], z: [1, 0, 0])
-  frame espiga_e1 = place(origin: [-18.5 mm, -80.5 mm, 21 mm], z: [-1, 0, 0])
-  espiga_md1 = hole(espiga_d1, at: [0, 0], d: 2.6 mm, depth: 4 mm)
-  espiga_me1 = hole(espiga_e1, at: [0, 0], d: 2.6 mm, depth: 4 mm)
+  // Botões que estalam nos furos do gomo de cima; a parede cede porque é aberta atrás.
+  sketch clique_plano on yz(18.3 mm) { outline = circle(d: 2.9 mm, center: [-80.5 mm, 14 mm]) }
+  clique = extrude(clique_plano, 0.8 mm)
+  clique_rampa = chamfer(edges(clique.end), 0.45 mm)
+  clique_b = mirror(clique + clique_rampa, across: yz)
   frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(corpo.bottom, at: [0, 0])
 }

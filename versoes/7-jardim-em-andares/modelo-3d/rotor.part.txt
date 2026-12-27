@@ -10,9 +10,6 @@ part "Rotor" {
   param rolete_r = 12.8 mm in 12.4..13.2 mm "Raio do centro dos roletes"
   param disco_d = 34 mm in 32..35 mm "Diâmetro do disco"
 
-  // Anel que encosta no anel interno do 608.
-  sketch anel_plano on xy { outline = circle(d: 11.4 mm) }
-  anel = extrude(anel_plano, 0.6 mm)
   sketch disco_plano on xy(0.5 mm) { outline = circle(d: disco_d) }
   disco = extrude(disco_plano, 3 mm)
   // Cubo que mantém os discos afastados para os roletes girarem.
@@ -22,10 +19,12 @@ part "Rotor" {
   // Encaixe das duas faces planas do acoplador.
   sketch encaixe_plano on xy(13.2 mm) { outline = circle(d: 8.25 mm) & rect(6.8 mm, 10 mm) }
   encaixe = cut(encaixe_plano)
-  // Os M3 dos roletes rosqueiam aqui.
-  pinos = hole(disco.end, at: ring(center: [0, 0], d: 2 * rolete_r, count: roletes, start: 45 deg), d: 2.7 mm)
+  // Eixos dos roletes, impressos junto: nada de parafuso.
+  sketch pinos_plano on xy(3.3 mm) { outline = repeat(circle(d: 6 mm), at: ring(center: [0, 0], d: 2 * rolete_r, count: roletes, start: 45 deg)) }
+  pinos = extrude(pinos_plano, 9.8 mm)
+  sketch pontas_plano on xy(13 mm) { outline = repeat(circle(d: 3.8 mm), at: ring(center: [0, 0], d: 2 * rolete_r, count: roletes, start: 45 deg)) }
+  pontas = extrude(pontas_plano, 2.6 mm)
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame assentos = axis(pinos, at: disco.end)
-  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0.5 mm], z: [0, 0, -1], x: [1, 0, 0])
 }

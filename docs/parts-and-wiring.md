@@ -28,33 +28,42 @@ The blade always ends lined up with the slot. That is why the dose moves in half
 | 12 V to 5 V converter, 1 A or more | 1 | 2 |
 | A3144 hall sensor, two 5 × 2 mm magnets, 3 KW12-3 microswitches, resistors and two 100 µF, 35 V capacitors | | 5 |
 | 608 bearing | 10 | 5 |
-| Food-grade silicone tube, 2 mm inside and 4 mm outside | 12 m | 10 |
+| Food-grade silicone tube, 2 mm inside and 4 mm outside | 10 m | 9 |
 | 250 ml PET bottle, food grade, up to 62 mm in diameter | 10 | 10 |
-| M3 screws and nuts | | 8 |
-| PETG filament, about 1.6 kg plus waste | 2 kg | 36 |
-| **Total** | | **123** |
+| M3 screws | 26 | 2 |
+| PETG filament, about 1.7 kg plus waste | 2 kg | 36 |
+| **Total** | | **116** |
 
 The prices are estimates and have not been checked shop by shop. You can start with 2 or 3 pumps and add the rest later.
 
-**Each extra floor:** 1 NEMA17, 1 DRV8825 with its capacitor, 1 hall sensor, 2 magnets, 1 pair of 10-way JST-XH connectors, and what its pumps need (bearing, 1 m of tube, bottle and screws).
+**Each extra floor:** 1 NEMA17, 1 DRV8825 with its capacitor, 1 hall sensor, 2 magnets, 1 pair of 10-way JST-XH connectors, and what its pumps need (bearing, tube and bottle).
 
 ### M3 screws
 
-| Type | One floor with 10 pumps | Each extra floor, without pumps | Each pump |
-|---|---|---|---|
-| Countersunk × 8 | 38 | 16 | 1 |
-| Countersunk × 10 | 6 | 4 | |
-| Countersunk × 16 | 45 | | 4 |
-| Countersunk × 20 | | 4 | |
-| Socket head × 6 | 6 | | |
-| Socket head × 8 | 4 | 4 | |
-| Socket head × 10 | 30 | | 3 |
-| Socket head × 16 | 3 | 3 | |
-| Socket head × 30 | 10 | | 1 |
-| Nut | 10 | | 1 |
-| Grub screw × 5 | 1 | 1 | |
+One floor takes 26 and each extra floor takes 18. The pumps take none: they click together.
 
-The first column already includes the pumps of the first floor.
+| Type | One floor | Each extra floor |
+|---|---|---|
+| Countersunk × 8 | 14 | 10 |
+| Countersunk × 10 | 6 | 4 |
+| Socket head × 8 | 2 |  |
+| Socket head × 16 | 3 | 3 |
+| Grub screw × 5 | 1 | 1 |
+
+### How much tube to buy
+
+Each flavor uses a single piece of tube, from the bottom of the bottle to the spout. The lengths come from the model, and the cuts already include about 20% to spare.
+
+| Pump | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| First floor, cut in cm | 80 | 80 | 90 | 95 | 95 | 100 | 95 | 90 | 85 | 80 |
+| Second floor, cut in cm | 65 | 65 | 75 | 80 | 80 | 85 | 80 | 80 | 70 | 65 |
+
+- **One floor with 10 pumps:** 8.9 m. Buy 10 m.
+- **The machine in the model, with 14 pumps:** 11.6 m. Buy 12 m.
+- **Two full floors:** 16.4 m. Buy 20 m.
+
+On the second floor, the lengths for pumps 3 to 8 are worked out from the first one: the model only draws the other four.
 
 ## Size
 
@@ -63,7 +72,7 @@ The first column already includes the pumps of the first floor.
 | Width × depth | 34 × 35 cm | 34 × 35 cm |
 | Height, with the stones | about 19 cm | about 33 cm |
 | Flavors | 10 | 20 |
-| Filament | about 1.6 kg | about 2.6 kg, with 14 pumps |
+| Filament | about 1.7 kg | about 2.7 kg, with 14 pumps |
 
 **Limit: three floors.** With three, stand it against a wall and tie the top to it, because it becomes easy to tip over. The connector, the supply and the 32 nozzle holes also stop at three.
 
@@ -88,6 +97,15 @@ The first column already includes the pumps of the first floor.
 ### Connector between floors
 
 Ten ways, in this order: 12 V, GND, 5 V, LOOP, EN, DIR, STEP A, STEP B, HALL A, HALL B. Each floor uses STEP A and HALL A, and passes the B lines up as A. That way every floor is wired the same.
+
+### Where the wires and tubes run
+
+![Tubes and wires in place, without the shell](img/tubos.png)
+
+- **Wires:** the 10-way cable goes up the hollow center of the tower, so it turns with the tower and does not wind up. On each floor a branch leaves through the window in the neck to the driver, next to the motor.
+- **In the well:** leave a loose loop under the bushing. That is the only place where the wires twist, by 270° at most.
+- **Tubes:** they come down from the bottle to the pump outside the shell. Then they run under the pumps, half on each side, and go up inside the bamboo to the spout. None passes near the tower.
+- **Bends:** the tightest one has a radius of about 6 mm, where the tube leaves the pump. If your tube kinks there, leave a little more slack.
 
 ## Watch out
 

@@ -14,15 +14,14 @@ Made for an Ender-3 or similar, with a 220 × 220 mm bed, in **PETG**. Each read
 | [base](stl/base.stl) | Pebble base | white | 1 | 1 | 3 | 15% |  |
 | [casca](stl/casca.stl) | Floor shell | white | 1 | 1 | 3 | 15% | yes |
 | [mesa-torre](stl/mesa-torre.stl) | Tower table | white | 1 | 1 | 4 | 25% |  |
-| [torre](stl/torre.stl) | Turning tower | aqua | 1 | 1 | 5 | 40% |  |
+| [torre](stl/torre.stl) | Turning tower | aqua | 1 | 1 | 6 | 80% |  |
 | [pescoco](stl/pescoco.stl) | Tower neck | aqua | 1 | 1 | 5 | 40% |  |
 | [bucha](stl/bucha.stl) | Lower floor bushing | aqua | 1 |  | 5 | 60% |  |
 | [eixo-garra](stl/eixo-garra.stl) | Shaft with claw | aqua |  | 1 | 6 | 60% |  |
-| [pino-guia](stl/pino-guia.stl) | Guide pin | translucent blue | 5 | 4 | 5 | 100% |  |
+| [pino-guia](stl/pino-guia.stl) | Guide pin | translucent blue | 5 | 4 | 6 | 100% |  |
 | [fim-linha](stl/fim-linha.stl) | Top switch holder | aqua | 1 |  | 4 | 40% |  |
 | [pinhao](stl/pinhao.stl) | Tower pinion | aqua | 1 |  | 5 | 100% |  |
 | [lamina](stl/lamina.stl) | Motor blade | aqua | 1 | 1 | 6 | 100% |  |
-| [calco-driver](stl/calco-driver.stl) | Driver spacer | aqua | 1 | 1 | 3 | 40% |  |
 | [lago](stl/lago.stl) | Pond with ripples | translucent blue | 1 |  | 3 | 20% |  |
 | [bandeja](stl/bandeja.stl) | Cup pond | translucent blue | 1 |  | 3 | 15% |  |
 | [gomo](stl/gomo.stl) | Bamboo segment | green | 1 |  | 4 | 30% | yes |
@@ -42,14 +41,15 @@ Made for an Ender-3 or similar, with a 220 × 220 mm bed, in **PETG**. Each read
 |---|---|---|---|---|---|---|
 | [bomba-corpo](stl/bomba-corpo.stl) | Pump body | translucent blue | 1 | 4 | 30% |  |
 | [acoplador](stl/acoplador.stl) | Slotted coupler | aqua | 1 | 5 | 60% |  |
-| [rotor](stl/rotor.stl) | Rotor | aqua | 1 | 4 | 50% | yes |
+| [rotor](stl/rotor.stl) | Rotor | aqua | 1 | 4 | 50% |  |
 | [rotor-tampa](stl/rotor-tampa.stl) | Rotor cover | aqua | 1 | 4 | 50% |  |
 | [rolete](stl/rolete.stl) | Roller | white | 4 | 4 | 100%, 0.12 mm layers |  |
 | [bomba-tampa](stl/bomba-tampa.stl) | Pump cover | white | 1 | 3 | 30% |  |
 
 - **Bottle pads:** 100% infill, so they do not leak. Test them with water before use.
 - **Shell:** supports only in the shallow recesses at the top.
-- **Rotor:** the disk sits 0.5 mm above the bed, so it needs a very thin support. Remove every bit of it, or it scrapes the cover.
+- **Pump cover:** the outside goes on the bed, pins facing up. The tower also goes top face down.
+- **Tower:** 6 walls and 80% infill, because it holds the motor at the end of its arm.
 - **Blade, pinion and shaft with claw:** these take the most force. Print them slowly and hot.
 
 ## Ready-made plates
@@ -66,9 +66,9 @@ The whole set makes the machine in the model: **two floors, with 10 pumps below 
 | [mesa06-branco-mesa-da-torre-e-mais](mesa06-branco-mesa-da-torre-e-mais.3mf) | white | Tower table, Pump cover × 4, Garden stone, Roller × 13 |
 | [mesa07-branco-tampa-da-bomba-e-mais](mesa07-branco-tampa-da-bomba-e-mais.3mf) | white | Pump cover × 7, Roller × 14 |
 | [mesa08-azul-agua-torre-giratoria-e-mais](mesa08-azul-agua-torre-giratoria-e-mais.3mf) | aqua | Turning tower × 2, Motor blade × 2 |
-| [mesa09-azul-agua-pescoco-da-torre-e-mais](mesa09-azul-agua-pescoco-da-torre-e-mais.3mf) | aqua | Tower neck × 2, Shaft with claw, Top switch holder, Rotor cover × 7, Slotted coupler |
-| [mesa10-azul-agua-tampa-do-rotor-e-mais](mesa10-azul-agua-tampa-do-rotor-e-mais.3mf) | aqua | Rotor cover × 7, Rotor × 14, Lower floor bushing, Driver spacer × 2, Slotted coupler × 2 |
-| [mesa11-azul-agua-acoplador-com-fenda-e-mais](mesa11-azul-agua-acoplador-com-fenda-e-mais.3mf) | aqua | Slotted coupler × 11, Tower pinion |
+| [mesa09-azul-agua-pescoco-da-torre-e-mais](mesa09-azul-agua-pescoco-da-torre-e-mais.3mf) | aqua | Tower neck × 2, Shaft with claw, Top switch holder, Rotor cover × 6, Slotted coupler |
+| [mesa10-azul-agua-tampa-do-rotor-e-mais](mesa10-azul-agua-tampa-do-rotor-e-mais.3mf) | aqua | Rotor cover × 8, Rotor × 14, Lower floor bushing, Slotted coupler × 3 |
+| [mesa11-azul-agua-acoplador-com-fenda-e-mais](mesa11-azul-agua-acoplador-com-fenda-e-mais.3mf) | aqua | Slotted coupler × 10, Tower pinion |
 | [mesa12-translucido-lago-com-ondas](mesa12-translucido-lago-com-ondas.3mf) | translucent blue | Pond with ripples |
 | [mesa13-translucido-laguinho-do-copo-e-mais](mesa13-translucido-laguinho-do-copo-e-mais.3mf) | translucent blue | Cup pond, Pump body × 7, Guide pin × 4 |
 | [mesa14-translucido-corpo-da-bomba-e-mais](mesa14-translucido-corpo-da-bomba-e-mais.3mf) | translucent blue | Pump body × 7, Guide pin × 5 |

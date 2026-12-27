@@ -84,7 +84,7 @@ function monta(r, sessao, visor, sala, chao, guarda) {
     b.vol = b.cx.getSize(new V3()).toArray().reduce((a, x) => a * Math.max(x, 0.5), 1);
     g.userData.c = b; mm.add(g); return b;
   });
-  const visivel = c => !est.some.has(c.id) && (c.gr === 'maquina' || est[c.gr]) && !(c.gr === 'parafusos' && est.separar > 0.02);
+  const visivel = c => !est.some.has(c.id) && (c.gr === 'maquina' || est[c.gr]) && !(c.gr !== 'maquina' && c.gr !== 'frascos' && est.separar > 0.02);
   const medida = new T.Box3(), tam = new V3();
   const cotas = [0, 1, 2].map(() => {
     const g = new T.Group(), l = new T.Line(guarda(new T.BufferGeometry()), guarda(new T.LineBasicMaterial({ color: sala ? 0x173540 : 0xb5dc3a }))), t = letreiro(0.016);
@@ -118,7 +118,7 @@ function monta(r, sessao, visor, sala, chao, guarda) {
   function botoes() {
     const linha = (y, bs) => { bs = bs.filter(Boolean); const w = (L - 80 - 20 * (bs.length - 1)) / bs.length; return bs.map(([id, t, on], i) => ({ id, t, on, x: 40 + i * (w + 20), y, w, h: 100 })); };
     return [
-      ...linha(262, [tem('frascos') && ['frascos', 'Frascos', est.frascos], tem('parafusos') && ['parafusos', 'Parafusos', est.parafusos], ['dentro', 'Por dentro', est.dentro]]),
+      ...linha(262, [tem('frascos') && ['frascos', 'Frascos', est.frascos], tem('parafusos') && ['parafusos', 'Parafusos', est.parafusos], tem('tubos') && ['tubos', 'Tubos', est.tubos], ['dentro', 'Por dentro', est.dentro]]),
       ...linha(432, [['modo:separar', 'Separar peças', est.modo === 'separar'], ['modo:zoom', 'Mudar tamanho', est.modo === 'zoom']]),
       ...linha(576, [['junta', 'Juntar tudo'], ['real', 'Tamanho real'], ['aqui', 'Trazer aqui']]),
       ...linha(706, [['medidas', 'Medidas', est.medidas], ['sair', 'Sair']])
@@ -278,7 +278,7 @@ function monta(r, sessao, visor, sala, chao, guarda) {
     todo.updateMatrixWorld(true);
     const f = 1 - Math.exp(-dt * 12);
     for (const c of corpos) {
-      if (c.gr === 'parafusos') c.g.visible = visivel(c);
+      if (c.gr === 'parafusos' || c.gr === 'tubos') c.g.visible = visivel(c);
       if (c.mao) { I.copy(mm.matrixWorld).invert(); matriz(c.mao).multiply(c.mao.dif).premultiply(I).decompose(c.g.position, c.g.quaternion, c.g.scale); }
       else if (!c.solto) { c.g.position.lerp(POS.copy(c.foge).multiplyScalar(est.separar), f); c.g.quaternion.slerp(ZERO, f); c.g.scale.lerp(UM, f); }
     }

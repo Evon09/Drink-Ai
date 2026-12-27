@@ -14,7 +14,9 @@ part "Suporte da chave do topo" {
   vaga = cut(vaga_plano, depth: 8.4 mm)
   sketch fios_plano on xy(60.4 mm) { outline = repeat(circle(d: 9 mm), at: [[0, 14 mm], [0, -14 mm]]) + rect(16 mm, 3 mm) }
   fios = cut(fios_plano)
-  m3 = hole(prato.top, at: [[24 mm, 0], [-24 mm, 0]], d: 3.4 mm)
+  // Pinos que impedem de girar; o lago prende por cima.
+  sketch pinos_plano on xy(58.2 mm) { outline = repeat(circle(d: 3.8 mm), at: [[0, 23 mm], [0, -23 mm]]) }
+  pinos = extrude(pinos_plano, 3 mm, down: true)
   frame eixo = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame chave = place(origin: [0, 0, 52 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(prato.top, at: [0, 0])

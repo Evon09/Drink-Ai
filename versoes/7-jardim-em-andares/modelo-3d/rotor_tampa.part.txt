@@ -6,14 +6,16 @@ part "Tampa do rotor" {
   or made by print(process: "SLS"), material "PA12"
   use rotor = part("rotor.part")
 
-  // Segundo disco: apoia os pinos pelas duas pontas.
+  // Segundo disco: segura a outra ponta dos eixos; a tampa da bomba o mantém no lugar.
   sketch disco_plano on xy { outline = circle(d: rotor.disco_d) }
   disco = extrude(disco_plano, 3 mm)
   // Munhão que gira no mancal da tampa da bomba.
   sketch munhao_plano on disco.top { outline = circle(d: 10 mm) }
   munhao = extrude(munhao_plano, 1.9 mm)
-  pinos = hole(disco.top, at: ring(center: [0, 0], d: 2 * rotor.rolete_r, count: rotor.roletes, start: 45 deg), d: 3.3 mm, countersink_d: 6.2 mm)
-  centro = hole(munhao.top, at: [0, 0], d: 3.4 mm, counterbore_d: 6 mm, counterbore_depth: 3.1 mm)
+  pinos = hole(disco.top, at: ring(center: [0, 0], d: 2 * rotor.rolete_r, count: rotor.roletes, start: 45 deg), d: 4.1 mm)
+  // Bolso para as travas do acoplador.
+  sketch bolso_plano on disco.bottom { outline = circle(d: 10 mm) }
+  bolso = cut(bolso_plano, depth: 2.4 mm)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(disco.bottom, at: [0, 0])
 }

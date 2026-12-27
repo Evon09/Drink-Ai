@@ -1,6 +1,6 @@
 {
  "title": "Try it",
- "about": "Dosar dois sabores e empilhar um andar",
+ "about": "Dosar, somar um andar e ver tubos e fios",
  "show": "world",
  "format": "4.160",
  "physics": 8,
@@ -34,13 +34,31 @@
    "poste": [],
    "folha": [],
    "ponteira": [],
-   "broto": []
+   "broto": [],
+   "feixe_a": [],
+   "feixe_b": [],
+   "chicote_a": [],
+   "chicote_b": []
   },
   "flexible": [
    "motor_b",
    "motor_t",
    "eixo_b",
-   "eixo_t"
+   "eixo_t",
+   "bomba[0].tubo",
+   "bomba[1].tubo",
+   "bomba[2].tubo",
+   "bomba[3].tubo",
+   "bomba[4].tubo",
+   "bomba[5].tubo",
+   "bomba[6].tubo",
+   "bomba[7].tubo",
+   "bomba[8].tubo",
+   "bomba[9].tubo",
+   "bomba[10].tubo",
+   "bomba[11].tubo",
+   "bomba[12].tubo",
+   "bomba[13].tubo"
   ]
  },
  "joints": {
@@ -427,6 +445,1013 @@
  },
  "scenes": [
   {
+   "title": "De um andar para dois",
+   "duration": "12 s",
+   "expect": [
+    "design stays upright"
+   ],
+   "inputs": [
+    "casca.topo = 144 mm"
+   ],
+   "props": {
+    "copo": null,
+    "essencias0": null,
+    "essencias1": null
+   },
+   "camera": {
+    "from": [
+     "28 deg",
+     "14 deg"
+    ],
+    "at": [
+     "design",
+     0,
+     "-10 mm",
+     "215 mm"
+    ],
+    "span": "900 mm"
+   },
+   "steps": [
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "lago",
+     "shift": [
+      0,
+      0,
+      "-144 mm"
+     ]
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "pedra_a",
+     "shift": [
+      0,
+      0,
+      "-144 mm"
+     ]
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "pedra_b",
+     "shift": [
+      0,
+      0,
+      "-144 mm"
+     ]
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "pedra_c",
+     "shift": [
+      0,
+      0,
+      "-144 mm"
+     ]
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "pedra_d",
+     "shift": [
+      0,
+      0,
+      "-144 mm"
+     ]
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "pino_guia[4]",
+     "shift": [
+      0,
+      0,
+      "-144 mm"
+     ]
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "pino_guia[5]",
+     "shift": [
+      0,
+      0,
+      "-144 mm"
+     ]
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "pino_guia[6]",
+     "shift": [
+      0,
+      0,
+      "-144 mm"
+     ]
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "pino_guia[7]",
+     "shift": [
+      0,
+      0,
+      "-144 mm"
+     ]
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "base[1]",
+     "shift": [
+      0,
+      0,
+      "210 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "casca[1]",
+     "shift": [
+      0,
+      0,
+      "210 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "mesa[1]",
+     "shift": [
+      0,
+      0,
+      "210 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "torre[1]",
+     "shift": [
+      0,
+      0,
+      "210 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "pescoco[1]",
+     "shift": [
+      0,
+      0,
+      "210 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "motor_b[1]",
+     "shift": [
+      0,
+      0,
+      "210 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "eixo_garra",
+     "shift": [
+      0,
+      0,
+      "210 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "bomba[10]",
+     "shift": [
+      0,
+      0,
+      "210 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "bomba[11]",
+     "shift": [
+      0,
+      0,
+      "210 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "bomba[12]",
+     "shift": [
+      0,
+      0,
+      "210 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "bomba[13]",
+     "shift": [
+      0,
+      0,
+      "210 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "pino_guia[0]",
+     "shift": [
+      0,
+      0,
+      "210 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "pino_guia[1]",
+     "shift": [
+      0,
+      0,
+      "210 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "pino_guia[2]",
+     "shift": [
+      0,
+      0,
+      "210 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "pino_guia[3]",
+     "shift": [
+      0,
+      0,
+      "210 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "frascos[10]",
+     "shift": [
+      0,
+      0,
+      "210 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "frascos[11]",
+     "shift": [
+      0,
+      0,
+      "210 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "frascos[12]",
+     "shift": [
+      0,
+      0,
+      "210 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "frascos[13]",
+     "shift": [
+      0,
+      0,
+      "210 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "tampas_f[10]",
+     "shift": [
+      0,
+      0,
+      "210 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "tampas_f[11]",
+     "shift": [
+      0,
+      0,
+      "210 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "tampas_f[12]",
+     "shift": [
+      0,
+      0,
+      "210 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "tampas_f[13]",
+     "shift": [
+      0,
+      0,
+      "210 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "folha[5]",
+     "shift": [
+      0,
+      0,
+      "90 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "folha[6]",
+     "shift": [
+      0,
+      0,
+      "90 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "poste[0]",
+     "shift": [
+      0,
+      0,
+      "90 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "poste[1]",
+     "shift": [
+      0,
+      0,
+      "90 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "feixe_b",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "chicote_b",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "lamina[1]",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "eixo_b",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "hall",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "imas",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "driver[1]",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "m_mesa",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "m_mb",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "m_pescoco",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "m_eixo",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "m_casca",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "m_junta",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "fim_linha",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "chave_f",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "pino_guia[8]",
+     "opacity": 0
+    },
+    {
+     "t": "1.6 s",
+     "for": "1.6 s",
+     "change": "lago",
+     "shift": [
+      0,
+      0,
+      "250 mm"
+     ],
+     "button": "Tirar a tampa"
+    },
+    {
+     "t": "1.6 s",
+     "for": "1.6 s",
+     "change": "pedra_a",
+     "shift": [
+      0,
+      0,
+      "250 mm"
+     ]
+    },
+    {
+     "t": "1.6 s",
+     "for": "1.6 s",
+     "change": "pedra_b",
+     "shift": [
+      0,
+      0,
+      "250 mm"
+     ]
+    },
+    {
+     "t": "1.6 s",
+     "for": "1.6 s",
+     "change": "pedra_c",
+     "shift": [
+      0,
+      0,
+      "250 mm"
+     ]
+    },
+    {
+     "t": "1.6 s",
+     "for": "1.6 s",
+     "change": "pedra_d",
+     "shift": [
+      0,
+      0,
+      "250 mm"
+     ]
+    },
+    {
+     "t": "1.6 s",
+     "for": "1.6 s",
+     "change": "pino_guia[4]",
+     "shift": [
+      0,
+      0,
+      "250 mm"
+     ]
+    },
+    {
+     "t": "1.6 s",
+     "for": "1.6 s",
+     "change": "pino_guia[5]",
+     "shift": [
+      0,
+      0,
+      "250 mm"
+     ]
+    },
+    {
+     "t": "1.6 s",
+     "for": "1.6 s",
+     "change": "pino_guia[6]",
+     "shift": [
+      0,
+      0,
+      "250 mm"
+     ]
+    },
+    {
+     "t": "1.6 s",
+     "for": "1.6 s",
+     "change": "pino_guia[7]",
+     "shift": [
+      0,
+      0,
+      "250 mm"
+     ]
+    },
+    {
+     "t": "3.4 s",
+     "for": "1 s",
+     "change": "poste[0]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1,
+     "button": "Pôr postes e folhas"
+    },
+    {
+     "t": "3.4 s",
+     "for": "1 s",
+     "change": "poste[1]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "3.8 s",
+     "for": "1.2 s",
+     "change": "folha[5]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "3.8 s",
+     "for": "1.2 s",
+     "change": "folha[6]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "5.4 s",
+     "for": "2.4 s",
+     "change": "base[1]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1,
+     "button": "Descer o andar novo"
+    },
+    {
+     "t": "5.4 s",
+     "for": "2.4 s",
+     "change": "casca[1]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "5.4 s",
+     "for": "2.4 s",
+     "change": "mesa[1]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "5.4 s",
+     "for": "2.4 s",
+     "change": "torre[1]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "5.4 s",
+     "for": "2.4 s",
+     "change": "pescoco[1]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "5.4 s",
+     "for": "2.4 s",
+     "change": "motor_b[1]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "5.4 s",
+     "for": "2.4 s",
+     "change": "eixo_garra",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "5.4 s",
+     "for": "2.4 s",
+     "change": "bomba[10]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "5.4 s",
+     "for": "2.4 s",
+     "change": "bomba[11]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "5.4 s",
+     "for": "2.4 s",
+     "change": "bomba[12]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "5.4 s",
+     "for": "2.4 s",
+     "change": "bomba[13]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "5.4 s",
+     "for": "2.4 s",
+     "change": "pino_guia[0]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "5.4 s",
+     "for": "2.4 s",
+     "change": "pino_guia[1]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "5.4 s",
+     "for": "2.4 s",
+     "change": "pino_guia[2]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "5.4 s",
+     "for": "2.4 s",
+     "change": "pino_guia[3]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "5.4 s",
+     "for": "2.4 s",
+     "change": "frascos[10]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "5.4 s",
+     "for": "2.4 s",
+     "change": "frascos[11]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "5.4 s",
+     "for": "2.4 s",
+     "change": "frascos[12]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "5.4 s",
+     "for": "2.4 s",
+     "change": "frascos[13]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "5.4 s",
+     "for": "2.4 s",
+     "change": "tampas_f[10]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "5.4 s",
+     "for": "2.4 s",
+     "change": "tampas_f[11]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "5.4 s",
+     "for": "2.4 s",
+     "change": "tampas_f[12]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "5.4 s",
+     "for": "2.4 s",
+     "change": "tampas_f[13]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "8.2 s",
+     "for": "0.8 s",
+     "change": "feixe_b",
+     "opacity": 1,
+     "button": "Passar tubos e cabo"
+    },
+    {
+     "t": "8.2 s",
+     "for": "0.8 s",
+     "change": "chicote_b",
+     "opacity": 1
+    },
+    {
+     "t": "9.4 s",
+     "for": "1.6 s",
+     "change": "lago",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "button": "Devolver a tampa"
+    },
+    {
+     "t": "9.4 s",
+     "for": "1.6 s",
+     "change": "pedra_a",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "9.4 s",
+     "for": "1.6 s",
+     "change": "pedra_b",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "9.4 s",
+     "for": "1.6 s",
+     "change": "pedra_c",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "9.4 s",
+     "for": "1.6 s",
+     "change": "pedra_d",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "9.4 s",
+     "for": "1.6 s",
+     "change": "pino_guia[4]",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "9.4 s",
+     "for": "1.6 s",
+     "change": "pino_guia[5]",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "9.4 s",
+     "for": "1.6 s",
+     "change": "pino_guia[6]",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "9.4 s",
+     "for": "1.6 s",
+     "change": "pino_guia[7]",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
    "title": "Dois sabores juntos",
    "duration": "9 s",
    "expect": [
@@ -532,747 +1557,7 @@
    ]
   },
   {
-   "title": "Empilhar um andar",
-   "duration": "8 s",
-   "expect": [
-    "design stays upright"
-   ],
-   "inputs": [
-    "casca.topo = 144 mm"
-   ],
-   "props": {
-    "copo": null,
-    "essencias0": null,
-    "essencias1": null
-   },
-   "camera": {
-    "from": [
-     "28 deg",
-     "12 deg"
-    ],
-    "at": [
-     "design",
-     0,
-     "-10 mm",
-     "230 mm"
-    ],
-    "span": "980 mm"
-   },
-   "steps": [
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "base[1]",
-     "shift": [
-      0,
-      0,
-      "190 mm"
-     ]
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "casca[1]",
-     "shift": [
-      0,
-      0,
-      "190 mm"
-     ]
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "eixo_garra",
-     "shift": [
-      0,
-      0,
-      "190 mm"
-     ]
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "lago",
-     "shift": [
-      0,
-      0,
-      "190 mm"
-     ]
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "pino_guia[0]",
-     "shift": [
-      0,
-      0,
-      "190 mm"
-     ]
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "pino_guia[1]",
-     "shift": [
-      0,
-      0,
-      "190 mm"
-     ]
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "pino_guia[2]",
-     "shift": [
-      0,
-      0,
-      "190 mm"
-     ]
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "pino_guia[3]",
-     "shift": [
-      0,
-      0,
-      "190 mm"
-     ]
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "frascos[10]",
-     "shift": [
-      0,
-      0,
-      "190 mm"
-     ]
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "frascos[11]",
-     "shift": [
-      0,
-      0,
-      "190 mm"
-     ]
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "frascos[12]",
-     "shift": [
-      0,
-      0,
-      "190 mm"
-     ]
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "frascos[13]",
-     "shift": [
-      0,
-      0,
-      "190 mm"
-     ]
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "tampas_f[10]",
-     "shift": [
-      0,
-      0,
-      "190 mm"
-     ]
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "tampas_f[11]",
-     "shift": [
-      0,
-      0,
-      "190 mm"
-     ]
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "tampas_f[12]",
-     "shift": [
-      0,
-      0,
-      "190 mm"
-     ]
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "tampas_f[13]",
-     "shift": [
-      0,
-      0,
-      "190 mm"
-     ]
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "pedra_a",
-     "shift": [
-      0,
-      0,
-      "190 mm"
-     ]
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "pedra_b",
-     "shift": [
-      0,
-      0,
-      "190 mm"
-     ]
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "pedra_c",
-     "shift": [
-      0,
-      0,
-      "190 mm"
-     ]
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "pedra_d",
-     "shift": [
-      0,
-      0,
-      "190 mm"
-     ]
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "folha[5]",
-     "shift": [
-      0,
-      0,
-      "70 mm"
-     ]
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "folha[6]",
-     "shift": [
-      0,
-      0,
-      "70 mm"
-     ]
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "poste[0]",
-     "shift": [
-      0,
-      0,
-      "70 mm"
-     ]
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "poste[1]",
-     "shift": [
-      0,
-      0,
-      "70 mm"
-     ]
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "pino_guia[4]",
-     "opacity": 0
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "pino_guia[5]",
-     "opacity": 0
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "pino_guia[6]",
-     "opacity": 0
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "pino_guia[7]",
-     "opacity": 0
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "pino_guia[8]",
-     "opacity": 0
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "mesa[1]",
-     "opacity": 0
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "torre[1]",
-     "opacity": 0
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "pescoco[1]",
-     "opacity": 0
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "motor_b[1]",
-     "opacity": 0
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "eixo_b[1]",
-     "opacity": 0
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "lamina[1]",
-     "opacity": 0
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "hall[1]",
-     "opacity": 0
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "driver[1]",
-     "opacity": 0
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "calco[1]",
-     "opacity": 0
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "imas[2]",
-     "opacity": 0
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "imas[3]",
-     "opacity": 0
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "fim_linha",
-     "opacity": 0
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "chave_f",
-     "opacity": 0
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "bomba[10]",
-     "opacity": 0
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "bomba[11]",
-     "opacity": 0
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "bomba[12]",
-     "opacity": 0
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "bomba[13]",
-     "opacity": 0
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "m_junta",
-     "opacity": 0
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "m_casca",
-     "opacity": 0
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "m_guia",
-     "opacity": 0
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "m_guia_l",
-     "opacity": 0
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "m_fim",
-     "opacity": 0
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "m_driver",
-     "opacity": 0
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "m_pescoco",
-     "opacity": 0
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "m_eixo",
-     "opacity": 0
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "m_mesa",
-     "opacity": 0
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "m_mb",
-     "opacity": 0
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "m_fixa[10]",
-     "opacity": 0
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "m_fixa[11]",
-     "opacity": 0
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "m_fixa[12]",
-     "opacity": 0
-    },
-    {
-     "t": "0 s",
-     "for": "0.05 s",
-     "change": "m_fixa[13]",
-     "opacity": 0
-    },
-    {
-     "t": "1 s",
-     "for": "1.2 s",
-     "change": "poste[0]",
-     "shift": [
-      0,
-      0,
-      0
-     ],
-     "button": "Pôr as folhas"
-    },
-    {
-     "t": "1 s",
-     "for": "1.2 s",
-     "change": "poste[1]",
-     "shift": [
-      0,
-      0,
-      0
-     ]
-    },
-    {
-     "t": "1.4 s",
-     "for": "1.4 s",
-     "change": "folha[5]",
-     "shift": [
-      0,
-      0,
-      0
-     ]
-    },
-    {
-     "t": "1.4 s",
-     "for": "1.4 s",
-     "change": "folha[6]",
-     "shift": [
-      0,
-      0,
-      0
-     ]
-    },
-    {
-     "t": "3.4 s",
-     "for": "2.4 s",
-     "change": "base[1]",
-     "shift": [
-      0,
-      0,
-      0
-     ],
-     "button": "Encaixar o andar"
-    },
-    {
-     "t": "3.4 s",
-     "for": "2.4 s",
-     "change": "casca[1]",
-     "shift": [
-      0,
-      0,
-      0
-     ]
-    },
-    {
-     "t": "3.4 s",
-     "for": "2.4 s",
-     "change": "eixo_garra",
-     "shift": [
-      0,
-      0,
-      0
-     ]
-    },
-    {
-     "t": "3.4 s",
-     "for": "2.4 s",
-     "change": "lago",
-     "shift": [
-      0,
-      0,
-      0
-     ]
-    },
-    {
-     "t": "3.4 s",
-     "for": "2.4 s",
-     "change": "pino_guia[0]",
-     "shift": [
-      0,
-      0,
-      0
-     ]
-    },
-    {
-     "t": "3.4 s",
-     "for": "2.4 s",
-     "change": "pino_guia[1]",
-     "shift": [
-      0,
-      0,
-      0
-     ]
-    },
-    {
-     "t": "3.4 s",
-     "for": "2.4 s",
-     "change": "pino_guia[2]",
-     "shift": [
-      0,
-      0,
-      0
-     ]
-    },
-    {
-     "t": "3.4 s",
-     "for": "2.4 s",
-     "change": "pino_guia[3]",
-     "shift": [
-      0,
-      0,
-      0
-     ]
-    },
-    {
-     "t": "3.4 s",
-     "for": "2.4 s",
-     "change": "frascos[10]",
-     "shift": [
-      0,
-      0,
-      0
-     ]
-    },
-    {
-     "t": "3.4 s",
-     "for": "2.4 s",
-     "change": "frascos[11]",
-     "shift": [
-      0,
-      0,
-      0
-     ]
-    },
-    {
-     "t": "3.4 s",
-     "for": "2.4 s",
-     "change": "frascos[12]",
-     "shift": [
-      0,
-      0,
-      0
-     ]
-    },
-    {
-     "t": "3.4 s",
-     "for": "2.4 s",
-     "change": "frascos[13]",
-     "shift": [
-      0,
-      0,
-      0
-     ]
-    },
-    {
-     "t": "3.4 s",
-     "for": "2.4 s",
-     "change": "tampas_f[10]",
-     "shift": [
-      0,
-      0,
-      0
-     ]
-    },
-    {
-     "t": "3.4 s",
-     "for": "2.4 s",
-     "change": "tampas_f[11]",
-     "shift": [
-      0,
-      0,
-      0
-     ]
-    },
-    {
-     "t": "3.4 s",
-     "for": "2.4 s",
-     "change": "tampas_f[12]",
-     "shift": [
-      0,
-      0,
-      0
-     ]
-    },
-    {
-     "t": "3.4 s",
-     "for": "2.4 s",
-     "change": "tampas_f[13]",
-     "shift": [
-      0,
-      0,
-      0
-     ]
-    },
-    {
-     "t": "3.4 s",
-     "for": "2.4 s",
-     "change": "pedra_a",
-     "shift": [
-      0,
-      0,
-      0
-     ]
-    },
-    {
-     "t": "3.4 s",
-     "for": "2.4 s",
-     "change": "pedra_b",
-     "shift": [
-      0,
-      0,
-      0
-     ]
-    },
-    {
-     "t": "3.4 s",
-     "for": "2.4 s",
-     "change": "pedra_c",
-     "shift": [
-      0,
-      0,
-      0
-     ]
-    },
-    {
-     "t": "3.4 s",
-     "for": "2.4 s",
-     "change": "pedra_d",
-     "shift": [
-      0,
-      0,
-      0
-     ]
-    },
-    {
-     "t": "6 s",
-     "for": "0.4 s",
-     "change": "m_junta",
-     "opacity": 1
-    },
-    {
-     "t": "6 s",
-     "for": "0.4 s",
-     "change": "m_casca",
-     "opacity": 1
-    }
-   ]
-  },
-  {
-   "title": "Torres giram juntas",
+   "title": "Tubos, fios e torres",
    "duration": "9 s",
    "expect": [
     "joint of gira_torre under 1 deg"
@@ -1333,18 +1618,6 @@
      "t": "0.2 s",
      "for": "0.8 s",
      "change": "m_casca",
-     "opacity": 0
-    },
-    {
-     "t": "0.2 s",
-     "for": "0.8 s",
-     "change": "m_guia_l",
-     "opacity": 0
-    },
-    {
-     "t": "0.2 s",
-     "for": "0.8 s",
-     "change": "m_guia",
      "opacity": 0
     },
     {

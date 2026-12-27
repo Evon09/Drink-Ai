@@ -43,35 +43,39 @@ part "Base seixo" {
   sketch entradas_plano on xy(35 mm) { outline = turn(spin(rect(12 mm, 4.4 mm, center: [103 mm, 16.9 mm]), count: 10, step: 30 deg), -45 deg) }
   entradas = cut(entradas_plano, depth: 11.2 mm)
   // Porta dos tubos de saída, atrás do bambu.
-  sketch porta_plano on xy(35 mm) { outline = rect(21 mm, 9 mm, center: [0, -66 mm]) }
-  porta = cut(porta_plano, depth: 23 mm)
+  sketch porta_plano on xy(35 mm) { outline = rect(23 mm, 9 mm, center: [0, -66 mm]) }
+  porta = cut(porta_plano, depth: 24 mm)
   // Alívio nas duas pontas da concha para a primeira e a última bomba.
   sketch alivio_plano on xy(34.5 mm) { outline = repeat(circle(d: 6 mm), at: [[-50.3 mm, -86.3 mm], [50.3 mm, -86.3 mm]]) }
   alivio = cut(alivio_plano, depth: 21.7 mm)
   furos_tampa = hole(torres.top, at: [[0, 53.5 mm], [-26.750 mm, -46.332 mm], [26.750 mm, -46.332 mm]], d: 2.6 mm, depth: 12 mm)
-  furos_placa = hole(apoios.top, at: grid(center: [0, 8 mm], count: [2, 2], step: [78 mm, 26 mm]), d: 2.6 mm, depth: 6 mm)
+  furos_placa = hole(apoios.top, at: [[-39 mm, -5 mm], [39 mm, 21 mm]], d: 2.6 mm, depth: 7 mm)
+  sketch pinos_placa on xy(8.8 mm) { outline = repeat(circle(d: 2.9 mm), at: [[39 mm, -5 mm], [-39 mm, 21 mm]]) }
+  guia_placa = extrude(pinos_placa, 2.6 mm)
   furos_bandeja = hole(piso.bottom, at: [[-12 mm, 47 mm], [12 mm, 47 mm]], d: 2.6 mm, depth: 7.5 mm)
-  // Um M3 por bomba, por fora: tirou a casca, solta a bomba.
-  frame lado = place(origin: [56.922 mm, -88.035 mm, 30.4 mm], z: [0.707107, -0.707107, 0])
-  fixa = hole(lado, at: [0, 0], d: 3.4 mm, countersink_d: 6.2 mm, depth: 5 mm)
-  fixas = spin(fixa, count: 10, step: 30 deg, about: z)
   // Passagem central do eixo entre andares, com borda contra líquido.
   sketch centro_plano on xy(2.8 mm) { outline = circle(r: 19.6 mm) }
   centro_borda = extrude(centro_plano, 4.2 mm)
   sketch centro_furo on xy(7 mm) { outline = circle(r: 17.4 mm) }
   centro = cut(centro_furo)
-  // Quatro bossas fechadas por cima: recebem os pinos-guia que encaixam no andar de baixo.
-  sketch guias_plano on xy(2.8 mm) { outline = repeat(circle(d: 9 mm), at: [[96.000 mm, 0.000 mm], [48.000 mm, 83.138 mm], [-48.000 mm, 83.138 mm], [-96.000 mm, 0.000 mm]]) }
-  guias = extrude(guias_plano, 7.2 mm)
-  furos_guia = hole(piso.bottom, at: [[96.000 mm, -0.000 mm], [48.000 mm, -83.138 mm], [-48.000 mm, -83.138 mm], [-96.000 mm, -0.000 mm]], d: 2.6 mm, depth: 8.6 mm)
+  // Quatro furos roscados por baixo: recebem os pinos-guia que encaixam no andar de baixo.
+  sketch guias_plano on xy(2.8 mm) { outline = repeat(circle(d: 13 mm), at: [[96.000 mm, 0.000 mm], [48.000 mm, 83.138 mm], [-48.000 mm, 83.138 mm], [-96.000 mm, 0.000 mm]]) }
+  guias = extrude(guias_plano, 3.4 mm)
+  furos_guia = hole(piso.bottom, at: [[96.000 mm, -0.000 mm], [48.000 mm, -83.138 mm], [-48.000 mm, -83.138 mm], [-96.000 mm, -0.000 mm]], d: 7.3 mm, depth: 5.2 mm)
+  rosca_guia0 = thread(furos_guia[0].wall, pitch: 1.5 mm, length: 4.6 mm, from: piso.bottom)
+  rosca_guia1 = thread(furos_guia[1].wall, pitch: 1.5 mm, length: 4.6 mm, from: piso.bottom)
+  rosca_guia2 = thread(furos_guia[2].wall, pitch: 1.5 mm, length: 4.6 mm, from: piso.bottom)
+  rosca_guia3 = thread(furos_guia[3].wall, pitch: 1.5 mm, length: 4.6 mm, from: piso.bottom)
   frame lado0 = place(origin: [105.555 mm, 5.532 mm, 9.4 mm], z: [0.998630, 0.052336, 0])
   casca_m3_0 = hole(lado0, at: [0, 0], d: 2.6 mm, depth: 5.5 mm)
-  frame lado1 = place(origin: [47.987 mm, 94.179 mm, 9.4 mm], z: [0.453990, 0.891007, 0])
-  casca_m3_1 = hole(lado1, at: [0, 0], d: 2.6 mm, depth: 5.5 mm)
-  frame lado2 = place(origin: [-57.568 mm, 88.647 mm, 9.4 mm], z: [-0.544639, 0.838671, 0])
-  casca_m3_2 = hole(lado2, at: [0, 0], d: 2.6 mm, depth: 5.5 mm)
   frame lado3 = place(origin: [-105.555 mm, -5.532 mm, 9.4 mm], z: [-0.998630, -0.052336, 0])
   casca_m3_3 = hole(lado3, at: [0, 0], d: 2.6 mm, depth: 5.5 mm)
+  // Cada bomba desce num trilho em cauda de andorinha e num pino: sem parafuso.
+  sketch trilhos_plano on xy(12.6 mm) { outline = turn(spin(polygon([[102.000 mm, -21.400 mm], [99.100 mm, -21.400 mm], [96.750 mm, -20.650 mm], [96.750 mm, -24.550 mm], [99.100 mm, -23.800 mm], [102.000 mm, -23.800 mm]]), count: 10, step: 30 deg), -45 deg) }
+  trilhos = extrude(trilhos_plano, 19.6 mm)
+  sketch pinos_plano on xy(2.8 mm) { outline = turn(spin(circle(d: 4.5 mm, center: [64.2 mm, -13 mm]), count: 10, step: 30 deg), -45 deg) }
+  pinos = extrude(pinos_plano, 20.4 mm)
+  pinos_ponta = chamfer(edges(pinos.end), 0.6 mm)
   frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(piso.bottom, at: [0, 0])
 }

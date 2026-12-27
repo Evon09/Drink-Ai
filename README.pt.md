@@ -27,18 +27,25 @@ Cada essência fica num frasco de 250 ml com a sua própria bomba impressa. Em v
 | ![Dez bombas em volta da torre](docs/img/por-dentro.png) | ![Bomba peristáltica desmontada](docs/img/bomba.png) | ![O andar de cima sendo erguido](docs/img/andares.png) |
 | Ela gira até a lâmina do motor alinhar com a fenda de uma bomba. | Os roletes apertam um tubo de silicone, e a essência só encosta no tubo. | As torres se engatam por uma garra, então um motor só gira todas. |
 
+### Um andar primeiro, outro depois
+
+<p align="center"><a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?andares&lang=pt"><img src="docs/img/segundo-andar.gif" width="420" alt="A tampa sobe, o segundo andar desce sobre o primeiro e a tampa volta"></a></p>
+
+Tire a tampa, desça o andar novo, ligue um conector, passe os tubos e devolva a tampa. O cabo sobe pelo meio da torre, e cada andar é ligado do mesmo jeito.
+
 ## O que ela tem
 
 - **1 a 10 essências por andar**, em até três andares
 - **Um motor por andar**, mais um que gira todas as torres
 - **Um ESP32** e drivers DRV8825 comuns
 - **Sem trilho nem rolamento especial:** só um 608 por bomba
+- **Só 26 parafusos no primeiro andar** e 18 em cada andar a mais. As bombas fecham com encaixes
 - **Impressa em PETG** numa Ender 3, uma cor por peça
 - **Um laço de segurança** que deve parar os motores quando a tampa abre
 
-Um andar com 10 bombas sai por **cerca de 120 €**, com o filamento. Os preços são estimativas. Dá para começar com duas ou três bombas.
+Um andar com 10 bombas sai por **cerca de 116 €**, com o filamento. Os preços são estimativas. Dá para começar com duas ou três bombas.
 
-| Dois andares | Um andar, sem o lago e o bico | Costas |
+| Dois andares | Um andar só | Costas |
 |---|---|---|
 | ![Máquina de dois andares](docs/img/maquina.png) | ![Um andar só](docs/img/um-andar.png) | ![Costas da máquina](docs/img/costas.png) |
 
@@ -91,9 +98,11 @@ Abra uma [issue](https://github.com/Evon09/Drink-Ai/issues) em português ou ing
 
 ## Como o desenho mudou
 
-| 1. Fuso e carrinho | 2. Casca branca | 3. Jardim zen | 7. Em andares (atual) |
+Clique numa versão para girar em 3D.
+
+| <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=1&lang=pt"><img src="versoes/1-fuso-e-carrinho/foto.png" width="200" alt="Fuso e carrinho"></a><br>1. Fuso e carrinho | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=2&lang=pt"><img src="versoes/2-casca-branca/foto.png" width="200" alt="Casca branca"></a><br>2. Casca branca | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=3&lang=pt"><img src="versoes/3-jardim-zen/foto.png" width="200" alt="Jardim zen"></a><br>3. Jardim zen | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=4&lang=pt"><img src="versoes/4-riacho/foto.png" width="200" alt="Riacho"></a><br>4. Riacho |
 |---|---|---|---|
-| ![Fuso e carrinho](versoes/1-fuso-e-carrinho/foto.png) | ![Casca branca](versoes/2-casca-branca/foto.png) | ![Jardim zen](versoes/3-jardim-zen/foto.png) | ![Em andares](versoes/7-jardim-em-andares/foto.png) |
+| <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=5&lang=pt"><img src="versoes/5-pedras-independentes/foto.png" width="200" alt="Pedras independentes"></a><br>5. Pedras independentes | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=6&lang=pt"><img src="versoes/6-jardim-com-fuso/foto.png" width="200" alt="Jardim com fuso"></a><br>6. Jardim com fuso | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=7&lang=pt"><img src="versoes/7-jardim-em-andares/foto.png" width="200" alt="Jardim em andares (atual)"></a><br>7. Jardim em andares (atual) |  |
 
 As sete versões estão guardadas em [versoes](versoes/README.pt.md), com os arquivos de impressão.
 

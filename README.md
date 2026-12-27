@@ -27,18 +27,25 @@ Each flavor sits in a 250 ml bottle with its own printed pump. Instead of one mo
 | ![Ten pumps around the tower](docs/img/por-dentro.png) | ![Peristaltic pump taken apart](docs/img/bomba.png) | ![The upper floor being lifted off](docs/img/andares.png) |
 | It turns until the motor blade lines up with the slot of one pump. | Rollers squeeze a silicone tube, so the flavor only touches the tube. | The towers lock together with a claw, so a single motor turns them all. |
 
+### One floor first, another later
+
+<p align="center"><a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?andares&lang=en"><img src="docs/img/segundo-andar.gif" width="420" alt="The lid rises, the second floor comes down onto the first and the lid goes back on"></a></p>
+
+Take off the lid, lower the new floor, plug in one connector, pass the tubes and put the lid back. The cable goes up the middle of the tower, and every floor is wired the same way.
+
 ## What it has
 
 - **1 to 10 flavors per floor**, on up to three floors
 - **One motor per floor**, plus one that turns all the towers
 - **One ESP32** and common DRV8825 drivers
 - **No rails or special bearings:** just one 608 per pump
+- **Only 26 screws on the first floor** and 18 on each extra one. The pumps click together
 - **Printed in PETG** on an Ender 3, one color per part
 - **A safety loop** that is meant to stop the motors when the lid opens
 
-One floor with 10 pumps costs **about €120**, filament included. The prices are estimates. You can start with two or three pumps.
+One floor with 10 pumps costs **about €116**, filament included. The prices are estimates. You can start with two or three pumps.
 
-| Two floors | One floor, without the pond and spout | Back |
+| Two floors | A single floor | Back |
 |---|---|---|
 | ![Two-floor machine](docs/img/maquina.png) | ![A single floor](docs/img/um-andar.png) | ![Back of the machine](docs/img/costas.png) |
 
@@ -91,9 +98,11 @@ Open an [issue](https://github.com/Evon09/Drink-Ai/issues) in English or Portugu
 
 ## How the design changed
 
-| 1. Leadscrew and carriage | 2. White shell | 3. Zen garden | 7. Stacked garden (current) |
+Click a version to spin it in 3D.
+
+| <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=1&lang=en"><img src="versoes/1-fuso-e-carrinho/foto.png" width="200" alt="Leadscrew and carriage"></a><br>1. Leadscrew and carriage | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=2&lang=en"><img src="versoes/2-casca-branca/foto.png" width="200" alt="White shell"></a><br>2. White shell | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=3&lang=en"><img src="versoes/3-jardim-zen/foto.png" width="200" alt="Zen garden"></a><br>3. Zen garden | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=4&lang=en"><img src="versoes/4-riacho/foto.png" width="200" alt="Stream"></a><br>4. Stream |
 |---|---|---|---|
-| ![Leadscrew and carriage](versoes/1-fuso-e-carrinho/foto.png) | ![White shell](versoes/2-casca-branca/foto.png) | ![Zen garden](versoes/3-jardim-zen/foto.png) | ![Stacked garden](versoes/7-jardim-em-andares/foto.png) |
+| <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=5&lang=en"><img src="versoes/5-pedras-independentes/foto.png" width="200" alt="Independent stones"></a><br>5. Independent stones | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=6&lang=en"><img src="versoes/6-jardim-com-fuso/foto.png" width="200" alt="Garden with a leadscrew"></a><br>6. Garden with a leadscrew | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=7&lang=en"><img src="versoes/7-jardim-em-andares/foto.png" width="200" alt="Stacked garden (current)"></a><br>7. Stacked garden (current) |  |
 
 All seven versions are kept in [versoes](versoes), with their print files.
 

@@ -26,7 +26,6 @@
     "bandeja.part",
     "bomba_corpo.part",
     "torre.part",
-    "calco_driver.part",
     "pescoco.part",
     "eixo_garra.part",
     "bucha.part",
@@ -60,7 +59,7 @@
   },
   {
    "name": "Tubo de silicone alimentício 2 × 4 mm",
-   "note": "Cerca de 1 m por bomba, mais sobra: 16 m para 14 bombas."
+   "note": "Para as 14 bombas do desenho: 9,5 m medidos, 11,6 m já com 20% de sobra. Compre 12 m.\nUm andar cheio (10 bombas): 10 m. Dois andares cheios: 20 m."
   },
   {
    "name": "Parafuso sem cabeça M3 × 5 mm",
@@ -88,8 +87,13 @@
   },
   {
    "name": "Resistor 10 kΩ",
-   "count": 3,
-   "note": "Um no EN e um por sensor hall."
+   "count": 2,
+   "note": "Um por sensor hall."
+  },
+  {
+   "name": "Resistor 4,7 kΩ",
+   "count": 1,
+   "note": "No EN, para 3V3."
   },
   {
    "name": "Fio de silicone 22 AWG e 26 AWG, termorretrátil",
@@ -141,11 +145,11 @@
   },
   {
    "title": "Vire cada peça para imprimir",
-   "note": "Casca, torre, pino-guia e fim de linha: topo na mesa.\nBico: deitado de lado. As outras peças novas: base na mesa.\nSó pedem suporte: os rebaixos rasos no topo da casca, a boca do gomo e o bico."
+   "note": "Casca, torre, tampa da bomba, pino-guia e fim de linha: topo na mesa.\nBico: deitado de lado. As outras peças novas: base na mesa.\nSó pedem suporte: os rebaixos rasos no topo da casca, a boca do gomo e o bico."
   },
   {
    "title": "Imprima uma bomba e uma junta",
-   "note": "Imprima uma bomba completa, monte e teste com água.\nImprima também um pino-guia, um pescoço e um eixo com garra.\nO pino entra no copo e a garra cai nos dentes sem forçar? Então imprima o resto."
+   "note": "Imprima uma bomba completa, monte e teste com água: ela fecha só com encaixes.\nImprima também um pino-guia, um pescoço e um eixo com garra.\nO pino rosqueia com a mão e os cliques seguram? Então imprima o resto."
   },
   {
    "title": "Meça o frasco antes de imprimir",
@@ -171,88 +175,60 @@
    ]
   },
   {
-   "title": "Ponha a porca e o acoplador",
-   "note": "Encaixe a porca M3 no fundo da fenda.\nPasse o eixo pelo rolamento, por trás da bomba.",
+   "title": "Encaixe o acoplador e o rotor",
+   "note": "Passe o eixo pelo rolamento, por trás da bomba.\nAlinhe as faces planas e aperte o rotor até as travas estalarem.\nNão vai parafuso nem porca.",
    "moves": [
-    {
-     "add": "bomba[0].porca",
-     "on": "bomba[0].acoplador",
-     "from": "+z"
-    },
     {
      "add": "bomba[0].acoplador",
      "on": "bomba[0].rolamento",
      "from": "+z"
+    },
+    {
+     "add": "bomba[0].rotor",
+     "on": "bomba[0].acoplador",
+     "from": "-z",
+     "by": "press",
+     "with": "hand"
     }
    ]
   },
   {
-   "title": "Monte o rotor com quatro roletes",
-   "note": "Ponha os roletes entre os dois discos.\nAperte os 4 M3 × 16 escareados devagar.\nPare enquanto cada rolete ainda gira solto.",
+   "title": "Ponha os roletes nos eixos",
+   "note": "Uma gota de graxa em cada eixo.\nOs quatro devem girar soltos.",
    "moves": [
-    {
-     "on": "bomba[0].rotor",
-     "up": "-z"
-    },
     {
      "add": "bomba[0].roletes",
      "on": "bomba[0].rotor",
      "from": "-z"
-    },
+    }
+   ]
+  },
+  {
+   "title": "Corte e passe o tubo da bomba",
+   "note": "Um pedaço só, sem emenda, do frasco ao bico. Comprimentos já com 20% de sobra:\nAndar de baixo, bombas 1 a 10: 80, 80, 90, 95, 95, 100, 95, 90, 85 e 80 cm.\nAndar de cima, bombas 1, 2, 9 e 10: 65, 65, 70 e 65 cm.\nDeixe 35 cm do lado ENTRA e gire o rotor com a mão para deitar o tubo.",
+   "moves": [
+    {
+     "add": "bomba[0].tubo",
+     "on": "bomba[0].corpo",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Feche e teste a bomba",
+   "note": "Ponha o segundo disco nas pontas dos eixos e aperte a tampa nos dois pinos.\nMergulhe a ponta ENTRA em água e gire no sentido da seta: a água sai por SAI.\nSe não puxar, imprima roletes 0,2 mm maiores. Se ficar duro, 0,2 mm menores.",
+   "moves": [
     {
      "add": "bomba[0].disco",
      "on": "bomba[0].rotor",
      "from": "-z"
     },
     {
-     "add": "bomba[0].pinos",
-     "on": "bomba[0].disco",
-     "from": "-z",
-     "by": "screw",
-     "with": "hex_key"
-    }
-   ]
-  },
-  {
-   "title": "Prenda o rotor no acoplador",
-   "note": "Alinhe as faces planas do eixo com o furo.\nAperte o M3 × 30 do centro na porca.",
-   "moves": [
-    {
-     "add": "bomba[0].rotor",
-     "on": "bomba[0].acoplador",
-     "from": "-z"
-    },
-    {
-     "add": "bomba[0].aperto",
-     "on": "bomba[0].disco",
-     "from": "-z",
-     "by": "screw",
-     "with": "hex_key"
-    }
-   ]
-  },
-  {
-   "title": "Passe o tubo em volta do rotor",
-   "note": "Corte 1 m de tubo, sem emendas (1,2 m para um terceiro andar).\nDeixe 35 cm do lado ENTRA e prenda-o no rasgo da borda.\nGire o rotor com a mão e deite o tubo na pista.\nO outro lado sai pelo rasgo comprido da tampa, sem vinco.",
-   "show": [
-    "bomba[0].corpo"
-   ]
-  },
-  {
-   "title": "Feche e teste a bomba",
-   "note": "Aperte os três M3 × 10 da tampa.\nMergulhe a ponta ENTRA em água e gire no sentido da seta: a água sai por SAI.\nSe não puxar, imprima roletes 0,2 mm maiores. Se ficar duro, 0,2 mm menores.",
-   "moves": [
-    {
      "add": "bomba[0].tampa",
      "on": "bomba[0].corpo",
-     "from": "-z"
-    },
-    {
-     "add": "bomba[0].fecho",
-     "on": "bomba[0].tampa",
      "from": "-z",
-     "by": "screw",
-     "with": "hex_key"
+     "by": "press",
+     "with": "hand"
     }
    ]
   },
@@ -371,57 +347,32 @@
    ]
   },
   {
-   "title": "Aparafuse o driver na torre de baixo",
-   "note": "Regule antes a corrente, fora da máquina: 0,50 V no trimpot, cerca de 1,0 A.\nLigue RST, SLP e M2 em 5 V (1/16 de passo) e 100 µF entre VMOT e GND.\nPonha o calço por baixo e use quatro M3 × 8. Solde o motor da bomba e o sensor.",
+   "title": "Deslize o driver no pescoço de baixo",
+   "note": "Regule antes a corrente, fora da máquina: 0,50 V no trimpot, cerca de 1,0 A.\nLigue RST, SLP e M2 em 5 V (1/16 de passo) e 100 µF entre VMOT e GND.\nA plaquinha corre nos trilhos, sem parafuso. Depois o motor não a deixa sair.",
    "moves": [
     {
-     "on": "torre[0]",
+     "on": "pescoco[0]",
      "up": "+z"
     },
     {
-     "add": "calco[0]",
-     "on": "torre[0]",
-     "from": "+z"
-    },
-    {
      "add": "driver[0]",
-     "on": "calco[0]",
-     "from": "+z"
-    },
-    {
-     "add": "m_driver[0]",
-     "on": "driver[0]",
-     "from": "+z",
-     "by": "screw",
-     "with": "hex_key"
-    },
-    {
-     "add": "m_driver[1]",
-     "on": "driver[0]",
-     "from": "+z",
-     "by": "screw",
-     "with": "hex_key"
-    },
-    {
-     "add": "m_driver[2]",
-     "on": "driver[0]",
-     "from": "+z",
-     "by": "screw",
-     "with": "hex_key"
-    },
-    {
-     "add": "m_driver[3]",
-     "on": "driver[0]",
-     "from": "+z",
-     "by": "screw",
-     "with": "hex_key"
+     "on": "pescoco[0]",
+     "from": [
+      0.9659,
+      0.2588,
+      0
+     ]
     }
    ]
   },
   {
    "title": "Aparafuse o pescoço na torre de baixo",
-   "note": "Quatro M3 × 8 escareados: eles centram o pescoço sem folga.\nA chave desce pelos quatro furos do topo.\nA janela fica virada para o driver.",
+   "note": "Quatro M3 × 10 escareados: dois perto do centro e dois no braço.\nEles dobram a espessura do braço que segura o motor.\nSolde o motor da bomba e o sensor no driver.",
    "moves": [
+    {
+     "on": "torre[0]",
+     "up": "+z"
+    },
     {
      "add": "pescoco[0]",
      "on": "torre[0]",
@@ -475,7 +426,7 @@
   },
   {
    "title": "Encaixe a torre e a bucha",
-   "note": "Pouca graxa na pista e no mancal. Desça a torre girando até os dentes casarem.\nSuba a bucha por baixo da mesa e aperte quatro M3 × 8 de lado, no pescoço.\nA torre deve girar com um dedo, sem sair.",
+   "note": "Pouca graxa na pista e no mancal. Desça a torre girando até os dentes casarem.\nSuba a bucha por baixo da mesa e aperte dois M3 × 8, um de cada lado do pescoço.\nA torre deve girar com um dedo, sem sair.",
    "moves": [
     {
      "add": "torre[0]",
@@ -491,8 +442,8 @@
      "add": "m_eixo[0]",
      "on": "pescoco[0]",
      "from": [
-      0,
-      1,
+      -0.2588,
+      0.9659,
       0
      ],
      "by": "screw",
@@ -502,30 +453,8 @@
      "add": "m_eixo[1]",
      "on": "pescoco[0]",
      "from": [
-      0,
-      1,
-      0
-     ],
-     "by": "screw",
-     "with": "hex_key"
-    },
-    {
-     "add": "m_eixo[2]",
-     "on": "pescoco[0]",
-     "from": [
-      0,
-      -1,
-      0
-     ],
-     "by": "screw",
-     "with": "hex_key"
-    },
-    {
-     "add": "m_eixo[3]",
-     "on": "pescoco[0]",
-     "from": [
-      0,
-      -1,
+      0.2588,
+      -0.9659,
       0
      ],
      "by": "screw",
@@ -534,113 +463,33 @@
    ]
   },
   {
-   "title": "Passe o chicote da torre",
-   "note": "Descem pela bucha, sem plugues: 4 fios do motor da torre e 12 do barramento.\nSão 12 V, GND, 5 V, LAÇO, EN, DIR, STEP 1 a 3 e HALL 1 a 3.\nDeixe um laço frouxo no poço: os fios torcem 270°.\nUse 22 AWG em 12 V e GND, 26 AWG no resto.",
-   "show": [
-    "torre[0]"
+   "title": "Passe os fios da torre",
+   "note": "O cabo sobe pelo centro oco da torre e sai pela janela até o driver. Tudo gira junto.\nDescem pela bucha, sem plugues: 4 fios do motor da torre e 12 do barramento.\nSão 12 V, GND, 5 V, LAÇO, EN, DIR, STEP 1 a 3 e HALL 1 a 3.\nDeixe um laço frouxo no poço: os fios torcem 270°.\nUse 22 AWG em 12 V e GND, 26 AWG no resto.",
+   "moves": [
+    {
+     "add": "chicote_a",
+     "on": "torre[0]",
+     "from": "+z"
+    }
    ]
   },
   {
    "title": "Monte o bambu na bandeja",
-   "note": "Encaixe o gomo na espiga da bandeja e o bico no gomo.\nQuatro M3 × 8 escareados por junta, dos lados.",
+   "note": "Encaixe o gomo na espiga da bandeja e o bico no gomo.\nEmpurre até os botões estalarem nos furos. Para soltar, aperte os dois botões.",
    "moves": [
     {
      "add": "gomo",
      "on": "bandeja",
-     "from": "+z"
-    },
-    {
-     "add": "m_bambu[0]",
-     "on": "gomo",
-     "from": [
-      1,
-      0,
-      0
-     ],
-     "by": "screw",
-     "with": "hex_key"
-    },
-    {
-     "add": "m_bambu[1]",
-     "on": "gomo",
-     "from": [
-      -1,
-      0,
-      0
-     ],
-     "by": "screw",
-     "with": "hex_key"
-    },
-    {
-     "add": "m_bambu[2]",
-     "on": "gomo",
-     "from": [
-      1,
-      0,
-      0
-     ],
-     "by": "screw",
-     "with": "hex_key"
-    },
-    {
-     "add": "m_bambu[3]",
-     "on": "gomo",
-     "from": [
-      -1,
-      0,
-      0
-     ],
-     "by": "screw",
-     "with": "hex_key"
+     "from": "+z",
+     "by": "press",
+     "with": "hand"
     },
     {
      "add": "bico",
      "on": "gomo",
-     "from": "+z"
-    },
-    {
-     "add": "m_bambu[4]",
-     "on": "bico",
-     "from": [
-      1,
-      0,
-      0
-     ],
-     "by": "screw",
-     "with": "hex_key"
-    },
-    {
-     "add": "m_bambu[5]",
-     "on": "bico",
-     "from": [
-      -1,
-      0,
-      0
-     ],
-     "by": "screw",
-     "with": "hex_key"
-    },
-    {
-     "add": "m_bambu[6]",
-     "on": "bico",
-     "from": [
-      1,
-      0,
-      0
-     ],
-     "by": "screw",
-     "with": "hex_key"
-    },
-    {
-     "add": "m_bambu[7]",
-     "on": "bico",
-     "from": [
-      -1,
-      0,
-      0
-     ],
-     "by": "screw",
-     "with": "hex_key"
+     "from": "+z",
+     "by": "press",
+     "with": "hand"
     }
    ]
   },
@@ -677,8 +526,8 @@
    ]
   },
   {
-   "title": "Desça as bombas do andar de baixo",
-   "note": "Fenda alinhada de lado para o centro, para a lâmina passar.\nO tubo SAI corre por baixo das bombas até a porta da frente, metade por cada lado.\nO tubo ENTRA encaixa no rasgo da borda.",
+   "title": "Encaixe as bombas de baixo",
+   "note": "Cada bomba desce no trilho da borda e num pino do fundo, sem parafuso.\nFenda alinhada de lado para o centro, para a lâmina passar.\nO tubo SAI corre por baixo das bombas até a porta da frente, metade por cada lado.\nO tubo ENTRA encaixa no rasgo da borda.",
    "moves": [
     {
      "add": "bomba[0]",
@@ -729,128 +578,17 @@
      "add": "bomba[9]",
      "on": "base[0]",
      "from": "+z"
-    }
-   ]
-  },
-  {
-   "title": "Prenda cada bomba de baixo",
-   "note": "Um M3 × 8 escareado por bomba, por fora.\nA cabeça fica rente, para a casca descer.",
-   "moves": [
-    {
-     "add": "m_fixa[0]",
-     "on": "base[0]",
-     "from": [
-      0.7071,
-      -0.7071,
-      0
-     ],
-     "by": "screw",
-     "with": "hex_key"
     },
     {
-     "add": "m_fixa[1]",
+     "add": "feixe_a",
      "on": "base[0]",
-     "from": [
-      0.9659,
-      -0.2588,
-      0
-     ],
-     "by": "screw",
-     "with": "hex_key"
-    },
-    {
-     "add": "m_fixa[2]",
-     "on": "base[0]",
-     "from": [
-      0.9659,
-      0.2588,
-      0
-     ],
-     "by": "screw",
-     "with": "hex_key"
-    },
-    {
-     "add": "m_fixa[3]",
-     "on": "base[0]",
-     "from": [
-      0.7071,
-      0.7071,
-      0
-     ],
-     "by": "screw",
-     "with": "hex_key"
-    },
-    {
-     "add": "m_fixa[4]",
-     "on": "base[0]",
-     "from": [
-      0.2588,
-      0.9659,
-      0
-     ],
-     "by": "screw",
-     "with": "hex_key"
-    },
-    {
-     "add": "m_fixa[5]",
-     "on": "base[0]",
-     "from": [
-      -0.2588,
-      0.9659,
-      0
-     ],
-     "by": "screw",
-     "with": "hex_key"
-    },
-    {
-     "add": "m_fixa[6]",
-     "on": "base[0]",
-     "from": [
-      -0.7071,
-      0.7071,
-      0
-     ],
-     "by": "screw",
-     "with": "hex_key"
-    },
-    {
-     "add": "m_fixa[7]",
-     "on": "base[0]",
-     "from": [
-      -0.9659,
-      0.2588,
-      0
-     ],
-     "by": "screw",
-     "with": "hex_key"
-    },
-    {
-     "add": "m_fixa[8]",
-     "on": "base[0]",
-     "from": [
-      -0.9659,
-      -0.2588,
-      0
-     ],
-     "by": "screw",
-     "with": "hex_key"
-    },
-    {
-     "add": "m_fixa[9]",
-     "on": "base[0]",
-     "from": [
-      -0.7071,
-      -0.7071,
-      0
-     ],
-     "by": "screw",
-     "with": "hex_key"
+     "from": "+z"
     }
    ]
   },
   {
    "title": "Fixe a placa no poço seco",
-   "note": "Quatro M3 × 6.\nPasse o rabicho de 12 V pelo furo do fundo e prenda-o por dentro com uma abraçadeira.",
+   "note": "Encaixe a placa nos dois pinos e aperte dois M3 × 8 nos outros cantos.\nPasse o rabicho de 12 V pelo furo do fundo e prenda-o por dentro com uma abraçadeira.",
    "moves": [
     {
      "add": "placa",
@@ -880,7 +618,7 @@
   },
   {
    "title": "Ligue os fios da placa",
-   "note": "Torre: STEP 19, DIR 18. Bombas: STEP 1, 2 e 3 em 26, 17 e 16; DIR em 25.\nHALL 1, 2 e 3 em 32, 35 e 34, cada um com 10 kΩ para 3V3. Zero: 33 e GND.\nGPIO 27 vai à chave da casca, e dela ao LAÇO.\nEN junta o EN de todos os drivers, com 10 kΩ para 3V3.\n12 V vão ao VMOT e ao conversor; os 5 V dele vão ao VIN. Una todos os GND.",
+   "note": "Torre: STEP 19, DIR 18. Bombas: STEP 1, 2 e 3 em 26, 17 e 16; DIR em 25.\nHALL 1, 2 e 3 em 32, 35 e 34, cada um com 10 kΩ para 3V3. Zero: 33 e GND.\nGPIO 27 vai à chave da casca, e dela ao LAÇO.\nEN junta o EN de todos os drivers, com 4,7 kΩ para 3V3.\n12 V vão ao VMOT e ao conversor; os 5 V dele vão ao VIN. Una todos os GND.",
    "show": [
     "placa"
    ]
@@ -919,12 +657,17 @@
   },
   {
    "title": "Leve os tubos até a ponteira",
-   "note": "Junte as pontas com fita e passe o feixe pelo bico.\nCada tubo entra num furo da ponteira, 3 mm para fora.\nA ponteira só encaixa, sem cola: sai quando você mexer nos andares.",
+   "note": "Junte as pontas com fita e suba o feixe por dentro do bambu.\nCada tubo entra num furo da ponteira, 3 mm para fora, na ordem das essências.\nA ponteira só encaixa, sem cola: sai quando você mexer nos andares.",
    "moves": [
     {
      "add": "ponteira",
      "on": "bico",
-     "from": "-z"
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      "-40 mm"
+     ]
     }
    ]
   },
@@ -937,7 +680,7 @@
   },
   {
    "title": "Vista a casca do andar de baixo",
-   "note": "Desça reto, com a concha para a frente; os tubos ENTRA saem pelos arcos.\nAperte quatro M3 × 8 escareados, perto da borda de baixo.\nAssim o andar vira um bloco só.",
+   "note": "Desça reto, com a concha para a frente; os tubos ENTRA saem pelos arcos.\nAperte dois M3 × 8 escareados, um de cada lado, perto da borda de baixo.",
    "moves": [
     {
      "add": "casca[0]",
@@ -957,28 +700,6 @@
     },
     {
      "add": "m_casca[1]",
-     "on": "casca[0]",
-     "from": [
-      0.454,
-      0.891,
-      0
-     ],
-     "by": "screw",
-     "with": "hex_key"
-    },
-    {
-     "add": "m_casca[2]",
-     "on": "casca[0]",
-     "from": [
-      -0.5446,
-      0.8387,
-      0
-     ],
-     "by": "screw",
-     "with": "hex_key"
-    },
-    {
-     "add": "m_casca[3]",
      "on": "casca[0]",
      "from": [
       -0.9986,
@@ -1145,57 +866,32 @@
    ]
   },
   {
-   "title": "Aparafuse o driver na torre de cima",
-   "note": "Regule antes a corrente, fora da máquina: 0,50 V no trimpot, cerca de 1,0 A.\nLigue RST, SLP e M2 em 5 V (1/16 de passo) e 100 µF entre VMOT e GND.\nPonha o calço por baixo e use quatro M3 × 8. Solde o motor da bomba e o sensor.",
+   "title": "Deslize o driver no pescoço de cima",
+   "note": "Regule antes a corrente, fora da máquina: 0,50 V no trimpot, cerca de 1,0 A.\nLigue RST, SLP e M2 em 5 V (1/16 de passo) e 100 µF entre VMOT e GND.\nA plaquinha corre nos trilhos, sem parafuso. Depois o motor não a deixa sair.",
    "moves": [
     {
-     "on": "torre[1]",
+     "on": "pescoco[1]",
      "up": "+z"
     },
     {
-     "add": "calco[1]",
-     "on": "torre[1]",
-     "from": "+z"
-    },
-    {
      "add": "driver[1]",
-     "on": "calco[1]",
-     "from": "+z"
-    },
-    {
-     "add": "m_driver[4]",
-     "on": "driver[1]",
-     "from": "+z",
-     "by": "screw",
-     "with": "hex_key"
-    },
-    {
-     "add": "m_driver[5]",
-     "on": "driver[1]",
-     "from": "+z",
-     "by": "screw",
-     "with": "hex_key"
-    },
-    {
-     "add": "m_driver[6]",
-     "on": "driver[1]",
-     "from": "+z",
-     "by": "screw",
-     "with": "hex_key"
-    },
-    {
-     "add": "m_driver[7]",
-     "on": "driver[1]",
-     "from": "+z",
-     "by": "screw",
-     "with": "hex_key"
+     "on": "pescoco[1]",
+     "from": [
+      0.9659,
+      0.2588,
+      0
+     ]
     }
    ]
   },
   {
    "title": "Aparafuse o pescoço na torre de cima",
-   "note": "Quatro M3 × 8 escareados: eles centram o pescoço sem folga.\nA chave desce pelos quatro furos do topo.\nA janela fica virada para o driver.",
+   "note": "Quatro M3 × 10 escareados: dois perto do centro e dois no braço.\nEles dobram a espessura do braço que segura o motor.\nSolde o motor da bomba e o sensor no driver.",
    "moves": [
+    {
+     "on": "torre[1]",
+     "up": "+z"
+    },
     {
      "add": "pescoco[1]",
      "on": "torre[1]",
@@ -1247,8 +943,8 @@
    ]
   },
   {
-   "title": "Desça as bombas do andar de cima",
-   "note": "Fenda alinhada de lado para o centro, para a lâmina passar.\nO tubo SAI corre por baixo das bombas até a porta da frente, metade por cada lado.\nO tubo ENTRA encaixa no rasgo da borda.",
+   "title": "Encaixe as bombas de cima",
+   "note": "Igual ao andar de baixo: trilho e pino, sem parafuso.\nOs tubos SAI saem todos pela porta da frente. Junte as pontas com fita.",
    "moves": [
     {
      "add": "bomba[10]",
@@ -1269,56 +965,6 @@
      "add": "bomba[13]",
      "on": "base[1]",
      "from": "+z"
-    }
-   ]
-  },
-  {
-   "title": "Prenda cada bomba de cima",
-   "note": "Um M3 × 8 escareado por bomba, por fora.\nA cabeça fica rente, para a casca descer.",
-   "moves": [
-    {
-     "add": "m_fixa[10]",
-     "on": "base[1]",
-     "from": [
-      0.7071,
-      -0.7071,
-      0
-     ],
-     "by": "screw",
-     "with": "hex_key"
-    },
-    {
-     "add": "m_fixa[11]",
-     "on": "base[1]",
-     "from": [
-      0.9659,
-      -0.2588,
-      0
-     ],
-     "by": "screw",
-     "with": "hex_key"
-    },
-    {
-     "add": "m_fixa[12]",
-     "on": "base[1]",
-     "from": [
-      -0.9659,
-      -0.2588,
-      0
-     ],
-     "by": "screw",
-     "with": "hex_key"
-    },
-    {
-     "add": "m_fixa[13]",
-     "on": "base[1]",
-     "from": [
-      -0.7071,
-      -0.7071,
-      0
-     ],
-     "by": "screw",
-     "with": "hex_key"
     }
    ]
   },
@@ -1356,52 +1002,35 @@
   },
   {
    "title": "Suba o eixo com garra",
-   "note": "Passe antes o chicote de 10 fios pelo eixo, sem o plugue.\nO eixo sobe por baixo da base até o pescoço.\nAperte quatro M3 × 8 de lado. Torre e garra giram juntas, sem folga.",
+   "note": "Passe antes o cabo de 10 fios pelo eixo, sem o plugue.\nO eixo sobe por baixo da base até o pescoço.\nAperte dois M3 × 8 de lado. Torre e garra giram juntas, sem folga.",
    "moves": [
+    {
+     "add": "chicote_b",
+     "on": "pescoco[1]",
+     "from": "+z"
+    },
     {
      "add": "eixo_garra",
      "on": "base[1]",
      "from": "-z"
     },
     {
-     "add": "m_eixo[4]",
+     "add": "m_eixo[2]",
      "on": "pescoco[1]",
      "from": [
-      0,
-      1,
+      -0.2588,
+      0.9659,
       0
      ],
      "by": "screw",
      "with": "hex_key"
     },
     {
-     "add": "m_eixo[5]",
+     "add": "m_eixo[3]",
      "on": "pescoco[1]",
      "from": [
-      0,
-      1,
-      0
-     ],
-     "by": "screw",
-     "with": "hex_key"
-    },
-    {
-     "add": "m_eixo[6]",
-     "on": "pescoco[1]",
-     "from": [
-      0,
-      -1,
-      0
-     ],
-     "by": "screw",
-     "with": "hex_key"
-    },
-    {
-     "add": "m_eixo[7]",
-     "on": "pescoco[1]",
-     "from": [
-      0,
-      -1,
+      0.2588,
+      -0.9659,
       0
      ],
      "by": "screw",
@@ -1410,8 +1039,8 @@
    ]
   },
   {
-   "title": "Parafuse os quatro pinos-guia",
-   "note": "Um M3 × 20 em cada, por baixo.\nVire o furinho lateral do pino para fora.",
+   "title": "Rosqueie os quatro pinos-guia",
+   "note": "Eles têm rosca própria: gire com a mão ou com uma moeda até encostar.",
    "moves": [
     {
      "on": "base[1]",
@@ -1420,29 +1049,30 @@
     {
      "add": "pino_guia[0]",
      "on": "base[1]",
-     "from": "-z"
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
     },
     {
      "add": "pino_guia[1]",
      "on": "base[1]",
-     "from": "-z"
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
     },
     {
      "add": "pino_guia[2]",
      "on": "base[1]",
-     "from": "-z"
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
     },
     {
      "add": "pino_guia[3]",
      "on": "base[1]",
-     "from": "-z"
-    },
-    {
-     "add": "m_guia",
-     "on": "pino_guia[0]",
      "from": "-z",
      "by": "screw",
-     "with": "hex_key"
+     "with": "hand"
     },
     {
      "on": "base[1]",
@@ -1452,7 +1082,7 @@
   },
   {
    "title": "Vista a casca do andar de cima",
-   "note": "Desça reto, com a concha para a frente; os tubos ENTRA saem pelos arcos.\nAperte quatro M3 × 8 escareados, perto da borda de baixo.\nAssim o andar vira um bloco só.",
+   "note": "Desça reto, com a concha para a frente; os tubos ENTRA saem pelos arcos.\nAperte dois M3 × 8 escareados, um de cada lado, perto da borda de baixo.",
    "moves": [
     {
      "add": "casca[1]",
@@ -1460,7 +1090,7 @@
      "from": "+z"
     },
     {
-     "add": "m_casca[4]",
+     "add": "m_casca[2]",
      "on": "casca[1]",
      "from": [
       0.9986,
@@ -1471,29 +1101,7 @@
      "with": "hex_key"
     },
     {
-     "add": "m_casca[5]",
-     "on": "casca[1]",
-     "from": [
-      0.454,
-      0.891,
-      0
-     ],
-     "by": "screw",
-     "with": "hex_key"
-    },
-    {
-     "add": "m_casca[6]",
-     "on": "casca[1]",
-     "from": [
-      -0.5446,
-      0.8387,
-      0
-     ],
-     "by": "screw",
-     "with": "hex_key"
-    },
-    {
-     "add": "m_casca[7]",
+     "add": "m_casca[3]",
      "on": "casca[1]",
      "from": [
       -0.9986,
@@ -1529,14 +1137,14 @@
   },
   {
    "title": "Trave os andares por fora",
-   "note": "Quatro M3 × 10 escareados, logo abaixo da junta.\nSó levante a máquina com eles apertados e sem frascos, por baixo do andar de baixo.",
+   "note": "Dois M3 × 8 escareados, um de cada lado, logo abaixo da junta.\nEles entram na canaleta dos pinos e puxam o andar para baixo.\nSó levante a máquina com eles apertados e sem frascos, por baixo do andar de baixo.",
    "moves": [
     {
      "add": "m_junta[0]",
      "on": "casca[0]",
      "from": [
-      1.0,
-      0.0,
+      1,
+      0,
       0
      ],
      "by": "screw",
@@ -1546,34 +1154,23 @@
      "add": "m_junta[1]",
      "on": "casca[0]",
      "from": [
-      0.5,
-      0.866,
+      -1,
+      0,
       0
      ],
      "by": "screw",
      "with": "hex_key"
-    },
+    }
+   ]
+  },
+  {
+   "title": "Passe os tubos do andar novo",
+   "note": "O feixe entra no bambu pela abertura de trás e desce até a ponteira.\nEncaixe cada tubo no furo da sua essência.",
+   "moves": [
     {
-     "add": "m_junta[2]",
-     "on": "casca[0]",
-     "from": [
-      -0.5,
-      0.866,
-      0
-     ],
-     "by": "screw",
-     "with": "hex_key"
-    },
-    {
-     "add": "m_junta[3]",
-     "on": "casca[0]",
-     "from": [
-      -1.0,
-      0.0,
-      0
-     ],
-     "by": "screw",
-     "with": "hex_key"
+     "add": "feixe_b",
+     "on": "bico",
+     "from": "-z"
     }
    ]
   },
@@ -1590,7 +1187,7 @@
   },
   {
    "title": "Ponha o fim de linha no topo",
-   "note": "Encaixe a microchave no suporte e solde C no LAÇO e NO no EN do último plugue.\nPrenda no pescoço do último andar com dois M3 × 6.\nSem o lago, o laço abre e os drivers devem desligar.",
+   "note": "Encaixe a microchave no suporte e solde C no LAÇO e NO no EN do último plugue.\nO suporte entra em dois furos do último pescoço, sem parafuso.\nSem o lago, o laço abre e os drivers devem desligar.",
    "moves": [
     {
      "add": "chave_f",
@@ -1600,20 +1197,15 @@
     {
      "add": "fim_linha",
      "on": "pescoco[1]",
-     "from": "+z"
-    },
-    {
-     "add": "m_fim",
-     "on": "fim_linha",
      "from": "+z",
-     "by": "screw",
-     "with": "hex_key"
+     "by": "press",
+     "with": "hand"
     }
    ]
   },
   {
    "title": "Monte o lago e as pedras",
-   "note": "Aparafuse cinco pinos-guia por baixo, com M3 × 16: quatro na borda e um no centro.\nO do centro aperta a chave.\nEmpilhe e cole as pedras. Pedras de verdade também servem.",
+   "note": "Rosqueie cinco pinos-guia por baixo, com a mão: quatro na borda e um no centro.\nO do centro aperta a chave.\nEmpilhe e cole as pedras. Pedras de verdade também servem.",
    "moves": [
     {
      "on": "lago",
@@ -1622,34 +1214,37 @@
     {
      "add": "pino_guia[4]",
      "on": "lago",
-     "from": "-z"
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
     },
     {
      "add": "pino_guia[5]",
      "on": "lago",
-     "from": "-z"
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
     },
     {
      "add": "pino_guia[6]",
      "on": "lago",
-     "from": "-z"
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
     },
     {
      "add": "pino_guia[7]",
      "on": "lago",
-     "from": "-z"
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
     },
     {
      "add": "pino_guia[8]",
      "on": "lago",
-     "from": "-z"
-    },
-    {
-     "add": "m_guia_l",
-     "on": "pino_guia[4]",
      "from": "-z",
      "by": "screw",
-     "with": "hex_key"
+     "with": "hand"
     },
     {
      "on": "lago",
@@ -1683,7 +1278,7 @@
   },
   {
    "title": "Feche a máquina com o lago",
-   "note": "É a mesma junta dos andares: quatro M3 × 10 por fora.",
+   "note": "É a mesma junta dos andares: dois M3 × 8 por fora.",
    "moves": [
     {
      "add": "lago",
@@ -1691,44 +1286,22 @@
      "from": "+z"
     },
     {
-     "add": "m_junta[4]",
+     "add": "m_junta[2]",
      "on": "casca[1]",
      "from": [
-      1.0,
-      0.0,
+      1,
+      0,
       0
      ],
      "by": "screw",
      "with": "hex_key"
     },
     {
-     "add": "m_junta[5]",
+     "add": "m_junta[3]",
      "on": "casca[1]",
      "from": [
-      0.5,
-      0.866,
-      0
-     ],
-     "by": "screw",
-     "with": "hex_key"
-    },
-    {
-     "add": "m_junta[6]",
-     "on": "casca[1]",
-     "from": [
-      -0.5,
-      0.866,
-      0
-     ],
-     "by": "screw",
-     "with": "hex_key"
-    },
-    {
-     "add": "m_junta[7]",
-     "on": "casca[1]",
-     "from": [
-      -1.0,
-      0.0,
+      -1,
+      0,
       0
      ],
      "by": "screw",
@@ -2162,5 +1735,11 @@
     "bomba[0].tampa"
    ]
   }
+ ],
+ "flexible": [
+  "feixe_a",
+  "feixe_b",
+  "chicote_a",
+  "chicote_b"
  ]
 }

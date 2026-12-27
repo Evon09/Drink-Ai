@@ -48,7 +48,8 @@ aside a{color:inherit;font-weight:700}
 <label>Versão<select id="v"></select></label>
 <div id="oculos"><span class="t">No óculos VR</span><div class="b"><button id="vr" hidden>Entrar em VR</button><button id="sala" hidden>Pôr na minha sala</button></div><p class="n" id="vrtxt">Abra esta página no navegador do óculos para ver a máquina em tamanho real e desmontar com as mãos.</p></div>
 <div><span class="t">Ver de</span><div class="b" id="vistas"></div></div>
-<div><span class="t">Mostrar</span><div class="b"><button id="frascos" aria-pressed="true">Frascos</button><button id="parafusos" aria-pressed="true">Parafusos</button><button id="dentro" aria-pressed="false">Por dentro</button></div></div>
+<div id="pilha" hidden><span class="t">Andares</span><div class="b"><button id="um">Só um andar</button><button id="dois">Pôr o segundo andar</button></div><p class="n">Veja a tampa subir, o andar novo descer e os tubos entrarem.</p></div>
+<div><span class="t">Mostrar</span><div class="b"><button id="frascos" aria-pressed="true">Frascos</button><button id="parafusos" aria-pressed="true">Parafusos</button><button id="tubos" aria-pressed="true">Tubos e fios</button><button id="dentro" aria-pressed="false">Por dentro</button></div></div>
 <label>Separar as peças<input type="range" id="separar" min="0" max="1" step="0.01" value="0"></label>
 <p class="n">Arraste para girar, use a roda ou dois dedos para chegar perto.</p>
 <p><a id="arq">Arquivos para imprimir desta versão</a></p>
@@ -73,12 +74,15 @@ function mostraNome(p) {
 async function abre() {
   const v = +$('v').value, pasta = V[v - 1][0];
   $('arq').href = `https://github.com/Evon09/Drink-Ai/tree/main/versoes/${pasta}/3d`;
-  try { cena ??= ver3d(palco, { aoEscolher: mostraNome }); const tem = await cena.abre(v); if (!tem) return; $('frascos').hidden = !tem.frascos; $('parafusos').hidden = !tem.parafusos; }
+  try { cena ??= ver3d(palco, { aoEscolher: mostraNome }); const tem = await cena.abre(v); if (!tem) return; $('frascos').hidden = !tem.frascos; $('parafusos').hidden = !tem.parafusos; $('tubos').hidden = !tem.tubos; $('pilha').hidden = !tem.andares; if (tem.andares && new URLSearchParams(location.search).has('andares')) monta(2); }
   catch (e) { console.error(e); palco.innerHTML = `<img src="../versoes/${pasta}/foto.png" alt="Foto da versão ${v}">`; cena = null; }
 }
 $('v').onchange = () => { const u = new URL(location.href); u.searchParams.set('v', $('v').value); history.replaceState(null, '', u.search); abre(); };
 for (const [t, d] of [['Frente', [-0.62, -1, 0.5]], ['Costas', [0.5, 1, 0.4]], ['Cima', [0, -0.35, 1]], ['Baixo', [0, -0.35, -1]]]) { const b = $('vistas').appendChild(document.createElement('button')); b.textContent = t; b.onclick = () => cena?.vista(d); }
-for (const i of ['frascos', 'parafusos', 'dentro']) $(i).onclick = () => { const s = $(i).getAttribute('aria-pressed') !== 'true'; $(i).setAttribute('aria-pressed', s); cena?.muda({ [i]: s }); };
+for (const i of ['frascos', 'parafusos', 'tubos', 'dentro']) $(i).onclick = () => { const s = $(i).getAttribute('aria-pressed') !== 'true'; $(i).setAttribute('aria-pressed', s); cena?.muda({ [i]: s }); };
+/* Andares: volta para um só na hora, ou mostra o segundo chegando */
+function monta(n) { $('separar').value = 0; if (innerWidth <= 820) palco.scrollIntoView({ block: 'start' }); if (n === 2) { cena?.muda({ andares: 0 }); return cena?.empilha(1); } cena?.muda({ separar: 0, andares: 0 }); }
+$('um').onclick = () => monta(1); $('dois').onclick = () => monta(2);
 $('separar').oninput = () => cena?.muda({ separar: +$('separar').value });
 /* Óculos: os botões só aparecem onde o navegador tem VR */
 async function oculos() {

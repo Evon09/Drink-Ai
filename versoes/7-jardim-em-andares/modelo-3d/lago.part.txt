@@ -10,7 +10,7 @@ part "Lago com ondas" {
   let b = [46 mm, 8 mm]
   // Espelho d'água: ondas de gota em volta das pedras, como areia rastelada.
   sketch planta on xy { outline = seixo(-4.5 mm) }
-  corpo = extrude(planta, 5 mm)
+  corpo = extrude(planta, 7 mm)
   borda = chamfer(edges(corpo.top, corpo.sides), 1.6 mm)
   sketch ondas_plano on corpo.top {
     limite = seixo(-10 mm)
@@ -22,7 +22,12 @@ part "Lago com ondas" {
   sketch nome_plano on corpo.top { outline = text("DrinkAi", height: 8 mm, font: bold, at: [40 mm, -46 mm], align: center) }
   nome = cut(nome_plano, depth: 0.8 mm)
   // Mesma junta dos andares: quatro pinos-guia, e um no centro que aperta a chave do topo.
-  furos_guia = hole(corpo.bottom, at: [[96.000 mm, -0.000 mm], [48.000 mm, -83.138 mm], [-48.000 mm, -83.138 mm], [-96.000 mm, -0.000 mm], [0.000 mm, 0.000 mm]], d: 2.6 mm, depth: 3.8 mm)
+  furos_guia = hole(corpo.bottom, at: [[96.000 mm, -0.000 mm], [48.000 mm, -83.138 mm], [-48.000 mm, -83.138 mm], [-96.000 mm, -0.000 mm], [0.000 mm, 0.000 mm]], d: 7.3 mm, depth: 5.2 mm)
+  rosca_guia0 = thread(furos_guia[0].wall, pitch: 1.5 mm, length: 4.6 mm, from: corpo.bottom)
+  rosca_guia1 = thread(furos_guia[1].wall, pitch: 1.5 mm, length: 4.6 mm, from: corpo.bottom)
+  rosca_guia2 = thread(furos_guia[2].wall, pitch: 1.5 mm, length: 4.6 mm, from: corpo.bottom)
+  rosca_guia3 = thread(furos_guia[3].wall, pitch: 1.5 mm, length: 4.6 mm, from: corpo.bottom)
+  rosca_guia4 = thread(furos_guia[4].wall, pitch: 1.5 mm, length: 4.6 mm, from: corpo.bottom)
   frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(corpo.bottom, at: [0, 0])
 }

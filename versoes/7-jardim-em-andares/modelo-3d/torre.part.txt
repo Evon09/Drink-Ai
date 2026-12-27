@@ -2,17 +2,20 @@ partdown 3
 part "Torre giratória" {
   material "PETG"
   color "#2fb4cc"
-  made by print(walls: 5, infill: 40)
+  made by print(walls: 6, infill: 80)
   or made by print(process: "SLS"), material "PA12"
 
   // Prato que leva os dois motores; um equilibra o outro.
   param raio = 82 mm in 82..82 mm "Raio do círculo das bombas"
   let motor = formula(is: polygon([[-21.3 mm, -17 mm], [-17 mm, -21.3 mm], [17 mm, -21.3 mm], [21.3 mm, -17 mm], [21.3 mm, 17 mm], [17 mm, 21.3 mm], [-17 mm, 21.3 mm], [-21.3 mm, 17 mm]]))
-  sketch prato_plano on xy { outline = circle(r: 49.4 mm) + move(motor(), by: [raio, 0]) + rect(50 mm, 42.6 mm, center: [55 mm, 0]) + move(motor(), by: [-37.5 mm, 0]) + turn(rect(20 mm, 11 mm, center: [47 mm, 0]), -45 deg) }
+  sketch prato_plano on xy { outline = circle(r: 49.4 mm) + move(motor(), by: [raio, 0]) + polygon([[14 mm, -25 mm], [97 mm, -25 mm], [103.3 mm, -17 mm], [103.3 mm, 17 mm], [97 mm, 25 mm], [14 mm, 25 mm]]) + move(motor(), by: [-37.5 mm, 0]) + turn(rect(20 mm, 11 mm, center: [47 mm, 0]), -45 deg) }
   prato = extrude(prato_plano, 4 mm)
   // Cubo comprido no mancal, para não bambear.
   sketch cubo_plano on xy { outline = circle(d: 37 mm) }
   cubo = extrude(cubo_plano, 8 mm, down: true)
+  // Moldura por baixo do braço: vira uma caixa de 11 mm de altura em volta do motor da bomba.
+  sketch moldura_plano on xy { outline = polygon([[14 mm, -25 mm], [97 mm, -25 mm], [103.3 mm, -17 mm], [103.3 mm, 17 mm], [97 mm, 25 mm], [14 mm, 25 mm]]) - polygon([[10 mm, -21.4 mm], [97 mm, -21.4 mm], [100.7 mm, -17.3 mm], [100.7 mm, 17.3 mm], [97 mm, 21.4 mm], [10 mm, 21.4 mm]]) + rect(2.6 mm, 44 mm, center: [61.3 mm, 0]) - circle(r: 50.6 mm) + repeat(rect(12 mm, 2.6 mm), at: [[56.8 mm, 9.5 mm], [56.8 mm, -9.5 mm]]) + repeat(circle(d: 9 mm), at: [[10 mm, 21 mm], [10 mm, -21 mm], [53 mm, 21.6 mm], [53 mm, -21.6 mm]]) + turn(rect(10 mm, 6 mm, center: [19 mm, 0]), 64.5 deg) + turn(rect(10 mm, 6 mm, center: [19 mm, 0]), -64.5 deg) }
+  moldura = extrude(moldura_plano, 7 mm, down: true)
   // Dedo que toca a chave de zero.
   sketch dedo_plano on xy { outline = turn(rect(5.5 mm, 5 mm, center: [53.8 mm, 0]), -45 deg) }
   dedo = extrude(dedo_plano, 2.2 mm, down: true)
@@ -23,11 +26,10 @@ part "Torre giratória" {
   m3_bomba = hole(prato.bottom.near([raio, 20 mm, 0]), at: grid(center: [raio, 0], count: [2, 2], step: [31 mm, 31 mm]), d: 3.4 mm, countersink_d: 6.2 mm)
   m3_torre = hole(prato.bottom.near([raio, 20 mm, 0]), at: grid(center: [-37.5 mm, 0], count: [2, 2], step: [31 mm, 31 mm]), d: 3.4 mm, countersink_d: 6.2 mm)
   // Sensor hall embutido: sente quando a lâmina está alinhada.
-  sketch hall_plano on xy(1.6 mm) { outline = rect(3.4 mm, 4.4 mm, center: [raio, 14.2 mm]) + rect(3 mm, 9 mm, center: [raio, 20 mm]) }
+  sketch hall_plano on xy(1.6 mm) { outline = rect(3.4 mm, 4.4 mm, center: [raio, 14.2 mm]) + rect(3 mm, 12 mm, center: [raio, 21.5 mm]) }
   hall = cut(hall_plano, depth: 3 mm)
-  // Rosca do pescoço e do driver da bomba, que viaja na torre.
-  driver_m3 = hole(prato.bottom.near([raio, 20 mm, 0]), at: [[36 mm, 14 mm], [36 mm, -14 mm], [54 mm, 14 mm], [54 mm, -14 mm]], d: 2.6 mm)
-  pescoco_m3 = hole(prato.bottom.near([raio, 20 mm, 0]), at: [[10.000 mm, -21.000 mm], [10.000 mm, 21.000 mm], [22.000 mm, -8.000 mm], [22.000 mm, 8.000 mm]], d: 2.6 mm)
+  // Quatro M3 prendem o pescoço, que dobra a espessura do braço.
+  pescoco_m3 = hole(prato.top, at: [[10.000 mm, 21.000 mm], [10.000 mm, -21.000 mm], [53.000 mm, 21.600 mm], [53.000 mm, -21.600 mm]], d: 2.6 mm, depth: 10 mm)
   frame eixo = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame motor_bomba = place(origin: [raio, 0, 4 mm], z: [0, 0, -1], x: [0, 1, 0])
   frame motor_torre = place(origin: [-37.5 mm, 0, 4 mm], z: [0, 0, -1], x: [-1, 0, 0])

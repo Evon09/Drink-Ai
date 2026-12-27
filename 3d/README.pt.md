@@ -14,15 +14,14 @@ Feitos para uma Ender-3 ou parecida, com mesa de 220 × 220 mm, em **PETG**. As 
 | [base](stl/base.stl) | Base seixo | branco | 1 | 1 | 3 | 15% |  |
 | [casca](stl/casca.stl) | Casca do andar | branco | 1 | 1 | 3 | 15% | sim |
 | [mesa-torre](stl/mesa-torre.stl) | Mesa da torre | branco | 1 | 1 | 4 | 25% |  |
-| [torre](stl/torre.stl) | Torre giratória | azul-água | 1 | 1 | 5 | 40% |  |
+| [torre](stl/torre.stl) | Torre giratória | azul-água | 1 | 1 | 6 | 80% |  |
 | [pescoco](stl/pescoco.stl) | Pescoço da torre | azul-água | 1 | 1 | 5 | 40% |  |
 | [bucha](stl/bucha.stl) | Bucha do andar de baixo | azul-água | 1 |  | 5 | 60% |  |
 | [eixo-garra](stl/eixo-garra.stl) | Eixo com garra | azul-água |  | 1 | 6 | 60% |  |
-| [pino-guia](stl/pino-guia.stl) | Pino-guia | azul translúcido | 5 | 4 | 5 | 100% |  |
+| [pino-guia](stl/pino-guia.stl) | Pino-guia | azul translúcido | 5 | 4 | 6 | 100% |  |
 | [fim-linha](stl/fim-linha.stl) | Suporte da chave do topo | azul-água | 1 |  | 4 | 40% |  |
 | [pinhao](stl/pinhao.stl) | Pinhão da torre | azul-água | 1 |  | 5 | 100% |  |
 | [lamina](stl/lamina.stl) | Lâmina do motor | azul-água | 1 | 1 | 6 | 100% |  |
-| [calco-driver](stl/calco-driver.stl) | Calço do driver | azul-água | 1 | 1 | 3 | 40% |  |
 | [lago](stl/lago.stl) | Lago com ondas | azul translúcido | 1 |  | 3 | 20% |  |
 | [bandeja](stl/bandeja.stl) | Laguinho do copo | azul translúcido | 1 |  | 3 | 15% |  |
 | [gomo](stl/gomo.stl) | Gomo de bambu | verde | 1 |  | 4 | 30% | sim |
@@ -42,14 +41,15 @@ Feitos para uma Ender-3 ou parecida, com mesa de 220 × 220 mm, em **PETG**. As 
 |---|---|---|---|---|---|---|
 | [bomba-corpo](stl/bomba-corpo.stl) | Corpo da bomba | azul translúcido | 1 | 4 | 30% |  |
 | [acoplador](stl/acoplador.stl) | Acoplador com fenda | azul-água | 1 | 5 | 60% |  |
-| [rotor](stl/rotor.stl) | Rotor | azul-água | 1 | 4 | 50% | sim |
+| [rotor](stl/rotor.stl) | Rotor | azul-água | 1 | 4 | 50% |  |
 | [rotor-tampa](stl/rotor-tampa.stl) | Tampa do rotor | azul-água | 1 | 4 | 50% |  |
 | [rolete](stl/rolete.stl) | Rolete | branco | 4 | 4 | 100%, camada de 0,12 mm |  |
 | [bomba-tampa](stl/bomba-tampa.stl) | Tampa da bomba | branco | 1 | 3 | 30% |  |
 
 - **Folhas:** 100% de preenchimento, para não vazar. Teste com água antes de usar.
 - **Casca:** suporte só nos rebaixos rasos do topo.
-- **Rotor:** o disco fica a 0,5 mm da mesa, por isso pede um suporte bem fino. Tire todos os restos, ou ele raspa na tampa.
+- **Tampa da bomba:** o lado de fora fica na mesa, com os pinos para cima. A torre também vai com o topo na mesa.
+- **Torre:** 6 paredes e 80% de preenchimento, porque ela segura o motor na ponta do braço.
 - **Lâmina, pinhão e eixo com garra:** são as peças que mais fazem força. Imprima devagar e bem quente.
 
 ## Mesas prontas
@@ -66,9 +66,9 @@ O conjunto todo faz a máquina do modelo: **dois andares, com 10 bombas embaixo 
 | [mesa06-branco-mesa-da-torre-e-mais](mesa06-branco-mesa-da-torre-e-mais.3mf) | branco | Mesa da torre, Tampa da bomba × 4, Pedra do jardim, Rolete × 13 |
 | [mesa07-branco-tampa-da-bomba-e-mais](mesa07-branco-tampa-da-bomba-e-mais.3mf) | branco | Tampa da bomba × 7, Rolete × 14 |
 | [mesa08-azul-agua-torre-giratoria-e-mais](mesa08-azul-agua-torre-giratoria-e-mais.3mf) | azul-água | Torre giratória × 2, Lâmina do motor × 2 |
-| [mesa09-azul-agua-pescoco-da-torre-e-mais](mesa09-azul-agua-pescoco-da-torre-e-mais.3mf) | azul-água | Pescoço da torre × 2, Eixo com garra, Suporte da chave do topo, Tampa do rotor × 7, Acoplador com fenda |
-| [mesa10-azul-agua-tampa-do-rotor-e-mais](mesa10-azul-agua-tampa-do-rotor-e-mais.3mf) | azul-água | Tampa do rotor × 7, Rotor × 14, Bucha do andar de baixo, Calço do driver × 2, Acoplador com fenda × 2 |
-| [mesa11-azul-agua-acoplador-com-fenda-e-mais](mesa11-azul-agua-acoplador-com-fenda-e-mais.3mf) | azul-água | Acoplador com fenda × 11, Pinhão da torre |
+| [mesa09-azul-agua-pescoco-da-torre-e-mais](mesa09-azul-agua-pescoco-da-torre-e-mais.3mf) | azul-água | Pescoço da torre × 2, Eixo com garra, Suporte da chave do topo, Tampa do rotor × 6, Acoplador com fenda |
+| [mesa10-azul-agua-tampa-do-rotor-e-mais](mesa10-azul-agua-tampa-do-rotor-e-mais.3mf) | azul-água | Tampa do rotor × 8, Rotor × 14, Bucha do andar de baixo, Acoplador com fenda × 3 |
+| [mesa11-azul-agua-acoplador-com-fenda-e-mais](mesa11-azul-agua-acoplador-com-fenda-e-mais.3mf) | azul-água | Acoplador com fenda × 10, Pinhão da torre |
 | [mesa12-translucido-lago-com-ondas](mesa12-translucido-lago-com-ondas.3mf) | azul translúcido | Lago com ondas |
 | [mesa13-translucido-laguinho-do-copo-e-mais](mesa13-translucido-laguinho-do-copo-e-mais.3mf) | azul translúcido | Laguinho do copo, Corpo da bomba × 7, Pino-guia × 4 |
 | [mesa14-translucido-corpo-da-bomba-e-mais](mesa14-translucido-corpo-da-bomba-e-mais.3mf) | azul translúcido | Corpo da bomba × 7, Pino-guia × 5 |

@@ -24,10 +24,12 @@ part "Corpo da bomba" {
   assento = cut(assento_plano, depth: 7.5 mm)
   sketch passagem_plano on xy(5 mm) { outline = circle(d: 17 mm) }
   passagem = cut(passagem_plano, depth: 8 mm)
-  parafusos = hole(caixa.end, at: [[-14.2 mm, -17.6 mm], [14.2 mm, -17.6 mm], [22 mm, 14.5 mm]], d: 2.6 mm, depth: 9 mm)
-  // Rosca do M3 que prende a bomba na base.
-  frame lado = place(origin: [-22 mm, 18.5 mm, 12 mm], z: [0, 1, 0])
-  fixa = hole(lado, at: [0, 0], d: 2.6 mm, depth: 9 mm)
+  // Pinos da tampa entram aqui; o pino da base entra no terceiro furo.
+  pinos_tampa = hole(caixa.end, at: [[13.000 mm, -17.800 mm], [22.000 mm, 14.500 mm]], d: 4.2 mm, depth: 9 mm)
+  pino_base = hole(caixa.end, at: [[-13.000 mm, -17.800 mm]], d: 4.9 mm, depth: 9 mm)
+  // Rasgo em cauda de andorinha: a bomba desce no trilho da base, sem parafuso.
+  sketch trilho_plano on xy(alto) { outline = polygon([[-24.05 mm, 24 mm], [-24.05 mm, 17 mm], [-24.8 mm, 14.5 mm], [-20.4 mm, 14.5 mm], [-21.15 mm, 17 mm], [-21.15 mm, 24 mm]]) }
+  trilho = cut(trilho_plano, depth: 20.4 mm)
   frame costas = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame eixo = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])

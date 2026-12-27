@@ -17,10 +17,10 @@ part "Eixo com garra" {
   sketch fenda2a on xy(-74.9 mm) { outline = turn(rect(12 mm, 11.18 mm, center: [34 mm, 0]), 235 deg) }
   sketch fenda2b on xy(-68.3 mm) { outline = turn(rect(12 mm, 9.69 mm, center: [34 mm, 0]), 235 deg) }
   fenda2 = cut(loft: [fenda2a, fenda2b])
-  frame ya = place(origin: [0, 10.5 mm, 12 mm], z: [0, 1, 0], x: [1, 0, 0])
-  frame yb = place(origin: [0, -10.5 mm, 12 mm], z: [0, -1, 0], x: [-1, 0, 0])
-  aperto_a = hole(ya, at: [[0, 0], [0, -6 mm]], d: 2.6 mm, depth: 4.5 mm)
-  aperto_b = hole(yb, at: [[0, 0], [0, -6 mm]], d: 2.6 mm, depth: 4.5 mm)
+  frame ya = place(origin: [0, 10.5 mm, 15 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame yb = place(origin: [0, -10.5 mm, 15 mm], z: [0, -1, 0], x: [-1, 0, 0])
+  aperto_a = hole(ya, at: [[0, 0]], d: 2.6 mm, depth: 4.5 mm)
+  aperto_b = hole(yb, at: [[0, 0]], d: 2.6 mm, depth: 4.5 mm)
   frame eixo = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(origin: [0, 0, -74.8 mm], z: [0, 0, -1], x: [1, 0, 0])
 }

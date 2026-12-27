@@ -23,7 +23,13 @@ part "Tampa da bomba" {
     entra = text("ENTRA", height: 3 mm, font: bold, at: [9.5 mm, 15 mm], align: center)
   }
   sentido = cut(sentido_plano, depth: 0.6 mm)
-  parafusos = hole(placa.top, at: [[-14.2 mm, -17.6 mm], [14.2 mm, -17.6 mm], [22 mm, 14.5 mm]], d: 3.4 mm, countersink_d: 6.2 mm)
+  // Pinos fendidos: apertam no corpo só com a mão.
+  sketch pinos_plano on xy(0.5 mm) { outline = repeat(circle(d: 4.3 mm) - rect(6 mm, 1.1 mm), at: [[13.000 mm, -17.800 mm], [22.000 mm, 14.500 mm]]) }
+  pinos = extrude(pinos_plano, 8.3 mm, down: true)
+  pontas = chamfer(edges(pinos.end), 0.5 mm)
+  pino_base = hole(placa.top, at: [[-13.000 mm, -17.800 mm]], d: 4.9 mm)
+  sketch trilho_plano on xy(espessura) { outline = polygon([[-24.05 mm, 24 mm], [-24.05 mm, 17 mm], [-24.8 mm, 14.5 mm], [-20.4 mm, 14.5 mm], [-21.15 mm, 17 mm], [-21.15 mm, 24 mm]]) }
+  trilho = cut(trilho_plano)
   frame dentro = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame print_bed = place(placa.bottom, at: [0, 0])
+  frame print_bed = place(placa.top, at: [0, 0])
 }

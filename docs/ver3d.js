@@ -47,17 +47,26 @@ window.ver3d = function (el, op = {}) {
   const sol = new T.DirectionalLight(0xffffff, 1.7); cena.add(sol, sol.target);
   const mov = new T.OrbitControls(cam, tela); mov.enableDamping = !matchMedia('(prefers-reduced-motion: reduce)').matches; mov.dampingFactor = 0.12; mov.enableZoom = op.zoom !== false;
   if (op.zoom === false) { tela.style.touchAction = 'pan-y'; mov.enablePan = false; }
-  const est = { frascos: true, parafusos: true, dentro: false, separar: 0, some: new Set() };
+  const est = { frascos: true, parafusos: true, tubos: true, dentro: false, separar: 0, andares: 1, some: new Set() };
   let raiz = null, corpos = [], escolhido = null, pedido = 0, vez = 0, lado = [-0.62, -1, 0.5];
 
   const desenha = () => { pedido = 0; const segue = mov.update(); sol.position.copy(cam.position).add(new T.Vector3(-60, 0, 160)); sol.target.position.copy(mov.target); r.render(cena, cam); if (segue) pede(); };
   const pede = () => { if (!pedido) pedido = requestAnimationFrame(desenha); };
   mov.addEventListener('change', pede);
 
+  /* Chegada do segundo andar: t vai de 0 (um andar) a 1 (dois). Cada peça sabe a sua vez em c.a:
+     1 andar novo, 2 folhas e postes dele, 3 tampa, 4 tubos, cabo e parafusos do fim. Alturas em mm. */
+  const passo = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+  function sobe(c, t) {
+    if (c.a === 3) return t < 0.2 ? -144 + 394 * passo(t, 0, 0.2) : 250 * (1 - passo(t, 0.84, 1));
+    if (c.a === 2) return 90 * (1 - passo(t, 0.22, 0.4));
+    return c.a === 1 ? 210 * (1 - passo(t, 0.42, 0.76)) : 0;
+  }
+  const entrou = (c, t) => !c.a || c.a === 3 || t >= [0, 0.42, 0.22, 0, 0.78][c.a];
   function aplica() {
     for (const c of corpos) {
-      c.g.visible = !est.some.has(c.id) && (c.gr === 'maquina' || est[c.gr]) && !(c.gr === 'parafusos' && est.separar > 0.02);
-      c.g.position.copy(c.foge).multiplyScalar(est.separar);
+      c.g.visible = !est.some.has(c.id) && entrou(c, est.andares) && (c.gr === 'maquina' || est[c.gr]) && !(c.gr !== 'maquina' && c.gr !== 'frascos' && est.separar > 0.02);
+      c.g.position.copy(c.foge).multiplyScalar(est.separar); c.g.position.z += sobe(c, est.andares);
       const claro = est.dentro && c.casca;
       for (const o of c.g.children) {
         const m = o.material;
@@ -80,16 +89,32 @@ window.ver3d = function (el, op = {}) {
     }
     cam.position.copy(meio).addScaledVector(v, 1 + longe * 1.06); mov.target.copy(meio); mov.minDistance = 40; mov.maxDistance = longe * 4; mov.update(); pede();
   }
+  /* Põe ou tira o segundo andar; a câmera abre para caber a tampa no alto */
+  let anima = 0;
+  function empilha(para, dura = 7000) {
+    cancelAnimationFrame(anima); escolhe(null); est.separar = 0;
+    const de = est.andares, ini = performance.now(), calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (calmo || de === para) { est.andares = para; aplica(); enquadra(); return Promise.resolve(); }
+    est.andares = 0.2; aplica(); est.andares = 0.45; aplica(); enquadra(lado); est.andares = de; aplica();
+    return new Promise(ok => {
+      const quadro = agora => {
+        const x = Math.min(1, (agora - ini) / dura); est.andares = de + (para - de) * x; aplica();
+        if (x < 1) anima = requestAnimationFrame(quadro); else { enquadra(); ok(); }
+      };
+      anima = requestAnimationFrame(quadro);
+    });
+  }
   function escolhe(c) { escolhido = c; aplica(); op.aoEscolher?.(c && { id: c.id, nome: c.nome }); }
 
   async function abre(v) {
     const minha = ++vez, m = await carrega(v);
     if (minha !== vez) return false;
     if (raiz) { cena.remove(raiz); raiz.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); }); }
+    cancelAnimationFrame(anima); est.andares = 1;
     raiz = new T.Group(); corpos = []; escolhido = null; est.some.clear();
     const ms = m.malhas.map(x => malha(x, m.k));
     for (const b of m.corpos) {
-      const g = new T.Group(), c = { id: b.id, nome: tr(b.n), gr: b.g, casca: !!b.c, foge: new T.Vector3(...b.e), g };
+      const g = new T.Group(), c = { id: b.id, nome: tr(b.n), gr: b.g, casca: !!b.c, a: b.a ?? 0, foge: new T.Vector3(...b.e), g };
       for (const [i, cor, mt] of b.f) {
         const M = new T.Matrix4().fromArray(mt); M.elements[12] = mt[12] * m.k; M.elements[13] = mt[13] * m.k; M.elements[14] = mt[14] * m.k;
         const s = new T.Mesh(ms[i].cheia.clone().applyMatrix4(M), new T.MeshStandardMaterial({ color: cor, roughness: 0.5, metalness: 0, side: T.DoubleSide }));
@@ -100,7 +125,7 @@ window.ver3d = function (el, op = {}) {
     }
     cena.add(raiz); tela.setAttribute('aria-label', tr(`Modelo 3D do DrinkAi, versão ${v}. Arraste para girar.`));
     aplica(); enquadra(); op.aoEscolher?.(null);
-    return { frascos: corpos.some(c => c.gr === 'frascos'), parafusos: corpos.some(c => c.gr === 'parafusos') };
+    return { frascos: corpos.some(c => c.gr === 'frascos'), parafusos: corpos.some(c => c.gr === 'parafusos'), tubos: corpos.some(c => c.gr === 'tubos'), andares: corpos.some(c => c.a) };
   }
 
   const raio = new T.Raycaster(); let ini = null;
@@ -129,7 +154,7 @@ window.ver3d = function (el, op = {}) {
   }).observe(el);
 
   return {
-    abre, vista: enquadra,
+    abre, vista: enquadra, empilha,
     muda(o) { const junto = 'frascos' in o; Object.assign(est, o); aplica(); if (junto || 'separar' in o) enquadra(); },
     esconde() { if (escolhido) { est.some.add(escolhido.id); escolhe(null); } },
     mostra() { est.some.clear(); escolhe(null); }, escondidas: () => est.some.size,
