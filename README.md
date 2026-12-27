@@ -8,6 +8,7 @@
   <a href="https://evon09.github.io/Drink-Ai/?lang=en"><b>Site</b></a> ·
   <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?lang=en"><b>3D model and VR</b></a> ·
   <a href="https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=en"><b>Interactive circuit</b></a> ·
+  <a href="https://evon09.github.io/Drink-Ai/docs/app.html?lang=en"><b>App</b></a> ·
   <a href="https://evon09.github.io/Drink-Ai/versoes/?lang=en"><b>Versions</b></a>
 </p>
 
@@ -37,17 +38,38 @@ Take off the lid, lower the new floor, plug in one connector, pass the tubes and
 
 - **1 to 10 flavors per floor**, on up to three floors
 - **One motor per floor**, plus one that turns all the towers
+- **An infrared sensor on the tower**, which notices lost steps and corrects them before pouring
+- **Bottle tags**, optional: a resistor under each bottle tells the machine which flavor is there
+- **Rails and channels** for the tubes and wires
 - **One ESP32** and common DRV8825 drivers
 - **No rails or special bearings:** just one 608 per pump
 - **Only 26 screws on the first floor** and 18 on each extra one. The pumps click together
 - **Printed in PETG** on an Ender 3, one color per part
 - **A safety loop** that is meant to stop the motors when the lid opens
 
-One floor with 10 pumps costs **about €116**, filament included. The prices are estimates. You can start with two or three pumps.
+One floor with 10 pumps costs **about €117**, filament included. The prices are estimates. You can start with two or three pumps.
 
 | Two floors | A single floor | Back |
 |---|---|---|
 | ![Two-floor machine](docs/img/maquina.png) | ![A single floor](docs/img/um-andar.png) | ![Back of the machine](docs/img/costas.png) |
+
+## The app
+
+<p align="center"><a href="https://evon09.github.io/Drink-Ai/docs/app.html?lang=en"><img src="docs/img/app.png" width="720" alt="Three app screens: home, a request for a drink that tastes like tacos, and party mode"></a></p>
+
+Tap through the [prototype](https://evon09.github.io/Drink-Ai/docs/app.html?lang=en). It does not talk to the machine yet.
+
+- **Ask:** type "I want a drink that tastes like tacos", and it builds a mix from what is in the bottles
+- **Ready flavors** and **Manual**, with the ml of each flavor
+- **Party:** you say how many flavors, and it draws them
+- **Bottles, cleaning, favorites and settings**, in English and Portuguese
+
+## The new parts
+
+| Tower sensor | Bottle tag | Channels |
+|---|---|---|
+| ![The tower from below, with the sensor](docs/img/coroa.png) | ![Bottle, tag, reader and pad taken apart](docs/img/etiqueta.png) | ![Tubes and wires on the base floor](docs/img/canaletas.png) |
+| Twelve teeth, one per stop. The sensor counts them and finds the middle of each one. | The bottle touches two copper rings to the reader. | Each tube has its own lane, and the tag wires have a groove. |
 
 ## In a VR headset
 
@@ -71,6 +93,7 @@ Before you connect anything:
 | Build it step by step | [Assembly](docs/assembly.md) |
 | Test each part as I connect it | [Test sketches](codigo) for the Arduino IDE |
 | Print it | [3d](3d): ready-made `.3mf` plates and single parts in [3d/stl](3d/stl) |
+| Try the screens | [App](https://evon09.github.io/Drink-Ai/docs/app.html?lang=en) |
 | Click on each wire | [Interactive circuit](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=en) |
 | See the other designs | [Gallery](https://evon09.github.io/Drink-Ai/versoes/?lang=en), or the [versoes](versoes) folder |
 
@@ -84,10 +107,12 @@ The site also works offline: download everything from **Code > Download ZIP** an
 - [x] Design the circuit
 - [x] Write a [test sketch](codigo) for each step
 - [x] Put the model in 3D and VR
+- [x] Design the app screens
 - [ ] Print one pump and measure the ml per turn
 - [ ] Print and build one floor
 - [ ] Build the second floor
-- [ ] Pick the drink with a button, a screen or a phone
+- [ ] Test the tower sensor and the tags for real
+- [ ] Connect the app to the machine and to the AI
 
 ## Help wanted
 

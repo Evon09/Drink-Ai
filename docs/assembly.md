@@ -35,7 +35,7 @@ Make the others the same way and label each SAI tube with its floor and flavor. 
 4. Fit both motors on the tower from above, wires toward the center: eight countersunk M3 × 8, flush with the face.
 5. Push the blade fully onto the shaft of the outer motor and lock it with the grub screw. On the other motor, press the pinion until it is 4.7 mm from the face.
 6. Screw the neck to the tower with four countersunk M3 × 10: two near the center and two on the arm. The neck doubles the thickness of the motor arm. Solder the motor, the sensor and the 100 µF capacitor to the driver. **[Test 4](../codigo)**.
-7. Glue the home switch in the front recess of the table, lever up, and pass its wires through the hole next to it.
+7. Glue the home switch in the front recess of the table, lever up, and pass its wires through the hole next to it. Solder four 25 cm wires to the infrared sensor, insulate its legs and press it from above into the window in the table until it sits flush.
 8. Put a little grease on the track and the bearing surface. Lower the tower, turning it until the teeth mesh. Raise the bushing from under the table and tighten two M3 × 8, one on each side of the neck. The tower should turn with one finger.
 9. Pass the harness through the bushing, without plugs: 4 wires for the tower motor and 12 for the bus. Leave a loose loop in the well, because the wires twist by 270°.
 
@@ -46,13 +46,14 @@ Make the others the same way and label each SAI tube with its floor and flavor. 
 3. Put the board on the two pins in the well, tighten two M3 × 8 in the other corners and pass the 12 V lead through the hole in the floor.
 4. Glue the shell switch on the front support, lever up.
 5. Connect the wires as in the [diagram](parts-and-wiring.md#wiring). **[Test 5](../codigo)**.
-6. Put the table on the base, still without the pumps, with the home switch at the front and three M3 × 16. Run **[test 6](../codigo)**, unplug it and take the table off again.
-7. Lower the pumps with the slot lined up **sideways to the center**. The SAI tubes run under them to the front door, half on each side. Each pump drops onto a rail at the edge and a pin in the floor, with no screws.
-8. Line up the blade and all the slots sideways to the center. Lower the table with the home switch at the front and tighten three M3 × 16, turning the tower to reach them.
-9. Tape the tube ends together, pass the bundle through the spout and put each tube in a hole of the nozzle, sticking out 3 mm. It only pushes on, with no glue.
-10. Turn the tower by hand: the blade passes through all ten slots without scraping.
-11. Lower the shell straight down, with its hollow facing the front and the ENTRA tubes coming out of the arches. Two countersunk M3 × 8, one on each side, near the lower edge.
-12. Fill each bottle pad with 5 mm of water for an hour. If it leaks, print it with more walls. Then hook its tongue under the base.
+6. Put the table on the base, still without the pumps, with the home switch at the front and three M3 × 16. Run **[test 6](../codigo)** and **test 10**, which teaches the tower sensor. Unplug it and take the table off again.
+7. If you want the tags, lay their wires now in the floor groove and in the raceways of the well, and slide the reader board into its two slots.
+8. Lower the pumps with the slot lined up **sideways to the center**. Lay each SAI tube in a lane of the floor combs, up to the front door, half on each side. Each pump drops onto a rail at the edge and a pin in the floor, with no screws.
+9. Line up the blade and all the slots sideways to the center. Lower the table with the home switch at the front and tighten three M3 × 16, turning the tower to reach them.
+10. Tape the tube ends together, pass the bundle through the spout and put each tube in a hole of the nozzle, sticking out 3 mm. It only pushes on, with no glue.
+11. Turn the tower by hand: the blade passes through all ten slots without scraping.
+12. Lower the shell straight down, with its hollow facing the front and the ENTRA tubes coming out of the arches. Press each one into its rail with a finger. Two countersunk M3 × 8, one on each side, near the lower edge.
+13. Fill each bottle pad with 5 mm of water for an hour. If it leaks, print it with more walls. Then hook its tongue under the base.
 
 ## Another floor
 
@@ -73,5 +74,17 @@ The body is the same as the lower one, with three differences: the tower only ta
 3. Screw five guide pins under the pond by hand: four at the edge and one in the center, which presses the switch. Glue the stones.
 4. Close it with two M3 × 8 from outside, as between floors.
 5. Drill each bottle cap: 4 mm for the tube and 1.5 mm for air. Label, fill, and push the tube to the bottom.
+
+## The bottle tags (optional)
+
+1. Stick copper tape on both tongues of each reader, with a 0.7 mm drop of solder at the tip. Solder the wires and cover them with hot glue.
+2. Fit the reader into the two shallow holes in the pad, with the wires in the channel. The tongues should give and spring back.
+3. On each tag, lay the resistor in its hollow and pass the legs through the holes. Stick the two copper tape rings underneath and solder one leg to each. Measure between the rings.
+4. Stick the tag under the bottle with double-sided tape, well centered.
+5. Write your flavors in [Etiquetas.h](../codigo/libraries/DrinkAi/src/Etiquetas.h) and run **[test 11](../codigo)**.
+
+Keep the contacts dry. When wet or dirty, the reader says it did not recognize the bottle, and the machine does not use that pump.
+
+## Before you drink
 
 Wash everything with warm water and mild detergent, rinse well, and run **[test 7](../codigo)** with plain water.

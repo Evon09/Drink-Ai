@@ -1,7 +1,7 @@
 /* Esquema das ligações do DrinkAi. Usado pela página do circuito e para gerar ligacoes.svg e wiring.svg:
    node docs/circuito.js   (grava os dois arquivos)
    Cada texto é [português, inglês]. */
-const COR = { sinal: '#1f6fae', hall: '#7a4fb5', dir: '#0f8a7a', seg: '#c2452d', v12: '#b8860b', v5: '#d0603a', gnd: '#4a4a4a', mot: '#4d8a1f' };
+const COR = { sinal: '#1f6fae', hall: '#7a4fb5', dir: '#0f8a7a', seg: '#c2452d', v12: '#b8860b', v5: '#d0603a', gnd: '#4a4a4a', mot: '#4d8a1f', ir: '#c2307a', tag: '#2f7a5e' };
 
 const FIOS = [
   { id: 'fonte', cor: 'v12', nome: ['12 V da fonte', '12 V from the supply'], de: ['Fonte 12 V 5 A', '12 V 5 A supply'], para: ['VMOT de todos os drivers e entrada do conversor', 'VMOT on every driver and the converter input'], nota: ['Um capacitor de 100 µF, 35 V, entre VMOT e GND, colado em cada driver. Sem ele o driver pode queimar ao ligar.', 'A 100 µF, 35 V capacitor between VMOT and GND, right next to each driver. Without it the driver can burn out at power-up.'] },
@@ -16,12 +16,17 @@ const FIOS = [
   { id: 'step_2', cor: 'sinal', gpio: 17, nome: ['STEP da bomba, andar 2', 'Pump STEP, floor 2'], de: ['GPIO 17', 'GPIO 17'], para: ['STEP do driver do andar 2', 'STEP on the floor 2 driver'], nota: ['Só existe com o segundo andar. Em placas ESP32-WROVER os GPIO 16 e 17 já estão ocupados: use uma WROOM.', 'Only with the second floor. On ESP32-WROVER boards GPIO 16 and 17 are already taken: use a WROOM.'] },
   { id: 'hall_2', cor: 'hall', gpio: 35, nome: ['Sensor hall, andar 2', 'Hall sensor, floor 2'], de: ['Sensor A3144 do andar 2', 'A3144 sensor on floor 2'], para: ['GPIO 35, com 10 kΩ para 3V3', 'GPIO 35, with 10 kΩ to 3V3'], nota: ['O GPIO 35 só lê e não tem resistor interno: o de 10 kΩ é obrigatório.', 'GPIO 35 is input only and has no internal resistor: the 10 kΩ one is required.'] },
   { id: 'step_3', cor: 'sinal', gpio: 16, nome: ['STEP da bomba, andar 3', 'Pump STEP, floor 3'], de: ['GPIO 16', 'GPIO 16'], para: ['STEP do driver do andar 3', 'STEP on the floor 3 driver'], nota: ['Três andares é o limite do conector, da fonte e do equilíbrio da máquina.', 'Three floors is the limit for the connector, the supply and the balance of the machine.'] },
-  { id: 'hall_3', cor: 'hall', gpio: 34, nome: ['Sensor hall, andar 3', 'Hall sensor, floor 3'], de: ['Sensor A3144 do andar 3', 'A3144 sensor on floor 3'], para: ['GPIO 34, com 10 kΩ para 3V3', 'GPIO 34, with 10 kΩ to 3V3'], nota: ['Igual ao GPIO 35: só lê, e precisa do resistor de 10 kΩ.', 'Same as GPIO 35: input only, and it needs the 10 kΩ resistor.'] },
+  { id: 'hall_3', cor: 'hall', gpio: 23, nome: ['Sensor hall, andar 3', 'Hall sensor, floor 3'], de: ['Sensor A3144 do andar 3', 'A3144 sensor on floor 3'], para: ['GPIO 23, com 10 kΩ para 3V3', 'GPIO 23, with 10 kΩ to 3V3'], nota: ['Era o GPIO 34. Mudou para deixar o 34, que lê tensão, para as etiquetas dos frascos.', 'It used to be GPIO 34. It moved so that 34, which can read voltage, is free for the bottle tags.'] },
   { id: 'zero', cor: 'sinal', gpio: 33, nome: ['Chave de zero da torre', 'Tower home switch'], de: ['GPIO 33', 'GPIO 33'], para: ['Microchave, C e NO, e dela ao GND', 'Microswitch, C and NO, then GND'], nota: ['Fecha quando a torre chega ao começo do curso. Usa o resistor interno do ESP32.', 'Closes when the tower reaches the start of its travel. It uses the ESP32 internal resistor.'] },
   { id: 'laco', cor: 'seg', gpio: 27, nome: ['Laço das tampas', 'Lid loop'], de: ['GPIO 27', 'GPIO 27'], para: ['Chave da casca, conectores entre andares, chave do topo', 'Shell switch, connectors between floors, top switch'], nota: ['O ESP32 puxa este fio para 0 V, e ele só chega ao EN se tudo estiver fechado. É uma ajuda, não substitui tirar da tomada.', 'The ESP32 pulls this wire to 0 V, and it only reaches EN when everything is closed. It is a help, not a replacement for unplugging.'] },
   { id: 'en', cor: 'seg', nome: ['EN de todos os drivers', 'EN on every driver'], de: ['Fim do laço, na chave do topo', 'End of the loop, at the top switch'], para: ['EN de todos os drivers, com 4,7 kΩ para 3V3', 'EN on every driver, with 4.7 kΩ to 3V3'], nota: ['Em 3V3 os motores ficam soltos. Em 0 V eles funcionam. O resistor garante que a máquina comece desligada.', 'At 3V3 the motors are off. At 0 V they run. The resistor makes the machine start switched off.'] },
   { id: 'v33', cor: 'v5', nome: ['3V3 do driver da torre', '3V3 for the tower driver'], de: ['3V3 do ESP32', 'ESP32 3V3'], para: ['RST, SLP e M2 do driver da torre', 'RST, SLP and M2 on the tower driver'], nota: ['RST e SLP acordam o driver. M2 sozinho em nível alto dá 1/16 de passo.', 'RST and SLP wake the driver up. M2 alone at a high level gives 1/16 steps.'] },
-  { id: 'motor_b', cor: 'mot', nome: ['Motor das bombas', 'Pump motor'], de: ['Driver do andar', 'Floor driver'], para: ['NEMA17 do andar, quatro fios', 'Floor NEMA17, four wires'], nota: ['O driver viaja junto com a torre, então estes fios não torcem.', 'The driver rides on the tower, so these wires do not twist.'] }
+  { id: 'motor_b', cor: 'mot', nome: ['Motor das bombas', 'Pump motor'], de: ['Driver do andar', 'Floor driver'], para: ['NEMA17 do andar, quatro fios', 'Floor NEMA17, four wires'], nota: ['O driver viaja junto com a torre, então estes fios não torcem.', 'The driver rides on the tower, so these wires do not twist.'] },
+  { id: 'ir', cor: 'ir', gpio: 36, nome: ['Sensor infravermelho da torre', 'Tower infrared sensor'], de: ['Receptor do TCRT5000, na mesa do primeiro andar', 'TCRT5000 receiver, on the first floor table'], para: ['GPIO 36, com 10 kΩ para 3V3', 'GPIO 36, with 10 kΩ to 3V3'], nota: ['Conta os doze dentes embaixo da torre, um por bomba. Ele não evita perder passo: percebe, volta e corrige antes de dosar. O LED dele leva 220 Ω até 3V3.', 'Counts the twelve teeth under the tower, one per pump. It does not prevent lost steps: it notices, goes back and corrects them before pouring. Its LED gets 220 Ω to 3V3.'] },
+  { id: 'tag_s', cor: 'sinal', nome: ['Endereço das etiquetas, S0 a S3', 'Tag address, S0 to S3'], de: ['GPIO 13, 14, 21 e 22', 'GPIO 13, 14, 21 and 22'], para: ['S0, S1, S2 e S3 da leitora de cada andar', 'S0, S1, S2 and S3 on every floor reader'], nota: ['Quatro fios. Juntos eles escolhem qual dos dez frascos vai ser lido. Opcional.', 'Four wires. Together they pick which of the ten bottles is read. Optional.'] },
+  { id: 'tag_sig', cor: 'tag', gpio: 34, nome: ['Leitura das etiquetas, SIG', 'Tag reading, SIG'], de: ['SIG da leitora de cada andar', 'SIG on every floor reader'], para: ['GPIO 34, com um único 10 kΩ para 3V3', 'GPIO 34, with a single 10 kΩ to 3V3'], nota: ['A tensão diz qual resistor está embaixo do frasco. Perto de 3,3 V: sem frasco. Um só resistor para todos os andares. Opcional.', 'The voltage tells which resistor is under the bottle. Near 3.3 V: no bottle. One resistor for all floors. Optional.'] },
+  { id: 'tag_en', cor: 'dir', nome: ['Liga a leitora de cada andar', 'Turns on each floor reader'], de: ['GPIO 4, 5 e 15', 'GPIO 4, 5 and 15'], para: ['EN da leitora dos andares 1, 2 e 3', 'EN on the readers of floors 1, 2 and 3'], nota: ['Um fio por andar, com 10 kΩ para 3V3 em cada plaquinha. Só uma liga por vez. Opcional.', 'One wire per floor, with 10 kΩ to 3V3 on each board. Only one is on at a time. Optional.'] },
+  { id: 'tag_c', cor: 'tag', nome: ['Leitores embaixo dos frascos', 'Readers under the bottles'], de: ['C0 a C9 da leitora', 'C0 to C9 on the reader'], para: ['Uma lingueta de cada leitor; a outra vai ao GND', 'One tongue of each reader; the other goes to GND'], nota: ['C0 é a bomba 1 e C9 é a bomba 10. O frasco fecha o contato com os dois anéis de cobre da etiqueta. Opcional.', 'C0 is pump 1 and C9 is pump 10. The bottle closes the contact with the two copper rings on its tag. Optional.'] }
 ];
 
 function esquema(l = 0) {
@@ -35,7 +40,7 @@ function esquema(l = 0) {
   t(24, 58, ['As etiquetas com o mesmo nome são o mesmo fio.', 'Labels with the same name are the same wire.'], { c: '#555' });
 
   /* ESP32 */
-  cx(520, 90, 190, 640, 'ESP32 DevKit (WROOM)', { f: '#eef6e3', c: '#3f6d14' });
+  cx(520, 90, 190, 850, 'ESP32 DevKit (WROOM)', { f: '#eef6e3', c: '#3f6d14' });
   /* esquerda */
   cx(30, 110, 170, 90, ['Fonte 12 V 5 A', '12 V 5 A supply']); pino(190, 150, '+', 'end'); pino(190, 180, '−', 'end');
   tag('gnd', 200, 180, 'GND'); fio('fonte', [200, 150], [290, 150]);
@@ -54,16 +59,25 @@ function esquema(l = 0) {
   const alim = v => [['fonte', '12 V', 'VMOT'], ['gnd', 'GND', 'GND'], [v === '3V3' ? 'v33' : 'v5', v, 'RST SLP M2'], ['en', 'EN', 'EN']];
   drv(90, ['Driver da torre', 'Tower driver'], [['STEP', 0, 42, 19], ['DIR', 0, 67, 18]], alim('3V3'));
   fio('step_t', [710, 132], [900, 132]); fio('dir_t', [710, 157], [900, 157]);
-  const Y = [270, 430, 590], G = [[26, 32], [17, 35], [16, 34]];
+  const Y = [270, 430, 590], G = [[26, 32], [17, 35], [16, 23]];
   Y.forEach((y, i) => drv(y, [`Andar ${i + 1}${i ? ' (opcional)' : ''}`, `Floor ${i + 1}${i ? ' (optional)' : ''}`], [['STEP', 0, 42, G[i][0]], ['HALL', 0, 67, G[i][1]], ['DIR', 0, 92]], alim('5 V'), { d: i > 0 }));
   pino(702, 232, 'GPIO25', 'end');
   fio('dir_b', [710, 232], [850, 232], [850, 682], [900, 682]); for (const y of [362, 522]) { fio('dir_b', [850, y], [900, y]); P.push(`<circle cx="850" cy="${y}" r="4.5" fill="${COR.dir}"/>`); }
   Y.forEach((y, i) => { fio('step_' + (i + 1), [710, y + 42], [900, y + 42]); fio('hall_' + (i + 1), [710, y + 67], [900, y + 67]); P.push(`<rect x="742" y="${y + 58}" width="58" height="18" rx="9" fill="#fff" stroke="${COR.hall}" stroke-width="1.6"/>`); t(771, y + 71, '10 kΩ', { c: COR.hall, a: 'middle', b: 1, f: 11 }); });
   /* motores */
   [['motor_t', 90], ['motor_b', 270], ['motor_b', 430], ['motor_b', 590]].forEach(([id, y]) => { cx(1230, y + 34, 110, 60, 'NEMA17', { f: '#f6f6f3', c: '#555' }); fio(id, [1000, y + 128], [1000, y + 142], [1285, y + 142], [1285, y + 94]); });
-  t(24, 766, ['10 kΩ: do HALL para 3V3. Cada driver leva 100 µF entre VMOT e GND. Sensores hall em 5 V e GND.', '10 kΩ: from HALL to 3V3. Each driver gets 100 µF between VMOT and GND. Hall sensors on 5 V and GND.'], { c: '#333' });
-  t(24, 788, ['Ainda não foi montado nem testado. Peça para alguém que entende de eletrônica conferir antes de ligar.', 'Not built or tested yet. Ask someone who knows electronics to check it before you power it.'], { c: COR.seg, b: 1 });
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1370 810" font-family="Segoe UI,Arial,sans-serif"><rect width="1370" height="810" fill="#fff"/>${P.join('\n')}</svg>`;
+  /* sensor da torre */
+  cx(230, 745, 200, 126, ['Sensor da torre', 'Tower sensor'], { f: '#fdeef5', c: COR.ir }); fio('ir', [520, 787], [430, 787]); pino(528, 787, 'GPIO36'); pino(422, 787, ['receptor', 'receiver'][l], 'end'); t(475, 779, '10 kΩ', { c: COR.ir, a: 'middle', b: 1, f: 11 });
+  pino(238, 787, 'GND'); tag('gnd', 230, 787, 'GND', -1); pino(238, 822, ['LED, por 220 Ω', 'LED, via 220 Ω'][l]); tag('v33', 230, 822, '3V3', -1); t(330, 857, 'TCRT5000', { a: 'middle', c: '#555', f: 12.5 });
+  /* etiquetas dos frascos */
+  cx(900, 762, 190, 150, ['Leitora (opcional)', 'Tag reader (optional)'], { f: '#eef8f3', c: COR.tag, d: 1 });
+  [['tag_s', 'S0 S1 S2 S3', '13 14 21 22', 804], ['tag_sig', 'SIG', '34', 834], ['tag_en', 'EN', '4 5 15', 864]].forEach(([id, s, g, y]) => { pino(908, y, s); pino(702, y, 'GPIO ' + g, 'end'); fio(id, [710, y], [900, y]); });
+  P.push(`<rect x="742" y="825" width="58" height="18" rx="9" fill="#fff" stroke="${COR.tag}" stroke-width="1.6"/>`); t(771, 838, '10 kΩ', { c: COR.tag, a: 'middle', b: 1, f: 11 });
+  t(908, 898, ['CD74HC4067, uma por andar', 'CD74HC4067, one per floor'], { c: '#555', f: 12.5 });
+  cx(1230, 762, 110, 80, ['10 leitores', '10 readers'], { f: '#eef8f3', c: COR.tag, d: 1 }); fio('tag_c', [1090, 822], [1230, 822]); pino(1082, 822, 'C0 a C9'.replace(' a ', l ? '–' : ' a '), 'end'); tag('v33', 1090, 864, '3V3'); pino(1082, 864, 'VCC', 'end'); tag('gnd', 1285, 842, 'GND'); P.pop(); fio('gnd', [1285, 842], [1285, 872]); t(1285, 888, 'GND', { a: 'middle', b: 1, f: 12, c: COR.gnd });
+  t(24, 976, ['10 kΩ: sempre do fio para 3V3. Cada driver leva 100 µF entre VMOT e GND. Sensores hall em 5 V e GND.', '10 kΩ: always from the wire to 3V3. Each driver gets 100 µF between VMOT and GND. Hall sensors on 5 V and GND.'], { c: '#333' });
+  t(24, 998, ['Ainda não foi montado nem testado. Peça para alguém que entende de eletrônica conferir antes de ligar.', 'Not built or tested yet. Ask someone who knows electronics to check it before you power it.'], { c: COR.seg, b: 1 });
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1370 1020" font-family="Segoe UI,Arial,sans-serif"><rect width="1370" height="1020" fill="#fff"/>${P.join('\n')}</svg>`;
 }
 if (typeof module !== 'undefined') {
   const fs = require('fs'), path = require('path');

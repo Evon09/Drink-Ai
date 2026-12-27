@@ -32,6 +32,8 @@ Open the test from **File > Sketchbook**, click **Upload** and open the **Serial
 | [07-um-andar](07-um-andar/07-um-andar.ino) | A complete floor, with water | `3 5` gives 5 ml from pump 3 | Wrong dose: repeat test 3. "Perdeu passo" (lost steps): the pump is too stiff |
 | [08-dois-andares](08-dois-andares/08-dois-andares.ino) | The second floor, with `ANDARES` set to 2 | Two flavors pour at the same time | Only one turns: connector, STEP A and STEP B |
 | [09-maquina-completa](09-maquina-completa/09-maquina-completa.ino) | Everything | Pick a recipe in the monitor and drink | Go back to the test of the part that failed |
+| [10-sensor-torre](10-sensor-torre/10-sensor-torre.ino) | The infrared sensor, with the tower on the base and **without the pumps**. Do it right after test 6 | It tells you the numbers to put in `ajustes.h`, and the tower finds the tooth at all ten stops | Tooth and gap read the same: sensor too far from the tower, or swapped legs |
+| [11-etiquetas](11-etiquetas/11-etiquetas.ino) | The reader board and a tagged bottle (optional) | The monitor names the flavor when you place the bottle, and "sem frasco" (no bottle) when you take it away | Always "sem frasco": the tongue does not touch the copper. Fault: shorted or wet |
 
 Until the top switch exists, join LOOP (LAÇO) and EN with a wire in tests 4 to 6. Remove that wire when you fit the pond.
 
@@ -47,6 +49,12 @@ Everything that changes from one machine to another is in [ajustes.h](libraries/
 - **While lining up, the pump under the blade turns a little.** Leave a cup on the tray.
 - **If someone opens the lid midway**, the motors should stop, and the program asks to line up and home again.
 
+## The tower sensor
+
+It comes switched off. Pass test 10, write down the numbers it shows and set `TORRE_SENSOR` to 1. From then on the tower counts teeth, stops in the middle of the tooth and, if it loses steps, goes home and tries again. If it fails twice, it stops and says so.
+
+In a computer simulation, with steps lost on purpose, the tower without the sensor got many stops wrong. With the sensor it either arrived right or stopped with a warning. This has not been tested on a real board yet.
+
 ## What is missing
 
-Test 9 is simple on purpose: the recipes are in the code and you choose them in the serial monitor. A button, a screen or a phone page are left for the final firmware.
+Test 9 is simple on purpose: the recipes are in the code and you choose them in the serial monitor. The [app](https://evon09.github.io/Drink-Ai/docs/app.html?lang=en) already has its screens, but it does not talk to the machine yet.

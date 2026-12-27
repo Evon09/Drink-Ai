@@ -32,6 +32,13 @@ part "Vitória-régia dos frascos" {
   cima = cut(cima_plano, depth: 6.5 mm)
   sketch baixo_plano on xy(0 mm) { outline = circle(d: 16.3 mm, center: [157 mm, 0]) }
   baixo = cut(baixo_plano, depth: 5 mm)
+  // Canaleta dos fios das etiquetas, acima da linha dos pingos.
+  sketch canal_plano on xy(8.1 mm) { outline = rect(16 mm, 3.4 mm, center: [113 mm, 4 mm]) + rect(3.4 mm, 25 mm, center: [120 mm, 0]) }
+  canal = cut(canal_plano, depth: 6.7 mm)
+  // Furos cegos onde o leitor do frasco encaixa.
+  furos_leitor = hole(fundo.floor, at: [[fx - 3.5 mm, fy], [fx + 17.5 mm, fy], [fx + 17.5 mm * cos(247.60 deg), -fy + 17.5 mm * sin(247.60 deg)], [fx - 3.5 mm * cos(247.60 deg), -fy - 3.5 mm * sin(247.60 deg)]], d: 4.3 mm, depth: 1.4 mm)
+  frame leitor_a = place(origin: [fx, fy, -1.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame leitor_b = place(origin: [fx, -fy, -1.4 mm], z: [0, 0, 1], x: [cos(247.60 deg), sin(247.60 deg), 0])
   frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame frascos = place(origin: [fx, fy, -1.4 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame frascos_b = place(origin: [fx, -fy, -1.4 mm], z: [0, 0, 1], x: [1, 0, 0])

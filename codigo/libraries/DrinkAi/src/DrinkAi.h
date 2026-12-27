@@ -12,8 +12,9 @@ namespace drinkai {
 // ---- Pinos ----
 const int TORRE_STEP = 19, TORRE_DIR = 18;
 const int BOMBA_STEP[3] = {26, 17, 16}, BOMBA_DIR = 25;
-const int HALL[3] = {32, 35, 34};        // cada um com 10 kΩ para 3V3
+const int HALL[3] = {32, 35, 23};        // cada um com 10 kΩ para 3V3
 const int ZERO = 33;                     // chave de zero, para o GND
+const int IR = 36;                       // sensor da torre, com 10 kΩ para 3V3
 const int LACO = 27;                     // passa pelas tampas e chega ao EN dos drivers
 
 // ---- Contas ----
@@ -58,6 +59,7 @@ inline void prepara() {
   for (int a = 0; a < 3; a++) pinMode(HALL[a], INPUT);
   digitalWrite(TORRE_STEP, LOW);
   pinMode(ZERO, INPUT_PULLUP);
+  analogSetPinAttenuation(IR, ADC_11db);
   desliga();
 }
 
@@ -115,6 +117,40 @@ inline void andaTorre(long n) {
   const long q = labs(n);
   sentidoTorre(n > 0); pulsos(&TORRE_STEP, &q, 1, TORRE_RPM); torrePos += n;
 }
+// O sensor vê um dente da coroa em cada parada e um vão entre duas. Ele não evita perder passo: descobre e corrige.
+inline int irLe() { int s = 0; for (int i = 0; i < 4; i++) s += analogReadMilliVolts(IR); return s / 4; }
+// Com folga entre os dois limites, para o ruído não contar um dente duas vezes.
+inline bool irDente(bool antes) {
+  const long v = irLe(), faixa = (long)IR_VAO - IR_DENTE, meio = ((long)IR_VAO + IR_DENTE) / 2;
+  const long corte = meio + (antes == (faixa > 0) ? 1 : -1) * labs(faixa) / 8;
+  return faixa > 0 ? v < corte : v > corte;
+}
+// Anda devagar até a borda do dente. Devolve quantos micropassos andou, ou -1 se passou do limite.
+inline long ateBorda(bool vai, bool quer, long limite) {
+  sentidoTorre(vai);
+  bool d = !quer;
+  for (long n = 0; n <= limite; n++) {
+    d = irDente(d);
+    if (d == quer) { torrePos += vai ? n : -n; return n; }
+    if (!vai && noZero()) { torrePos -= n; return -1; }     // chegou na chave: nunca passa dela
+    pulso(TORRE_STEP, 15);
+  }
+  torrePos += vai ? limite : -limite;
+  return -1;
+}
+// Acha o meio do dente que está em cima do sensor, em micropassos.
+inline bool achaDente(long &meio) {
+  if (!irDente(false)) {                                   // caiu no vão: volta até o dente anterior
+    if (ateBorda(false, true, VAGA) < 0) return falha("O sensor da torre nao acha nenhum dente. Confira a distancia e os limites IR.");
+  }
+  if (ateBorda(false, false, VAGA) < 0) return falha("O sensor da torre ve dente o tempo todo. Repita o teste 10.");
+  andaTorre(-TORRE_FOLGA);                                 // folga dos dentes: as duas bordas sao lidas indo para a frente
+  if (ateBorda(true, true, VAGA) < 0) return falha("O dente sumiu. Confira o sensor da torre.");
+  const long a = torrePos;
+  if (ateBorda(true, false, VAGA) < 0) return falha("O dente nao termina. Repita o teste 10.");
+  meio = (a + torrePos) / 2;
+  return true;
+}
 // Só anda com todas as lâminas alinhadas: fora da fenda, elas quebrariam as bombas.
 inline bool zera() {
   const float devagar = 20;
@@ -129,15 +165,63 @@ inline bool zera() {
   torrePos = 0; torreSabe = true;
   return true;
 }
+// Anda contando os dentes que passam pelo sensor. Dentes de menos: o motor perdeu passo no caminho.
+inline long andaContando(long n) {
+  if (!n) return 0;
+  sentidoTorre(n > 0);
+  bool d = irDente(true); long dentes = 0;
+  const long q = labs(n), rampa = max(1L, min(q / 2, VOLTA / 4));
+  uint32_t proximo = micros();
+  for (long i = 0; i < q; i++) {
+    digitalWrite(TORRE_STEP, HIGH); delayMicroseconds(4); digitalWrite(TORRE_STEP, LOW);
+    if (i % 8 == 0) { const bool v = irDente(d); if (v && !d) dentes++; d = v; }
+    const float v = TORRE_RPM * (0.25f + 0.75f * min(rampa, min(i, q - 1 - i)) / rampa);
+    proximo += (uint32_t)(60000000.0f / (v * VOLTA));
+    const int32_t falta = (int32_t)(proximo - micros());
+    if (falta > 0) delayMicroseconds(falta); else proximo = micros();   // a leitura demorou: nunca acelera para compensar
+  }
+  torrePos += n;
+  return dentes;
+}
 // bomba: 1 a 10. Chega sempre pelo mesmo lado.
 inline bool vaiPara(int bomba) {
   if (bomba < 1 || bomba > BOMBAS) return falha("As bombas vao de 1 a 10.");
   if (!todasAlinhadas() || !torreSabe) return falha("Alinhe e zere antes.");
   if (!liga()) return false;
   const long alvo = TORRE_ZERO + (bomba - 1) * VAGA;
+#if TORRE_SENSOR
+  if (bomba == 1) {                                        // no começo do curso quem confere é a chave de zero
+    if (torrePos != alvo) { if (!zera()) return false; andaTorre(alvo); }
+    return conferiu();
+  }
+  for (int tentativa = 0; tentativa < 2; tentativa++) {
+    if (torrePos < TORRE_ZERO) andaTorre(TORRE_ZERO - torrePos);   // sai da chave de zero e fica em cima do dente 1
+    const long vagas = labs(lround((float)(alvo - torrePos) / VAGA));
+    const long dentes = andaContando(alvo - torrePos);
+    if (!vagas) return conferiu();
+    long meio = 0;
+    if (!achaDente(meio)) {
+      if (tentativa || !conferiu() || !zera()) { torreSabe = false; return false; }
+      continue;
+    }
+    const long certo = meio - IR_DESVIO, erroPassos = certo - alvo;
+    if (dentes == vagas && labs(erroPassos) < VAGA / 3) {
+      if (labs(erroPassos) > 60) Serial.printf("Sensor: a torre estava %ld micropassos fora. Corrigido.\n", erroPassos);
+      andaTorre(certo - TORRE_FOLGA - torrePos);
+      andaTorre(certo - torrePos);
+      torrePos = alvo;
+      return conferiu();
+    }
+    Serial.printf("Sensor: contei %ld dentes e esperava %ld. Zerando a torre de novo.\n", dentes, vagas);
+    if (!conferiu() || !zera()) return false;
+  }
+  torreSabe = false;
+  return falha("A torre perdeu passo duas vezes seguidas. Veja se algo esta prendendo.");
+#else
   if (alvo < torrePos) andaTorre(max(0L, alvo - TORRE_FOLGA) - torrePos);
   andaTorre(alvo - torrePos);
   return conferiu();
+#endif
 }
 
 // ---- Dose ----

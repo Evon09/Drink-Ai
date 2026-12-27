@@ -8,6 +8,7 @@
   <a href="https://evon09.github.io/Drink-Ai/?lang=pt"><b>Site</b></a> ·
   <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?lang=pt"><b>Modelo 3D e VR</b></a> ·
   <a href="https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=pt"><b>Circuito interativo</b></a> ·
+  <a href="https://evon09.github.io/Drink-Ai/docs/app.html?lang=pt"><b>Aplicativo</b></a> ·
   <a href="https://evon09.github.io/Drink-Ai/versoes/?lang=pt"><b>Versões</b></a>
 </p>
 
@@ -37,17 +38,38 @@ Tire a tampa, desça o andar novo, ligue um conector, passe os tubos e devolva a
 
 - **1 a 10 essências por andar**, em até três andares
 - **Um motor por andar**, mais um que gira todas as torres
+- **Um sensor infravermelho na torre**, que percebe passo perdido e corrige antes de dosar
+- **Etiquetas nos frascos**, opcionais: um resistor embaixo de cada um diz à máquina qual sabor está ali
+- **Trilhos e canaletas** para os tubos e os fios
 - **Um ESP32** e drivers DRV8825 comuns
 - **Sem trilho nem rolamento especial:** só um 608 por bomba
 - **Só 26 parafusos no primeiro andar** e 18 em cada andar a mais. As bombas fecham com encaixes
 - **Impressa em PETG** numa Ender 3, uma cor por peça
 - **Um laço de segurança** que deve parar os motores quando a tampa abre
 
-Um andar com 10 bombas sai por **cerca de 116 €**, com o filamento. Os preços são estimativas. Dá para começar com duas ou três bombas.
+Um andar com 10 bombas sai por **cerca de 117 €**, com o filamento. Os preços são estimativas. Dá para começar com duas ou três bombas.
 
 | Dois andares | Um andar só | Costas |
 |---|---|---|
 | ![Máquina de dois andares](docs/img/maquina.png) | ![Um andar só](docs/img/um-andar.png) | ![Costas da máquina](docs/img/costas.png) |
+
+## O aplicativo
+
+<p align="center"><a href="https://evon09.github.io/Drink-Ai/docs/app.html?lang=pt"><img src="docs/img/app.png" width="720" alt="Três telas do aplicativo: início, pedido de uma bebida sabor tacos e modo festa"></a></p>
+
+Toque no [protótipo](https://evon09.github.io/Drink-Ai/docs/app.html?lang=pt) para experimentar. Ele ainda não conversa com a máquina.
+
+- **Pedir:** escreva "quero uma bebida sabor tacos", e ele monta a mistura com o que há nos frascos
+- **Sabores prontos** e **Manual**, com os ml de cada essência
+- **Festa:** você diz quantos sabores, e ele sorteia
+- **Frascos, limpeza, favoritos e ajustes**, em português e inglês
+
+## As peças novas
+
+| Sensor da torre | Etiqueta do frasco | Canaletas |
+|---|---|---|
+| ![A torre vista por baixo, com o sensor](docs/img/coroa.png) | ![Frasco, etiqueta, leitor e folha separados](docs/img/etiqueta.png) | ![Tubos e fios no piso da base](docs/img/canaletas.png) |
+| Doze dentes, um por parada. O sensor conta e acha o meio de cada um. | O frasco encosta dois anéis de cobre no leitor. | Cada tubo tem a sua raia, e os fios das etiquetas têm um sulco. |
 
 ## No óculos VR
 
@@ -71,6 +93,7 @@ Antes de ligar qualquer coisa:
 | Montar passo a passo | [Montagem](docs/montagem.md) |
 | Testar cada parte ao ligar | [Códigos de teste](codigo/README.pt.md) para o Arduino IDE |
 | Imprimir | [3d](3d/README.pt.md): mesas prontas em `.3mf` e peças soltas em [3d/stl](3d/stl) |
+| Experimentar as telas | [Aplicativo](https://evon09.github.io/Drink-Ai/docs/app.html?lang=pt) |
 | Clicar em cada fio | [Circuito interativo](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=pt) |
 | Ver os outros desenhos | [Galeria](https://evon09.github.io/Drink-Ai/versoes/?lang=pt), ou a pasta [versoes](versoes/README.pt.md) |
 
@@ -84,10 +107,12 @@ O site também funciona sem internet: baixe tudo em **Code > Download ZIP** e d�
 - [x] Desenhar o circuito
 - [x] Escrever um [código de teste](codigo/README.pt.md) para cada etapa
 - [x] Pôr o modelo em 3D e em VR
+- [x] Desenhar as telas do aplicativo
 - [ ] Imprimir uma bomba e medir os ml por volta
 - [ ] Imprimir e montar um andar
 - [ ] Montar o segundo andar
-- [ ] Escolher a bebida por um botão, uma tela ou o celular
+- [ ] Testar o sensor da torre e as etiquetas de verdade
+- [ ] Ligar o aplicativo à máquina e à IA
 
 ## Procura-se ajuda
 

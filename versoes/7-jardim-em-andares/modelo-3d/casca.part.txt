@@ -45,6 +45,13 @@ part "Casca do andar" {
   prende_m3_0 = hole(prende0, at: [0, 0], d: 3.4 mm, countersink_d: 6.4 mm, depth: 4 mm)
   frame prende3 = place(origin: [-107.852 mm, -5.652 mm, 9.4 mm], z: [-0.998630, -0.052336, 0])
   prende_m3_3 = hole(prende3, at: [0, 0], d: 3.4 mm, countersink_d: 6.4 mm, depth: 4 mm)
+  // Trilhos: o tubo que desce do frasco encaixa aqui, de lado, com o dedo.
+  sketch trilhos_plano on xy(34 mm) { outline = turn(spin(polygon([[105.8 mm, 13.5 mm], [110.2 mm, 13.5 mm], [110.2 mm, 15.3 mm], [109.5 mm, 14.95 mm], [105.8 mm, 14.95 mm]]) + polygon([[104.6 mm, 20.3 mm], [110.2 mm, 20.3 mm], [110.2 mm, 18.5 mm], [109.5 mm, 18.85 mm], [104.6 mm, 18.85 mm]]), count: 10, step: 30 deg), -45 deg) }
+  trilhos = extrude(trilhos_plano, 92 mm)
+  // Topo inclinado, para imprimir de cabeça para baixo sem suporte.
+  sketch rampa_plano on xz { meio = polygon([[108.05 mm, 134 mm], [108.05 mm, 124 mm], [114.05 mm, 117 mm], [122 mm, 117 mm], [122 mm, 134 mm]]) }
+  rampa = cut(rampa_plano, axis: y)
   frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame print_bed = place(corpo.top, at: [0, 0])
+  // Girada na mesa: os trilhos ficam de cada lado dos eixos e a casca cabe em 220 mm.
+  frame print_bed = place(origin: [0, 0, topo], z: [0, 0, -1], x: [0.986996, 0.160743, 0])
 }

@@ -27,16 +27,30 @@ A lâmina sempre termina alinhada com a fenda. Por isso a dose anda de meia em m
 | Fonte 12 V 5 A, plugue 5,5 × 2,1 mm, e rabicho com jack fêmea | 1 | 12 |
 | Conversor 12 V para 5 V, 1 A ou mais | 1 | 2 |
 | Sensor hall A3144, 2 ímãs de 5 × 2 mm, 3 microchaves KW12-3, resistores e 2 capacitores de 100 µF, 35 V | | 5 |
+| Sensor infravermelho TCRT5000, com resistores de 220 Ω e 10 kΩ | 1 | 1 |
 | Rolamento 608 | 10 | 5 |
 | Tubo de silicone alimentício, 2 mm por dentro e 4 mm por fora | 10 m | 9 |
 | Frasco PET de 250 ml, próprio para alimentos, até 62 mm de diâmetro | 10 | 10 |
 | Parafusos M3 | 26 | 2 |
-| Filamento PETG, cerca de 1,7 kg mais as perdas | 2 kg | 36 |
-| **Total** | | **116** |
+| Filamento PETG, cerca de 1,8 kg mais as perdas | 2 kg | 36 |
+| **Total** | | **117** |
 
 Os preços são estimativas, ninguém conferiu loja por loja. Dá para começar com 2 ou 3 bombas e completar depois.
 
 **Cada andar a mais:** 1 NEMA17, 1 DRV8825 com capacitor, 1 sensor hall, 2 ímãs, 1 par de conectores JST-XH de 10 vias, e o que as bombas pedem (rolamento, tubo e frasco).
+
+### Etiquetas dos frascos (opcional)
+
+Cada frasco leva embaixo um resistor de valor diferente. Ao encaixar o frasco, a máquina lê o resistor e sabe qual sabor está ali, ou que o lugar está vazio. Sem as etiquetas tudo funciona igual, e você diz no aplicativo o que há em cada lugar.
+
+| Peça | Qtd | € aprox. |
+|---|---|---|
+| Plaquinha CD74HC4067, 16 canais | 1 por andar | 2 |
+| Fita de cobre de 5 mm, com cola que conduz | 1 rolo | 3 |
+| Resistores de 1%, um valor por sabor | 1 kit | 4 |
+| Fio fino, 28 AWG | 5 m | 2 |
+
+Os valores são 680 Ω, 1 k, 1,5 k, 2,2 k, 3,3 k, 4,7 k, 6,8 k, 10 k, 15 k, 22 k, 33 k e 47 kΩ. São 12 sabores diferentes. Dois frascos do mesmo sabor podem ter o mesmo resistor.
 
 ### Parafusos M3
 
@@ -72,7 +86,7 @@ No segundo andar, as medidas das bombas 3 a 8 são por comparação com o primei
 | Largura × fundo | 34 × 35 cm | 34 × 35 cm |
 | Altura, com as pedras | cerca de 19 cm | cerca de 33 cm |
 | Essências | 10 | 20 |
-| Filamento | cerca de 1,7 kg | cerca de 2,7 kg, com 14 bombas |
+| Filamento | cerca de 1,8 kg | cerca de 2,9 kg, com 14 bombas |
 
 **Limite: três andares.** Com três, encoste numa parede e prenda o topo nela, porque a máquina fica fácil de tombar. O conector, a fonte e os 32 furos da ponteira também param em três.
 
@@ -86,17 +100,35 @@ No segundo andar, as medidas das bombas 3 a 8 são por comparação com o primei
 | DIR da torre | 18 | driver da torre |
 | STEP das bombas, andares 1, 2 e 3 | 26, 17, 16 | driver de cada andar |
 | DIR das bombas | 25 | todos os drivers de andar |
-| Sensor hall, andares 1, 2 e 3 | 32, 35, 34 | cada um com 10 kΩ para 3V3 |
+| Sensor hall, andares 1, 2 e 3 | 32, 35, 23 | cada um com 10 kΩ para 3V3 |
+| Sensor infravermelho da torre | 36 | receptor do TCRT5000, com 10 kΩ para 3V3 |
+| Etiquetas: S0, S1, S2, S3 | 13, 14, 21, 22 | leitora de cada andar |
+| Etiquetas: SIG | 34 | leitora de cada andar, com um único 10 kΩ para 3V3 |
+| Etiquetas: EN, andares 1, 2 e 3 | 4, 5, 15 | leitora do andar, com 10 kΩ para 3V3 |
 | Chave de zero | 33 | microchave e GND |
 | Laço das tampas | 27 | chave da casca, conectores, chave do topo e EN |
 
 - **EN:** une todos os drivers, com 4,7 kΩ para 3V3. Cada DRV8825 já puxa esse pino um pouco para baixo, então um resistor maior deixa o sinal no limite com três andares.
 - **Drivers:** RST, SLP e M2 em nível alto dão 1/16 de passo. Use 3V3 no da torre e 5 V nos dos andares.
+- **Sensor da torre:** o LED leva 220 Ω até 3V3. As outras duas pernas vão ao GND.
+- **Leitora das etiquetas:** alimente em 3V3, nunca em 5 V, porque a leitura vai direto ao ESP32.
 - **Corrente:** ajuste o trimpot em 0,50 V, cerca de 1,0 A por motor. Mais que isso esquenta o motor e pode amolecer o PETG.
 
 ### Conector entre andares
 
 Dez vias, nesta ordem: 12 V, GND, 5 V, LAÇO, EN, DIR, STEP A, STEP B, HALL A, HALL B. Cada andar usa o STEP A e o HALL A, e passa os B como A para cima. Assim todos os andares são ligados do mesmo jeito.
+
+As etiquetas usam um cabo à parte, chato, de 9 fios, que desce por dentro do bambu: 3V3, GND, S0, S1, S2, S3, SIG, EN A, EN B.
+
+### Como a torre percebe que perdeu passo
+
+Embaixo da torre há uma coroa de doze dentes, um a cada 30°. O sensor infravermelho fica na mesa, embaixo dela, e vê um dente em cada parada e um vão no meio do caminho.
+
+1. A torre conta os dentes enquanto gira. Se faltar um, ela volta à chave de zero e tenta de novo.
+2. Ao chegar, acha as duas bordas do dente e para no meio.
+3. Só então a bomba gira. Se falhar duas vezes, a máquina para e avisa.
+
+O sensor **não evita** perder passo: ele descobre e corrige. Um só basta, porque as torres dos andares giram juntas. As bombas já tinham o sensor hall para isso.
 
 ### Por onde passam os fios e os tubos
 
@@ -104,8 +136,11 @@ Dez vias, nesta ordem: 12 V, GND, 5 V, LAÇO, EN, DIR, STEP A, STEP B, HALL A, H
 
 - **Fios:** o cabo de 10 vias sobe pelo centro oco da torre, então gira junto com ela e não se enrola. Em cada andar, um ramo sai pela janela do pescoço até o driver, que fica ao lado do motor.
 - **No poço:** deixe um laço frouxo embaixo da bucha. É só ali que os fios torcem, no máximo 270°.
-- **Tubos:** descem do frasco para a bomba por fora da casca. Depois correm por baixo das bombas, metade por cada lado, e sobem por dentro do bambu até o bico. Nenhum passa perto da torre.
+- **Fios das etiquetas:** saem de cada leitor por uma canaleta na folha, correm num sulco no piso da base e sobem por calhas de encaixe até a leitora, no poço.
+- **Tubos:** cada um desce do frasco para a bomba preso num trilho por fora da casca. Depois deita numa raia dos pentes do piso, metade por cada lado, e sobe por dentro do bambu até o bico. Nenhum passa perto da torre.
 - **Curvas:** a mais fechada tem cerca de 6 mm de raio, na saída da bomba. Se o seu tubo dobrar ali, deixe um pouco mais de sobra.
+
+![Tubos e fios no piso da base](img/canaletas.png)
 
 ## Cuidados
 
@@ -117,4 +152,4 @@ Dez vias, nesta ordem: 12 V, GND, 5 V, LAÇO, EN, DIR, STEP A, STEP B, HALL A, H
 
 ## O que ainda é suposição
 
-O modelo supõe motor com corpo de 40 mm e eixo de 22 mm, e frasco de 60 × 130 mm. Meça os seus antes de imprimir. A dose de 0,25 ml por volta também é conta: o [teste 3](../codigo/README.pt.md) mostra a de verdade.
+O modelo supõe motor com corpo de 40 mm e eixo de 22 mm, e frasco de 60 × 130 mm. Meça os seus antes de imprimir. A dose de 0,25 ml por volta também é conta: o [teste 3](../codigo/README.pt.md) mostra a de verdade. O sensor infravermelho é suposto como um TCRT5000 solto, sem plaquinha: outro modelo pode não caber na janela da mesa.

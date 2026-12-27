@@ -1,0 +1,65 @@
+/* DrinkAi app: mesmo jeito da tela da dsiCam. Dois temas: Jardim e Vapor. */
+.fone{--sky:#fff;--low:#cfeaf2;--dot:#bfe0ea;--bar:#fff;--bar2:#dcecf1;--line:#8fc3d2;--ink:#24434e;--soft:#47707e;--acc:#1479a0;--go:#a4d62a;--go2:#d6f07e;--goink:#22380a;--card:#fff;--wave:#9fd6e4;--red:#b3262e;
+ position:relative;width:390px;height:800px;max-width:100%;flex:none;overflow:hidden;border-radius:44px;border:10px solid #22343b;background:var(--low);color:var(--ink);display:flex;flex-direction:column;font:500 16px/1.4 "M PLUS Rounded 1c","Nunito","Segoe UI",sans-serif;isolation:isolate}
+.fone[data-tema=vapor]{--sky:#46308a;--low:#ffa3d0;--dot:#7f63bd;--bar:#fdf0ff;--bar2:#e6cdf8;--line:#a57ad4;--ink:#432470;--soft:#6d4a99;--acc:#a82a72;--go:#6df0de;--go2:#c6fff6;--goink:#123c44;--card:#fdf4ff;--wave:#ffc6e6}
+.fone *{box-sizing:border-box;min-width:0}
+.fone h1,.fone h2,.fone h3,.fone button,.fone .pix{font-family:"DotGothic16","M PLUS Rounded 1c",sans-serif;font-weight:400}
+.fone :is(h1,h2,h3,button,.pix,.num){-webkit-text-stroke:.45px currentColor}
+.fone h1{font-size:21px;margin:0;line-height:1.1}.fone h2{font-size:24px;margin:0;line-height:1.1}.fone h3{font-size:18px;margin:0;line-height:1.2}.fone p{margin:0}
+.fone canvas{image-rendering:pixelated;display:block}
+.fundo{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.topo{display:flex;align-items:center;gap:8px;height:54px;padding:0 14px 0 8px;background:linear-gradient(var(--bar),var(--bar2));border-bottom:3px solid var(--line);flex:none}
+.topo h1{flex:1;padding-left:6px}.topo .volta{width:44px;height:44px;border:0;background:none;color:var(--acc);font-size:24px;cursor:pointer;padding:0}
+.topo .pix{font-size:17px;display:flex;gap:6px;align-items:center;color:var(--ink)}
+.tela{flex:1;overflow-y:auto;padding:16px 14px 18px;display:flex;flex-direction:column;gap:14px;scrollbar-width:thin}
+.base{flex:none;display:flex;gap:10px;padding:10px 14px 14px;background:linear-gradient(var(--bar),var(--bar2));border-top:3px solid var(--line)}
+.base .b{flex:1}
+.px{--p:3px;position:relative;isolation:isolate;border:0;background:var(--line);color:var(--ink);clip-path:polygon(0 9px,3px 9px,3px 3px,9px 3px,9px 0,calc(100% - 9px) 0,calc(100% - 9px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 9px,100% 9px,100% calc(100% - 9px),calc(100% - 3px) calc(100% - 9px),calc(100% - 3px) calc(100% - 3px),calc(100% - 9px) calc(100% - 3px),calc(100% - 9px) 100%,9px 100%,9px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 9px),0 calc(100% - 9px))}
+.px::before{content:"";position:absolute;inset:3px;z-index:-1;background:var(--fill,var(--card));clip-path:inherit}
+.b{min-height:48px;padding:8px 16px;font-size:19px;line-height:1.15;cursor:pointer;--fill:linear-gradient(var(--bar),var(--bar2))}
+.b.go{background:color-mix(in srgb,var(--go),#000 38%);--fill:linear-gradient(var(--go2),var(--go));color:var(--goink)}
+.b.pare{background:#7d1219;--fill:linear-gradient(#e8545c,#b3262e);color:#fff}
+.b:disabled{opacity:.5;cursor:default}
+.fone :is(button,input,a,textarea):focus-visible{outline:3px solid var(--acc);outline-offset:-6px}
+.card{padding:15px 16px;display:flex;flex-direction:column;gap:9px}
+.lin{display:flex;align-items:center;gap:10px}.lin>.g{flex:1}.soft{color:var(--soft);font-size:15px}.num{font-family:"DotGothic16",sans-serif;font-size:19px;white-space:nowrap}
+.gota{flex:none;width:20px;height:20px;background:var(--c);clip-path:polygon(8px 0,12px 0,12px 4px,16px 4px,16px 8px,20px 8px,20px 16px,16px 16px,16px 20px,4px 20px,4px 16px,0 16px,0 8px,4px 8px,4px 4px,8px 4px)}
+.barra{height:12px;background:color-mix(in srgb,var(--line),transparent 55%);flex:1}.barra i{display:block;height:100%;background:var(--c,var(--go))}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips .b{font-size:17px;padding:8px 13px;min-height:44px}
+.b[aria-pressed=true]{background:color-mix(in srgb,var(--go),#000 38%);--fill:linear-gradient(var(--go2),var(--go));color:var(--goink)}
+.fone textarea,.fone input[type=text]{width:100%;font:500 17px/1.35 "M PLUS Rounded 1c",sans-serif;border:0;background:none;color:var(--ink);padding:12px 14px;resize:none;display:block;outline-offset:-6px}
+.fone textarea::placeholder{color:var(--soft);opacity:1}
+/* início */
+.menu{flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:0}
+.balao{align-self:center;padding:12px 22px 13px;font-size:25px;text-align:center}
+.bico{align-self:center;width:18px;height:9px;background:var(--line);margin-top:-9px;clip-path:polygon(0 0,100% 0,100% 3px,15px 3px,15px 6px,12px 6px,12px 9px,6px 9px,6px 6px,3px 6px,3px 3px,0 3px)}
+.trilho{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px calc(50% - 66px) 6px;gap:0;scrollbar-width:none}.trilho::-webkit-scrollbar{display:none}
+.app{flex:none;width:132px;height:140px;scroll-snap-align:center;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer}
+.app canvas{width:84px;height:88px;transition:width .18s,height .18s}.app.on canvas{width:126px;height:132px}
+.desc{text-align:center;min-height:48px;padding:0 30px;color:var(--ink);font-size:17px}
+.pontos{display:flex;justify-content:center;gap:6px;padding:4px}.pontos i{width:9px;height:6px;background:var(--line)}.pontos .on{width:21px;background:var(--acc)}
+.setas{display:flex;justify-content:center;gap:12px}.setas .b{width:64px}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 14px 16px}.tres .card{padding:11px 8px;text-align:center;gap:0;font-size:14px}.tres .num{font-size:24px}
+/* conversa */
+.fala{padding:13px 16px;max-width:88%}.fala.eu{align-self:flex-end;--fill:color-mix(in srgb,var(--go2),#fff 35%);color:#22380a}.fala.ela{align-self:flex-start}
+/* grade de receitas */
+.duas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.rec{text-align:left;padding:12px 13px;min-height:138px;cursor:pointer;display:flex;flex-direction:column;gap:6px;font-size:19px}.rec small{font:500 14px/1.3 "M PLUS Rounded 1c",sans-serif;color:var(--soft)}
+.copo{height:44px;display:flex;flex-direction:column-reverse;width:36px;border:3px solid var(--line);border-top:0;background:#ffffff80}.copo i{display:block;background:var(--c)}
+.pm{width:44px;height:44px;flex:none;border:0;padding:0;font-size:24px;min-height:44px}
+/* sorteio */
+.rolo{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-height:104px;align-content:center}.rolo .px{padding:10px 13px;font-size:18px;display:flex;gap:8px;align-items:center}
+.cont{display:flex;align-items:center;justify-content:center;gap:18px}.cont .num{font-size:52px;line-height:1;min-width:56px;text-align:center}
+/* roda dos frascos */
+.roda{position:relative;width:310px;height:310px;margin:0 auto;flex:none}.roda canvas{position:absolute;inset:0;width:310px;height:310px}
+.fr{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}.fr .gota{transform:scale(1.7)}.fr.on::after{content:"";position:absolute;inset:0;border:3px solid var(--acc)}
+.fr.vazio .gota{background:repeating-linear-gradient(45deg,var(--line) 0 3px,var(--card) 3px 6px)}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:14px;color:var(--ink)}
+.anima{position:relative;width:310px;height:230px;margin:0 auto;flex:none}.anima canvas{width:310px;height:230px}
+.passo{display:flex;gap:10px;align-items:center}.passo .ok{color:var(--acc)}
+.aviso{--fill:#fff3c4;color:#4d3800;padding:12px 15px;background:#b8860b;font-size:15px}
+.brinde{position:absolute;left:14px;right:14px;bottom:92px;padding:12px 16px;z-index:5;--fill:#173540;color:#fff;text-align:center}
+.boot{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:0;background:none;color:inherit;width:100%;cursor:pointer}.boot b{font:400 54px/1 "DotGothic16",sans-serif}.boot canvas{width:200px;height:120px}
+@media(prefers-reduced-motion:reduce){.fone *{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:480px){.fone{width:100%;height:calc(100dvh - var(--barra,0px));min-height:560px;border:0;border-radius:0}}
+.fone[data-tema=vapor]:is([data-tela=boot],[data-tela=home]) :is(.desc,.boot){color:#fff}
+.fone[data-tema=vapor] .pontos i{background:#e6b8f0}.fone[data-tema=vapor] .pontos .on{background:#6df0de}

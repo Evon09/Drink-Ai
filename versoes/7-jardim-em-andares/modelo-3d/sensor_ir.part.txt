@@ -1,0 +1,21 @@
+partdown 3
+part "Sensor infravermelho" {
+  material "ABS"
+  color "#2b2e33"
+  bought
+  designation "TCRT5000, reflexivo, 10,2 x 5,8 x 7 mm"
+
+  // Um LED infravermelho e um fototransistor lado a lado, olhando para +Z.
+  sketch plano on xy { outline = rect(10.2 mm, 5.8 mm) }
+  corpo = extrude(plano, 6.4 mm)
+  sketch led_plano on xy(6.4 mm) { outline = circle(d: 3.6 mm, center: [-2.6 mm, 0]) }
+  led = extrude(led_plano, 0.6 mm)
+  sketch foto_plano on xy(6.4 mm) { outline = circle(d: 3.6 mm, center: [2.6 mm, 0]) }
+  foto = extrude(foto_plano, 0.6 mm)
+  sketch pernas_plano on xy { outline = repeat(circle(d: 0.6 mm), at: grid(center: [0, 0], count: [2, 2], step: [5.4 mm, 2.54 mm])) }
+  pernas = extrude(pernas_plano, 4 mm, down: true)
+  color led "#7fd6e8"
+  color foto "#1b1d20"
+  color pernas "#b9bec4"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

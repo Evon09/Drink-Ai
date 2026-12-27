@@ -35,7 +35,7 @@ Faça as outras do mesmo jeito e marque cada tubo SAI com o andar e a essência.
 4. Prenda os dois motores na torre por cima, com os fios para o centro: oito M3 × 8 escareados, rentes à face.
 5. Encaixe a lâmina no eixo do motor da ponta até o fundo e trave com o M3 sem cabeça. No outro motor, aperte o pinhão até ficar a 4,7 mm da face.
 6. Aparafuse o pescoço na torre com quatro M3 × 10 escareados: dois perto do centro e dois no braço. É ele que dobra a espessura do braço do motor. Solde no driver o motor, o sensor e o capacitor de 100 µF. **[Teste 4](../codigo/README.pt.md)**.
-7. Cole a chave de zero no rebaixo da frente da mesa, alavanca para cima, e passe os fios pelo furo ao lado.
+7. Cole a chave de zero no rebaixo da frente da mesa, alavanca para cima, e passe os fios pelo furo ao lado. Solde quatro fios de 25 cm no sensor infravermelho, isole as pernas e aperte-o por cima na janela da mesa, até ficar rente.
 8. Passe pouca graxa na pista e no mancal. Desça a torre girando até os dentes casarem. Suba a bucha por baixo da mesa e aperte dois M3 × 8, um de cada lado do pescoço. A torre deve girar com um dedo.
 9. Passe o chicote pela bucha, sem os plugues: 4 fios do motor da torre e 12 do barramento. Deixe um laço frouxo no poço, porque os fios torcem 270°.
 
@@ -46,13 +46,14 @@ Faça as outras do mesmo jeito e marque cada tubo SAI com o andar e a essência.
 3. Encaixe a placa nos dois pinos do poço, aperte dois M3 × 8 nos outros cantos e passe o rabicho de 12 V pelo furo do fundo.
 4. Cole a chave da casca no apoio da frente, alavanca para cima.
 5. Ligue os fios como no [esquema](projeto.md#ligações). **[Teste 5](../codigo/README.pt.md)**.
-6. Ponha a mesa na base, ainda sem as bombas, com a chave de zero para a frente e três M3 × 16. Faça o **[teste 6](../codigo/README.pt.md)**, tire da tomada e solte a mesa.
-7. Desça as bombas com a fenda alinhada **de lado para o centro**. Os tubos SAI correm por baixo delas até a porta da frente, metade por cada lado. Cada bomba desce num trilho da borda e num pino do fundo, sem parafuso.
-8. Alinhe a lâmina e todas as fendas de lado para o centro. Desça a mesa com a chave de zero para a frente e aperte três M3 × 16, girando a torre para alcançá-los.
-9. Junte as pontas dos tubos com fita, passe o feixe pelo bico e ponha cada tubo num furo da ponteira, com 3 mm para fora. Ela só encaixa, sem cola.
-10. Gire a torre com a mão: a lâmina atravessa as dez fendas sem raspar.
-11. Vista a casca de cima para baixo, com a concha para a frente e os tubos ENTRA saindo pelos arcos. Dois M3 × 8 escareados, um de cada lado, perto da borda de baixo.
-12. Encha cada folha com 5 mm de água por uma hora. Se pingar, imprima com mais paredes. Depois encaixe a lingueta dela embaixo da base.
+6. Ponha a mesa na base, ainda sem as bombas, com a chave de zero para a frente e três M3 × 16. Faça o **[teste 6](../codigo/README.pt.md)** e o **teste 10**, que ensina o sensor da torre. Tire da tomada e solte a mesa.
+7. Se quiser as etiquetas, deite agora os fios delas no sulco do piso e nas calhas do poço, e encaixe a leitora nos dois rasgos.
+8. Desça as bombas com a fenda alinhada **de lado para o centro**. Deite cada tubo SAI numa raia dos pentes do piso, até a porta da frente, metade por cada lado. Cada bomba desce num trilho da borda e num pino do fundo, sem parafuso.
+9. Alinhe a lâmina e todas as fendas de lado para o centro. Desça a mesa com a chave de zero para a frente e aperte três M3 × 16, girando a torre para alcançá-los.
+10. Junte as pontas dos tubos com fita, passe o feixe pelo bico e ponha cada tubo num furo da ponteira, com 3 mm para fora. Ela só encaixa, sem cola.
+11. Gire a torre com a mão: a lâmina atravessa as dez fendas sem raspar.
+12. Vista a casca de cima para baixo, com a concha para a frente e os tubos ENTRA saindo pelos arcos. Aperte cada um no seu trilho, com o dedo. Dois M3 × 8 escareados, um de cada lado, perto da borda de baixo.
+13. Encha cada folha com 5 mm de água por uma hora. Se pingar, imprima com mais paredes. Depois encaixe a lingueta dela embaixo da base.
 
 ## Outro andar
 
@@ -73,5 +74,17 @@ O corpo é igual ao de baixo, com três diferenças: a torre leva só o motor da
 3. Rosqueie cinco pinos-guia embaixo do lago, com a mão: quatro na borda e um no centro, que aperta a chave. Cole as pedras.
 4. Feche com dois M3 × 8 por fora, como entre os andares.
 5. Fure cada tampa de frasco: 4 mm para o tubo e 1,5 mm para o ar. Etiquete, encha e enfie o tubo até o fundo.
+
+## As etiquetas dos frascos (opcional)
+
+1. Cole fita de cobre nas duas linguetas de cada leitor, com um pingo de solda de 0,7 mm na ponta. Solde os fios e cubra com cola quente.
+2. Encaixe o leitor nos dois furos rasos da folha, com os fios na canaleta. As linguetas devem ceder e voltar.
+3. Em cada etiqueta, deite o resistor na cova e passe as pernas pelos furos. Cole os dois anéis de fita de cobre por baixo e solde uma perna em cada um. Meça entre os anéis.
+4. Cole a etiqueta sob o frasco com fita dupla-face, bem no centro.
+5. Escreva os seus sabores em [Etiquetas.h](../codigo/libraries/DrinkAi/src/Etiquetas.h) e faça o **[teste 11](../codigo/README.pt.md)**.
+
+Mantenha os contatos secos. Molhado ou sujo, o leitor avisa que não reconheceu o frasco, e a máquina não usa aquela bomba.
+
+## Antes de beber
 
 Lave tudo com água morna e detergente neutro, enxágue bem e faça o **[teste 7](../codigo/README.pt.md)** só com água.

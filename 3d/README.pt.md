@@ -30,6 +30,8 @@ Feitos para uma Ender-3 ou parecida, com mesa de 220 × 220 mm, em **PETG**. As 
 | [ponteira](stl/ponteira.stl) | Ponteira de 32 tubos | verde | 1 |  | 4 | 40% |  |
 | [folha](stl/folha.stl) | Vitória-régia dos frascos | verde | 5 | 1 para 2 frascos | 4 | 100% |  |
 | [poste](stl/poste.stl) | Poste de bambu | verde |  | 1 por folha | 4 | 20% |  |
+| [leitor](stl/leitor.stl) | Leitor do frasco | azul translúcido | 10 | 1 por frasco | 3 | 40% |  |
+| [etiqueta](stl/etiqueta.stl) | Etiqueta do frasco | verde | 10 | 1 por frasco | 3 | 100% |  |
 | [pedra](stl/pedra.stl) | Pedra do jardim | branco | 1 |  | 2 | 10% |  |
 | [pedra-2](stl/pedra-2.stl) | Pedra do jardim | branco | 1 |  | 2 | 10% |  |
 | [pedra-3](stl/pedra-3.stl) | Pedra do jardim | branco | 1 |  | 2 | 10% |  |
@@ -50,6 +52,7 @@ Feitos para uma Ender-3 ou parecida, com mesa de 220 × 220 mm, em **PETG**. As 
 - **Casca:** suporte só nos rebaixos rasos do topo.
 - **Tampa da bomba:** o lado de fora fica na mesa, com os pinos para cima. A torre também vai com o topo na mesa.
 - **Torre:** 6 paredes e 80% de preenchimento, porque ela segura o motor na ponta do braço.
+- **Leitor e etiqueta:** são opcionais. No leitor, imprima devagar: as linguetas finas fazem o papel de mola.
 - **Lâmina, pinhão e eixo com garra:** são as peças que mais fazem força. Imprima devagar e bem quente.
 
 ## Mesas prontas
@@ -70,9 +73,11 @@ O conjunto todo faz a máquina do modelo: **dois andares, com 10 bombas embaixo 
 | [mesa10-azul-agua-tampa-do-rotor-e-mais](mesa10-azul-agua-tampa-do-rotor-e-mais.3mf) | azul-água | Tampa do rotor × 8, Rotor × 14, Bucha do andar de baixo, Acoplador com fenda × 3 |
 | [mesa11-azul-agua-acoplador-com-fenda-e-mais](mesa11-azul-agua-acoplador-com-fenda-e-mais.3mf) | azul-água | Acoplador com fenda × 10, Pinhão da torre |
 | [mesa12-translucido-lago-com-ondas](mesa12-translucido-lago-com-ondas.3mf) | azul translúcido | Lago com ondas |
-| [mesa13-translucido-laguinho-do-copo-e-mais](mesa13-translucido-laguinho-do-copo-e-mais.3mf) | azul translúcido | Laguinho do copo, Corpo da bomba × 7, Pino-guia × 4 |
-| [mesa14-translucido-corpo-da-bomba-e-mais](mesa14-translucido-corpo-da-bomba-e-mais.3mf) | azul translúcido | Corpo da bomba × 7, Pino-guia × 5 |
-| [mesa15-verde-vitoria-regia-dos-frascos-e-mais](mesa15-verde-vitoria-regia-dos-frascos-e-mais.3mf) | verde | Vitória-régia dos frascos × 2, Ponteira de 32 tubos, Gomo de bambu |
-| [mesa16-verde-vitoria-regia-dos-frascos-e-mais](mesa16-verde-vitoria-regia-dos-frascos-e-mais.3mf) | verde | Vitória-régia dos frascos × 2, Broto do bambu, Poste de bambu × 2 |
-| [mesa17-verde-vitoria-regia-dos-frascos](mesa17-verde-vitoria-regia-dos-frascos.3mf) | verde | Vitória-régia dos frascos × 2 |
-| [mesa18-verde-vitoria-regia-dos-frascos-e-mais](mesa18-verde-vitoria-regia-dos-frascos-e-mais.3mf) | verde | Vitória-régia dos frascos, Bambu com bico |
+| [mesa13-translucido-laguinho-do-copo-e-mais](mesa13-translucido-laguinho-do-copo-e-mais.3mf) | azul translúcido | Laguinho do copo, Leitor do frasco × 5, Corpo da bomba × 3, Pino-guia × 2 |
+| [mesa14-translucido-leitor-do-frasco-e-mais](mesa14-translucido-leitor-do-frasco-e-mais.3mf) | azul translúcido | Leitor do frasco × 9, Corpo da bomba × 5, Pino-guia × 4 |
+| [mesa15-translucido-corpo-da-bomba-e-mais](mesa15-translucido-corpo-da-bomba-e-mais.3mf) | azul translúcido | Corpo da bomba × 6, Pino-guia × 3 |
+| [mesa16-verde-vitoria-regia-dos-frascos-e-mais](mesa16-verde-vitoria-regia-dos-frascos-e-mais.3mf) | verde | Vitória-régia dos frascos × 2, Etiqueta do frasco × 2, Gomo de bambu, Broto do bambu |
+| [mesa17-verde-vitoria-regia-dos-frascos-e-mais](mesa17-verde-vitoria-regia-dos-frascos-e-mais.3mf) | verde | Vitória-régia dos frascos × 2, Etiqueta do frasco × 2 |
+| [mesa18-verde-vitoria-regia-dos-frascos-e-mais](mesa18-verde-vitoria-regia-dos-frascos-e-mais.3mf) | verde | Vitória-régia dos frascos × 2, Etiqueta do frasco × 2 |
+| [mesa19-verde-vitoria-regia-dos-frascos-e-mais](mesa19-verde-vitoria-regia-dos-frascos-e-mais.3mf) | verde | Vitória-régia dos frascos, Bambu com bico, Etiqueta do frasco × 3 |
+| [mesa20-verde-etiqueta-do-frasco-e-mais](mesa20-verde-etiqueta-do-frasco-e-mais.3mf) | verde | Etiqueta do frasco × 5, Ponteira de 32 tubos, Poste de bambu × 2 |

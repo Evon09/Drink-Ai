@@ -30,6 +30,8 @@ Made for an Ender-3 or similar, with a 220 × 220 mm bed, in **PETG**. Each read
 | [ponteira](stl/ponteira.stl) | 32-tube nozzle | green | 1 |  | 4 | 40% |  |
 | [folha](stl/folha.stl) | Bottle lily pad | green | 5 | 1 per 2 bottles | 4 | 100% |  |
 | [poste](stl/poste.stl) | Bamboo post | green |  | 1 per pad | 4 | 20% |  |
+| [leitor](stl/leitor.stl) | Bottle reader | translucent blue | 10 | 1 per bottle | 3 | 40% |  |
+| [etiqueta](stl/etiqueta.stl) | Bottle tag | green | 10 | 1 per bottle | 3 | 100% |  |
 | [pedra](stl/pedra.stl) | Garden stone | white | 1 |  | 2 | 10% |  |
 | [pedra-2](stl/pedra-2.stl) | Garden stone | white | 1 |  | 2 | 10% |  |
 | [pedra-3](stl/pedra-3.stl) | Garden stone | white | 1 |  | 2 | 10% |  |
@@ -50,6 +52,7 @@ Made for an Ender-3 or similar, with a 220 × 220 mm bed, in **PETG**. Each read
 - **Shell:** supports only in the shallow recesses at the top.
 - **Pump cover:** the outside goes on the bed, pins facing up. The tower also goes top face down.
 - **Tower:** 6 walls and 80% infill, because it holds the motor at the end of its arm.
+- **Reader and tag:** both are optional. Print the reader slowly: its thin tongues act as springs.
 - **Blade, pinion and shaft with claw:** these take the most force. Print them slowly and hot.
 
 ## Ready-made plates
@@ -70,9 +73,11 @@ The whole set makes the machine in the model: **two floors, with 10 pumps below 
 | [mesa10-azul-agua-tampa-do-rotor-e-mais](mesa10-azul-agua-tampa-do-rotor-e-mais.3mf) | aqua | Rotor cover × 8, Rotor × 14, Lower floor bushing, Slotted coupler × 3 |
 | [mesa11-azul-agua-acoplador-com-fenda-e-mais](mesa11-azul-agua-acoplador-com-fenda-e-mais.3mf) | aqua | Slotted coupler × 10, Tower pinion |
 | [mesa12-translucido-lago-com-ondas](mesa12-translucido-lago-com-ondas.3mf) | translucent blue | Pond with ripples |
-| [mesa13-translucido-laguinho-do-copo-e-mais](mesa13-translucido-laguinho-do-copo-e-mais.3mf) | translucent blue | Cup pond, Pump body × 7, Guide pin × 4 |
-| [mesa14-translucido-corpo-da-bomba-e-mais](mesa14-translucido-corpo-da-bomba-e-mais.3mf) | translucent blue | Pump body × 7, Guide pin × 5 |
-| [mesa15-verde-vitoria-regia-dos-frascos-e-mais](mesa15-verde-vitoria-regia-dos-frascos-e-mais.3mf) | green | Bottle lily pad × 2, 32-tube nozzle, Bamboo segment |
-| [mesa16-verde-vitoria-regia-dos-frascos-e-mais](mesa16-verde-vitoria-regia-dos-frascos-e-mais.3mf) | green | Bottle lily pad × 2, Bamboo shoot, Bamboo post × 2 |
-| [mesa17-verde-vitoria-regia-dos-frascos](mesa17-verde-vitoria-regia-dos-frascos.3mf) | green | Bottle lily pad × 2 |
-| [mesa18-verde-vitoria-regia-dos-frascos-e-mais](mesa18-verde-vitoria-regia-dos-frascos-e-mais.3mf) | green | Bottle lily pad, Bamboo with spout |
+| [mesa13-translucido-laguinho-do-copo-e-mais](mesa13-translucido-laguinho-do-copo-e-mais.3mf) | translucent blue | Cup pond, Bottle reader × 5, Pump body × 3, Guide pin × 2 |
+| [mesa14-translucido-leitor-do-frasco-e-mais](mesa14-translucido-leitor-do-frasco-e-mais.3mf) | translucent blue | Bottle reader × 9, Pump body × 5, Guide pin × 4 |
+| [mesa15-translucido-corpo-da-bomba-e-mais](mesa15-translucido-corpo-da-bomba-e-mais.3mf) | translucent blue | Pump body × 6, Guide pin × 3 |
+| [mesa16-verde-vitoria-regia-dos-frascos-e-mais](mesa16-verde-vitoria-regia-dos-frascos-e-mais.3mf) | green | Bottle lily pad × 2, Bottle tag × 2, Bamboo segment, Bamboo shoot |
+| [mesa17-verde-vitoria-regia-dos-frascos-e-mais](mesa17-verde-vitoria-regia-dos-frascos-e-mais.3mf) | green | Bottle lily pad × 2, Bottle tag × 2 |
+| [mesa18-verde-vitoria-regia-dos-frascos-e-mais](mesa18-verde-vitoria-regia-dos-frascos-e-mais.3mf) | green | Bottle lily pad × 2, Bottle tag × 2 |
+| [mesa19-verde-vitoria-regia-dos-frascos-e-mais](mesa19-verde-vitoria-regia-dos-frascos-e-mais.3mf) | green | Bottle lily pad, Bamboo with spout, Bottle tag × 3 |
+| [mesa20-verde-etiqueta-do-frasco-e-mais](mesa20-verde-etiqueta-do-frasco-e-mais.3mf) | green | Bottle tag × 5, 32-tube nozzle, Bamboo post × 2 |

@@ -35,7 +35,8 @@
     "lamina.part",
     "acoplador.part",
     "rotor.part",
-    "rotor_tampa.part"
+    "rotor_tampa.part",
+    "leitor.part"
    ],
    "note": "Cerca de {parts.mass as mass} para os dois andares mostrados, sem perdas. Compre 20% a mais.",
    "inputs": [
@@ -50,7 +51,8 @@
     "gomo.part",
     "bico.part",
     "broto.part",
-    "ponteira.part"
+    "ponteira.part",
+    "etiqueta.part"
    ],
    "note": "Cerca de {parts.mass as mass} para os dois andares mostrados, sem perdas. Compre 20% a mais.",
    "inputs": [
@@ -59,7 +61,7 @@
   },
   {
    "name": "Tubo de silicone alimentício 2 × 4 mm",
-   "note": "Para as 14 bombas do desenho: 9,5 m medidos, 11,6 m já com 20% de sobra. Compre 12 m.\nUm andar cheio (10 bombas): 10 m. Dois andares cheios: 20 m."
+   "note": "Para as 14 bombas do desenho: 9,6 m medidos, 11,7 m já com 20% de sobra. Compre 12 m.\nUm andar cheio (10 bombas): 10 m. Dois andares cheios: 20 m."
   },
   {
    "name": "Parafuso sem cabeça M3 × 5 mm",
@@ -87,13 +89,32 @@
   },
   {
    "name": "Resistor 10 kΩ",
-   "count": 2,
-   "note": "Um por sensor hall."
+   "count": 6,
+   "note": "Um por sensor hall, um no sensor infravermelho, um na linha SIG e um no EN de cada plaquinha leitora."
   },
   {
    "name": "Resistor 4,7 kΩ",
    "count": 1,
    "note": "No EN, para 3V3."
+  },
+  {
+   "name": "Resistor 220 Ω",
+   "count": 1,
+   "note": "Para o LED do sensor infravermelho."
+  },
+  {
+   "name": "Kit de resistores 1/4 W, 1%",
+   "count": 1,
+   "note": "Opcional, para as etiquetas. Um valor por sabor: 680 Ω, 1k, 1k5, 2k2, 3k3, 4k7, 6k8, 10k, 15k, 22k, 33k ou 47k."
+  },
+  {
+   "name": "Fita de cobre adesiva 5 mm, 5 m",
+   "count": 1,
+   "note": "Opcional, para os contatos das etiquetas."
+  },
+  {
+   "name": "Fio 28 AWG, em cores",
+   "note": "Opcional, para as etiquetas: 10 m."
   },
   {
    "name": "Fio de silicone 22 AWG e 26 AWG, termorretrátil",
@@ -141,11 +162,11 @@
   },
   {
    "title": "Confira a mesa da impressora",
-   "note": "Base e casca têm 216 mm: cabem em 220 × 220 mm, mas sem aba (brim).\nImprima só a primeira camada da base e veja se ela não sai da mesa."
+   "note": "Base e casca cabem em 220 × 220 mm, mas sem aba (brim). A casca usa 218 mm: não a gire na mesa.\nImprima só a primeira camada da base e veja se ela não sai da mesa."
   },
   {
    "title": "Vire cada peça para imprimir",
-   "note": "Casca, torre, tampa da bomba, pino-guia e fim de linha: topo na mesa.\nBico: deitado de lado. As outras peças novas: base na mesa.\nSó pedem suporte: os rebaixos rasos no topo da casca, a boca do gomo e o bico."
+   "note": "Casca, torre, tampa da bomba, leitor, etiqueta, pino-guia e fim de linha: topo na mesa.\nBico: deitado de lado. As outras peças novas: base na mesa.\nSó pedem suporte: os rebaixos rasos no topo da casca, a boca do gomo e o bico."
   },
   {
    "title": "Imprima uma bomba e uma junta",
@@ -153,7 +174,11 @@
   },
   {
    "title": "Meça o frasco antes de imprimir",
-   "note": "A folha supõe frasco cilíndrico de 250 ml, com até 62 mm de diâmetro e 128 mm de altura com tampa.\nUse frasco próprio para alimentos."
+   "note": "A folha supõe frasco cilíndrico de 250 ml, com até 62 mm de diâmetro e 128 mm de altura com tampa.\nUse frasco próprio para alimentos.\nA etiqueta levanta o frasco em 5 mm."
+  },
+  {
+   "title": "Escolha se quer as etiquetas",
+   "note": "Leitores, etiquetas, plaquinha leitora e seus fios são opcionais. Sem eles a máquina funciona igual, e você diz ao aplicativo o que há em cada lugar.\nO sensor infravermelho da torre não depende deles."
   }
  ],
  "steps": [
@@ -425,6 +450,19 @@
    ]
   },
   {
+   "title": "Encaixe o sensor infravermelho",
+   "note": "Solde quatro fios de 25 cm e isole cada perna.\nDesça os fios pela janela da mesa e aperte o sensor até ele parar, rente.\nLED: 220 Ω até 3V3. Receptor: 10 kΩ até 3V3 e GPIO 36. As outras duas pernas vão ao GND.\nSó a mesa de baixo leva sensor: todas as torres giram juntas.",
+   "moves": [
+    {
+     "add": "sensor_ir",
+     "on": "mesa[0]",
+     "from": "+z",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
    "title": "Encaixe a torre e a bucha",
    "note": "Pouca graxa na pista e no mancal. Desça a torre girando até os dentes casarem.\nSuba a bucha por baixo da mesa e aperte dois M3 × 8, um de cada lado do pescoço.\nA torre deve girar com um dedo, sem sair.",
    "moves": [
@@ -526,8 +564,24 @@
    ]
   },
   {
+   "title": "Deite os fios das etiquetas de baixo",
+   "note": "Opcional. Faça antes das bombas.\nOs fios correm no sulco do piso, sobem a calha e entram pelo topo do poço.\nUm GND e dois sinais por folha. Deixe 8 cm para fora da base.\nA plaquinha leitora desce nos dois rasgos, com os pinos para trás.",
+   "moves": [
+    {
+     "add": "fios_a",
+     "on": "base[0]",
+     "from": "+z"
+    },
+    {
+     "add": "leitora[0]",
+     "on": "base[0]",
+     "from": "+z"
+    }
+   ]
+  },
+  {
    "title": "Encaixe as bombas de baixo",
-   "note": "Cada bomba desce no trilho da borda e num pino do fundo, sem parafuso.\nFenda alinhada de lado para o centro, para a lâmina passar.\nO tubo SAI corre por baixo das bombas até a porta da frente, metade por cada lado.\nO tubo ENTRA encaixa no rasgo da borda.",
+   "note": "Cada bomba desce no trilho da borda e num pino do fundo, sem parafuso.\nFenda alinhada de lado para o centro, para a lâmina passar.\nO tubo SAI deita numa raia dos pentes do piso e vai até a porta da frente, metade por cada lado.\nO tubo ENTRA encaixa no rasgo da borda.",
    "moves": [
     {
      "add": "bomba[0]",
@@ -618,9 +672,16 @@
   },
   {
    "title": "Ligue os fios da placa",
-   "note": "Torre: STEP 19, DIR 18. Bombas: STEP 1, 2 e 3 em 26, 17 e 16; DIR em 25.\nHALL 1, 2 e 3 em 32, 35 e 34, cada um com 10 kΩ para 3V3. Zero: 33 e GND.\nGPIO 27 vai à chave da casca, e dela ao LAÇO.\nEN junta o EN de todos os drivers, com 4,7 kΩ para 3V3.\n12 V vão ao VMOT e ao conversor; os 5 V dele vão ao VIN. Una todos os GND.",
+   "note": "Torre: STEP 19, DIR 18. Bombas: STEP 1, 2 e 3 em 26, 17 e 16; DIR em 25.\nHALL 1, 2 e 3 em 32, 35 e 23, cada um com 10 kΩ para 3V3. Zero: 33 e GND.\nGPIO 27 vai à chave da casca, e dela ao LAÇO.\nEN junta o EN de todos os drivers, com 4,7 kΩ para 3V3.\n12 V vão ao VMOT e ao conversor; os 5 V dele vão ao VIN. Una todos os GND.",
    "show": [
     "placa"
+   ]
+  },
+  {
+   "title": "Ligue a leitora dos frascos",
+   "note": "Opcional. S0 a S3 em 13, 14, 21 e 22. SIG em 34, com um único 10 kΩ para 3V3.\nEN do andar 1, 2 e 3 em 4, 5 e 15, cada um com 10 kΩ para 3V3 na plaquinha.\nVCC em 3V3. Nunca em 5 V.\nCanais 0 a 9 são as bombas 1 a 10, na ordem.",
+   "show": [
+    "leitora[0]"
    ]
   },
   {
@@ -680,7 +741,7 @@
   },
   {
    "title": "Vista a casca do andar de baixo",
-   "note": "Desça reto, com a concha para a frente; os tubos ENTRA saem pelos arcos.\nAperte dois M3 × 8 escareados, um de cada lado, perto da borda de baixo.",
+   "note": "Desça reto, com a concha para a frente; os tubos ENTRA saem pelos arcos.\nAperte cada tubo no trilho da casca, com o dedo.\nAperte dois M3 × 8 escareados, um de cada lado, perto da borda de baixo.",
    "moves": [
     {
      "add": "casca[0]",
@@ -763,6 +824,122 @@
    ]
   },
   {
+   "title": "Encaixe os leitores de baixo",
+   "note": "Opcional. Cole a fita nas duas linguetas, com um pingo de solda de 0,7 mm na ponta.\nSolde ali os fios e deite-os na canaleta. Cubra a solda com cola quente.\nO leitor encaixa em dois furos rasos da folha. A lingueta deve ceder e voltar.",
+   "moves": [
+    {
+     "add": "leitor[0]",
+     "on": "folha[0]",
+     "from": "+z"
+    },
+    {
+     "add": "contatos[0]",
+     "on": "leitor[0]",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "leitor[1]",
+     "on": "folha[0]",
+     "from": "+z"
+    },
+    {
+     "add": "contatos[1]",
+     "on": "leitor[1]",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "leitor[2]",
+     "on": "folha[1]",
+     "from": "+z"
+    },
+    {
+     "add": "contatos[2]",
+     "on": "leitor[2]",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "leitor[3]",
+     "on": "folha[1]",
+     "from": "+z"
+    },
+    {
+     "add": "contatos[3]",
+     "on": "leitor[3]",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "leitor[4]",
+     "on": "folha[2]",
+     "from": "+z"
+    },
+    {
+     "add": "contatos[4]",
+     "on": "leitor[4]",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "leitor[5]",
+     "on": "folha[2]",
+     "from": "+z"
+    },
+    {
+     "add": "contatos[5]",
+     "on": "leitor[5]",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "leitor[6]",
+     "on": "folha[3]",
+     "from": "+z"
+    },
+    {
+     "add": "contatos[6]",
+     "on": "leitor[6]",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "leitor[7]",
+     "on": "folha[3]",
+     "from": "+z"
+    },
+    {
+     "add": "contatos[7]",
+     "on": "leitor[7]",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "leitor[8]",
+     "on": "folha[4]",
+     "from": "+z"
+    },
+    {
+     "add": "contatos[8]",
+     "on": "leitor[8]",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "leitor[9]",
+     "on": "folha[4]",
+     "from": "+z"
+    },
+    {
+     "add": "contatos[9]",
+     "on": "leitor[9]",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
    "title": "Ponha postes e folhas de cima",
    "note": "Os postes entram no olho das folhas de baixo.\nDeite a lingueta de cada folha no rebaixo do topo da casca.\nUm poste por folha: sem ele a folha não deve levar frascos.",
    "moves": [
@@ -785,6 +962,56 @@
      "add": "folha[6]",
      "on": "casca[0]",
      "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Encaixe os leitores de cima",
+   "note": "Opcional. Cole a fita nas duas linguetas, com um pingo de solda de 0,7 mm na ponta.\nSolde ali os fios e deite-os na canaleta. Cubra a solda com cola quente.\nO leitor encaixa em dois furos rasos da folha. A lingueta deve ceder e voltar.",
+   "moves": [
+    {
+     "add": "leitor[10]",
+     "on": "folha[5]",
+     "from": "+z"
+    },
+    {
+     "add": "contatos[10]",
+     "on": "leitor[10]",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "leitor[11]",
+     "on": "folha[5]",
+     "from": "+z"
+    },
+    {
+     "add": "contatos[11]",
+     "on": "leitor[11]",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "leitor[12]",
+     "on": "folha[6]",
+     "from": "+z"
+    },
+    {
+     "add": "contatos[12]",
+     "on": "leitor[12]",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "leitor[13]",
+     "on": "folha[6]",
+     "from": "+z"
+    },
+    {
+     "add": "contatos[13]",
+     "on": "leitor[13]",
+     "from": "+z",
+     "glue": true
     }
    ]
   },
@@ -938,6 +1165,22 @@
     {
      "add": "torre[1]",
      "on": "mesa[1]",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Deite os fios das etiquetas de cima",
+   "note": "Opcional. Igual ao andar de baixo.\nOs fios correm no sulco do piso, sobem a calha e entram pelo topo do poço.\nUm GND e dois sinais por folha. Deixe 8 cm para fora da base.\nA plaquinha leitora desce nos dois rasgos, com os pinos para trás.",
+   "moves": [
+    {
+     "add": "fios_b",
+     "on": "base[1]",
+     "from": "+z"
+    },
+    {
+     "add": "leitora[1]",
+     "on": "base[1]",
      "from": "+z"
     }
    ]
@@ -1122,6 +1365,13 @@
      "on": "pescoco[0]",
      "from": "+z"
     }
+   ]
+  },
+  {
+   "title": "Ligue as leitoras entre andares",
+   "note": "Opcional. Um cabo chato de 9 fios desce por dentro do bambu, encostado na parede.\nVias: 3V3, GND, S0, S1, S2, S3, SIG, EN A e EN B.\nCada andar usa EN A e passa EN B como A para cima.",
+   "show": [
+    "leitora[1]"
    ]
   },
   {
@@ -1310,26 +1560,103 @@
    ]
   },
   {
+   "title": "Monte as etiquetas dos sabores",
+   "note": "Opcional. Um valor de resistor para cada sabor: anote na tampa.\nDeite o resistor na cova e passe as pernas pelos dois furos.\nCole os dois anéis de fita de cobre por baixo e solde uma perna em cada um.\nMeça entre os anéis: deve dar o valor do resistor.",
+   "moves": [
+    {
+     "on": "etiqueta[0]",
+     "up": "+z"
+    },
+    {
+     "add": "resistor[0]",
+     "on": "etiqueta[0]",
+     "from": "+z"
+    },
+    {
+     "add": "resistor[1]",
+     "on": "etiqueta[1]",
+     "from": "+z"
+    },
+    {
+     "add": "resistor[2]",
+     "on": "etiqueta[2]",
+     "from": "+z"
+    },
+    {
+     "add": "resistor[3]",
+     "on": "etiqueta[3]",
+     "from": "+z"
+    },
+    {
+     "add": "resistor[4]",
+     "on": "etiqueta[4]",
+     "from": "+z"
+    },
+    {
+     "add": "resistor[5]",
+     "on": "etiqueta[5]",
+     "from": "+z"
+    },
+    {
+     "add": "resistor[6]",
+     "on": "etiqueta[6]",
+     "from": "+z"
+    },
+    {
+     "add": "resistor[7]",
+     "on": "etiqueta[7]",
+     "from": "+z"
+    },
+    {
+     "add": "resistor[8]",
+     "on": "etiqueta[8]",
+     "from": "+z"
+    },
+    {
+     "add": "resistor[9]",
+     "on": "etiqueta[9]",
+     "from": "+z"
+    },
+    {
+     "add": "resistor[10]",
+     "on": "etiqueta[10]",
+     "from": "+z"
+    },
+    {
+     "add": "resistor[11]",
+     "on": "etiqueta[11]",
+     "from": "+z"
+    },
+    {
+     "add": "resistor[12]",
+     "on": "etiqueta[12]",
+     "from": "+z"
+    },
+    {
+     "add": "resistor[13]",
+     "on": "etiqueta[13]",
+     "from": "+z"
+    }
+   ]
+  },
+  {
    "title": "Encha e encaixe os frascos",
-   "note": "Fure cada tampa: 4 mm para o tubo e 1,5 mm para o ar.\nEtiquete, encha com até 250 ml e enfie o tubo até o fundo.\nEmbaixo, entre de lado por cima da borda da folha e desça. Lave a cada troca.",
+   "note": "Fure cada tampa: 4 mm para o tubo e 1,5 mm para o ar.\nCole a etiqueta sob o frasco com fita dupla-face, bem no centro.\nEncha com até 250 ml e enfie o tubo até o fundo.\nEmbaixo, entre de lado por cima da borda da folha e desça. Lave a cada troca.",
    "moves": [
     {
      "add": "frascos[0]",
-     "on": "folha[0]",
-     "from": [
-      0.7071,
-      -0.7071,
-      0
-     ],
-     "slide": [
-      0,
-      0,
-      "12 mm"
-     ]
+     "on": "etiqueta[0]",
+     "from": "+z",
+     "glue": true
     },
     {
      "add": "tampas_f[0]",
      "on": "frascos[0]",
+     "from": "+z"
+    },
+    {
+     "add": "etiqueta[0]",
+     "on": "leitor[0]",
      "from": [
       0.7071,
       -0.7071,
@@ -1338,26 +1665,23 @@
      "slide": [
       0,
       0,
-      "12 mm"
+      "9 mm"
      ]
     },
     {
      "add": "frascos[1]",
-     "on": "folha[0]",
-     "from": [
-      0.9659,
-      -0.2588,
-      0
-     ],
-     "slide": [
-      0,
-      0,
-      "12 mm"
-     ]
+     "on": "etiqueta[1]",
+     "from": "+z",
+     "glue": true
     },
     {
      "add": "tampas_f[1]",
      "on": "frascos[1]",
+     "from": "+z"
+    },
+    {
+     "add": "etiqueta[1]",
+     "on": "leitor[1]",
      "from": [
       0.9659,
       -0.2588,
@@ -1366,26 +1690,23 @@
      "slide": [
       0,
       0,
-      "12 mm"
+      "9 mm"
      ]
     },
     {
      "add": "frascos[2]",
-     "on": "folha[1]",
-     "from": [
-      0.9659,
-      0.2588,
-      0
-     ],
-     "slide": [
-      0,
-      0,
-      "12 mm"
-     ]
+     "on": "etiqueta[2]",
+     "from": "+z",
+     "glue": true
     },
     {
      "add": "tampas_f[2]",
      "on": "frascos[2]",
+     "from": "+z"
+    },
+    {
+     "add": "etiqueta[2]",
+     "on": "leitor[2]",
      "from": [
       0.9659,
       0.2588,
@@ -1394,26 +1715,23 @@
      "slide": [
       0,
       0,
-      "12 mm"
+      "9 mm"
      ]
     },
     {
      "add": "frascos[3]",
-     "on": "folha[1]",
-     "from": [
-      0.7071,
-      0.7071,
-      0
-     ],
-     "slide": [
-      0,
-      0,
-      "12 mm"
-     ]
+     "on": "etiqueta[3]",
+     "from": "+z",
+     "glue": true
     },
     {
      "add": "tampas_f[3]",
      "on": "frascos[3]",
+     "from": "+z"
+    },
+    {
+     "add": "etiqueta[3]",
+     "on": "leitor[3]",
      "from": [
       0.7071,
       0.7071,
@@ -1422,26 +1740,23 @@
      "slide": [
       0,
       0,
-      "12 mm"
+      "9 mm"
      ]
     },
     {
      "add": "frascos[4]",
-     "on": "folha[2]",
-     "from": [
-      0.2588,
-      0.9659,
-      0
-     ],
-     "slide": [
-      0,
-      0,
-      "12 mm"
-     ]
+     "on": "etiqueta[4]",
+     "from": "+z",
+     "glue": true
     },
     {
      "add": "tampas_f[4]",
      "on": "frascos[4]",
+     "from": "+z"
+    },
+    {
+     "add": "etiqueta[4]",
+     "on": "leitor[4]",
      "from": [
       0.2588,
       0.9659,
@@ -1450,26 +1765,23 @@
      "slide": [
       0,
       0,
-      "12 mm"
+      "9 mm"
      ]
     },
     {
      "add": "frascos[5]",
-     "on": "folha[2]",
-     "from": [
-      -0.2588,
-      0.9659,
-      0
-     ],
-     "slide": [
-      0,
-      0,
-      "12 mm"
-     ]
+     "on": "etiqueta[5]",
+     "from": "+z",
+     "glue": true
     },
     {
      "add": "tampas_f[5]",
      "on": "frascos[5]",
+     "from": "+z"
+    },
+    {
+     "add": "etiqueta[5]",
+     "on": "leitor[5]",
      "from": [
       -0.2588,
       0.9659,
@@ -1478,26 +1790,23 @@
      "slide": [
       0,
       0,
-      "12 mm"
+      "9 mm"
      ]
     },
     {
      "add": "frascos[6]",
-     "on": "folha[3]",
-     "from": [
-      -0.7071,
-      0.7071,
-      0
-     ],
-     "slide": [
-      0,
-      0,
-      "12 mm"
-     ]
+     "on": "etiqueta[6]",
+     "from": "+z",
+     "glue": true
     },
     {
      "add": "tampas_f[6]",
      "on": "frascos[6]",
+     "from": "+z"
+    },
+    {
+     "add": "etiqueta[6]",
+     "on": "leitor[6]",
      "from": [
       -0.7071,
       0.7071,
@@ -1506,26 +1815,23 @@
      "slide": [
       0,
       0,
-      "12 mm"
+      "9 mm"
      ]
     },
     {
      "add": "frascos[7]",
-     "on": "folha[3]",
-     "from": [
-      -0.9659,
-      0.2588,
-      0
-     ],
-     "slide": [
-      0,
-      0,
-      "12 mm"
-     ]
+     "on": "etiqueta[7]",
+     "from": "+z",
+     "glue": true
     },
     {
      "add": "tampas_f[7]",
      "on": "frascos[7]",
+     "from": "+z"
+    },
+    {
+     "add": "etiqueta[7]",
+     "on": "leitor[7]",
      "from": [
       -0.9659,
       0.2588,
@@ -1534,26 +1840,23 @@
      "slide": [
       0,
       0,
-      "12 mm"
+      "9 mm"
      ]
     },
     {
      "add": "frascos[8]",
-     "on": "folha[4]",
-     "from": [
-      -0.9659,
-      -0.2588,
-      0
-     ],
-     "slide": [
-      0,
-      0,
-      "12 mm"
-     ]
+     "on": "etiqueta[8]",
+     "from": "+z",
+     "glue": true
     },
     {
      "add": "tampas_f[8]",
      "on": "frascos[8]",
+     "from": "+z"
+    },
+    {
+     "add": "etiqueta[8]",
+     "on": "leitor[8]",
      "from": [
       -0.9659,
       -0.2588,
@@ -1562,26 +1865,23 @@
      "slide": [
       0,
       0,
-      "12 mm"
+      "9 mm"
      ]
     },
     {
      "add": "frascos[9]",
-     "on": "folha[4]",
-     "from": [
-      -0.7071,
-      -0.7071,
-      0
-     ],
-     "slide": [
-      0,
-      0,
-      "12 mm"
-     ]
+     "on": "etiqueta[9]",
+     "from": "+z",
+     "glue": true
     },
     {
      "add": "tampas_f[9]",
      "on": "frascos[9]",
+     "from": "+z"
+    },
+    {
+     "add": "etiqueta[9]",
+     "on": "leitor[9]",
      "from": [
       -0.7071,
       -0.7071,
@@ -1590,26 +1890,23 @@
      "slide": [
       0,
       0,
-      "12 mm"
+      "9 mm"
      ]
     },
     {
      "add": "frascos[10]",
-     "on": "folha[5]",
-     "from": [
-      0.7071,
-      -0.7071,
-      0
-     ],
-     "slide": [
-      0,
-      0,
-      "12 mm"
-     ]
+     "on": "etiqueta[10]",
+     "from": "+z",
+     "glue": true
     },
     {
      "add": "tampas_f[10]",
      "on": "frascos[10]",
+     "from": "+z"
+    },
+    {
+     "add": "etiqueta[10]",
+     "on": "leitor[10]",
      "from": [
       0.7071,
       -0.7071,
@@ -1618,26 +1915,23 @@
      "slide": [
       0,
       0,
-      "12 mm"
+      "9 mm"
      ]
     },
     {
      "add": "frascos[11]",
-     "on": "folha[5]",
-     "from": [
-      0.9659,
-      -0.2588,
-      0
-     ],
-     "slide": [
-      0,
-      0,
-      "12 mm"
-     ]
+     "on": "etiqueta[11]",
+     "from": "+z",
+     "glue": true
     },
     {
      "add": "tampas_f[11]",
      "on": "frascos[11]",
+     "from": "+z"
+    },
+    {
+     "add": "etiqueta[11]",
+     "on": "leitor[11]",
      "from": [
       0.9659,
       -0.2588,
@@ -1646,26 +1940,23 @@
      "slide": [
       0,
       0,
-      "12 mm"
+      "9 mm"
      ]
     },
     {
      "add": "frascos[12]",
-     "on": "folha[6]",
-     "from": [
-      -0.9659,
-      -0.2588,
-      0
-     ],
-     "slide": [
-      0,
-      0,
-      "12 mm"
-     ]
+     "on": "etiqueta[12]",
+     "from": "+z",
+     "glue": true
     },
     {
      "add": "tampas_f[12]",
      "on": "frascos[12]",
+     "from": "+z"
+    },
+    {
+     "add": "etiqueta[12]",
+     "on": "leitor[12]",
      "from": [
       -0.9659,
       -0.2588,
@@ -1674,26 +1965,23 @@
      "slide": [
       0,
       0,
-      "12 mm"
+      "9 mm"
      ]
     },
     {
      "add": "frascos[13]",
-     "on": "folha[6]",
-     "from": [
-      -0.7071,
-      -0.7071,
-      0
-     ],
-     "slide": [
-      0,
-      0,
-      "12 mm"
-     ]
+     "on": "etiqueta[13]",
+     "from": "+z",
+     "glue": true
     },
     {
      "add": "tampas_f[13]",
      "on": "frascos[13]",
+     "from": "+z"
+    },
+    {
+     "add": "etiqueta[13]",
+     "on": "leitor[13]",
      "from": [
       -0.7071,
       -0.7071,
@@ -1702,7 +1990,7 @@
      "slide": [
       0,
       0,
-      "12 mm"
+      "9 mm"
      ]
     }
    ]
@@ -1719,6 +2007,13 @@
    "note": "Entre bombas vizinhas, a torre anda 30°: 1600 micropassos. Meia volta da bomba também são 1600.\nChegue sempre pelo mesmo lado, para a folga das garras não contar.\nPasse um pouco e volte, para a lâmina ficar solta na fenda.\nO curso é de 270° e nunca cruza a frente.",
    "show": [
     "torre"
+   ]
+  },
+  {
+   "title": "Ensine o sensor da torre",
+   "note": "Ele vê um dente a cada 30°. Gire uma volta devagar e guarde o claro e o escuro.\nA cada parada, ache as duas bordas do dente: o meio é a posição certa.\nSe o dente não vier onde devia, o motor perdeu passo. O programa volta, corrige e só então dosa.",
+   "show": [
+    "sensor_ir"
    ]
   },
   {
@@ -1740,6 +2035,9 @@
   "feixe_a",
   "feixe_b",
   "chicote_a",
-  "chicote_b"
+  "chicote_b",
+  "fios_a",
+  "fios_b",
+  "contatos"
  ]
 }

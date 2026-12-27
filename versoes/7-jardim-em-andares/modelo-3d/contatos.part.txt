@@ -1,0 +1,18 @@
+partdown 3
+part "Contatos do leitor" {
+  material "Copper"
+  color "#c77b3b"
+  bought
+  designation "Fita de cobre de 5 mm, dois pedaços de 15 mm, com um pingo de solda na ponta"
+
+  // Fita de cobre sobre as linguetas.
+  sketch fita_plano on xy(3 mm) { outline = repeat(rect(5 mm, 15 mm), at: [[7.5 mm, -1 mm], [-14.5 mm, -1 mm]]) }
+  fita = extrude(fita_plano, 0.1 mm)
+  color fita "#c77b3b"
+  // Um pingo de solda na ponta de cada fita é o ponto de contato: empurra a lingueta 0,5 mm.
+  sketch pingo_plano on xy(3 mm) { outline = repeat(circle(d: 3 mm), at: [[7.5 mm, 5 mm], [-14.5 mm, 5 mm]]) }
+  pingos = extrude(pingo_plano, 0.7 mm)
+  pingos_topo = chamfer(edges(pingos.end), 0.4 mm)
+  color pingos "#d8dce0"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

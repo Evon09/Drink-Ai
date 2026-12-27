@@ -13,8 +13,11 @@ part "Torre giratória" {
   // Cubo comprido no mancal, para não bambear.
   sketch cubo_plano on xy { outline = circle(d: 37 mm) }
   cubo = extrude(cubo_plano, 8 mm, down: true)
+  // Coroa de doze dentes em volta do cubo: o sensor infravermelho da mesa conta um a cada 30 graus.
+  sketch dentes_plano on xy { outline = spin(circle(r: 21.2 mm) & circle(r: 17 mm, center: [0, 0]) + ((circle(r: 21.2 mm) - circle(r: 17 mm)) & polygon([[0, 0], [30 mm, -4.22 mm], [30 mm, 4.22 mm]])), count: 12, step: 30 deg) }
+  dentes = extrude(dentes_plano, 6.2 mm, down: true)
   // Moldura por baixo do braço: vira uma caixa de 11 mm de altura em volta do motor da bomba.
-  sketch moldura_plano on xy { outline = polygon([[14 mm, -25 mm], [97 mm, -25 mm], [103.3 mm, -17 mm], [103.3 mm, 17 mm], [97 mm, 25 mm], [14 mm, 25 mm]]) - polygon([[10 mm, -21.4 mm], [97 mm, -21.4 mm], [100.7 mm, -17.3 mm], [100.7 mm, 17.3 mm], [97 mm, 21.4 mm], [10 mm, 21.4 mm]]) + rect(2.6 mm, 44 mm, center: [61.3 mm, 0]) - circle(r: 50.6 mm) + repeat(rect(12 mm, 2.6 mm), at: [[56.8 mm, 9.5 mm], [56.8 mm, -9.5 mm]]) + repeat(circle(d: 9 mm), at: [[10 mm, 21 mm], [10 mm, -21 mm], [53 mm, 21.6 mm], [53 mm, -21.6 mm]]) + turn(rect(10 mm, 6 mm, center: [19 mm, 0]), 64.5 deg) + turn(rect(10 mm, 6 mm, center: [19 mm, 0]), -64.5 deg) }
+  sketch moldura_plano on xy { outline = polygon([[14 mm, -25 mm], [97 mm, -25 mm], [103.3 mm, -17 mm], [103.3 mm, 17 mm], [97 mm, 25 mm], [14 mm, 25 mm]]) - polygon([[10 mm, -21.4 mm], [97 mm, -21.4 mm], [100.7 mm, -17.3 mm], [100.7 mm, 17.3 mm], [97 mm, 21.4 mm], [10 mm, 21.4 mm]]) + rect(2.6 mm, 44 mm, center: [61.3 mm, 0]) - circle(r: 50.6 mm) + repeat(rect(12 mm, 2.6 mm), at: [[56.8 mm, 9.5 mm], [56.8 mm, -9.5 mm]]) + repeat(circle(d: 7.8 mm), at: [[11.650 mm, 20.178 mm], [11.650 mm, -20.178 mm]]) + repeat(circle(d: 9 mm), at: [[53.000 mm, 21.600 mm], [53.000 mm, -21.600 mm]]) + turn(rect(10 mm, 5 mm, center: [18 mm, 0]), 60 deg) + turn(rect(10 mm, 5 mm, center: [18 mm, 0]), -60 deg) }
   moldura = extrude(moldura_plano, 7 mm, down: true)
   // Dedo que toca a chave de zero.
   sketch dedo_plano on xy { outline = turn(rect(5.5 mm, 5 mm, center: [53.8 mm, 0]), -45 deg) }
@@ -29,7 +32,7 @@ part "Torre giratória" {
   sketch hall_plano on xy(1.6 mm) { outline = rect(3.4 mm, 4.4 mm, center: [raio, 14.2 mm]) + rect(3 mm, 12 mm, center: [raio, 21.5 mm]) }
   hall = cut(hall_plano, depth: 3 mm)
   // Quatro M3 prendem o pescoço, que dobra a espessura do braço.
-  pescoco_m3 = hole(prato.top, at: [[10.000 mm, 21.000 mm], [10.000 mm, -21.000 mm], [53.000 mm, 21.600 mm], [53.000 mm, -21.600 mm]], d: 2.6 mm, depth: 10 mm)
+  pescoco_m3 = hole(prato.top, at: [[11.650 mm, 20.178 mm], [11.650 mm, -20.178 mm], [53.000 mm, 21.600 mm], [53.000 mm, -21.600 mm]], d: 2.6 mm, depth: 10 mm)
   frame eixo = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame motor_bomba = place(origin: [raio, 0, 4 mm], z: [0, 0, -1], x: [0, 1, 0])
   frame motor_torre = place(origin: [-37.5 mm, 0, 4 mm], z: [0, 0, -1], x: [-1, 0, 0])

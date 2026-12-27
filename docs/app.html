@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DrinkAi: aplicativo</title>
+<meta name="description" content="A clickable prototype of the DrinkAi phone app: ask for any flavor, pick a recipe, mix by hand or let it draw.">
+<meta property="og:title" content="DrinkAi: app">
+<meta property="og:description" content="A clickable prototype of the DrinkAi phone app: ask for any flavor, pick a recipe, mix by hand or let it draw.">
+<meta property="og:image" content="https://evon09.github.io/Drink-Ai/docs/img/social.png">
+<meta property="og:url" content="https://evon09.github.io/Drink-Ai/docs/app.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=DotGothic16&display=swap">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="app.css">
+<script src="i18n.js"></script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#86d4e8,#0c1a1f);--ink:light-dark(#0f2c36,#e6f5f9)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 "M PLUS Rounded 1c","Nunito","Segoe UI",sans-serif;overflow-x:clip}
+main{display:flex;flex-wrap:wrap;gap:40px;justify-content:center;align-items:center;padding:24px 20px}
+#lado{flex:0 1 340px}#lado h1{font-size:36px;line-height:1.05;margin:0 0 12px;font-weight:800}#lado p{margin:0 0 14px}
+#lado button{font:inherit;font-weight:700;display:block;width:100%;text-align:left;min-height:46px;padding:9px 16px;margin:0 0 8px;border:0;border-radius:23px;background:light-dark(#ffffff,#1b3640);color:inherit;cursor:pointer}#lado button:hover{background:#b5dc3a;color:#22380a}#lado button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:480px){main{padding:0;gap:0;display:block}#lado{padding:22px 18px 30px}}
+</style>
+</head>
+<body>
+<nav class="site" aria-label="Páginas do DrinkAi"><div><a href="../index.html">DrinkAi</a><a href="modelo.html">Modelo 3D</a><a href="circuito.html">Circuito</a><a href="app.html" aria-current="page">Aplicativo</a><a href="../versoes/index.html">Versões</a><a href="https://github.com/Evon09/Drink-Ai">GitHub</a></div></nav>
+<main>
+<div id="app"></div>
+<section id="lado">
+<h1>Aplicativo</h1>
+<p>Toque no telefone como se fosse o seu. Ou pule direto para uma tela:</p>
+<div id="ir"></div>
+<p>É um protótipo: nenhuma máquina está ligada, e os frascos são de exemplo. Aqui os pedidos são respondidos por regras simples, sem IA. No preparo, a torre perde passo de propósito uma vez, para mostrar o que o sensor faz.</p>
+</section>
+</main>
+<script src="app.js"></script>
+<script>
+const en = window.lingua === 'en', app = DrinkApp(document.getElementById('app'), { lingua: en ? 'en' : 'pt' }), ir = document.getElementById('ir');
+for (const [pt, ing, f] of [
+  ['Pedir uma bebida sabor tacos', 'Ask for a drink that tastes like tacos', () => { app.vai('ia'); app.pede(en ? 'I want a drink that tastes like tacos' : 'Quero uma bebida sabor tacos'); }],
+  ['Modo festa', 'Party mode', () => app.vai('festa')],
+  ['Sabores prontos', 'Ready flavors', () => app.vai('prontos')],
+  ['Manual', 'Manual', () => app.vai('manual')],
+  ['Frascos e etiquetas', 'Bottles and tags', () => app.vai('frascos')],
+  ['Tema Vapor', 'Vapor theme', () => app.A.tema(app.S.tema === 'vapor' ? 'jardim' : 'vapor')]
+]) { const b = document.createElement('button'); b.textContent = en ? ing : pt; b.onclick = () => { f(); document.getElementById('app').scrollIntoView({ block: 'nearest' }); }; ir.append(b); }
+</script>
+</body>
+</html>

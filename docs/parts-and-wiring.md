@@ -27,16 +27,30 @@ The blade always ends lined up with the slot. That is why the dose moves in half
 | 12 V 5 A supply, 5.5 × 2.1 mm plug, and a female jack lead | 1 | 12 |
 | 12 V to 5 V converter, 1 A or more | 1 | 2 |
 | A3144 hall sensor, two 5 × 2 mm magnets, 3 KW12-3 microswitches, resistors and two 100 µF, 35 V capacitors | | 5 |
+| TCRT5000 infrared sensor, with 220 Ω and 10 kΩ resistors | 1 | 1 |
 | 608 bearing | 10 | 5 |
 | Food-grade silicone tube, 2 mm inside and 4 mm outside | 10 m | 9 |
 | 250 ml PET bottle, food grade, up to 62 mm in diameter | 10 | 10 |
 | M3 screws | 26 | 2 |
-| PETG filament, about 1.7 kg plus waste | 2 kg | 36 |
-| **Total** | | **116** |
+| PETG filament, about 1.8 kg plus waste | 2 kg | 36 |
+| **Total** | | **117** |
 
 The prices are estimates and have not been checked shop by shop. You can start with 2 or 3 pumps and add the rest later.
 
 **Each extra floor:** 1 NEMA17, 1 DRV8825 with its capacitor, 1 hall sensor, 2 magnets, 1 pair of 10-way JST-XH connectors, and what its pumps need (bearing, tube and bottle).
+
+### Bottle tags (optional)
+
+Each bottle carries a resistor of a different value underneath. When you place the bottle, the machine reads the resistor and knows which flavor is there, or that the spot is empty. Without the tags everything works the same, and you tell the app what is in each spot.
+
+| Part | Qty | Approx. € |
+|---|---|---|
+| CD74HC4067 board, 16 channels | 1 per floor | 2 |
+| 5 mm copper tape, with conductive glue | 1 roll | 3 |
+| 1% resistors, one value per flavor | 1 kit | 4 |
+| Thin wire, 28 AWG | 5 m | 2 |
+
+The values are 680 Ω, 1 k, 1.5 k, 2.2 k, 3.3 k, 4.7 k, 6.8 k, 10 k, 15 k, 22 k, 33 k and 47 kΩ. That makes 12 different flavors. Two bottles of the same flavor can share a value.
 
 ### M3 screws
 
@@ -72,7 +86,7 @@ On the second floor, the lengths for pumps 3 to 8 are worked out from the first 
 | Width × depth | 34 × 35 cm | 34 × 35 cm |
 | Height, with the stones | about 19 cm | about 33 cm |
 | Flavors | 10 | 20 |
-| Filament | about 1.7 kg | about 2.7 kg, with 14 pumps |
+| Filament | about 1.8 kg | about 2.9 kg, with 14 pumps |
 
 **Limit: three floors.** With three, stand it against a wall and tie the top to it, because it becomes easy to tip over. The connector, the supply and the 32 nozzle holes also stop at three.
 
@@ -86,17 +100,35 @@ On the second floor, the lengths for pumps 3 to 8 are worked out from the first 
 | Tower DIR | 18 | tower driver |
 | Pump STEP, floors 1, 2 and 3 | 26, 17, 16 | each floor driver |
 | Pump DIR | 25 | every floor driver |
-| Hall sensor, floors 1, 2 and 3 | 32, 35, 34 | each with 10 kΩ to 3V3 |
+| Hall sensor, floors 1, 2 and 3 | 32, 35, 23 | each with 10 kΩ to 3V3 |
+| Tower infrared sensor | 36 | TCRT5000 receiver, with 10 kΩ to 3V3 |
+| Tags: S0, S1, S2, S3 | 13, 14, 21, 22 | every floor reader |
+| Tags: SIG | 34 | every floor reader, with a single 10 kΩ to 3V3 |
+| Tags: EN, floors 1, 2 and 3 | 4, 5, 15 | that floor's reader, with 10 kΩ to 3V3 |
 | Home switch | 33 | microswitch and GND |
 | Lid loop | 27 | shell switch, connectors, top switch and EN |
 
 - **EN:** joins every driver, with 4.7 kΩ to 3V3. Each DRV8825 already pulls this pin down a little, so a larger resistor leaves the signal at the limit with three floors.
 - **Drivers:** RST, SLP and M2 at a high level give 1/16 steps. Use 3V3 for the tower driver and 5 V for the floor ones.
+- **Tower sensor:** its LED gets 220 Ω to 3V3. The other two legs go to GND.
+- **Tag reader:** power it from 3V3, never 5 V, because its reading goes straight to the ESP32.
 - **Current:** set the trimpot to 0.50 V, about 1.0 A per motor. More than that heats the motor and can soften the PETG.
 
 ### Connector between floors
 
 Ten ways, in this order: 12 V, GND, 5 V, LOOP, EN, DIR, STEP A, STEP B, HALL A, HALL B. Each floor uses STEP A and HALL A, and passes the B lines up as A. That way every floor is wired the same.
+
+The tags use a separate flat cable with 9 wires, down the inside of the bamboo: 3V3, GND, S0, S1, S2, S3, SIG, EN A, EN B.
+
+### How the tower notices lost steps
+
+Under the tower there is a ring of twelve teeth, one every 30°. The infrared sensor sits in the table below it, and sees a tooth at every stop and a gap halfway between stops.
+
+1. The tower counts teeth as it turns. If one is missing, it goes back to the home switch and tries again.
+2. On arrival, it finds both edges of the tooth and stops in the middle.
+3. Only then does the pump turn. If it fails twice, the machine stops and says so.
+
+The sensor does **not prevent** lost steps: it finds and corrects them. One is enough, because the towers of all floors turn together. The pumps already had the hall sensor for this.
 
 ### Where the wires and tubes run
 
@@ -104,8 +136,11 @@ Ten ways, in this order: 12 V, GND, 5 V, LOOP, EN, DIR, STEP A, STEP B, HALL A, 
 
 - **Wires:** the 10-way cable goes up the hollow center of the tower, so it turns with the tower and does not wind up. On each floor a branch leaves through the window in the neck to the driver, next to the motor.
 - **In the well:** leave a loose loop under the bushing. That is the only place where the wires twist, by 270° at most.
-- **Tubes:** they come down from the bottle to the pump outside the shell. Then they run under the pumps, half on each side, and go up inside the bamboo to the spout. None passes near the tower.
+- **Tag wires:** they leave each reader through a channel in the pad, run in a groove in the base floor and climb snap-in raceways to the reader board, in the well.
+- **Tubes:** each one comes down from the bottle to the pump in a rail outside the shell. Then it lies in one lane of the floor combs, half on each side, and goes up inside the bamboo to the spout. None passes near the tower.
 - **Bends:** the tightest one has a radius of about 6 mm, where the tube leaves the pump. If your tube kinks there, leave a little more slack.
+
+![Tubes and wires on the base floor](img/canaletas.png)
 
 ## Watch out
 
@@ -117,4 +152,4 @@ Ten ways, in this order: 12 V, GND, 5 V, LOOP, EN, DIR, STEP A, STEP B, HALL A, 
 
 ## What is still assumed
 
-The model assumes a motor with a 40 mm body and a 22 mm shaft, and a 60 × 130 mm bottle. Measure yours before printing. The 0.25 ml per turn is also a calculation: [test 3](../codigo) shows the real value.
+The model assumes a motor with a 40 mm body and a 22 mm shaft, and a 60 × 130 mm bottle. Measure yours before printing. The 0.25 ml per turn is also a calculation: [test 3](../codigo) shows the real value. The infrared sensor is assumed to be a bare TCRT5000, without a board: another model may not fit the window in the table.

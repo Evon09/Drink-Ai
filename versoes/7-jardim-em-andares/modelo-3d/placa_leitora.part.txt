@@ -1,0 +1,16 @@
+partdown 3
+part "Plaquinha leitora" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#2b5fa8"
+  bought
+  designation "Multiplexador CD74HC4067, 16 canais, 40 x 18 mm"
+
+  sketch placa_plano on xz { outline = rect(40 mm, 18 mm, center: [0, 9 mm]) }
+  placa = extrude(placa_plano, 0.8 mm, both: true)
+  sketch ci_plano on xz(-0.8 mm) { outline = rect(16 mm, 6 mm, center: [0, 9 mm]) }
+  ci = extrude(ci_plano, 2 mm, down: true)
+  color ci "#1b1d20"
+  sketch pinos_plano on xz(-0.8 mm) { outline = rect(35 mm, 2.4 mm, center: [0, 16.4 mm]) + rect(20 mm, 2.4 mm, center: [0, 1.6 mm]) }
+  pinos = extrude(pinos_plano, 8 mm, down: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
