@@ -1,0 +1,22 @@
+partdown 3
+part "Lâmina com engrenagem" {
+  material "PETG"
+  color "#2fb4cc"
+  made by print(walls: 6, infill: 100)
+
+  param espessura = 8.4 mm in 8..8.8 mm "Espessura da lâmina"
+  // Deitada, atravessa as fendas das bombas; girando, aciona só a bomba escolhida.
+  sketch lamina_plano on xy(48.7 mm) { outline = rect(17 mm, espessura, corner: 1.2 mm) }
+  lamina = extrude(lamina_plano, 6 mm)
+  sketch cubo_plano on xy(54.4 mm) { outline = circle(d: 15 mm) }
+  cubo = extrude(cubo_plano, 2.4 mm)
+  sketch dentes_plano on xy(56.6 mm) { outline = gear(15, module: 1.2 mm, backlash: 0.2 mm, pressure_angle: 25 deg, turn: -12 deg) }
+  dentes = extrude(dentes_plano, 8.4 mm)
+  sketch ressalto_plano on xy(64.9 mm) { outline = circle(d: 11.4 mm) }
+  ressalto = extrude(ressalto_plano, 1.5 mm)
+  sketch eixo_plano on xy(66.3 mm) { outline = circle(d: 7.95 mm) }
+  eixo = extrude(eixo_plano, 7.2 mm)
+  furo = hole(eixo.end, at: [0, 0], d: 2.6 mm, depth: 12 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(lamina.start, at: [0, 0])
+}

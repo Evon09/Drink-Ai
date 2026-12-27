@@ -1,0 +1,22 @@
+partdown 3
+part "Eixo com lâmina" {
+  material "PETG"
+  color "#2fb4cc"
+  made by print(walls: 6, infill: 100)
+  or made by machine, material "304 stainless"
+  param t = 7 mm in 6.5..7.2 mm "Espessura da lâmina"
+  // Impresso deitado: as camadas correm ao longo do eixo.
+  sketch haste_plano on xy(-27 mm) { outline = circle(d: 7.95 mm) & rect(10 mm, t) }
+  haste = extrude(haste_plano, 55 mm)
+  // Encosto no anel interno do 608 de trás.
+  sketch encosto_plano on xy(-28.2 mm) { outline = circle(d: 11.4 mm) & rect(20 mm, t) }
+  encosto = extrude(encosto_plano, 1.2 mm)
+  sketch lamina_plano on xy(-34 mm) { outline = rect(16 mm, t) }
+  lamina = extrude(lamina_plano, 5.9 mm)
+  pontas = chamfer(edges(lamina.start, lamina.sides), 0.8 mm)
+  // Furo do M3 que trava a segunda lâmina.
+  frame lado = place(origin: [0, t / 2, 26 mm], z: [0, 1, 0])
+  trava = hole(lado, at: [0, 0], d: 3.2 mm)
+  frame meio = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, -t / 2, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

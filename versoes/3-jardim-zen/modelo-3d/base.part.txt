@@ -1,0 +1,60 @@
+partdown 3
+part "Base seixo" {
+  material "PETG"
+  color "#f6f9fa"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param altura_poco = 45.8 mm in 45..49 mm "Altura do poço seco"
+  let seixo = formula(d, is: offset(round(circle(r: 108 mm) - circle(r: 63 mm, center: [0, -131 mm]), 5 mm), d))
+  // Prato em forma de seixo; a concha da frente abraça o copo.
+  sketch piso_plano on xy { outline = seixo(-0.2 mm) }
+  piso = extrude(piso_plano, 3 mm)
+  // Mureta que centra a casca e prende as bombas.
+  sketch mureta_plano on xy(2.8 mm) { outline = seixo(-2.3 mm) - seixo(-4.6 mm) }
+  mureta = extrude(mureta_plano, 31.2 mm)
+  // Degrau e nervuras: as bombas ficam altas e os tubos de saída passam por baixo.
+  sketch degrau_plano on xy(2.8 mm) { outline = seixo(-4.5 mm) - seixo(-6.6 mm) }
+  degrau = extrude(degrau_plano, 10 mm)
+  sketch nervuras_plano on xy(2.8 mm) { outline = turn(spin(rect(17 mm, 2.4 mm, center: [65 mm, 0]), count: 19, step: 15 deg), -45 deg) }
+  nervuras = extrude(nervuras_plano, 10 mm)
+  // why: poço seco separa a eletrônica de qualquer vazamento das bombas.
+  sketch poco_plano on xy(2.8 mm) { outline = circle(r: 57.3 mm) - circle(r: 55 mm) }
+  poco = extrude(poco_plano, altura_poco - 2.8 mm)
+  sketch torres_plano on xy(2.8 mm) { outline = repeat(circle(d: 8.6 mm), at: [[0, 52.6 mm], [-26.300 mm, -45.553 mm], [26.300 mm, -45.553 mm]]) }
+  torres = extrude(torres_plano, altura_poco - 2.8 mm)
+  // Apoios da placa e da bandeja do copo.
+  sketch apoios_plano on xy(2.8 mm) { outline = repeat(circle(d: 7 mm), at: grid(center: [0, 8 mm], count: [2, 2], step: [78 mm, 26 mm])) + repeat(circle(d: 9 mm), at: [[-12 mm, -47 mm], [12 mm, -47 mm]]) }
+  apoios = extrude(apoios_plano, 6.2 mm)
+  // Entrada do cabo e respiros, com borda alta contra líquido.
+  sketch bordas_plano on xy(2.8 mm) { outline = circle(d: 15 mm, center: [-22 mm, 41 mm]) + rect(30 mm, 14 mm, center: [0, -29 mm], corner: 3 mm) }
+  bordas = extrude(bordas_plano, 4.2 mm)
+  sketch passa_plano on xy(8 mm) { outline = circle(d: 10 mm, center: [-22 mm, 41 mm]) + repeat(slot(from: [0, -33 mm], to: [0, -25 mm], width: 2.5 mm), at: row(from: [-10 mm, 0], to: [10 mm, 0], count: 5)) }
+  passa = cut(passa_plano, depth: 9 mm)
+  // Suporte da chave que desliga os motores quando a casca sai.
+  sketch chave_plano on xy(2.8 mm) { outline = move(turn(rect(21 mm, 3 mm, center: [0, 67.4 mm]), -20 deg), by: [0, -131 mm]) }
+  chave_haste = extrude(chave_plano, 34.2 mm)
+  sketch chave_a on xy(36 mm) { outline = move(turn(rect(21 mm, 3 mm, center: [0, 67.4 mm]), -20 deg), by: [0, -131 mm]) }
+  sketch chave_b on xy(43 mm) { outline = move(turn(rect(21 mm, 8 mm, center: [0, 69.9 mm]), -20 deg), by: [0, -131 mm]) }
+  chave_apoio = loft([chave_a, chave_b])
+  sketch encosto_plano on xy(42.9 mm) { outline = move(turn(rect(21 mm, 1.7 mm, center: [0, 66.2 mm]), -20 deg), by: [0, -131 mm]) }
+  encosto = extrude(encosto_plano, 9 mm)
+  // Cada tubo de entrada encaixa num rasgo da mureta.
+  sketch entradas_plano on xy(35 mm) { outline = turn(spin(rect(12 mm, 4.4 mm, center: [103 mm, 16.9 mm]), count: 10, step: 30 deg), -45 deg) }
+  entradas = cut(entradas_plano, depth: 11.2 mm)
+  // Porta dos tubos de saída, atrás do bambu.
+  sketch porta_plano on xy(35 mm) { outline = rect(21 mm, 9 mm, center: [0, -66 mm]) }
+  porta = cut(porta_plano, depth: 23 mm)
+  // Alívio nas duas pontas da concha para a primeira e a última bomba.
+  sketch alivio_plano on xy(34.5 mm) { outline = repeat(circle(d: 6 mm), at: [[-50.3 mm, -86.3 mm], [50.3 mm, -86.3 mm]]) }
+  alivio = cut(alivio_plano, depth: 21.7 mm)
+  furos_tampa = hole(torres.top, at: [[0, 53.5 mm], [-26.750 mm, -46.332 mm], [26.750 mm, -46.332 mm]], d: 2.6 mm, depth: 12 mm)
+  furos_placa = hole(apoios.top, at: grid(center: [0, 8 mm], count: [2, 2], step: [78 mm, 26 mm]), d: 2.6 mm, depth: 6 mm)
+  furos_bandeja = hole(piso.bottom, at: [[-12 mm, 47 mm], [12 mm, 47 mm]], d: 2.6 mm, depth: 7.5 mm)
+  // Um M3 por bomba, por fora: tirou a casca, solta a bomba.
+  frame lado = place(origin: [56.922 mm, -88.035 mm, 30.4 mm], z: [0.707107, -0.707107, 0])
+  fixa = hole(lado, at: [0, 0], d: 3.4 mm, countersink_d: 6.2 mm, depth: 5 mm)
+  fixas = spin(fixa, count: 10, step: 30 deg, about: z)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(piso.bottom, at: [0, 0])
+}

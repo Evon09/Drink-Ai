@@ -1,0 +1,28 @@
+partdown 3
+part "Engrenagem da bomba" {
+  material "PETG"
+  color "#2fb4cc"
+  made by print(walls: 5, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+
+  param dentes: count = 34 in 34..34 "Dentes"
+  // Todas as bombas são iguais: a altura vem do degrau.
+  sketch roda_plano on xy(-6.1 mm) { outline = gear(dentes, module: 1.5 mm, backlash: 0.25 mm, pressure_angle: 25 deg, turn: 5.2941 deg) }
+  roda = extrude(roda_plano, 4.6 mm)
+  sketch bisel_plano on xz { outline = polygon([[0, -7 mm], [24.4 mm, -7 mm], [27.2 mm, -5 mm], [27.2 mm, -2.6 mm], [25.2 mm, -1.4 mm], [0, -1.4 mm]]) }
+  bisel = cut(bisel_plano, axis: y, outside: true)
+  // Ressalto que encosta só no anel interno do 608.
+  sketch ressalto_plano on xy(-1.6 mm) { outline = circle(d: 11.4 mm) }
+  ressalto = extrude(ressalto_plano, 3.8 mm)
+  // Eixo de 8 mm com duas faces planas que levam o torque ao rotor.
+  sketch eixo_plano on xy(2 mm) { outline = circle(d: 7.95 mm) }
+  eixo = extrude(eixo_plano, 7.1 mm)
+  sketch chato_plano on xy(9 mm) { outline = circle(d: 7.95 mm) & rect(6.5 mm, 9 mm) }
+  chato = extrude(chato_plano, 12 mm)
+  // Porca M3 no fundo da fenda; o parafuso aperta tudo contra o 608.
+  furo = hole(chato.end, at: [0, 0], d: 3.3 mm)
+  sketch porca_plano on xy(-1.9 mm) { outline = ngon(6, across: 5.7 mm) }
+  porca = cut(porca_plano, depth: 6 mm)
+  frame eixo_f = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, -6.1 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

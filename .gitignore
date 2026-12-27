@@ -1,0 +1,27 @@
+# sistema
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# editores e ferramentas
+.vscode/
+.idea/
+.claude/
+
+# arquivos do fatiador
+*.gcode
+*.bgcode
+
+# programa do ESP32
+codigo/libraries/*
+!codigo/libraries/DrinkAi/
+.pio/
+build/
+secrets.h
+
+# só no seu computador: cópia do ESP32 (pode ter senha do Wi-Fi) e o teste que virou codigo/02-motor
+/backup_esp32/
+/teste_drv8825/
+
+# modelo inteiro num arquivo só, grande demais
+maquina-montada.stl

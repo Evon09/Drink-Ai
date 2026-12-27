@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DrinkAi: circuito</title>
+<meta name="description" content="The DrinkAi circuit: click a wire to see where it goes and what it is for.">
+<meta property="og:title" content="DrinkAi: circuit">
+<meta property="og:description" content="The DrinkAi circuit: click a wire to see where it goes and what it is for.">
+<meta property="og:image" content="https://evon09.github.io/Drink-Ai/docs/img/social.png">
+<meta property="og:url" content="https://evon09.github.io/Drink-Ai/docs/circuito.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="site.css">
+<script src="i18n.js"></script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1a1f);--ink:light-dark(#173540,#e6f5f9);--soft:light-dark(#46656f,#a3c2cb);--line:light-dark(#c6e0e8,#27454f);--card:light-dark(#eef7fa,#12252c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 "M PLUS Rounded 1c","Nunito","Segoe UI",sans-serif}
+main{max-width:1400px;margin:auto;padding:24px max(2vw,12px) 48px}
+h1{font-size:32px;line-height:1.1;font-weight:800;margin:0 0 6px}h2{font-size:22px;font-weight:800;margin:0 0 4px}
+main>p{margin:0 0 18px;color:var(--soft);max-width:70ch}
+#d{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:#fff}
+#d svg{display:block;width:100%;min-width:900px;height:auto}
+.fio{cursor:pointer;transition:opacity .15s}.tem .fio:not(.on){opacity:.18}.fio.on .l{stroke-width:5}.fio.on .r{stroke-width:3.5}
+.fio:focus-visible{outline:3px solid #173540;outline-offset:3px;border-radius:6px}
+#info{position:sticky;bottom:12px;margin:14px 0 26px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 20px;min-height:132px}
+#info p{margin:0 0 4px}#info b{font-weight:700}
+ul{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+button{font:inherit;font-weight:700;text-align:left;width:100%;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:14px;min-height:44px;padding:8px 14px;cursor:pointer;display:flex;gap:10px;align-items:center}
+button i{flex:none;width:22px;height:6px;border-radius:3px}button[aria-pressed=true]{background:#b5dc3a;border-color:#b5dc3a;color:#22380a}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:600px){#info{position:static}}
+</style>
+</head>
+<body>
+<nav class="site" aria-label="Páginas do DrinkAi"><div><a href="../index.html">DrinkAi</a><a href="modelo.html">Modelo 3D</a><a href="circuito.html" aria-current="page">Circuito</a><a href="../versoes/index.html">Versões</a><a href="https://github.com/Evon09/Drink-Ai">GitHub</a></div></nav>
+<main>
+<h1>Circuito</h1>
+<p>Clique num fio, no desenho ou na lista, para ver de onde vem, para onde vai e o cuidado que ele pede. Ainda não foi montado nem testado.</p>
+<div id="d"></div>
+<div id="info" aria-live="polite"></div>
+<h2>Todos os fios</h2>
+<ul id="lista"></ul>
+</main>
+<script src="circuito.js"></script>
+<script>
+const l = window.lingua === 'en' ? 1 : 0, d = document.getElementById('d'), info = document.getElementById('info'), lista = document.getElementById('lista');
+d.innerHTML = esquema(l); let atual = null;
+const el = (t, s, b) => { const p = document.createElement(t); if (b) { const n = document.createElement('b'); n.textContent = b + ' '; p.append(n); } p.append(s); return p; };
+function mostra(id) {
+  atual = atual === id ? null : id; const f = FIOS.find(x => x.id === atual);
+  d.classList.toggle('tem', !!f); d.querySelectorAll('.fio').forEach(g => g.classList.toggle('on', g.dataset.f === atual));
+  lista.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === atual));
+  info.replaceChildren(...(f ? [el('h2', f.nome[l]), el('p', f.de[l], ['De:', 'From:'][l]), el('p', f.para[l], ['Para:', 'To:'][l]), el('p', f.nota[l])] : [el('h2', ['Nenhum fio escolhido', 'No wire selected'][l]), el('p', ['Clique num fio para começar.', 'Click a wire to start.'][l])]));
+}
+for (const f of FIOS) {
+  const li = lista.appendChild(document.createElement('li')), b = li.appendChild(document.createElement('button')), i = b.appendChild(document.createElement('i'));
+  i.style.background = COR[f.cor]; b.append(f.nome[l]); b.dataset.f = f.id; b.onclick = () => mostra(f.id);
+}
+d.addEventListener('click', e => { const g = e.target.closest('.fio'); if (g) mostra(g.dataset.f); else if (atual) mostra(atual); });
+atual = 'x'; mostra('x');
+</script>
+</body>
+</html>

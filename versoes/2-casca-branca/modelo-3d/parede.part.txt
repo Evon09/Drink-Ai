@@ -1,0 +1,53 @@
+partdown 3
+part "Módulo de parede" {
+  material "PETG"
+  color "#f6f9fa"
+  made by print(walls: 4, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param passo = 44 mm in 44..44 mm "Distância entre bombas"
+  let l = 2 * passo
+  let h = 111 mm
+  let esp = 8 mm
+  let centro = 94.5 mm
+
+  // Uma parede = 2 vagas. A mesma peça serve na frente e atrás.
+  sketch placa_plano on xy { outline = rect(l, h, center: [l / 2, h / 2]) }
+  placa = extrude(placa_plano, esp)
+
+  // Vãos abertos em cima, por onde o acoplador desce.
+  sketch vaos_plano on placa.top {
+    a = rect(24 mm, 40 mm, center: [33 mm, centro + 8 mm], corner: 6 mm)
+    b = rect(24 mm, 40 mm, center: [77 mm, centro + 8 mm], corner: 6 mm)
+    c = rect(24 mm, 40 mm, center: [-11 mm, centro + 8 mm])
+  }
+  vaos = cut(vaos_plano)
+
+  // Trilhos em rabo de andorinha seguram as bombas dos dois lados.
+  sketch trilho_a on xy(esp - 0.5 mm) { outline = rect(5 mm, 36.5 mm, center: [11 mm, 92.75 mm]) }
+  sketch trilho_b on xy(esp + 4 mm) { outline = rect(10 mm, 36.5 mm, center: [11 mm, 92.75 mm]) }
+  trilho = loft([trilho_a, trilho_b])
+  trilho_2 = repeat(trilho, count: 2, by: [passo, 0, 0])
+
+  // Degrau onde a bomba apoia.
+  sketch degrau_plano on xy(esp - 1 mm) { outline = rect(l, 4 mm, center: [l / 2, 72.5 mm]) }
+  degrau = extrude(degrau_plano, 5 mm)
+
+  // Língua que entra no módulo vizinho, e o rebaixo que recebe a dele.
+  sketch lingua_plano on xy { outline = rect(16 mm, 54 mm, center: [94 mm, 39 mm]) }
+  lingua = extrude(lingua_plano, 3.8 mm)
+  sketch rebaixo_plano on xy(4.1 mm) { outline = rect(28.8 mm, 54.6 mm, center: [0, 39 mm]) }
+  rebaixo = cut(rebaixo_plano, depth: 4.1 mm)
+  emenda_a = hole(lingua.bottom, at: [[95 mm, -36 mm], [95 mm, -54 mm]], d: 3.4 mm, countersink_d: 6.4 mm)
+  sketch emenda_plano on xy(esp) { outline = repeat(circle(d: 3.4 mm), at: [[7 mm, 36 mm], [7 mm, 54 mm]]) }
+  emenda_b = cut(emenda_plano)
+  sketch porcas_plano on xy(esp) { outline = repeat(ngon(6, across: 5.8 mm), at: [[7 mm, 36 mm], [7 mm, 54 mm]]) }
+  porcas = cut(porcas_plano, depth: 1 mm)
+
+  // Parafusos da base (embaixo) e da tampa (em cima, direto no plástico).
+  base = hole(placa.front, at: [[22 mm, 0, 4 mm], [66 mm, 0, 4 mm]], d: 2.6 mm, depth: 14 mm)
+  tampa = hole(placa.back, at: [[11 mm, h, 4 mm]], d: 2.6 mm, depth: 10 mm)
+
+  frame canto = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

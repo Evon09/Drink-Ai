@@ -1,0 +1,20 @@
+partdown 3
+part "Engrenagem do motor" {
+  material "PETG"
+  color "#2fb4cc"
+  made by print(walls: 5, infill: 80)
+  or made by machine, material "Acetal" (density: 1410 kg/m3)
+  param dentes: count = 20 in 20..20 "Dentes"
+  // 20 dentes, módulo 1,5, no eixo de 5 mm do motor.
+  sketch plano on xy { outline = gear(dentes, module: 1.5 mm, backlash: 0.2 mm) }
+  corpo = extrude(plano, 9 mm)
+  sketch cubo_plano on corpo.top { outline = circle(d: 16 mm) }
+  cubo = extrude(cubo_plano, 6 mm)
+  sketch furo_plano on xy(15 mm) { outline = circle(d: 5.2 mm) - rect(6 mm, 2 mm, center: [0, 3.1 mm]) }
+  furo = cut(furo_plano)
+  // Parafuso sem cabeça M3 aperta na face plana do eixo.
+  frame lado = place(origin: [0, 8 mm, 12 mm], z: [0, 1, 0])
+  trava = hole(lado, at: [0, 0], d: 2.6 mm, depth: 7 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(corpo.bottom, at: [0, 0])
+}

@@ -1,0 +1,55 @@
+{
+ "title": "Acoplador travado",
+ "format": "5.160",
+ "target": 2,
+ "body": "bomba[0].acoplador",
+ "inputs": ["0.43 N m * 1.4"],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d17c7mu22166136261;axis=z;parts=08pet,8,0 16wtp,2,0 2snm4,3,0 30fxc,10,0 3rez0,1,0 4lov6,1,0 5jfo5,10,1 6himj,71,1 6l4fr,6,1 7m32k,1,0 7ouku,10,1 92ff6,1,0 9by9b,2,0 9n6hj,40,4 9qaf9,1,0 a9fwt,2,0 b5uka,10,1 bkldu,1,0 cq4ea,2,0 d03ik,1,0 db9ba,14,1 dhmlo,2,0 fh94l,1,0 fz38m,1,0 h65nj,4,0 hcizz,2,0 hwowl,10,0 i2cci,1,0 i8g7b,1,0 l6pgx,1,0 mfezf,1,0 nf5l4,1,0 ojxsz,3,0 p1ugd,9,0 qvlsr,1,0 rkkqw,1,0 t1zjx,40,4 uh8lf,1,0 wf5a4,1,0;5jfo5:contact=-10,10,-10,10 -9.985,9.985,-9.985,9.985 -14,21,0,21;6himj:contact=-10,10,-2.75,2.75 -9.985,9.985,-2.75,2.75 -14,21,-5.8,21;6l4fr:contact=-10,10,-10,10 -9.985,9.985,-9.985,9.985 -14,21,-8,4;7ouku:contact=-10,10,-3.175,3.175 -9.985,9.985,-2.75,2.75 -14,21,-5,-2.6;9n6hj:contact=-10,10,-10,-10,6.157,6.157,-6.151,-6.151,10,10 -9.985,9.985,-9.985,-9.985,6.152,6.152,-6.152,-6.152,9.985,9.985 -14,21,9.35,9.35,9.35,9.35,21,21,21,21;b5uka:contact=-10,10,-10,10 -9.985,9.985,-9.985,9.985 -14,21,9.2,21;db9ba:contact=-10,10,-10,10 -9.985,9.985,-9.985,9.985 -14,21,2.2,9.2;t1zjx:contact=-10,10,-10,-10,4.556,4.556,-4.551,-4.551,10,10 -9.985,9.985,-9.985,-9.985,4.552,4.552,-4.552,-4.552,9.985,9.985 -14,21,12.9,12.9,12.9,12.9,21,21,21,21;6himj:material=304 stainless;5jfo5:material=PETG;b5uka:material=PETG;0.43 N m * 1.4 @  @ 430*1.4=602;#=d8x1gh",
+  "touches": "0=1;0:6himj=0.78;0:5jfo5=1;0:b5uka=1;1=0;2=0",
+  "strength": "formed=",
+  "answer": "source=d17c7mu22166136261;axis=z;solid=3035839379;strength=1861569475;up=[0,1,0];asked=1968549931;seconds=10",
+  "edges": "134kp48=z 9.2~21 2.2~21 middle max:21 min0:9.1|eixo flat [0,0,1] from [-3.98,-2.29,9.1] to [-3.25,2.29,9.1] 0t7z-m3x4-67-3cef-@wa5l;1ko8ulj=x 6~6 -7~7 near max:7 min:-7,y 3.95~3.95 3.95~3.95 near min:3.95 min:3.95,z -11.5~-11.5 -14~-8.5 middle min:-14 max:-8.5;nqz75e=x -6~-6 -7~7 near min:-7 max:7,y -3.95~-3.95 -3.95~-3.95 near min:-3.95 min:-3.95,z -11.5~-11.5 -14~-8.5 middle min:-14 max:-8.5"
+ },
+ "partBox": [
+  [-10,-10,-14],
+  [10,10,21]
+ ],
+ "partUp": [0,1,0],
+ "down": [0,-1,0],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Rotor",
+   "faces": [
+    "chato flat [1,0,0] from [3.25,-2.29,9.1] to [3.25,2.29,21] 0t7z-lpm3-100-@3a0u",
+    "chato flat [-1,0,0] from [-3.25,-2.29,9.1] to [-3.25,2.29,21] 0t7z-lpm3-100-@y0kl",
+    "eixo convex [0,0,1] from [-3.98,-3.98,2.2] to [3.98,3.98,21] 0t7z-lpm3-236-@cd9e"
+   ],
+   "between": {
+    "z": ["9.2 mm","21 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Lâmina A",
+   "faces": [
+    "fenda_corte flat [0,-1,0] from [-7,3.95,-14] to [7,3.95,-8.5] 0t7z-lpm3-100-@wuwz"
+   ],
+   "spot": ["6 mm","3.95 mm","-11.5 mm"],
+   "force": [0,"47.5 N",0],
+   "supports": false
+  },
+  {
+   "name": "Lâmina B",
+   "faces": [
+    "fenda_corte flat [0,1,0] from [-7,-3.95,-14] to [7,-3.95,-8.5] 0t7z-lpm3-100-@w2nx"
+   ],
+   "spot": ["-6 mm","-3.95 mm","-11.5 mm"],
+   "force": [0,"-47.5 N",0],
+   "supports": false
+  }
+ ]
+}

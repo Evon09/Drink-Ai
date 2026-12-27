@@ -1,0 +1,22 @@
+partdown 3
+part "Motor NEMA 17" {
+  material "1018 steel"
+  color "#8f969d"
+  mass 280 g
+  bought
+  designation "JOY-IT NEMA17-04, 1,68 A"
+  param corpo_c = 40 mm in 34..48 mm "Comprimento do corpo"
+  param eixo_c = 22 mm in 18..24 mm "Comprimento do eixo"
+  // rough: comprimento do corpo e do eixo pela medida usual deste motor.
+  sketch corpo_plano on xy { outline = polygon([[-21.15 mm, -17 mm], [-17 mm, -21.15 mm], [17 mm, -21.15 mm], [21.15 mm, -17 mm], [21.15 mm, 17 mm], [17 mm, 21.15 mm], [-17 mm, 21.15 mm], [-21.15 mm, 17 mm]]) }
+  corpo = extrude(corpo_plano, corpo_c, down: true)
+  sketch ressalto_plano on xy { outline = circle(d: 22 mm) }
+  ressalto = extrude(ressalto_plano, 2 mm)
+  sketch eixo_plano on xy { outline = circle(d: 5 mm) - rect(5 mm, 2 mm, center: [0, 3 mm]) }
+  eixo = extrude(eixo_plano, eixo_c)
+  sketch cinta on xy(-10 mm) { outline = rect(50 mm, 50 mm) - rect(41.3 mm, 41.3 mm, corner: 5 mm) }
+  meio = cut(cinta, depth: corpo_c - 20 mm)
+  furos = hole(corpo.start, at: grid(center: [0, 0], count: [2, 2], step: [31 mm, 31 mm]), thread: "M3", depth: 5 mm)
+  color meio.walls "#2b2e33"
+  frame face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

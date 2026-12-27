@@ -1,0 +1,18 @@
+partdown 3
+part "Pino-guia" {
+  material "PETG"
+  color "#7fd6e8"
+  made by print(walls: 5, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Quatro sob cada andar de cima e sob o lago; entram nos copos da casca de baixo.
+  sketch plano on xy { outline = circle(d: 13.6 mm) }
+  corpo = extrude(plano, 13 mm, down: true)
+  ponta = chamfer(edges(corpo.bottom), [2 mm, 3 mm], along: corpo.bottom)
+  m3 = hole(corpo.bottom, at: [0, 0], d: 3.4 mm, countersink_d: 6.2 mm)
+  // O parafuso lateral morde aqui: ponha este furo para fora.
+  frame lado = place(origin: [6.8 mm, 0, -9 mm], z: [1, 0, 0])
+  trava = hole(lado, at: [0, 0], d: 2.6 mm, depth: 5 mm)
+  frame topo = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(corpo.top, at: [0, 0])
+}

@@ -1,0 +1,25 @@
+partdown 3
+part "Bico de bambu" {
+  material "PETG"
+  color "#8cc56a"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+
+  param ponta = 152.5 mm in 130..170 mm "Altura da ponta"
+  let alto = ponta + 25.2 mm
+  // Haste oca em pescoço de cisne; impressa de lado, as camadas correm ao longo dela.
+  sketch secao on xy(6 mm) { outline = rect(24 mm, 17 mm, center: [0, -77 mm], corner: 6 mm) - rect(20 mm, 13 mm, center: [0, -77 mm], corner: 4.5 mm) - rect(11 mm, 8 mm, center: [0, -70 mm]) }
+  haste = sweep(secao, along: [[0, -77 mm, 6 mm], [0, -77 mm, alto], [0, -131 mm, alto], [0, -131 mm, ponta]], bend: 20 mm)
+  // Pé maciço para os dois M3.
+  sketch pe_plano on xy(6 mm) { outline = rect(24 mm, 17 mm, center: [0, -77 mm], corner: 6 mm) }
+  pe = extrude(pe_plano, 11 mm)
+  // Nós do bambu, em sulcos rasos.
+  sketch nos_plano on yz(13 mm) { outline = repeat(rect(20 mm, 1.6 mm, center: [-77 mm, 0]), at: [[0, 42 mm], [0, 45 mm], [0, 88 mm], [0, 91 mm], [0, 132 mm], [0, 135 mm]]) }
+  nos_dir = cut(nos_plano, depth: 1.7 mm)
+  nos_esq = mirror(nos_dir, across: yz)
+  sketch frente_plano on xz(86.5 mm) { outline = repeat(rect(26 mm, 1.6 mm), at: [[0, 42 mm], [0, 45 mm], [0, 88 mm], [0, 91 mm], [0, 132 mm], [0, 135 mm]]) }
+  nos_frente = cut(frente_plano, depth: 1.7 mm)
+  furos = hole(pe.start, at: [[-7.5 mm, 77 mm], [7.5 mm, 77 mm]], d: 2.6 mm, depth: 10 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [12 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,31 @@
+partdown 3
+part "Casca seixo" {
+  material "PETG"
+  color "#f6f9fa"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param topo = 118.8 mm in 118..130 mm "Altura da casca"
+  param parede = 2 mm in 1.6..2.4 mm "Parede"
+  let seixo = formula(d, is: offset(round(circle(r: 108 mm) - circle(r: 63 mm, center: [0, -131 mm]), 5 mm), d))
+  // Pele única: topo e lados numa peça, sem tampa que abra com a máquina ligada.
+  sketch planta on xy(3 mm) { outline = seixo(0 mm) }
+  corpo = extrude(planta, topo - 3 mm)
+  ombro = chamfer(edges(corpo.top, corpo.sides), [3.5 mm, 6 mm], along: corpo.top)
+  suave = chamfer(edges(ombro, corpo.sides), 1.5 mm)
+  oco = shell(open: corpo.bottom, wall: parede)
+  // Arcos por onde os tubos vão aos frascos; a casca sobe sem soltar tubo.
+  sketch arcos_plano on xy(29.5 mm) { outline = turn(spin(rect(12 mm, 6 mm, center: [104 mm, 16.9 mm]), count: 10, step: 30 deg), -45 deg) }
+  arcos = cut(arcos_plano, depth: 27 mm)
+  sketch porta_plano on xy(48 mm) { outline = rect(20 mm, 8 mm, center: [0, -67 mm]) }
+  porta = cut(porta_plano, depth: 46 mm)
+  // Respiros finos demais para um dedo, entre os frascos.
+  sketch respiros_plano on xy(107 mm) { outline = spin(spin(rect(12 mm, 3 mm, center: [107 mm, 0]), count: 3, step: 4 deg), count: 7, step: 30 deg) }
+  respiros = cut(respiros_plano, depth: 28 mm)
+  // Pino que aperta a chave de segurança.
+  sketch pino_a on xy(54.1 mm) { outline = move(turn(rect(6 mm, 7 mm, center: [6 mm, 68 mm]), -20 deg), by: [0, -131 mm]) }
+  sketch pino_b on xy(63 mm) { outline = move(turn(rect(6 mm, 0.8 mm, center: [6 mm, 64.8 mm]), -20 deg), by: [0, -131 mm]) }
+  pino = loft([pino_a, pino_b])
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(corpo.top, at: [0, 0])
+}

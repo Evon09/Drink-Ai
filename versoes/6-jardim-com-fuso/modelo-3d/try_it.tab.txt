@@ -1,0 +1,649 @@
+{
+ "title": "Try it",
+ "about": "Um fuso leva a engrenagem até a bomba certa, em qualquer andar",
+ "show": "world",
+ "format": "4.160",
+ "physics": 8,
+ "result": "simulated",
+ "place": "kitchen",
+ "design": {
+  "fixed": true,
+  "hollow": [
+   "bambu"
+  ],
+  "flexible": [
+   "motor_b",
+   "motor_f",
+   "eixo_b",
+   "eixo_f",
+   "sol",
+   "eixo_pe",
+   "eixo_trecho",
+   "eixo_topo",
+   "garfo",
+   "porca",
+   "fuso"
+  ]
+ },
+ "joints": {
+  "gira": {
+   "sound": "motor"
+  },
+  "sobe": {
+   "sound": "motor"
+  }
+ },
+ "props": {
+  "copo": {
+   "model": "tumbler",
+   "size": [
+    "66 mm",
+    "66 mm",
+    "112 mm"
+   ],
+   "at": [
+    "bandeja",
+    0,
+    "-145 mm",
+    "6.3 mm"
+   ]
+  },
+  "essencias0": {
+   "at": [
+    "design",
+    0,
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "99.8 mm",
+       "-99.8 mm",
+       "74 mm"
+      ],
+      [
+       "99.8 mm",
+       "-99.8 mm",
+       "90 mm"
+      ],
+      [
+       "99.8 mm",
+       "-99.8 mm",
+       "107 mm"
+      ]
+     ],
+     "d": "57 mm",
+     "color": "#c98a00",
+     "opacity": 0.75,
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "136.4 mm",
+       "-36.5 mm",
+       "74 mm"
+      ],
+      [
+       "136.4 mm",
+       "-36.5 mm",
+       "90 mm"
+      ],
+      [
+       "136.4 mm",
+       "-36.5 mm",
+       "107 mm"
+      ]
+     ],
+     "d": "57 mm",
+     "color": "#3aa655",
+     "opacity": 0.75,
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "136.4 mm",
+       "36.5 mm",
+       "74 mm"
+      ],
+      [
+       "136.4 mm",
+       "36.5 mm",
+       "90 mm"
+      ],
+      [
+       "136.4 mm",
+       "36.5 mm",
+       "107 mm"
+      ]
+     ],
+     "d": "57 mm",
+     "color": "#f08a24",
+     "opacity": 0.75,
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "99.8 mm",
+       "99.8 mm",
+       "74 mm"
+      ],
+      [
+       "99.8 mm",
+       "99.8 mm",
+       "90 mm"
+      ],
+      [
+       "99.8 mm",
+       "99.8 mm",
+       "107 mm"
+      ]
+     ],
+     "d": "57 mm",
+     "color": "#7b4fc4",
+     "opacity": 0.75,
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "36.5 mm",
+       "136.4 mm",
+       "74 mm"
+      ],
+      [
+       "36.5 mm",
+       "136.4 mm",
+       "90 mm"
+      ],
+      [
+       "36.5 mm",
+       "136.4 mm",
+       "107 mm"
+      ]
+     ],
+     "d": "57 mm",
+     "color": "#e3476b",
+     "opacity": 0.75,
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "-36.5 mm",
+       "136.4 mm",
+       "74 mm"
+      ],
+      [
+       "-36.5 mm",
+       "136.4 mm",
+       "90 mm"
+      ],
+      [
+       "-36.5 mm",
+       "136.4 mm",
+       "107 mm"
+      ]
+     ],
+     "d": "57 mm",
+     "color": "#2f9fd0",
+     "opacity": 0.75,
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "-99.8 mm",
+       "99.8 mm",
+       "74 mm"
+      ],
+      [
+       "-99.8 mm",
+       "99.8 mm",
+       "90 mm"
+      ],
+      [
+       "-99.8 mm",
+       "99.8 mm",
+       "107 mm"
+      ]
+     ],
+     "d": "57 mm",
+     "color": "#d9c21c",
+     "opacity": 0.75,
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "-136.4 mm",
+       "36.5 mm",
+       "74 mm"
+      ],
+      [
+       "-136.4 mm",
+       "36.5 mm",
+       "90 mm"
+      ],
+      [
+       "-136.4 mm",
+       "36.5 mm",
+       "107 mm"
+      ]
+     ],
+     "d": "57 mm",
+     "color": "#8a4b2a",
+     "opacity": 0.75,
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "-136.4 mm",
+       "-36.5 mm",
+       "74 mm"
+      ],
+      [
+       "-136.4 mm",
+       "-36.5 mm",
+       "90 mm"
+      ],
+      [
+       "-136.4 mm",
+       "-36.5 mm",
+       "107 mm"
+      ]
+     ],
+     "d": "57 mm",
+     "color": "#5cc9a7",
+     "opacity": 0.75,
+     "ghost": true
+    }
+   ]
+  },
+  "essencias1": {
+   "at": [
+    "design",
+    0,
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "99.8 mm",
+       "-99.8 mm",
+       "218 mm"
+      ],
+      [
+       "99.8 mm",
+       "-99.8 mm",
+       "234 mm"
+      ],
+      [
+       "99.8 mm",
+       "-99.8 mm",
+       "251 mm"
+      ]
+     ],
+     "d": "57 mm",
+     "color": "#b0002c",
+     "opacity": 0.75,
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "136.4 mm",
+       "-36.5 mm",
+       "218 mm"
+      ],
+      [
+       "136.4 mm",
+       "-36.5 mm",
+       "234 mm"
+      ],
+      [
+       "136.4 mm",
+       "-36.5 mm",
+       "251 mm"
+      ]
+     ],
+     "d": "57 mm",
+     "color": "#6f8f2a",
+     "opacity": 0.75,
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "-136.4 mm",
+       "-36.5 mm",
+       "218 mm"
+      ],
+      [
+       "-136.4 mm",
+       "-36.5 mm",
+       "234 mm"
+      ],
+      [
+       "-136.4 mm",
+       "-36.5 mm",
+       "251 mm"
+      ]
+     ],
+     "d": "57 mm",
+     "color": "#d77fb0",
+     "opacity": 0.75,
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "-99.8 mm",
+       "-99.8 mm",
+       "218 mm"
+      ],
+      [
+       "-99.8 mm",
+       "-99.8 mm",
+       "234 mm"
+      ],
+      [
+       "-99.8 mm",
+       "-99.8 mm",
+       "251 mm"
+      ]
+     ],
+     "d": "57 mm",
+     "color": "#c98a00",
+     "opacity": 0.75,
+     "ghost": true
+    }
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "24 deg",
+   "14 deg"
+  ],
+  "at": [
+   "design",
+   0,
+   "-20 mm",
+   "170 mm"
+  ],
+  "span": "820 mm"
+ },
+ "scenes": [
+  {
+   "title": "Um sabor por andar",
+   "duration": "13 s",
+   "expect": [
+    "copo on bandeja",
+    "volume of copo over 164 ml",
+    "joint of sobe over 205 mm"
+   ],
+   "inputs": [
+    "349 mm <= fuso.comprimento <= 351 mm"
+   ],
+   "vessels": {
+    "copo": {
+     "volume": "160 ml",
+     "color": "#f2f8fa"
+    }
+   },
+   "taps": {
+    "baixo": {
+     "at": [
+      "bandeja",
+      "-7 mm",
+      "-145 mm",
+      "147 mm"
+     ],
+     "d": "2 mm",
+     "rate": "1.3 ml/s * a",
+     "color": "#7b4fc4"
+    },
+    "cima": {
+     "at": [
+      "bandeja",
+      "7 mm",
+      "-145 mm",
+      "147 mm"
+     ],
+     "d": "2 mm",
+     "rate": "1.3 ml/s * b",
+     "color": "#c98a00"
+    }
+   },
+   "steps": [
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "frascos",
+     "opacity": 0.3
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "casca",
+     "opacity": 0.18
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "casca_meio",
+     "opacity": 0.18
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "lago",
+     "opacity": 0.18
+    },
+    {
+     "t": "0.9 s",
+     "for": "2 s",
+     "drive": "sobe",
+     "to": "32.4 mm",
+     "button": "Preparar a bebida"
+    },
+    {
+     "t": "3.2 s",
+     "for": "2.6 s",
+     "drive": "gira",
+     "to": "720 deg"
+    },
+    {
+     "t": "3.2 s",
+     "for": "2.6 s",
+     "drive": "bomba[3].giro",
+     "to": "1482.353 deg"
+    },
+    {
+     "t": "3.5 s",
+     "for": "0.1 s",
+     "set": "a",
+     "to": 1
+    },
+    {
+     "t": "5.8 s",
+     "for": "0.1 s",
+     "set": "a",
+     "to": 0
+    },
+    {
+     "t": "6.2 s",
+     "for": "2.2 s",
+     "drive": "sobe",
+     "to": "213.9 mm"
+    },
+    {
+     "t": "8.8 s",
+     "for": "2.6 s",
+     "drive": "gira",
+     "to": "1440 deg"
+    },
+    {
+     "t": "8.8 s",
+     "for": "2.6 s",
+     "drive": "bomba_alta[3].giro",
+     "to": "1482.353 deg"
+    },
+    {
+     "t": "9.1 s",
+     "for": "0.1 s",
+     "set": "b",
+     "to": 1
+    },
+    {
+     "t": "11.4 s",
+     "for": "0.1 s",
+     "set": "b",
+     "to": 0
+    }
+   ]
+  },
+  {
+   "title": "Elevador em ação",
+   "duration": "10 s",
+   "expect": [
+    "joint of sobe under 1 mm"
+   ],
+   "inputs": [
+    "349 mm <= fuso.comprimento <= 351 mm"
+   ],
+   "props": {
+    "copo": null,
+    "essencias0": null,
+    "essencias1": null
+   },
+   "camera": {
+    "from": [
+     "-20 deg",
+     "12 deg"
+    ],
+    "at": [
+     "design",
+     0,
+     0,
+     "170 mm"
+    ],
+    "span": "620 mm"
+   },
+   "steps": [
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "casca",
+     "opacity": 0
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "casca_meio",
+     "opacity": 0
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "lago",
+     "opacity": 0
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "frascos",
+     "opacity": 0
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "tampas_f",
+     "opacity": 0
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "bambu",
+     "opacity": 0
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "ponteira",
+     "opacity": 0
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "folha",
+     "opacity": 0
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "folha_alta",
+     "opacity": 0
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "poste",
+     "opacity": 0
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "poste_b",
+     "opacity": 0
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "pedra_a",
+     "opacity": 0
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "pedra_b",
+     "opacity": 0
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "pedra_c",
+     "opacity": 0
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "pedra_d",
+     "opacity": 0
+    },
+    {
+     "t": "1.2 s",
+     "for": "4 s",
+     "drive": "sobe",
+     "to": "213.9 mm",
+     "button": "Subir"
+    },
+    {
+     "t": "5.6 s",
+     "for": "3.6 s",
+     "drive": "sobe",
+     "to": "0 mm",
+     "button": "Descer"
+    }
+   ]
+  }
+ ]
+}

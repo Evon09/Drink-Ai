@@ -1,0 +1,11 @@
+partdown 3
+part "Suporte da chave da tampa" {
+  material "PETG"
+  color "#2fb4cc"
+  made by print(walls: 4, infill: 50)
+  // Prateleira colada na cabeceira, segura a chave sob a lingueta.
+  sketch perfil on xz { outline = polygon([[0, 0], [7 mm, 8 mm], [7 mm, 10 mm], [0, 10 mm]]) }
+  corpo = extrude(perfil, 20 mm, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(corpo.left, at: [0, 0])
+}

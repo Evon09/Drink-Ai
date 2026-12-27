@@ -1,0 +1,567 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.160",
+ "physics": 8,
+ "result": "simulated",
+ "place": "kitchen",
+ "design": {
+  "fixed": true
+ },
+ "joints": {
+  "curso": {
+   "sound": "motor"
+  },
+  "gira": {
+   "sound": "motor"
+  }
+ },
+ "props": {
+  "copo": {
+   "model": "tumbler",
+   "size": [
+    "66 mm",
+    "66 mm",
+    "112 mm"
+   ],
+   "at": [
+    "bandeja",
+    0,
+    "-86 mm",
+    "14.5 mm"
+   ]
+  },
+  "gas": {
+   "on": "copo",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "-13 mm",
+       "-6 mm",
+       "8 mm"
+      ],
+      [
+       "-13 mm",
+       "-6 mm",
+       "30 mm"
+      ],
+      [
+       "-13 mm",
+       "-6 mm",
+       "54 mm"
+      ]
+     ],
+     "d": "4 mm",
+     "color": "#ffffff",
+     "opacity": 0.6,
+     "flow": "50 mm/s",
+     "grain": "1.2 mm",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "11 mm",
+       "-10 mm",
+       "8 mm"
+      ],
+      [
+       "11 mm",
+       "-10 mm",
+       "30 mm"
+      ],
+      [
+       "11 mm",
+       "-10 mm",
+       "54 mm"
+      ]
+     ],
+     "d": "4 mm",
+     "color": "#ffffff",
+     "opacity": 0.6,
+     "flow": "50 mm/s",
+     "grain": "1.2 mm",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "2 mm",
+       "12 mm",
+       "8 mm"
+      ],
+      [
+       "2 mm",
+       "12 mm",
+       "30 mm"
+      ],
+      [
+       "2 mm",
+       "12 mm",
+       "54 mm"
+      ]
+     ],
+     "d": "4 mm",
+     "color": "#ffffff",
+     "opacity": 0.6,
+     "flow": "50 mm/s",
+     "grain": "1.2 mm",
+     "ghost": true
+    }
+   ]
+  },
+  "limao": {
+   "model": "lemon",
+   "at": [
+    "20 mm",
+    "-160 mm",
+    0
+   ]
+  },
+  "essencias": {
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "44.9 mm",
+       "110.0 mm",
+       "2.6 mm"
+      ],
+      [
+       "44.9 mm",
+       "110.0 mm",
+       "45 mm"
+      ],
+      [
+       "44.9 mm",
+       "110.0 mm",
+       "84 mm"
+      ]
+     ],
+     "d": "58 mm",
+     "color": "#c98a00",
+     "opacity": 0.75,
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "109.2 mm",
+       "110.0 mm",
+       "2.6 mm"
+      ],
+      [
+       "109.2 mm",
+       "110.0 mm",
+       "45 mm"
+      ],
+      [
+       "109.2 mm",
+       "110.0 mm",
+       "84 mm"
+      ]
+     ],
+     "d": "58 mm",
+     "color": "#3aa655",
+     "opacity": 0.75,
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "176.8 mm",
+       "110.0 mm",
+       "2.6 mm"
+      ],
+      [
+       "176.8 mm",
+       "110.0 mm",
+       "45 mm"
+      ],
+      [
+       "176.8 mm",
+       "110.0 mm",
+       "84 mm"
+      ]
+     ],
+     "d": "58 mm",
+     "color": "#f08a24",
+     "opacity": 0.75,
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "241.1 mm",
+       "110.0 mm",
+       "2.6 mm"
+      ],
+      [
+       "241.1 mm",
+       "110.0 mm",
+       "45 mm"
+      ],
+      [
+       "241.1 mm",
+       "110.0 mm",
+       "84 mm"
+      ]
+     ],
+     "d": "58 mm",
+     "color": "#7b4fc4",
+     "opacity": 0.75,
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "44.9 mm",
+       "174.4 mm",
+       "2.6 mm"
+      ],
+      [
+       "44.9 mm",
+       "174.4 mm",
+       "45 mm"
+      ],
+      [
+       "44.9 mm",
+       "174.4 mm",
+       "84 mm"
+      ]
+     ],
+     "d": "58 mm",
+     "color": "#e3476b",
+     "opacity": 0.75,
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "109.2 mm",
+       "174.4 mm",
+       "2.6 mm"
+      ],
+      [
+       "109.2 mm",
+       "174.4 mm",
+       "45 mm"
+      ],
+      [
+       "109.2 mm",
+       "174.4 mm",
+       "84 mm"
+      ]
+     ],
+     "d": "58 mm",
+     "color": "#2f9fd0",
+     "opacity": 0.75,
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "176.8 mm",
+       "174.4 mm",
+       "2.6 mm"
+      ],
+      [
+       "176.8 mm",
+       "174.4 mm",
+       "45 mm"
+      ],
+      [
+       "176.8 mm",
+       "174.4 mm",
+       "84 mm"
+      ]
+     ],
+     "d": "58 mm",
+     "color": "#d9c21c",
+     "opacity": 0.75,
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "241.1 mm",
+       "174.4 mm",
+       "2.6 mm"
+      ],
+      [
+       "241.1 mm",
+       "174.4 mm",
+       "45 mm"
+      ],
+      [
+       "241.1 mm",
+       "174.4 mm",
+       "84 mm"
+      ]
+     ],
+     "d": "58 mm",
+     "color": "#8a4b2a",
+     "opacity": 0.75,
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "44.9 mm",
+       "238.8 mm",
+       "2.6 mm"
+      ],
+      [
+       "44.9 mm",
+       "238.8 mm",
+       "45 mm"
+      ],
+      [
+       "44.9 mm",
+       "238.8 mm",
+       "84 mm"
+      ]
+     ],
+     "d": "58 mm",
+     "color": "#5cc9a7",
+     "opacity": 0.75,
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "109.2 mm",
+       "238.8 mm",
+       "2.6 mm"
+      ],
+      [
+       "109.2 mm",
+       "238.8 mm",
+       "45 mm"
+      ],
+      [
+       "109.2 mm",
+       "238.8 mm",
+       "84 mm"
+      ]
+     ],
+     "d": "58 mm",
+     "color": "#b0002c",
+     "opacity": 0.75,
+     "ghost": true
+    }
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "32 deg",
+   "27 deg"
+  ],
+  "at": [
+   "bandeja",
+   "-10 mm",
+   "70 mm",
+   "70 mm"
+  ],
+  "span": "720 mm"
+ },
+ "scenes": [
+  {
+   "title": "Água com essência",
+   "duration": "13 s",
+   "expect": [
+    "copo on bandeja",
+    "volume of copo over 150 ml"
+   ],
+   "inputs": [
+    "140 mm <= coluna.altura <= 200 mm"
+   ],
+   "vessels": {
+    "copo": {
+     "volume": "160 ml",
+     "color": "#f2f8fa"
+    }
+   },
+   "taps": {
+    "limao_siciliano": {
+     "at": [
+      "bandeja",
+      "-14 mm",
+      "-86 mm",
+      "158 mm"
+     ],
+     "d": "2 mm",
+     "rate": "1.3 ml/s * a",
+     "color": "#c98a00"
+    },
+    "framboesa": {
+     "at": [
+      "bandeja",
+      "14 mm",
+      "-86 mm",
+      "158 mm"
+     ],
+     "d": "2 mm",
+     "rate": "1.3 ml/s * b",
+     "color": "#b0002c"
+    }
+   },
+   "steps": [
+    {
+     "t": 0,
+     "for": "0.2 s",
+     "change": "frascos",
+     "opacity": 0.3
+    },
+    {
+     "t": "0.4 s",
+     "for": "1.4 s",
+     "drive": "curso",
+     "to": "44 mm",
+     "button": "Preparar a bebida"
+    },
+    {
+     "t": "2 s",
+     "for": "3 s",
+     "drive": "gira",
+     "to": "360 deg"
+    },
+    {
+     "t": "2.4 s",
+     "for": "0.1 s",
+     "set": "a",
+     "to": 1
+    },
+    {
+     "t": "4.8 s",
+     "for": "0.1 s",
+     "set": "a",
+     "to": 0
+    },
+    {
+     "t": "5.2 s",
+     "for": "2.4 s",
+     "drive": "curso",
+     "to": "198 mm"
+    },
+    {
+     "t": "7.8 s",
+     "for": "3 s",
+     "drive": "gira",
+     "to": 0
+    },
+    {
+     "t": "8.2 s",
+     "for": "0.1 s",
+     "set": "b",
+     "to": 1
+    },
+    {
+     "t": "10.6 s",
+     "for": "0.1 s",
+     "set": "b",
+     "to": 0
+    }
+   ]
+  },
+  {
+   "title": "Por dentro",
+   "duration": "11 s",
+   "place": "workbench",
+   "expect": [
+    "joint of curso over 150 mm"
+   ],
+   "props": {
+    "copo": null,
+    "gas": null,
+    "limao": null,
+    "essencias": null
+   },
+   "inputs": [],
+   "camera": {
+    "from": [
+     "158 deg",
+     "48 deg"
+    ],
+    "at": [
+     "design",
+     "130 mm",
+     "0 mm",
+     "95 mm"
+    ],
+    "span": "340 mm"
+   },
+   "steps": [
+    {
+     "t": 0,
+     "for": "0.6 s",
+     "change": "band_f",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.6 s",
+     "change": "tampas_f",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.6 s",
+     "change": "frascos",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.6 s",
+     "change": "tampa",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.6 s",
+     "change": "m_tampa",
+     "opacity": 0
+    },
+    {
+     "t": "1 s",
+     "for": "2 s",
+     "drive": "curso",
+     "to": "220 mm",
+     "button": "Ir até a bomba"
+    },
+    {
+     "t": "3.2 s",
+     "for": "2 s",
+     "drive": "curso",
+     "to": "154 mm"
+    },
+    {
+     "t": "5.6 s",
+     "for": "3 s",
+     "drive": "gira",
+     "to": "360 deg",
+     "button": "Girar a bomba"
+    },
+    {
+     "t": "9 s",
+     "for": "1.6 s",
+     "drive": "gira",
+     "to": 0,
+     "button": "Girar de volta"
+    }
+   ]
+  }
+ ]
+}

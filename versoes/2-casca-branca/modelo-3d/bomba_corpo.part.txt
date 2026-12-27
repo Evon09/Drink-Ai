@@ -1,0 +1,62 @@
+partdown 3
+part "Corpo da bomba" {
+  material "PETG"
+  color "#2fb4cc"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+
+  param largura = 43 mm in 42..43.4 mm "Largura do corpo"
+  param pista_r = 18.9 mm in 18.6..19.2 mm "Raio da pista do tubo"
+  param tubo_d = 4 mm in 4..5 mm "Diâmetro externo do tubo"
+  param folga = 0.3 mm in 0.15..0.5 mm "Folga do encaixe"
+  let fundo = 9.2 mm
+  let alto = 25.8 mm
+  let raiz = 39 mm - 2 * folga
+  let boca = 34 mm - 2 * folga
+  let altura = 44.5 mm
+  let meio = 0.75 mm
+
+  // Encaixe em rabo de andorinha: a bomba desce entre dois trilhos da parede.
+  sketch encaixe_a on xy { outline = rect(raiz, 36 mm, center: [0, -2 mm]) }
+  sketch encaixe_b on xy(4 mm) { outline = rect(boca, 36 mm, center: [0, -2 mm]) }
+  encaixe = loft([encaixe_a, encaixe_b])
+
+  // Alarga a 45 graus para imprimir sem suporte.
+  sketch cone_a on xy(4 mm) { outline = rect(boca, 36 mm, center: [0, -2 mm]) }
+  sketch cone_b on xy(fundo) { outline = rect(largura, altura, center: [0, meio]) }
+  cone = loft([cone_a, cone_b])
+
+  // Caixa que segura o tubo contra os roletes.
+  sketch caixa_plano on xy(fundo) { outline = rect(largura, altura, center: [0, meio]) }
+  caixa = extrude(caixa_plano, alto - fundo)
+  cantos = fillet(edges(caixa.sides, vertical), 4 mm)
+
+  // Pista em U: o tubo entra por cima, abraça o rotor e sai por cima.
+  sketch cavidade_plano on xy(alto) {
+    outline = circle(r: pista_r) + rect(2 * pista_r, 18.5 mm, center: [0, 9.25 mm])
+  }
+  cavidade = cut(cavidade_plano, depth: alto - fundo)
+
+  // Rasgos mais estreitos que o tubo prendem as duas pontas.
+  sketch rasgo_plano on xy(alto) {
+    outline = repeat(rect(tubo_d - 0.4 mm, 12 mm, center: [0, 21 mm]), at: [[-pista_r + tubo_d / 2, 0], [pista_r - tubo_d / 2, 0]])
+  }
+  rasgos = cut(rasgo_plano, depth: 9.5 mm + tubo_d / 2)
+
+  // Assento do rolamento 608, colocado por dentro.
+  sketch assento_plano on xy(fundo + 0.5 mm) { outline = circle(d: 22.15 mm) }
+  assento = cut(assento_plano, depth: 7.5 mm)
+  sketch passagem_plano on xy(5 mm) { outline = circle(d: 17 mm) }
+  passagem = cut(passagem_plano, depth: 8 mm)
+
+  // Dreno: um vazamento cai na base, não no rolamento.
+  sketch dreno_plano on xy(alto) { outline = rect(5 mm, 8 mm, center: [0, -21 mm]) }
+  dreno = cut(dreno_plano, depth: 4 mm)
+
+  // Furos para os três parafusos M3 da tampa.
+  parafusos = hole(caixa.end, at: [[-18 mm, -18 mm], [18 mm, -18 mm], [0, 20.8 mm]], d: 2.6 mm, depth: 9 mm)
+
+  frame costas = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame eixo = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

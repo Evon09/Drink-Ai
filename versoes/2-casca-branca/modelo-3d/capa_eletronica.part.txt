@@ -1,0 +1,28 @@
+partdown 3
+part "Capa da eletrônica" {
+  material "PETG"
+  color "#f6f9fa"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+  let c = 99.6 mm
+  let h = 126 mm
+  // Caixa que cobre motor do fuso, ESP32 e drivers.
+  sketch planta on xy { outline = rect(c, 152 mm, center: [c / 2, 0], corner: [24 mm, 0.5 mm, 0.5 mm, 24 mm]) }
+  corpo = extrude(planta, h)
+  topo = fillet(edges(corpo.top, corpo.sides), 8 mm)
+  oco = shell(open: corpo.bottom, wall: 2 mm)
+  // Boca que veste a cabeceira.
+  sketch boca_plano on corpo.right { outline = rect(87 mm, 111 mm, center: [0, 54 mm]) }
+  boca = cut(boca_plano, depth: 6 mm)
+  // Nome da máquina na frente.
+  sketch nome_plano on corpo.front { nome = text("DrinkAi", height: 11 mm, font: bold, at: [c / 2 + 6 mm, 96 mm], align: center) }
+  nome = cut(nome_plano, depth: 0.8 mm)
+  // Saída de ar atrás, conector 12 V e USB.
+  sketch ar_plano on corpo.back { outline = repeat(slot(from: [0, 60 mm], to: [0, 95 mm], width: 3 mm), at: row(from: [-80 mm, 0], to: [-20 mm, 0], count: 9)) }
+  ar = cut(ar_plano, depth: 6 mm)
+  jack = hole(corpo.back, at: [-c / 2, 28 mm], d: 12 mm, depth: 6 mm)
+  capa_furos = hole(corpo.front, at: [[36 mm, 9 mm], [90 mm, 9 mm]], d: 3.4 mm, depth: 6 mm)
+  capa_furos_t = hole(corpo.back, at: [[-36 mm, 9 mm], [-90 mm, 9 mm]], d: 3.4 mm, depth: 6 mm)
+  frame canto = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(corpo.top, at: [0, 0])
+}

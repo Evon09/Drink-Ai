@@ -1,0 +1,28 @@
+partdown 3
+part "Base da eletrônica" {
+  material "PETG"
+  color "#f6f9fa"
+  made by print(walls: 3, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+  // Piso seco, separado do lado molhado pela cabeceira.
+  sketch piso_plano on xy { outline = rect(127.3 mm, 152 mm, center: [63.65 mm, 0], corner: [24 mm, 0.2 mm, 0.2 mm, 24 mm]) }
+  piso = extrude(piso_plano, 4 mm)
+  sketch borda_plano on piso.top { outline = rect(28 mm, 3 mm, center: [113.3 mm, 74.5 mm]) + rect(28 mm, 3 mm, center: [113.3 mm, -74.5 mm]) }
+  borda = extrude(borda_plano, 8 mm)
+  paredes = hole(piso.bottom, at: [[120 mm, 39 mm], [120 mm, -39 mm]], d: 3.4 mm, countersink_d: 6.4 mm)
+  // Pés da placa e orelhas que recebem a capa.
+  sketch pes_plano on piso.top { outline = repeat(circle(d: 7 mm), at: grid(center: [48.3 mm, -46 mm], count: [2, 2], step: [78 mm, 26 mm])) }
+  pes = extrude(pes_plano, 6 mm)
+  pes_furos = hole(pes.top, at: grid(center: [48.3 mm, -46 mm], count: [2, 2], step: [78 mm, 26 mm]), d: 2.6 mm, depth: 7 mm)
+  sketch orelha_plano on piso.top { outline = repeat(rect(10 mm, 5 mm), at: grid(center: [63 mm, 0], count: [2, 2], step: [54 mm, 141.6 mm])) }
+  orelhas = extrude(orelha_plano, 10 mm)
+  orelha_furos = hole(orelhas.front, at: [[36 mm, 9 mm], [90 mm, 9 mm]], d: 2.6 mm)
+  // Entrada de ar por baixo.
+  sketch ar_plano on piso.top { outline = repeat(slot(from: [0, -14 mm], to: [0, 14 mm], width: 3 mm), at: row(from: [14 mm, 48 mm], to: [80 mm, 48 mm], count: 8)) }
+  ar = cut(ar_plano)
+  // Trilhos em rabo de andorinha: o carrinho corre no próprio piso, sem barras compradas.
+  sketch trilhos_plano on yz(110.3 mm) { outline = repeat(polygon([[-4 mm, 3.9 mm], [4 mm, 3.9 mm], [4 mm, 6 mm], [7 mm, 9 mm], [7 mm, 12 mm], [-7 mm, 12 mm], [-7 mm, 9 mm], [-4 mm, 6 mm]]), at: [[-22 mm, 0], [22 mm, 0]]) }
+  trilhos = extrude(trilhos_plano, 17 mm)
+  frame canto = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(piso.bottom, at: [0, 0])
+}

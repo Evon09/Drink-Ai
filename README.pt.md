@@ -1,0 +1,104 @@
+<p align="right"><a href="README.md">English</a> · <b>Português</b></p>
+
+<h1 align="center">DrinkAi</h1>
+
+<p align="center">Um jardinzinho que põe sabor na <b>água com gás</b>.<br>Bombas impressas em 3D, poucos motores e andares que empilham.</p>
+
+<p align="center">
+  <a href="https://evon09.github.io/Drink-Ai/?lang=pt"><b>Site</b></a> ·
+  <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?lang=pt"><b>Modelo 3D e VR</b></a> ·
+  <a href="https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=pt"><b>Circuito interativo</b></a> ·
+  <a href="https://evon09.github.io/Drink-Ai/versoes/?lang=pt"><b>Versões</b></a>
+</p>
+
+<p align="center">
+  <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?lang=pt"><img src="docs/img/explode.gif" width="600" alt="A máquina gira enquanto as peças se separam e voltam para o lugar. Clique para abrir em 3D"></a>
+</p>
+
+Cada essência fica num frasco de 250 ml com a sua própria bomba impressa. Em vez de um motor por bomba, uma torre gira no meio do andar, para em cima da bomba escolhida e solta alguns ml no copo. Precisa de mais sabores? Imprima outro andar e ponha em cima.
+
+> [!WARNING]
+> **Projeto em andamento.** O desenho, o circuito e os [códigos de teste](codigo/README.pt.md) estão prontos, mas esta máquina ainda não foi impressa nem montada, e quase nenhum código rodou numa placa de verdade. [Ajuda é bem-vinda](#procura-se-ajuda).
+
+## Como funciona
+
+| A torre escolhe | A bomba dosa | Os andares empilham |
+|---|---|---|
+| ![Dez bombas em volta da torre](docs/img/por-dentro.png) | ![Bomba peristáltica desmontada](docs/img/bomba.png) | ![O andar de cima sendo erguido](docs/img/andares.png) |
+| Ela gira até a lâmina do motor alinhar com a fenda de uma bomba. | Os roletes apertam um tubo de silicone, e a essência só encosta no tubo. | As torres se engatam por uma garra, então um motor só gira todas. |
+
+## O que ela tem
+
+- **1 a 10 essências por andar**, em até três andares
+- **Um motor por andar**, mais um que gira todas as torres
+- **Um ESP32** e drivers DRV8825 comuns
+- **Sem trilho nem rolamento especial:** só um 608 por bomba
+- **Impressa em PETG** numa Ender 3, uma cor por peça
+- **Um laço de segurança** que deve parar os motores quando a tampa abre
+
+Um andar com 10 bombas sai por **cerca de 120 €**, com o filamento. Os preços são estimativas. Dá para começar com duas ou três bombas.
+
+| Dois andares | Um andar, sem o lago e o bico | Costas |
+|---|---|---|
+| ![Máquina de dois andares](docs/img/maquina.png) | ![Um andar só](docs/img/um-andar.png) | ![Costas da máquina](docs/img/costas.png) |
+
+## No óculos VR
+
+Abra o [Modelo 3D](https://evon09.github.io/Drink-Ai/docs/modelo.html?lang=pt) no navegador do próprio óculos e toque em **Entrar em VR**, ou em **Pôr na minha sala** para ver a máquina na sua bancada. Ela aparece em tamanho real, e dá para desmontar com as mãos.
+
+## O circuito
+
+![Esquema das ligações](docs/ligacoes.svg)
+
+Antes de ligar qualquer coisa:
+
+- **Tire da tomada** para mexer nos fios e para pôr ou tirar um andar.
+- **Regule os drivers** em 0,50 V antes de ligar os motores. Motor quente amolece o plástico.
+- **Peça uma segunda opinião:** o circuito ainda não foi testado. Mostre para alguém que entende antes de ligar.
+
+## Para montar a sua
+
+| Quero... | Vá em |
+|---|---|
+| Ver as peças, os pinos e os cuidados | [Peças e ligações](docs/projeto.md) |
+| Montar passo a passo | [Montagem](docs/montagem.md) |
+| Testar cada parte ao ligar | [Códigos de teste](codigo/README.pt.md) para o Arduino IDE |
+| Imprimir | [3d](3d/README.pt.md): mesas prontas em `.3mf` e peças soltas em [3d/stl](3d/stl) |
+| Clicar em cada fio | [Circuito interativo](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=pt) |
+| Ver os outros desenhos | [Galeria](https://evon09.github.io/Drink-Ai/versoes/?lang=pt), ou a pasta [versoes](versoes/README.pt.md) |
+
+**Comece por uma bomba.** Imprima a [bomba de teste](3d/uma-bomba-de-teste.3mf) e veja se ela puxa água antes de imprimir o resto.
+
+O site também funciona sem internet: baixe tudo em **Code > Download ZIP** e dê dois cliques no `index.html`. Só o modo VR precisa do endereço da internet.
+
+## O que falta
+
+- [x] Desenhar as bombas, a torre e os andares
+- [x] Desenhar o circuito
+- [x] Escrever um [código de teste](codigo/README.pt.md) para cada etapa
+- [x] Pôr o modelo em 3D e em VR
+- [ ] Imprimir uma bomba e medir os ml por volta
+- [ ] Imprimir e montar um andar
+- [ ] Montar o segundo andar
+- [ ] Escolher a bebida por um botão, uma tela ou o celular
+
+## Procura-se ajuda
+
+Abra uma [issue](https://github.com/Evon09/Drink-Ai/issues) em português ou inglês. O que mais ajuda agora:
+
+- **Bombas.** Imprimir uma e contar se ela puxa água, e quantos ml dá por volta.
+- **Revisão do circuito.** Principalmente o laço das tampas, que corta o EN de todos os drivers.
+
+## Como o desenho mudou
+
+| 1. Fuso e carrinho | 2. Casca branca | 3. Jardim zen | 7. Em andares (atual) |
+|---|---|---|---|
+| ![Fuso e carrinho](versoes/1-fuso-e-carrinho/foto.png) | ![Casca branca](versoes/2-casca-branca/foto.png) | ![Jardim zen](versoes/3-jardim-zen/foto.png) | ![Em andares](versoes/7-jardim-em-andares/foto.png) |
+
+As sete versões estão guardadas em [versoes](versoes/README.pt.md), com os arquivos de impressão.
+
+## Licença
+
+[MIT](LICENSE). Você pode usar, mudar e compartilhar o código, os arquivos 3D e o circuito, desde que mantenha o aviso de autoria.
+
+Projeto pessoal, feito com a ajuda do Claude. O visualizador 3D usa o [three.js](https://threejs.org), de licença MIT.

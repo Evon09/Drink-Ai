@@ -1,0 +1,16 @@
+partdown 3
+part "Rolete" {
+  material "PETG"
+  color "#f6f9fa"
+  made by print(walls: 4, infill: 100, layer: 0.12 mm)
+  or made by turn, material "Acetal" (density: 1410 kg/m3)
+  param d = 9 mm in 8.6..9.4 mm "Diâmetro: ajusta o aperto do tubo"
+  param comprimento = 9.3 mm in 9..9.5 mm "Comprimento"
+  // Rolete que esmaga o tubo; gira solto no parafuso M3.
+  sketch plano on xy { outline = circle(d: d) }
+  corpo = extrude(plano, comprimento)
+  bordas = chamfer(edges(corpo.top + corpo.bottom), 0.5 mm)
+  furo = hole(corpo.top, at: [0, 0], d: 3.4 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(corpo.bottom, at: [0, 0])
+}

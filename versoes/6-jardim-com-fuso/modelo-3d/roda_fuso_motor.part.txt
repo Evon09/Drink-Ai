@@ -1,0 +1,16 @@
+partdown 3
+part "Engrenagem do motor do fuso" {
+  material "PETG"
+  color "#2fb4cc"
+  made by print(walls: 5, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  sketch plano on xy(5.6 mm) { outline = gear(44, module: 1 mm, backlash: 0.25 mm, pressure_angle: 25 deg, turn: 0 deg) }
+  roda = extrude(plano, 4.8 mm)
+  sketch cubo_plano on xy(10.2 mm) { outline = circle(r: 7 mm) }
+  cubo = extrude(cubo_plano, 1.6 mm)
+  
+  sketch furo_plano on xy { outline = circle(d: 5.1 mm) - rect(6 mm, 2 mm, center: [0, 3.05 mm]) }
+  furo = cut(furo_plano)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,52 @@
+**English** · [Português](README.pt.md)
+
+# Test sketches
+
+One sketch for each build step, from the bare ESP32 to the complete machine. Connect one thing, upload its test, and only move on when it works. The result shows up in the serial monitor. The messages and comments are in Portuguese.
+
+> [!WARNING]
+> They all compile, but they have not run on the assembled machine. Test 2 is the same program that already existed for the motor. If something does not match the table, open an [issue](https://github.com/Evon09/Drink-Ai/issues).
+
+## Set up the Arduino IDE
+
+1. Download this repository from **Code > Download ZIP** and unzip it.
+2. In **File > Preferences > Sketchbook location**, choose the `codigo` folder. Write down the old path so you can go back later. This is how it finds the tests and the `DrinkAi` library.
+3. In **Tools > Board > Boards Manager**, search for `esp32` and install the one by **Espressif Systems**. The tests were compiled with version 3.3.7.
+4. In **Tools > Board**, choose **ESP32 Dev Module**.
+
+Open the test from **File > Sketchbook**, click **Upload** and open the **Serial Monitor** at **115200**, with **New Line**. If it does not upload, hold BOOT until it starts.
+
+> [!IMPORTANT]
+> Do not plug in the USB cable while the 12 V supply is on: the converter and the USB would fight over the 5 V. To test with the motors, disconnect the converter wire from the ESP32 and keep the GNDs joined.
+
+## The tests
+
+| Test | What to connect | What should happen | If it goes wrong |
+|---|---|---|---|
+| [01-esp](01-esp/01-esp.ino) | Just the ESP32 | The LED blinks and the monitor shows the chip | No LED on GPIO 2: carry on, some boards do not have one |
+| [02-motor](02-motor/02-motor.ino) | One DRV8825 and one motor: STEP 19, DIR 18, RST and SLP on 3V3 | One turn each way, without shaking | Shakes: motor pairs swapped. Weak: trimpot at 0.50 V |
+| [03-bomba](03-bomba/03-bomba.ino) | The same, with the blade in a pump and a scale | 20 turns give about 5 g of water | Does not draw: rollers 0.2 mm larger. Write the value in `ML_POR_VOLTA` |
+| [04-lamina](04-lamina/04-lamina.ino) | Floor 1 driver and sensor, with the tower on the bench | The blade always stops in the same position | "Não viu o ima" (magnet not seen): wrong pole or 10 kΩ resistor |
+| [05-chaves](05-chaves/05-chaves.ino) | The switches and the lid loop | Opening a lid shows "ABERTO" (open) | Always open: 4.7 kΩ resistor on EN, or the switch on the wrong contact |
+| [06-torre](06-torre/06-torre.ino) | The tower on the base, **without the pumps** | Goes from 1 to 10 and stops straight at each slot | Runs away from the switch: `TORRE_INVERTE`. Stops crooked: `TORRE_ZERO` |
+| [07-um-andar](07-um-andar/07-um-andar.ino) | A complete floor, with water | `3 5` gives 5 ml from pump 3 | Wrong dose: repeat test 3. "Perdeu passo" (lost steps): the pump is too stiff |
+| [08-dois-andares](08-dois-andares/08-dois-andares.ino) | The second floor, with `ANDARES` set to 2 | Two flavors pour at the same time | Only one turns: connector, STEP A and STEP B |
+| [09-maquina-completa](09-maquina-completa/09-maquina-completa.ino) | Everything | Pick a recipe in the monitor and drink | Go back to the test of the part that failed |
+
+Until the top switch exists, join LOOP (LAÇO) and EN with a wire in tests 4 to 6. Remove that wire when you fit the pond.
+
+## Settings
+
+Everything that changes from one machine to another is in [ajustes.h](libraries/DrinkAi/src/ajustes.h): number of floors (`ANDARES`), ml per turn, speeds and the home offset. Change it once and it applies to every test.
+
+## How the machine moves
+
+- **At power-up it does not know where the blade is.** So it lines up the blade of each floor with the hall sensor, and only then turns the tower to the home switch. The tower does not turn with a crooked blade.
+- **From one pump to the next** is 30°, or 1600 microsteps. It always arrives from the same side, so the gear play does not count.
+- **The dose moves in half turns** of the pump, about 0.125 ml each, so the blade ends in the slot.
+- **While lining up, the pump under the blade turns a little.** Leave a cup on the tray.
+- **If someone opens the lid midway**, the motors should stop, and the program asks to line up and home again.
+
+## What is missing
+
+Test 9 is simple on purpose: the recipes are in the code and you choose them in the serial monitor. A button, a screen or a phone page are left for the final firmware.

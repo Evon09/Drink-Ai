@@ -1,0 +1,104 @@
+<p align="right"><b>English</b> · <a href="README.pt.md">Português</a></p>
+
+<h1 align="center">DrinkAi</h1>
+
+<p align="center">A small garden that flavors <b>sparkling water</b>.<br>3D-printed pumps, few motors and floors that stack.</p>
+
+<p align="center">
+  <a href="https://evon09.github.io/Drink-Ai/?lang=en"><b>Site</b></a> ·
+  <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?lang=en"><b>3D model and VR</b></a> ·
+  <a href="https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=en"><b>Interactive circuit</b></a> ·
+  <a href="https://evon09.github.io/Drink-Ai/versoes/?lang=en"><b>Versions</b></a>
+</p>
+
+<p align="center">
+  <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?lang=en"><img src="docs/img/explode.gif" width="600" alt="The machine spins while its parts come apart and go back together. Click to open it in 3D"></a>
+</p>
+
+Each flavor sits in a 250 ml bottle with its own printed pump. Instead of one motor per pump, a tower turns in the middle of the floor, stops over the pump you chose and pours a few ml into the cup. Need more flavors? Print another floor and put it on top.
+
+> [!WARNING]
+> **Work in progress.** The design, the circuit and the [test sketches](codigo) are ready, but this machine has not been printed or built yet, and most of the sketches have not run on a real board. [Help is welcome](#help-wanted).
+
+## How it works
+
+| The tower picks | The pump doses | The floors stack |
+|---|---|---|
+| ![Ten pumps around the tower](docs/img/por-dentro.png) | ![Peristaltic pump taken apart](docs/img/bomba.png) | ![The upper floor being lifted off](docs/img/andares.png) |
+| It turns until the motor blade lines up with the slot of one pump. | Rollers squeeze a silicone tube, so the flavor only touches the tube. | The towers lock together with a claw, so a single motor turns them all. |
+
+## What it has
+
+- **1 to 10 flavors per floor**, on up to three floors
+- **One motor per floor**, plus one that turns all the towers
+- **One ESP32** and common DRV8825 drivers
+- **No rails or special bearings:** just one 608 per pump
+- **Printed in PETG** on an Ender 3, one color per part
+- **A safety loop** that is meant to stop the motors when the lid opens
+
+One floor with 10 pumps costs **about €120**, filament included. The prices are estimates. You can start with two or three pumps.
+
+| Two floors | One floor, without the pond and spout | Back |
+|---|---|---|
+| ![Two-floor machine](docs/img/maquina.png) | ![A single floor](docs/img/um-andar.png) | ![Back of the machine](docs/img/costas.png) |
+
+## In a VR headset
+
+Open the [3D model](https://evon09.github.io/Drink-Ai/docs/modelo.html?lang=en) in the headset's own browser and tap **Enter VR**, or **Place in my room** to see the machine on your counter. It shows up at real size, and you can take it apart with your hands.
+
+## The circuit
+
+![Wiring diagram](docs/wiring.svg)
+
+Before you connect anything:
+
+- **Unplug it** to touch the wires and to add or remove a floor.
+- **Set the drivers** to 0.50 V before connecting the motors. A hot motor softens the plastic.
+- **Get a second opinion:** the circuit has not been tested yet. Show it to someone who knows electronics before you power it.
+
+## Build your own
+
+| I want to... | Go to |
+|---|---|
+| See the parts, the pins and what to watch out for | [Parts and wiring](docs/parts-and-wiring.md) |
+| Build it step by step | [Assembly](docs/assembly.md) |
+| Test each part as I connect it | [Test sketches](codigo) for the Arduino IDE |
+| Print it | [3d](3d): ready-made `.3mf` plates and single parts in [3d/stl](3d/stl) |
+| Click on each wire | [Interactive circuit](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=en) |
+| See the other designs | [Gallery](https://evon09.github.io/Drink-Ai/versoes/?lang=en), or the [versoes](versoes) folder |
+
+**Start with one pump.** Print the [test pump](3d/uma-bomba-de-teste.3mf) and see if it draws water before you print the rest.
+
+The site also works offline: download everything from **Code > Download ZIP** and double-click `index.html`. Only the VR mode needs the internet address.
+
+## What is left
+
+- [x] Design the pumps, the tower and the floors
+- [x] Design the circuit
+- [x] Write a [test sketch](codigo) for each step
+- [x] Put the model in 3D and VR
+- [ ] Print one pump and measure the ml per turn
+- [ ] Print and build one floor
+- [ ] Build the second floor
+- [ ] Pick the drink with a button, a screen or a phone
+
+## Help wanted
+
+Open an [issue](https://github.com/Evon09/Drink-Ai/issues) in English or Portuguese. What helps most right now:
+
+- **Pumps.** Print one and tell us if it draws water, and how many ml it gives per turn.
+- **Circuit review.** Above all the lid loop, which cuts the EN of every driver.
+
+## How the design changed
+
+| 1. Leadscrew and carriage | 2. White shell | 3. Zen garden | 7. Stacked garden (current) |
+|---|---|---|---|
+| ![Leadscrew and carriage](versoes/1-fuso-e-carrinho/foto.png) | ![White shell](versoes/2-casca-branca/foto.png) | ![Zen garden](versoes/3-jardim-zen/foto.png) | ![Stacked garden](versoes/7-jardim-em-andares/foto.png) |
+
+All seven versions are kept in [versoes](versoes), with their print files.
+
+## License
+
+[MIT](LICENSE). You can use, change and share the code, the 3D files and the circuit, as long as you keep the copyright notice.
+
+A personal project, made with help from Claude. The 3D viewer uses [three.js](https://threejs.org), under the MIT license.

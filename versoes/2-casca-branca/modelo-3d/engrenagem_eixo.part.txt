@@ -1,0 +1,21 @@
+partdown 3
+part "Engrenagem do eixo" {
+  material "PETG"
+  color "#2fb4cc"
+  made by print(walls: 5, infill: 80)
+  or made by machine, material "Acetal" (density: 1410 kg/m3)
+  param dentes: count = 28 in 28..28 "Dentes"
+  // 28 dentes: reduz 1,4 vez e dá mais torque na bomba.
+  sketch plano on xy(2.5 mm) { outline = gear(dentes, module: 1.5 mm, backlash: 0.2 mm, turn: 327.857 deg) }
+  corpo = extrude(plano, 8.5 mm)
+  // Ressalto que encosta no anel interno do 608.
+  sketch ressalto_plano on xy { outline = circle(d: 11.4 mm) }
+  ressalto = extrude(ressalto_plano, 3 mm)
+  sketch furo_plano on xy { outline = circle(d: 8.2 mm) & rect(10 mm, 7.2 mm) }
+  furo = cut(furo_plano)
+  // Dois ímãs 5x2 mm marcam a lâmina deitada, a 0 e 180 graus.
+  sketch imas_plano on xy(4.6 mm) { outline = repeat(circle(d: 5.1 mm), at: [[0, 14.5 mm], [0, -14.5 mm]]) }
+  imas = cut(imas_plano, depth: 3 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(corpo.top, at: [0, 0])
+}

@@ -1,0 +1,92 @@
+{
+ "title": "Bico puxado (edited)",
+ "format": "5.160",
+ "target": 2,
+ "body": "gomo",
+ "inputs": ["30 N"],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=dp2czci2166136261;axis=z;parts=07cml,1,0 08pet,6,0 0dpsn,3,0 0uga6,4,0 30fxc,14,0 5jfo5,14,0 5kwe2,1,0 5plso,14,0 6himj,34,0 7ouku,14,0 87qvf,1,0 99akf,2,0 9n6hj,175,8 9qaf9,1,1 a9fwt,3,0 abdxh,4,0 b5uka,14,0 d03ik,1,0 d4kfx,1,0 db9ba,14,0 eezv3,1,0 hcizz,3,1 hwowl,14,0 juzan,1,0 k3vmy,2,0 kgx5a,2,0 lo2hj,9,0 mki3a,2,0 nqmml,2,0 ojxsz,2,2 p1ugd,14,0 p7inv,1,0 qvlsr,1,0 rsvne,14,0 ruiaw,7,0 t1zjx,56,0 u09q9,2,2 uh8lf,1,1 wf5a4,2,0 wsw3b,2,0 xl76m,2,0;9n6hj:contact=-23,23,-23,-23,-23,-23,15,15,15,15,-15,-15,-15,-15,23,23,23,23 -89.5,-71.5,-83.4,-83.4,-83.4,-83.4,-83.4,-83.4,-83.4,-83.4,-77.6,-77.6,-77.6,-77.6,-77.6,-77.6,-77.6,-77.6 0,158,2.1,2.1,12.1,12.1,140.1,140.1,150.1,150.1,7.9,7.9,17.9,17.9,145.9,145.9,155.9,155.9;9qaf9:contact=-23,23,-23,23 -89.5,-71.5,-89.5,-71.5 0,158,138,158;hcizz:contact=-23,23,13.6,23 -89.5,-71.5,-71.5,-71.5 0,158,37,47.9;ojxsz:contact=-23,23,-23,-23,23,23 -89.5,-71.5,-89.5,-89.5,-71.5,-71.5 0,158,0,138,45.9,158;u09q9:contact=-23,23,-23,-23,23,23 -89.5,-71.5,-89.5,-89.5,-71.5,-71.5 0,158,0,141,138,158;uh8lf:contact=-23,23,-23,23 -89.5,-71.5,-89.5,-71.5 0,158,0,30;ojxsz:material=PETG;u09q9:material=PETG;uh8lf:material=PETG;9n6hj:material=304 stainless;30 N @  @ 30=30;u09q9:layout=87000,72,0,7.3,139.5,46,18,158;#=1k5t7gm",
+  "touches": "0=1;0:ojxsz=1;0:u09q9=1;0:uh8lf=1;0:9n6hj=1;1=1;1:ojxsz=1;1:u09q9=1;1:uh8lf=1;1:9n6hj=1;2=1;2:ojxsz=1;2:u09q9=1;2:uh8lf=1;2:9n6hj=1;3=1;3:ojxsz=1;3:u09q9=1;3:uh8lf=1;3:9n6hj=1;4=1;4:ojxsz=1;4:u09q9=1;4:uh8lf=1;5=1;5:ojxsz=1;5:u09q9=1;5:uh8lf=1;6=1;6:ojxsz=1;6:u09q9=1;6:uh8lf=1;7=1;7:u09q9=1",
+  "strength": "formed=",
+  "answer": "source=dp2czci2166136261;axis=z;solid=1168287107;strength=3731202599;up=[0,0,1];asked=3001420376;seconds=24",
+  "edges": "ajnvxo=z 0~10 0~126 near min:0 max:126;158qz53=z 20~30 0~138 near min:0 min0:126|colar flat [0,0,-1] from [-18.7,-87.1,126] to [18.7,-74.9,126] 0t7z-lpm3-41-@ytic;1ynpb2p=z 20~30 0~138 near min:0 min0:126|colar flat [0,0,-1] from [-18.7,-87.1,126] to [18.7,-74.9,126] 0t7z-lpm3-41-@ytic;65hub5=x 14.58~14.58 -16.5~16.5 near max:16.5 min:-16.5,y -89.5~-89.5 -89.5~-89.5 near min:-89.5 min:-89.5,z 120.7~120.7 101.7~138 middle max:138 min:101.7"
+ },
+ "partBox": [
+  [-23,-89.5,0],
+  [23,-71.5,158]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "M3 dir. 5",
+   "faces": [
+    "baixo_md0 hole [1,0,0] from [18.7,-82.2,3.3] to [21.6,-78.8,6.7] 0t7z-lpm3-268-@uptu"
+   ]
+  },
+  {
+   "name": "M3 dir. 15",
+   "faces": [
+    "baixo_md1 hole [1,0,0] from [18.7,-82.2,13.3] to [21.6,-78.8,16.7] 0t7z-lpm3-268-@dt5l"
+   ]
+  },
+  {
+   "name": "M3 esq. 5",
+   "faces": [
+    "baixo_me0 hole [1,0,0] from [-21.6,-82.2,3.3] to [-18.7,-78.8,6.7] 0t7z-lpm3-268-@no2b"
+   ]
+  },
+  {
+   "name": "M3 esq. 15",
+   "faces": [
+    "baixo_me1 hole [1,0,0] from [-21.6,-82.2,13.3] to [-18.7,-78.8,16.7] 0t7z-lpm3-268-@g344"
+   ]
+  },
+  {
+   "name": "Espiga na frente",
+   "faces": [
+    "haste flat [0,1,0] from [-14.7,-87.1,0] to [14.7,-87.1,126] 0t7z-rmna-100-dcmt-spfe-@0qoq"
+   ],
+   "rests": true,
+   "between": {
+    "z": [0,"10 mm"]
+   }
+  },
+  {
+   "name": "Espiga atrás dir.",
+   "faces": [
+    "haste flat [0,-1,0] from [7.5,-74.9,0] to [14.7,-74.9,138] 0t7z-rpky-94-3hxp-pweb-@q68s"
+   ],
+   "rests": true,
+   "between": {
+    "z": ["20 mm","30 mm"]
+   }
+  },
+  {
+   "name": "Espiga atrás esq.",
+   "faces": [
+    "haste flat [0,-1,0] from [-14.7,-74.9,0] to [-7.5,-74.9,138] 0t7z-lnls-94-3hxp-st3w-@q68s"
+   ],
+   "rests": true,
+   "between": {
+    "z": ["20 mm","30 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "faces": [
+    "haste flat [0,-1,0] from [-16.5,-89.5,101.7] to [16.5,-89.5,138] 0t7z-ef54-100-9p9e-3hxp-@48h3"
+   ],
+   "spot": ["14.58 mm","-89.5 mm","120.7 mm"],
+   "force": [0,"-30 N",0],
+   "supports": false
+  }
+ ],
+ "original": {
+  "mark": 1091445619,
+  "setup": "{\"title\":\"Bico puxado\",\"target\":2,\"partBox\":[[-23,-89.5,0],[23,-71.5,158]],\"partUp\":[0,0,1],\"down\":[0,0,-1],\"clamps\":[{\"name\":\"M3 dir. 5\",\"faces\":[\"baixo_md0 hole [1,0,0] from [18.7,-82.2,3.3] to [21.6,-78.8,6.7] 0t7z-lpm3-268-@uptu\"]},{\"name\":\"M3 dir. 15\",\"faces\":[\"baixo_md1 hole [1,0,0] from [18.7,-82.2,13.3] to [21.6,-78.8,16.7] 0t7z-lpm3-268-@dt5l\"]},{\"name\":\"M3 esq. 5\",\"faces\":[\"baixo_me0 hole [1,0,0] from [-21.6,-82.2,3.3] to [-18.7,-78.8,6.7] 0t7z-lpm3-268-@no2b\"]},{\"name\":\"M3 esq. 15\",\"faces\":[\"baixo_me1 hole [1,0,0] from [-21.6,-82.2,13.3] to [-18.7,-78.8,16.7] 0t7z-lpm3-268-@g344\"]},{\"name\":\"Espiga na frente\",\"faces\":[\"haste flat [0,1,0] from [-14.7,-87.1,0] to [14.7,-87.1,126] 0t7z-rmna-100-dcmt-spfe-@0qoq\"],\"rests\":true,\"between\":{\"z\":[0,10]}},{\"name\":\"Espiga atrás dir.\",\"faces\":[\"haste flat [0,-1,0] from [7.5,-74.9,0] to [14.7,-74.9,138] 0t7z-rpky-94-3hxp-pweb-@q68s\"],\"rests\":true,\"between\":{\"z\":[20,30]}},{\"name\":\"Espiga atrás esq.\",\"faces\":[\"haste flat [0,-1,0] from [-14.7,-74.9,0] to [-7.5,-74.9,138] 0t7z-lnls-94-3hxp-st3w-@q68s\"],\"rests\":true,\"between\":{\"z\":[20,30]}}],\"forces\":[{\"name\":\"Mão no bico\",\"faces\":[\"haste flat [0,0,1] from [-23,-89.5,138] to [23,-71.5,138] 0t7z-lpm3-38-@b8p3\"],\"through\":[0,-131,155],\"newtons\":[0,-30,0],\"supports\":false}],\"madeFor\":{\"loads\":\"source=ds10vro2166136261;axis=z;parts=07cml,1,0 08pet,6,0 0dpsn,3,0 0uga6,4,0 30fxc,14,0 5jfo5,14,0 5kwe2,1,0 5plso,14,0 6himj,34,0 7ouku,14,0 87qvf,1,0 99akf,2,0 9n6hj,175,8 9qaf9,1,1 a9fwt,3,0 abdxh,4,0 b5uka,14,0 d03ik,1,0 d4kfx,1,0 db9ba,14,0 eezv3,1,0 hcizz,3,1 hwowl,14,0 juzan,1,0 k3vmy,2,0 kgx5a,2,0 lo2hj,9,0 mki3a,2,0 nqmml,2,0 ojxsz,2,2 p1ugd,14,0 p7inv,1,0 qvlsr,1,0 rsvne,14,0 ruiaw,7,0 t1zjx,56,0 u09q9,2,2 uh8lf,1,1 wf5a4,2,0 xl76m,2,0;9n6hj:contact=-23,23,-23,-23,-23,-23,15,15,15,15,-15,-15,-15,-15,23,23,23,23 -89.5,-71.5,-83.4,-83.4,-83.4,-83.4,-83.4,-83.4,-83.4,-83.4,-77.6,-77.6,-77.6,-77.6,-77.6,-77.6,-77.6,-77.6 0,158,2.1,2.1,12.1,12.1,140.1,140.1,150.1,150.1,7.9,7.9,17.9,17.9,145.9,145.9,155.9,155.9;9qaf9:contact=-23,23,-23,23 -89.5,-71.5,-89.5,-71.5 0,158,138,158;hcizz:contact=-23,23,13.6,23 -89.5,-71.5,-71.5,-71.5 0,158,37,47.9;ojxsz:contact=-23,23,-23,-23,23,23 -89.5,-71.5,-89.5,-89.5,-71.5,-71.5 0,158,0,138,45.9,158;u09q9:contact=-23,23,-23,-23,23,23 -89.5,-71.5,-89.5,-89.5,-71.5,-71.5 0,158,0,141,138,158;uh8lf:contact=-23,23,-23,23 -89.5,-71.5,-89.5,-71.5 0,158,0,30;ojxsz:material=PETG;u09q9:material=PETG;uh8lf:material=PETG;9n6hj:material=304 stainless;30 N @  @ 30=30;ojxsz:layout=86600,72,0,7.3,92,46,18,158;u09q9:layout=87000,72,0,7.3,139.5,46,18,158;9qaf9:layout=5680,0,0,-107,178,46,18,158;#=xmlppe\",\"touches\":\"0=1;0:ojxsz=1;0:u09q9=1;0:uh8lf=1;0:9n6hj=1;1=1;1:ojxsz=1;1:u09q9=1;1:uh8lf=1;1:9n6hj=1;2=1;2:ojxsz=1;2:u09q9=1;2:uh8lf=1;2:9n6hj=1;3=1;3:ojxsz=1;3:u09q9=1;3:uh8lf=1;3:9n6hj=1;4=1;4:ojxsz=1;4:u09q9=1;4:uh8lf=1;5=1;5:ojxsz=1;5:u09q9=1;5:uh8lf=1;6=1;6:ojxsz=1;6:u09q9=1;6:uh8lf=1;7=1;7:ojxsz=1;7:u09q9=1;7:9qaf9=1\",\"edges\":\"ajnvxo=z 0~10 0~126 near min:0 max:126;158qz53=z 20~30 0~138 near min:0 min0:126|colar flat [0,0,-1] from [-18.7,-87.1,126] to [18.7,-74.9,126] 0t7z-lpm3-41-@ytic;1ynpb2p=z 20~30 0~138 near min:0 min0:126|colar flat [0,0,-1] from [-18.7,-87.1,126] to [18.7,-74.9,126] 0t7z-lpm3-41-@ytic;1uzmm90=x 0~0 -23~23 middle min0:14 max1:-14,y -131~-131 -89.5~-71.5 near min:-89.5 min:-89.5,z 155~155 138~138 near min:138 min:138|espiga concave [0,0,1] from [14,-84.7,126] to [16,-82.7,158] 0t7z-em1k-157-k7v5-56cc-@lo2b|espiga concave [0,0,1] from [-16,-84.7,126] to [-14,-82.7,158] 0t7z-lbb2-157-vvf2-rwrj-@t8q4\"},\"format\":\"5.160\"}"
+ }
+}

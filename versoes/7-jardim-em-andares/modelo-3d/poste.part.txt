@@ -1,0 +1,18 @@
+partdown 3
+part "Poste de bambu" {
+  material "PETG"
+  color "#8cc56a"
+  made by print(walls: 4, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Apoia a folha de cima na folha de baixo.
+  param altura = 142.3 mm in 100..160 mm "Altura"
+  sketch plano on xy { outline = circle(d: 16 mm) - circle(d: 10 mm) }
+  corpo = extrude(plano, altura)
+  sketch nos_plano on xy(altura * 0.36) { outline = circle(d: 18 mm) - circle(d: 14.4 mm) }
+  nos = cut(nos_plano, depth: 1.6 mm)
+  sketch nosb_plano on xy(altura * 0.7) { outline = circle(d: 18 mm) - circle(d: 14.4 mm) }
+  nosb = cut(nosb_plano, depth: 1.6 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(corpo.bottom, at: [0, 0])
+}

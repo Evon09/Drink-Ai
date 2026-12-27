@@ -1,0 +1,1 @@
+{"views": [{"name": "Torre por dentro", "look": "right", "section": {"axis": "x", "at": 0}}, {"name": "Bombas em roda", "look": "top", "section": {"axis": "z", "at": 50}}, {"name": "Peças abertas", "explode": 0.6}]}

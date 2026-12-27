@@ -1,0 +1,18 @@
+partdown 3
+part "Ponteira de 10 tubos" {
+  material "PETG"
+  color "#8cc56a"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Tampa da ponta: cada tubo tem seu furo, e as essências só se juntam no copo.
+  sketch fora on xy(149.5 mm) { outline = rect(28.6 mm, 21.6 mm, center: [0, -131 mm], corner: 7 mm) }
+  corpo = extrude(fora, 8 mm)
+  borda = fillet(edges(corpo.bottom, corpo.sides), 1.5 mm)
+  sketch dentro on xy(157.5 mm) { outline = rect(24.3 mm, 17.3 mm, center: [0, -131 mm], corner: 6.1 mm) }
+  encaixe = cut(dentro, depth: 5 mm)
+  sketch tubos_plano on xy(153 mm) { outline = repeat(circle(d: 4.2 mm), at: [[-5.10 mm, -136.00 mm], [0.00 mm, -136.00 mm], [5.10 mm, -136.00 mm], [-7.65 mm, -131.00 mm], [-2.55 mm, -131.00 mm], [2.55 mm, -131.00 mm], [7.65 mm, -131.00 mm], [-5.10 mm, -126.00 mm], [0.00 mm, -126.00 mm], [5.10 mm, -126.00 mm]]) }
+  tubos = cut(tubos_plano, depth: 5 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, -131 mm, 157.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

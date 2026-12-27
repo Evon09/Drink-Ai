@@ -1,0 +1,35 @@
+partdown 3
+part "Casca com tampa" {
+  material "PETG"
+  color "#f6f9fa"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  let seixo = formula(d, is: offset(round(circle(r: 108 mm) - circle(r: 48 mm, center: [0, -130 mm]), 5 mm), d))
+  sketch planta on xy(3 mm) { outline = seixo(0 mm) }
+  corpo = extrude(planta, 115.8 mm)
+  ombro = chamfer(edges(corpo.top, corpo.sides), [3.5 mm, 6 mm], along: corpo.top)
+  suave = chamfer(edges(ombro, corpo.sides), 1.5 mm)
+  oco = shell(open: corpo.bottom, wall: 2 mm)
+  // Mancal da ponta do eixo, e passagem do fuso.
+  sketch mancal_plano on xy(117 mm) { outline = circle(r: 9 mm) }
+  mancal = extrude(mancal_plano, 5.8 mm, down: true)
+  sketch eixo_plano on xy(116.8 mm) { outline = circle(d: 12.4 mm) }
+  eixo = cut(eixo_plano, depth: 7 mm)
+  sketch fuso_plano on xy(119 mm) { outline = circle(d: 8.5 mm, center: [0, -66 mm]) }
+  fuso = cut(fuso_plano, depth: 4 mm)
+  sketch arcos_plano on xy(29.5 mm) { outline = turn(spin(rect(12 mm, 6 mm, center: [104 mm, 16.9 mm]), count: 10, step: 30 deg), -45 deg) }
+  arcos = cut(arcos_plano, depth: 14 mm)
+  sketch porta_plano on xy(70 mm) { outline = repeat(rect(6 mm, 8 mm), at: [[-16.5 mm, -81 mm], [16.5 mm, -81 mm]]) }
+  porta = cut(porta_plano, depth: 60 mm)
+  sketch respiros_plano on xy(100 mm) { outline = spin(spin(rect(12 mm, 3 mm, center: [107 mm, 0]), count: 3, step: 4 deg), count: 7, step: 30 deg) }
+  respiros = cut(respiros_plano, depth: 24 mm)
+  frame aba0 = place(origin: [87.3738 mm, 63.4808 mm, 12 mm], z: [0.809017, 0.587785, 0])
+  m3_aba0 = hole(aba0, at: [0, 0], d: 3.4 mm, depth: 8 mm)
+  frame aba1 = place(origin: [-87.3738 mm, 63.4808 mm, 12 mm], z: [-0.809017, 0.587785, 0])
+  m3_aba1 = hole(aba1, at: [0, 0], d: 3.4 mm, depth: 8 mm)
+  frame aba2 = place(origin: [-87.3738 mm, -63.4808 mm, 12 mm], z: [-0.809017, -0.587785, 0])
+  m3_aba2 = hole(aba2, at: [0, 0], d: 3.4 mm, depth: 8 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(corpo.top, at: [0, 0])
+}

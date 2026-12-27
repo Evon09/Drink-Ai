@@ -1,0 +1,19 @@
+partdown 3
+part "Anel de trava do fuso" {
+  material "PETG"
+  color "#2fb4cc"
+  made by print(walls: 5, infill: 100)
+  // Abraçadeira impressa no lugar do anel comprado: um M3 x 12 com porca aperta o fuso.
+  sketch plano on xy { outline = circle(d: 20 mm) - circle(d: 8.1 mm) - rect(8 mm, 1.6 mm, center: [7.5 mm, 0]) }
+  corpo = extrude(plano, 7.5 mm)
+  sketch nariz_plano on xy(0.1 mm) { outline = circle(d: 11.4 mm) - circle(d: 8.1 mm) - rect(8 mm, 1.6 mm, center: [7.5 mm, 0]) }
+  nariz = extrude(nariz_plano, 1.8 mm, down: true)
+  sketch m3_plano on xz(12 mm) { outline = circle(d: 3.4 mm, center: [6.9 mm, 3.75 mm]) }
+  m3 = cut(m3_plano, depth: 24 mm)
+  sketch cabeca_plano on xz(-4.8 mm) { outline = circle(d: 6 mm, center: [6.9 mm, 3.75 mm]) + rect(6 mm, 6 mm, center: [9.9 mm, 3.75 mm]) }
+  cabeca = cut(cabeca_plano, depth: 8 mm)
+  sketch porca_plano on xz(12 mm) { outline = ngon(6, across: 5.7 mm, center: [6.9 mm, 3.75 mm]) }
+  porca = cut(porca_plano, depth: 7 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(corpo.top, at: [0, 0])
+}

@@ -1,0 +1,72 @@
+partdown 3
+part "Carrinho" {
+  material "PETG"
+  color "#2fb4cc"
+  made by print(walls: 5, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  param motor_c = 40 mm in 34..40 mm "Comprimento do motor"
+  let zm = 36.5 mm
+  let ze = 72.5 mm
+  let topo = 13 mm
+
+  // Bloco que corre nos trilhos impressos da base.
+  sketch bloco_plano on xy(-14 mm) { outline = rect(51 mm, 64 mm, corner: 3 mm) }
+  bloco = extrude(bloco_plano, 27 mm)
+
+  // Berço do motor: lados, teto e placa frontal numa peça só.
+  sketch berco_plano on xz(28 mm) { outline = rect(51 mm, 49 mm, center: [0, 36.3 mm]) }
+  berco = extrude(berco_plano, 41 mm, down: true)
+  sketch miolo_plano on xz(30 mm) { outline = rect(42.8 mm, 45 mm, center: [0, topo + 22.5 mm]) }
+  miolo = cut(miolo_plano, depth: 37 mm)
+
+  // Dois mancais 608 do eixo transversal.
+  sketch torre_plano on xz { outline = polygon([[-25.5 mm, 58 mm], [25.5 mm, 58 mm], [14 mm, 74 mm], [-14 mm, 74 mm]]) + circle(d: 28 mm, center: [0, ze]) }
+  torre_frente = extrude(torre_plano, 8 mm, from: -13 mm)
+  torre_tras = extrude(torre_plano, 8 mm, from: 20 mm)
+  sketch rol_a on xz(-5 mm) { outline = circle(d: 22.15 mm, center: [0, ze]) }
+  assento_frente = cut(rol_a, depth: 7 mm)
+  sketch rol_b on xz(27 mm) { outline = circle(d: 22.15 mm, center: [0, ze]) }
+  assento_tras = cut(rol_b, depth: 7 mm)
+  sketch eixo_plano on xz { outline = circle(d: 17 mm, center: [0, ze]) }
+  eixo = cut(eixo_plano)
+
+  // Furos do NEMA 17: ressalto, eixo e 4 M3 com cabeça embutida.
+  sketch face_plano on xz(-6 mm) { outline = circle(d: 22.6 mm, center: [0, zm]) }
+  ressalto = cut(face_plano, depth: 8 mm)
+  sketch m3_plano on xz(-6 mm) { outline = repeat(circle(d: 3.4 mm), at: grid(center: [0, zm], count: [2, 2], step: [31 mm, 31 mm])) }
+  m3 = cut(m3_plano, depth: 8 mm)
+  sketch cab_plano on xz(-10.4 mm) { outline = repeat(circle(d: 6.2 mm), at: grid(center: [0, zm], count: [2, 2], step: [31 mm, 31 mm])) }
+  cabecas = cut(cab_plano, depth: 4 mm)
+
+  // Canal do sensor que sente a lâmina deitada, e o rego do fio dele.
+  sketch hall_plano on xz(-11.3 mm) { outline = rect(28.5 mm, 4.4 mm, center: [12 mm, ze - 14.5 mm]) }
+  hall = cut(hall_plano, depth: 3 mm)
+  sketch rego_plano on yz(25.5 mm) { outline = rect(4.5 mm, 17 mm, center: [10.25 mm, 52.5 mm]) + rect(13.5 mm, 4 mm, center: [5.75 mm, 46 mm]) }
+  rego = cut(rego_plano, depth: 1.5 mm)
+  // Saída do fio do motor e descida do cabo até o chão.
+  sketch saida_plano on xy(topo) { outline = rect(16 mm, 26 mm, center: [-3 mm, -21 mm]) }
+  saida = cut(saida_plano, depth: 4 mm)
+  sketch descida_plano on xy(topo + 1 mm) { outline = rect(16 mm, 3 mm, center: [-3 mm, -9.5 mm]) }
+  descida = cut(descida_plano, depth: 30 mm)
+  // Janelas laterais: o motor respira.
+  sketch janela_plano on yz { outline = rect(24 mm, 28 mm, center: [-10 mm, zm], corner: 6 mm) }
+  janelas = cut(janela_plano)
+
+  // Sapatas que abraçam os trilhos do piso, com 0,3 mm de folga.
+  sketch sapata_plano on yz(-25.5 mm) { outline = rect(20.5 mm, 8 mm, center: [-21.75 mm, -17 mm]) + rect(20.5 mm, 8 mm, center: [21.75 mm, -17 mm]) }
+  sapatas = extrude(sapata_plano, 51 mm)
+  sketch canal_plano on yz(26 mm) { outline = repeat(polygon([[-4.4 mm, -22 mm], [4.4 mm, -22 mm], [4.4 mm, -20.02 mm], [7.3 mm, -17.12 mm], [7.3 mm, -13.7 mm], [-7.3 mm, -13.7 mm], [-7.3 mm, -17.12 mm], [-4.4 mm, -20.02 mm]]), at: [[-22 mm, 0], [22 mm, 0]]) }
+  canais = cut(canal_plano, depth: 52 mm)
+
+  // Porca de bronze T8 pela direita; os rebaixos engolem os anéis de trava.
+  porca = hole(bloco.right, at: [0, 0], d: 10.6 mm, counterbore_d: 24 mm, counterbore_depth: 13.5 mm)
+  anel = hole(bloco.left, at: [0, 0], d: 22 mm, depth: 8.5 mm)
+  sketch flange_plano on yz(12 mm) { outline = repeat(circle(d: 2.6 mm), at: ring(center: [0, 0], d: 16 mm, count: 4, start: 45 deg)) }
+  flange = cut(flange_plano, depth: 9 mm)
+
+  frame centro = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame eixo_motor = place(origin: [0, 7 mm, zm], z: [0, 1, 0], x: [-1, 0, 0])
+  frame eixo_lamina = place(origin: [0, 0, ze], z: [0, 1, 0], x: [-1, 0, 0])
+  frame print_bed = place(origin: [0, 0, -21 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

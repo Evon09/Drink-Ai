@@ -1,0 +1,29 @@
+partdown 3
+part "Bambu com bico" {
+  material "PETG"
+  color "#8cc56a"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+
+  param ponta = 152.5 mm in 150..156 mm "Altura da ponta"
+  // Tronco oco: os tubos dos dois andares entram por trás e saem pelo galho.
+  sketch secao on xy(6 mm) { outline = rect(40 mm, 18 mm, center: [0, -94.5 mm], corner: 6 mm) - rect(36 mm, 14 mm, center: [0, -94.5 mm], corner: 4.5 mm) - repeat(rect(7 mm, 8 mm), at: [[-14 mm, -86 mm], [14 mm, -86 mm]]) }
+  haste = extrude(secao, 208 mm)
+  sketch janela_plano on xz(106 mm) { outline = rect(36 mm, 14 mm, center: [0, 177.7 mm], corner: 4.5 mm) }
+  janela = cut(janela_plano, depth: 8 mm)
+  sketch galho_plano on xz(102 mm) { outline = rect(40 mm, 18 mm, center: [0, 177.7 mm], corner: 6 mm) - rect(36 mm, 14 mm, center: [0, 177.7 mm], corner: 4.5 mm) }
+  galho = sweep(galho_plano, along: [[0, -102 mm, 177.7 mm], [0, -145 mm, 177.7 mm], [0, -145 mm, ponta]], bend: 13 mm)
+  sketch pe_plano on xy(6 mm) { outline = rect(40 mm, 18 mm, center: [0, -94.5 mm], corner: 6 mm) }
+  pe = extrude(pe_plano, 11 mm)
+  sketch tampa_plano on xy(212 mm) { outline = rect(40 mm, 18 mm, center: [0, -94.5 mm], corner: 6 mm) }
+  tampa = extrude(tampa_plano, 2 mm)
+  // Nós do bambu, em sulcos rasos.
+  sketch nos_plano on yz(21 mm) { outline = repeat(rect(20 mm, 1.6 mm, center: [-94.5 mm, 0]), at: [[0, 52 mm], [0, 55 mm], [0, 104 mm], [0, 107 mm], [0, 156 mm], [0, 159 mm], [0, 199 mm], [0, 202 mm]]) }
+  nos_dir = cut(nos_plano, depth: 1.7 mm)
+  nos_esq = mirror(nos_dir, across: yz)
+  sketch frente_plano on xz(104.5 mm) { outline = repeat(rect(42 mm, 1.6 mm), at: [[0, 52 mm], [0, 55 mm], [0, 104 mm], [0, 107 mm], [0, 156 mm], [0, 159 mm], [0, 199 mm], [0, 202 mm]]) }
+  nos_frente = cut(frente_plano, depth: 1.7 mm)
+  furos = hole(pe.start, at: [[-12 mm, 94.5 mm], [12 mm, 94.5 mm]], d: 2.6 mm, depth: 10 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [20 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

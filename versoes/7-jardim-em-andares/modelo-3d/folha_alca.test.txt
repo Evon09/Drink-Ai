@@ -1,0 +1,48 @@
+{
+ "title": "Folha usada de alça (edited)",
+ "format": "5.160",
+ "target": 2,
+ "body": "folha[0]",
+ "inputs": ["40 N"],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=dp2czci2166136261;axis=z;parts=07cml,1,0 08pet,6,0 0dpsn,3,0 0uga6,4,0 1jlnq,1,0 30fxc,14,0 5jfo5,14,0 5kwe2,1,0 5plso,14,0 6himj,34,0 7ouku,14,0 87qvf,1,0 99akf,2,0 9n6hj,175,0 9qaf9,1,0 a9fwt,3,0 abdxh,4,0 b5uka,14,0 d03ik,1,0 d4kfx,1,0 db9ba,14,0 eezv3,1,0 hcizz,3,0 hwowl,14,0 juzan,1,0 k3vmy,2,0 kgx5a,2,0 lo2hj,9,0 mki3a,2,0 nqmml,2,1 ojxsz,2,1 p1ugd,14,0 p7inv,1,0 qvlsr,1,0 rsvne,14,3 ruiaw,6,1 t1zjx,56,0 u09q9,2,1 uh8lf,1,1 wf5a4,2,0 wsw3b,2,0 xl76m,2,0;nqmml:contact=93.5,170,146.1,167.9 -69.5,69.5,-10.9,10.9 -4,8,1.6,8;ojxsz:contact=93.5,170,93.5,139.9 -69.5,69.5,-69.5,69.5 -4,8,0,8;rsvne:contact=93.5,170,93.5,106.4,106.4,140.8,166.4,166.4 -69.5,69.5,-66.5,6.5,58.9,-6.5,66.5,69.5 -4,8,-1.4,-1.4,-1.4,8,8,8;ruiaw:contact=93.5,170,93.5,145.2 -69.5,69.5,46.2,69.5 -4,8,-4,8;u09q9:contact=93.5,170,93.5,140.2 -69.5,69.5,-69.5,69.5 -4,8,3,8;uh8lf:contact=93.5,170,93.5,136.5 -69.5,69.5,-69.5,-8.2 -4,8,-4,8;ojxsz:material=PETG;40 N @  @ 40=40;#=bep0pd",
+  "touches": "0=1;0:ojxsz=1;1=0",
+  "strength": "formed=",
+  "answer": "source=dp2czci2166136261;axis=z;solid=2922669709;strength=2957819743;up=[0,0,1];asked=1082663289;seconds=11",
+  "edges": "1byq1sq=x 93.5~103.5 93.5~108.7 near min:93.5 max:108.7;1dlltak=x 168~168 93.5~170 near max:170 max0:165.15,y 0~0 -69.53~69.53 middle min0:-8.15 max0:8.15,z -4~-4 -4~-4 near min:-4 min:-4|baixo hole [0,0,-1] from [148.85,-8.15,-4] to [165.15,8.15,0] 0t7z-lpm3-77-@5ybb"
+ },
+ "partBox": [
+  [93.5,-69.53,-4],
+  [170,69.54,8]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Lingueta presa",
+   "faces": [
+    "lingua flat [0,0,1] from [93.5,-30,-0.2] to [108.7,30,-0.2] 0t7z-lpm3-90-@mtqk"
+   ],
+   "between": {
+    "x": ["93.5 mm","103.5 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Mão",
+   "faces": [
+    "lingua flat [0,0,-1] from [93.5,-69.53,-4] to [170,69.53,-4] 0t7z-lpm3-79-@9yo4"
+   ],
+   "spot": ["168 mm",0,"-4 mm"],
+   "force": [0,0,"52.95591 N"],
+   "supports": false
+  }
+ ],
+ "original": {
+  "mark": 3266222063,
+  "setup": "{\"title\":\"Folha usada de alça\",\"target\":2,\"partBox\":[[93.5,-69.53,-4],[170,69.54,8]],\"partUp\":[0,0,1],\"down\":[0,0,-1],\"clamps\":[{\"name\":\"Lingueta presa\",\"faces\":[\"lingua flat [0,0,1] from [93.5,-30,-0.2] to [108.7,30,-0.2] 0t7z-lpm3-90-@mtqk\"],\"between\":{\"x\":[93.5,103.5]}}],\"forces\":[{\"name\":\"Mão\",\"faces\":[\"lingua flat [0,0,-1] from [93.5,-69.53,-4] to [170,69.53,-4] 0t7z-lpm3-79-@9yo4\"],\"spot\":[168,0,-4],\"newtons\":[0,0,40],\"supports\":false}],\"madeFor\":{\"loads\":\"source=ds10vro2166136261;axis=z;parts=07cml,1,0 08pet,6,0 0dpsn,3,0 0uga6,4,0 1jlnq,1,0 30fxc,14,0 5jfo5,14,0 5kwe2,1,0 5plso,14,0 6himj,34,0 7ouku,14,0 87qvf,1,0 99akf,2,0 9n6hj,175,0 9qaf9,1,0 a9fwt,3,0 abdxh,4,0 b5uka,14,0 d03ik,1,0 d4kfx,1,0 db9ba,14,0 eezv3,1,0 hcizz,3,0 hwowl,14,0 juzan,1,0 k3vmy,2,0 kgx5a,2,0 lo2hj,9,0 mki3a,2,0 nqmml,2,1 ojxsz,2,1 p1ugd,14,0 p7inv,1,0 qvlsr,1,0 rsvne,14,3 ruiaw,6,1 t1zjx,56,0 u09q9,2,1 uh8lf,1,1 wf5a4,2,0 xl76m,2,0;nqmml:contact=93.5,170,146.1,167.9 -69.5,69.5,-10.9,10.9 -4,8,1.6,8;ojxsz:contact=93.5,170,93.5,139.9 -69.5,69.5,-69.5,69.5 -4,8,0,8;rsvne:contact=93.5,170,93.5,106.4,106.4,140.8,166.4,166.4 -69.5,69.5,-66.5,6.5,58.9,-6.5,66.5,69.5 -4,8,-1.4,-1.4,-1.4,8,8,8;ruiaw:contact=93.5,170,93.5,145.2 -69.5,69.5,46.2,69.5 -4,8,-4,8;u09q9:contact=93.5,170,93.5,140.2 -69.5,69.5,-69.5,69.5 -4,8,3,8;uh8lf:contact=93.5,170,93.5,136.5 -69.5,69.5,-69.5,-8.2 -4,8,-4,8;ojxsz:material=PETG;40 N @  @ 40=40;#=i9516r\",\"touches\":\"0=1;0:ojxsz=1;1=0\",\"edges\":\"1byq1sq=x 93.5~103.5 93.5~108.7 near min:93.5 max:108.7;1dlltak=x 168~168 93.5~170 near max:170 max0:165.15,y 0~0 -69.53~69.53 middle min0:-8.15 max0:8.15,z -4~-4 -4~-4 near min:-4 min:-4|baixo hole [0,0,-1] from [148.85,-8.15,-4] to [165.15,8.15,0] 0t7z-lpm3-77-@5ybb\"},\"format\":\"5.160\"}"
+ }
+}

@@ -1,0 +1,10 @@
+partdown 3
+part "Ímã 5x2 mm" {
+  material "Neodymium" (density: 7500 kg/m3)
+  color "#c6cbd0"
+  bought
+  designation "Ímã de neodímio, disco 5 x 2 mm"
+  sketch plano on xy { outline = circle(d: 5 mm) }
+  corpo = extrude(plano, 2 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

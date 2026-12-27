@@ -1,0 +1,12 @@
+partdown 3
+part "Pinhão do carrinho" {
+  material "PETG"
+  color "#2fb4cc"
+  made by print(walls: 5, infill: 100)
+
+  // 20 dentes na cremalheira: uma volta anda 94 mm.
+  sketch plano on xy(56.8 mm) { outline = gear(20, module: 1.50060 mm, backlash: 0.2 mm, pressure_angle: 20 deg, turn: 5.7273 deg) - (circle(d: 5.1 mm) - rect(6 mm, 2 mm, center: [0, -3.05 mm])) }
+  corpo = extrude(plano, 8 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(corpo.bottom, at: [0, 0])
+}

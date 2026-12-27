@@ -1,0 +1,23 @@
+partdown 3
+part "Módulo de base" {
+  material "PETG"
+  color "#f6f9fa"
+  made by print(walls: 3, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+  // Piso de um módulo; a borda segura respingos.
+  sketch piso_plano on xy { outline = rect(87.8 mm, 152 mm, center: [43.9 mm, 0]) }
+  piso = extrude(piso_plano, 4 mm)
+  sketch borda_plano on piso.top { outline = rect(87.8 mm, 3 mm, center: [43.9 mm, 74.5 mm]) + rect(87.8 mm, 3 mm, center: [43.9 mm, -74.5 mm]) }
+  borda = extrude(borda_plano, 8 mm)
+  paredes = hole(piso.bottom, at: [[22 mm, 39 mm], [66 mm, 39 mm], [22 mm, -39 mm], [66 mm, -39 mm]], d: 3.4 mm, countersink_d: 6.4 mm)
+  // Trilhos em rabo de andorinha: o carrinho corre no próprio piso, sem barras compradas.
+  sketch trilhos_plano on yz(0 mm) { outline = repeat(polygon([[-4 mm, 3.9 mm], [4 mm, 3.9 mm], [4 mm, 6 mm], [7 mm, 9 mm], [7 mm, 12 mm], [-7 mm, 12 mm], [-7 mm, 9 mm], [-4 mm, 6 mm]]), at: [[-22 mm, 0], [22 mm, 0]]) }
+  trilhos = extrude(trilhos_plano, 87.8 mm)
+  // Furos da borda: bandeja do copo na frente, bandejas dos frascos atrás.
+  sketch furos_f on xz(77 mm) { outline = repeat(circle(d: 3.4 mm), at: [[22 mm, 8 mm], [66 mm, 8 mm]]) }
+  furos_frente = cut(furos_f, depth: 5 mm)
+  sketch furos_t on xz(-72 mm) { outline = repeat(circle(d: 3.4 mm), at: [[22 mm, 8 mm], [66 mm, 8 mm]]) }
+  furos_tras = cut(furos_t, depth: 5 mm)
+  frame canto = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(piso.bottom, at: [0, 0])
+}

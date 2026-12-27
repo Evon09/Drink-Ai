@@ -1,0 +1,11 @@
+partdown 3
+part "Conector de 10 vias" {
+  material "Nylon" (density: 1140 kg/m3)
+  color "#eef0ea"
+  bought
+  designation "JST-XH 10 vias, par macho e fêmea de cabo"
+
+  sketch plano on xy { outline = rect(27.4 mm, 5.8 mm) }
+  corpo = extrude(plano, 18 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

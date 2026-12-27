@@ -1,0 +1,26 @@
+partdown 3
+part "Eixo com garra" {
+  material "PETG"
+  color "#2fb4cc"
+  made by print(walls: 6, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Desce da torre pelo mancal; a garra engata no pescoço do andar de baixo.
+  sketch perfil on xz { meio = polygon([[7 mm, -74.8 mm], [37 mm, -74.8 mm], [37 mm, -68.4 mm], [16.6 mm, -68.4 mm], [10.5 mm, -59.8 mm], [10.5 mm, 21 mm], [7 mm, 21 mm]]) }
+  corpo = revolve(perfil, axis: y)
+  sketch fenda0a on xy(-74.9 mm) { outline = turn(rect(12 mm, 11.18 mm, center: [34 mm, 0]), 0 deg) }
+  sketch fenda0b on xy(-68.3 mm) { outline = turn(rect(12 mm, 9.69 mm, center: [34 mm, 0]), 0 deg) }
+  fenda0 = cut(loft: [fenda0a, fenda0b])
+  sketch fenda1a on xy(-74.9 mm) { outline = turn(rect(12 mm, 11.18 mm, center: [34 mm, 0]), 110 deg) }
+  sketch fenda1b on xy(-68.3 mm) { outline = turn(rect(12 mm, 9.69 mm, center: [34 mm, 0]), 110 deg) }
+  fenda1 = cut(loft: [fenda1a, fenda1b])
+  sketch fenda2a on xy(-74.9 mm) { outline = turn(rect(12 mm, 11.18 mm, center: [34 mm, 0]), 235 deg) }
+  sketch fenda2b on xy(-68.3 mm) { outline = turn(rect(12 mm, 9.69 mm, center: [34 mm, 0]), 235 deg) }
+  fenda2 = cut(loft: [fenda2a, fenda2b])
+  frame ya = place(origin: [0, 10.5 mm, 12 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame yb = place(origin: [0, -10.5 mm, 12 mm], z: [0, -1, 0], x: [-1, 0, 0])
+  aperto_a = hole(ya, at: [[0, 0], [0, -6 mm]], d: 2.6 mm, depth: 4.5 mm)
+  aperto_b = hole(yb, at: [[0, 0], [0, -6 mm]], d: 2.6 mm, depth: 4.5 mm)
+  frame eixo = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, -74.8 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

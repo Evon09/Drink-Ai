@@ -1,0 +1,24 @@
+partdown 3
+part "Laguinho do copo" {
+  material "PETG"
+  color "#7fd6e8"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  let c = [0, -145 mm]
+  // Disco com ondas de gota: o copo apoia nas cristas e o respingo cai entre elas.
+  sketch planta on xy(-4 mm) { outline = round(circle(r: 52 mm, center: c) + (rect(46 mm, 40 mm, center: [0, -102.3 mm]) & circle(r: 47.4 mm, center: [0, -130 mm])), 5 mm) & circle(r: 62.3 mm, center: c) }
+  corpo = extrude(planta, 10 mm)
+  borda = chamfer(edges(corpo.top, corpo.sides), 1.2 mm)
+  sketch poco_plano on xy(6 mm) { outline = circle(r: 44.5 mm, center: c) - (circle(r: 12.4 mm, center: c) - circle(r: 10 mm, center: c)) - (circle(r: 21.4 mm, center: c) - circle(r: 19 mm, center: c)) - (circle(r: 30.4 mm, center: c) - circle(r: 28 mm, center: c)) - (circle(r: 39.4 mm, center: c) - circle(r: 37 mm, center: c)) }
+  poco = cut(poco_plano, depth: 7.5 mm)
+  sketch canal_plano on xy(1.5 mm) { outline = rect(84 mm, 7 mm, center: c) + rect(7 mm, 84 mm, center: c) }
+  canal = cut(canal_plano, depth: 3 mm)
+  // Lingueta aparafusada sob a base: o conjunto não tomba para a frente.
+  sketch lingua_plano on xy(-4 mm) { outline = rect(40 mm, 40 mm, center: [0, -73.5 mm], corner: 3 mm) }
+  lingua = extrude(lingua_plano, 3.8 mm)
+  m3 = hole(lingua.bottom, at: [[-12 mm, 65 mm], [12 mm, 65 mm]], d: 3.4 mm, countersink_d: 6.2 mm)
+  bambu = hole(corpo.bottom, at: [[-12 mm, 94.5 mm], [12 mm, 94.5 mm]], d: 3.4 mm, counterbore_d: 6.2 mm, counterbore_depth: 4 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(corpo.bottom, at: [0, 0])
+}

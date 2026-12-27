@@ -1,0 +1,48 @@
+partdown 3
+part "Módulo do riacho" {
+  material "PETG"
+  color "#f6f9fa"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param topo = 122 mm in 120..130 mm "Altura da margem"
+  param parede = 2.4 mm in 2..3 mm "Parede"
+  let margem = formula(e, is: offset(round(rect(200 mm, 106 mm, center: [49.5 mm, 0]) - repeat(circle(r: 32.5 mm), at: [[-66 mm, -77 mm], [0 mm, -77 mm], [66 mm, -77 mm], [132 mm, -77 mm], [-33 mm, 77 mm], [33 mm, 77 mm], [99 mm, 77 mm], [165 mm, 77 mm]]), 6 mm), e) & rect(132 mm, 140 mm, center: [49.5 mm, 0]))
+  // Um trecho de riacho: quatro essências. Repita para crescer.
+  sketch piso_plano on xy { outline = margem(0 mm) }
+  piso = extrude(piso_plano, 3 mm)
+  // Margens curvas: cada frasco encosta numa curva.
+  sketch margens_plano on xy(2.8 mm) { outline = margem(0 mm) - margem(-parede) }
+  margens = extrude(margens_plano, topo - 2.8 mm)
+  // Apoios e colunas seguram as bombas 10 mm acima do piso; os tubos de saída passam por baixo.
+  sketch apoios_plano on xy(2.8 mm) { outline = repeat(circle(d: 6 mm), at: [[42.000 mm, -34.500 mm], [33.000 mm, -3.000 mm], [108.000 mm, -34.500 mm], [99.000 mm, -3.000 mm], [-9.000 mm, 34.500 mm], [0.000 mm, 3.000 mm], [57.000 mm, 34.500 mm], [66.000 mm, 3.000 mm]]) }
+  apoios = extrude(apoios_plano, 10.1 mm)
+  sketch colunas_plano on xy(2.8 mm) { outline = (rect(10 mm, 16 mm, center: [33 mm, -47.2 mm]) & margem(-1 mm)) + (rect(10 mm, 16 mm, center: [99 mm, -47.2 mm]) & margem(-1 mm)) + (rect(10 mm, 16 mm, center: [0 mm, 47.2 mm]) & margem(-1 mm)) + (rect(10 mm, 16 mm, center: [66 mm, 47.2 mm]) & margem(-1 mm)) }
+  colunas = extrude(colunas_plano, 42 mm)
+  // Lingueta que entra no módulo seguinte.
+  sketch lingua_plano on xy(3 mm) { outline = repeat(rect(24 mm, 10 mm, corner: 1.5 mm), at: [[115.5 mm, -24 mm], [115.5 mm, 24 mm]]) }
+  lingua = extrude(lingua_plano, 3 mm)
+  // Passagem do tubo de cada frasco.
+  sketch tubos_plano on xy(34 mm) { outline = rect(6 mm, 12 mm, center: [43 mm, -50 mm]) + rect(6 mm, 12 mm, center: [109 mm, -50 mm]) + rect(6 mm, 12 mm, center: [-10 mm, 50 mm]) + rect(6 mm, 12 mm, center: [56 mm, 50 mm]) }
+  tubos = cut(tubos_plano, depth: 6 mm)
+  frame bomba_m0 = place(origin: [33 mm, -46 mm, 37.8 mm], z: [0, -1, 0])
+  bomba_m_f0 = hole(bomba_m0, at: [0, 0], d: 3.4 mm, counterbore_d: 6.4 mm, counterbore_depth: 0.6 mm, depth: 8 mm)
+  frame bomba_m1 = place(origin: [99 mm, -46 mm, 37.8 mm], z: [0, -1, 0])
+  bomba_m_f1 = hole(bomba_m1, at: [0, 0], d: 3.4 mm, counterbore_d: 6.4 mm, counterbore_depth: 0.6 mm, depth: 8 mm)
+  frame bomba_m2 = place(origin: [0 mm, 46 mm, 37.8 mm], z: [0, 1, 0])
+  bomba_m_f2 = hole(bomba_m2, at: [0, 0], d: 3.4 mm, counterbore_d: 6.4 mm, counterbore_depth: 0.6 mm, depth: 8 mm)
+  frame bomba_m3 = place(origin: [66 mm, 46 mm, 37.8 mm], z: [0, 1, 0])
+  bomba_m_f3 = hole(bomba_m3, at: [0, 0], d: 3.4 mm, counterbore_d: 6.4 mm, counterbore_depth: 0.6 mm, depth: 8 mm)
+  frame trilho_m0 = place(origin: [0 mm, -44.5 mm, 61 mm], z: [0, -1, 0])
+  trilho_m_f0 = hole(trilho_m0, at: [0, 0], d: 3.4 mm, countersink_d: 6.2 mm, depth: 4 mm)
+  frame trilho_m1 = place(origin: [66 mm, -44.5 mm, 61 mm], z: [0, -1, 0])
+  trilho_m_f1 = hole(trilho_m1, at: [0, 0], d: 3.4 mm, countersink_d: 6.2 mm, depth: 4 mm)
+  frame trilho_m2 = place(origin: [33 mm, 44.5 mm, 61 mm], z: [0, 1, 0])
+  trilho_m_f2 = hole(trilho_m2, at: [0, 0], d: 3.4 mm, countersink_d: 6.2 mm, depth: 4 mm)
+  frame trilho_m3 = place(origin: [99 mm, 44.5 mm, 61 mm], z: [0, 1, 0])
+  trilho_m_f3 = hole(trilho_m3, at: [0, 0], d: 3.4 mm, countersink_d: 6.2 mm, depth: 4 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame lado = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame fim = place(origin: [115.5 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(piso.bottom, at: [0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Elo entre pedras" {
+  material "PETG"
+  color "#2fb4cc"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  param passo = 32 mm in 28..40 mm "Distância entre os pinos"
+  // Dois pinos: a pedra encaixa por cima e sai puxando.
+  sketch plano on xy(-3.4 mm) { outline = slot(from: [-passo / 2, 0], to: [passo / 2, 0], width: 15 mm) }
+  corpo = extrude(plano, 3 mm)
+  sketch pinos_plano on xy(-0.5 mm) { outline = repeat(circle(d: 8 mm), at: [[-passo / 2, 0], [passo / 2, 0]]) }
+  pinos = extrude(pinos_plano, 2.7 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(corpo.bottom, at: [0, 0])
+}

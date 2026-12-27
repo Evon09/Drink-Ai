@@ -1,0 +1,19 @@
+partdown 3
+part "Pires de musgo" {
+  material "PETG"
+  color "#8cc56a"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Fecha a bomba e segura o frasco; os parafusos ficam sob o frasco.
+  sketch perfil on xz { meio = polygon([[0, 47.8 mm], [35.2 mm, 47.8 mm], [35.6 mm, 50 mm], [34.6 mm, 58 mm], [33.4 mm, 59.4 mm], [31.6 mm, 59.4 mm], [31.2 mm, 51.4 mm], [0, 51.4 mm]]) }
+  corpo = revolve(perfil, axis: y)
+  sketch mancal_plano on xy(50.2 mm) { outline = circle(d: 10.5 mm) }
+  mancal = cut(mancal_plano, depth: 4 mm)
+  sketch cabecas_plano on xy(51.4 mm) { outline = repeat(circle(d: 6.3 mm), at: [[0.000 mm, 28.000 mm], [-24.249 mm, -14.000 mm], [24.249 mm, -14.000 mm]]) }
+  cabecas = cut(cabecas_plano, depth: 1.6 mm)
+  sketch m3_plano on xy(51.4 mm) { outline = repeat(circle(d: 3.4 mm), at: [[0.000 mm, 28.000 mm], [-24.249 mm, -14.000 mm], [24.249 mm, -14.000 mm]]) }
+  m3 = cut(m3_plano)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 47.8 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

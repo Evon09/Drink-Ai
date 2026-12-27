@@ -1,0 +1,16 @@
+partdown 3
+part "Rolamento 608" {
+  material "304 stainless"
+  color "#b9bec4"
+  mass 12 g
+  bought
+  designation "608-2RS 8x22x7"
+  sketch plano on xy { outline = circle(d: 22 mm) - circle(d: 8 mm) }
+  corpo = extrude(plano, 7 mm)
+  // Vedação rebaixada entre os anéis.
+  sketch vedacao on corpo.top { outline = circle(d: 19 mm) - circle(d: 12.1 mm) }
+  frente = cut(vedacao, depth: 0.4 mm)
+  sketch vedacao_b on corpo.bottom { outline = circle(d: 19 mm) - circle(d: 12.1 mm) }
+  tras = cut(vedacao_b, depth: 0.4 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

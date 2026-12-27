@@ -1,0 +1,51 @@
+{
+ "title": "Test blade",
+ "format": "5.160",
+ "target": 2,
+ "body": "lamina",
+ "inputs": ["0.43 N m"],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d1gamk172166136261;axis=z;parts=01cp6,1,0 08pet,6,0 0uga6,4,0 30fxc,10,0 5jfo5,10,0 5plso,10,0 6himj,19,1 7ouku,10,0 7q7gh,1,0 87qvf,1,0 99akf,1,1 9n6hj,90,0 a9fwt,2,1 abdxh,2,2 b5uka,10,0 d03ik,1,0 db9ba,10,0 eezv3,1,0 hcizz,2,0 hwowl,10,0 kgx5a,1,1 mki3a,1,0 ojxsz,1,1 p1ugd,10,1 qvlsr,1,0 rsvne,10,0 ruiaw,5,0 t1zjx,40,0 u09q9,1,1 uh8lf,1,0;6himj:contact=-17.283,17.3,-2.75,2.75 -17.296,17.296,-2.75,2.75 5.5,23.1,23.1,23.1;99akf:contact=-17.283,17.3,-17.283,17.3 -17.296,17.296,-17.296,-9.128 5.5,23.1,5.5,23.1;a9fwt:contact=-17.283,17.3,-17.283,17.3 -17.296,17.296,-17.296,17.296 5.5,23.1,5.5,22;abdxh:contact=-17.283,17.3,-16.7,11.7,-11.7,16.7 -17.296,17.296,-2.5,-2.5,2.5,2.5 5.5,23.1,5.55,5.55,7.55,7.55;kgx5a:contact=-17.283,17.3,-17.283,17.3 -17.296,17.296,-17.296,17.296 5.5,23.1,5.5,12;ojxsz:contact=-17.283,17.3,-17.283,17.3 -17.296,17.296,-17.296,17.296 5.5,23.1,19.9,23.1;p1ugd:contact=-17.283,17.3,-10.986,11 -17.296,17.296,-10.996,10.996 5.5,23.1,18.4,23.1;u09q9:contact=-17.283,17.3,-17.283,17.3 -17.296,17.296,-17.296,17.296 5.5,23.1,5.5,23.1;kgx5a:material=PETG;a9fwt:material=1018 steel;u09q9:material=PETG;0.43 N m @  @ 430=430;ojxsz:layout=43300,0,7,-80.1,45.8,34.6,34.6,17.6;a9fwt:layout=5250,59,0,-59,-9,34.6,34.6,17.6;p1ugd:layout=7040,79.8,15.3,-77.9,34.4,34.6,34.6,17.6;u09q9:layout=43500,0,7.1,-80.1,10.9,34.6,34.6,17.6;#=ux7sgt",
+  "touches": "0=1;0:kgx5a=0.44;0:a9fwt=1;0:u09q9=1;1=1;1:ojxsz=1;1:a9fwt=1;1:p1ugd=1;1:u09q9=1;2=1;2:ojxsz=1;2:a9fwt=1;2:p1ugd=1;2:u09q9=1",
+  "strength": "formed=",
+  "answer": "source=d1gamk172166136261;axis=z;solid=3898588089;strength=752591957;up=[0,0,-1];asked=2993474171;seconds=15",
+  "edges": "9rb34i=x 7~7 -7.3~7.3 near max:7.3 min:-7.3,y 4.2~4.2 4.2~4.2 near min:4.2 min:4.2,z 20.4~20.4 17.8~22.5 near max:22.5 min:17.8;14v05dg=x -7~-7 -7.3~7.3 near min:-7.3 max:7.3,y -4.2~-4.2 -4.2~-4.2 near min:-4.2 min:-4.2,z 20.4~20.4 17.8~22.5 near max:22.5 min:17.8"
+ },
+ "partBox": [
+  [-17.3,-17.3,5.5],
+  [17.3,17.3,23.1]
+ ],
+ "partUp": [0,0,-1],
+ "down": [0,0,1],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Eixo do motor",
+   "faces": [
+    "furo hole [0,0,-1] from [-2.57,-2.57,5.5] to [2.57,2.08,22.3] 0t7z-lpm3-251-@mizm",
+    "trava hole [0,-1,0] from [-1.3,2.08,12.3] to [1.3,8.5,14.9] 0t7z-lpm3-311-@uhrr"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Fenda A",
+   "faces": [
+    "lamina flat [0,1,0] from [-7.3,4.2,17.8] to [7.3,4.2,22.5] 0t7z-lpm3-100-@ts4g"
+   ],
+   "spot": ["7 mm","4.2 mm","20.4 mm"],
+   "force": [0,"-30.7 N",0],
+   "supports": false
+  },
+  {
+   "name": "Fenda B",
+   "faces": [
+    "lamina flat [0,-1,0] from [-7.3,-4.2,17.8] to [7.3,-4.2,22.5] 0t7z-lpm3-100-@mt9g"
+   ],
+   "spot": ["-7 mm","-4.2 mm","20.4 mm"],
+   "force": [0,"30.7 N",0],
+   "supports": false
+  }
+ ]
+}

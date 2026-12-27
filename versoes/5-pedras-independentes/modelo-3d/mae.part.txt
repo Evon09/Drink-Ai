@@ -1,0 +1,29 @@
+partdown 3
+part "Pedra-mãe" {
+  material "PETG"
+  color "#f6f9fa"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  let casa = formula(e, is: offset(round(circle(r: 62 mm, center: [0, -10 mm]) - circle(r: 63 mm, center: [0, -131 mm]), 5 mm), e))
+  // Guarda a eletrônica e abraça o copo.
+  sketch piso_plano on xy { outline = casa(-1.5 mm) }
+  piso = extrude(piso_plano, 3 mm)
+  sketch parede_plano on xy(2.8 mm) { outline = casa(0 mm) - casa(-2.4 mm) }
+  parede = extrude(parede_plano, 53.2 mm)
+  sketch apoios_plano on xy(2.8 mm) { outline = repeat(circle(d: 7 mm), at: [[-39.000 mm, -3.000 mm], [39.000 mm, -3.000 mm], [-39.000 mm, 23.000 mm], [39.000 mm, 23.000 mm]]) + repeat(circle(d: 9 mm), at: [[-12 mm, -47 mm], [12 mm, -47 mm]]) }
+  apoios = extrude(apoios_plano, 16.2 mm)
+  // why: a placa fica acima do caminho dos tubos.
+  sketch arcos_plano on xy(16 mm) { outline = repeat(rect(16 mm, 24 mm), at: [[60 mm, -20 mm], [-60 mm, -20 mm]]) }
+  arcos = cut(arcos_plano, depth: 13 mm)
+  sketch porta_plano on xy(35 mm) { outline = rect(24 mm, 9 mm, center: [0, -66 mm]) }
+  porta = cut(porta_plano, depth: 24 mm)
+  sketch pinos_plano on xy(4 mm) { outline = repeat(circle(d: 8.4 mm), at: [[46 mm, 8 mm], [-46 mm, 8 mm]]) }
+  pinos = cut(pinos_plano, depth: 5 mm)
+  furos_placa = hole(apoios.top, at: [[-39.000 mm, -3.000 mm], [39.000 mm, -3.000 mm], [-39.000 mm, 23.000 mm], [39.000 mm, 23.000 mm]], d: 2.6 mm, depth: 6 mm)
+  furos_bandeja = hole(piso.bottom, at: [[-12 mm, 47 mm], [12 mm, 47 mm]], d: 2.6 mm, depth: 7.5 mm)
+  sketch cabo_plano on xz(-46 mm) { outline = circle(d: 8 mm, center: [0, 12 mm]) }
+  cabo = cut(cabo_plano, depth: 12 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(piso.bottom, at: [0, 0])
+}

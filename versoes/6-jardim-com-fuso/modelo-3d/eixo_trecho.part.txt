@@ -1,0 +1,18 @@
+partdown 3
+part "Eixo de um andar" {
+  material "PETG"
+  color "#2fb4cc"
+  made by print(walls: 5, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Trecho sextavado: encaixa no de baixo, sem parafuso, para empilhar andares.
+  param altura = 144 mm in 60..160 mm "Altura do trecho"
+  sketch corpo_plano on xy { outline = ngon(6, across: 22 mm) }
+  corpo = extrude(corpo_plano, altura)
+  sketch pino_plano on xy(0.2 mm) { outline = ngon(6, across: 14 mm) }
+  pino = extrude(pino_plano, 12.2 mm, down: true)
+  sketch soquete_plano on xy(altura) { outline = ngon(6, across: 14.4 mm) }
+  soquete = cut(soquete_plano, depth: 12.5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(corpo.bottom, at: [0, 0])
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DrinkAi, a garden that flavors sparkling water</title>
+<meta name="description" content="A 3D-printed machine that adds a few ml of flavor to sparkling water. Few motors, many pumps, and floors that stack. Spin it in 3D, see it in VR and click through the circuit.">
+<meta property="og:title" content="DrinkAi, a garden that flavors sparkling water">
+<meta property="og:description" content="A 3D-printed machine that adds a few ml of flavor to sparkling water. Few motors, many pumps, and floors that stack.">
+<meta property="og:image" content="https://evon09.github.io/Drink-Ai/docs/img/social.png">
+<meta property="og:url" content="https://evon09.github.io/Drink-Ai/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="docs/site.css">
+<script src="docs/i18n.js"></script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1a1f);--ink:light-dark(#173540,#e6f5f9);--soft:light-dark(#46656f,#a3c2cb);--pool:light-dark(#a9e2f0,#12414f);--line:light-dark(#c6e0e8,#27454f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 "M PLUS Rounded 1c","Nunito","Segoe UI",sans-serif}
+a{color:inherit}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.in{max-width:1180px;margin:auto;padding-inline:max(4vw,16px)}
+.hero{background:var(--pool)}
+.hero .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px;align-items:center;padding-block:24px}
+h1{font-size:clamp(44px,7vw,84px);line-height:1;font-weight:800;margin:0 0 14px}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.15;font-weight:800;margin:0 0 20px}
+h3{font-size:20px;line-height:1.25;font-weight:800;margin:14px 0 4px}
+.hero p{margin:0 0 22px;max-width:34ch}
+.bt{display:flex;flex-wrap:wrap;gap:10px}
+.bt a{font-weight:700;text-decoration:none;border:2px solid var(--ink);border-radius:24px;padding:10px 20px}
+.bt a.v{background:#b5dc3a;border-color:#b5dc3a;color:#22380a}
+#m{height:min(68vh,580px);display:grid;place-items:center}
+#m canvas{display:block;cursor:grab}#m canvas:active{cursor:grabbing}#m img{max-width:100%;max-height:100%;border-radius:20px}
+main{padding-block:clamp(36px,5vw,64px)}
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.g a{text-decoration:none;display:block}.g a:hover h3{text-decoration:underline}
+.g img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:18px;border:1px solid var(--line);display:block;background:#fafafa}
+.g img.sv{object-fit:contain;padding:10px;background:#fff}
+.g p,.mais p{color:var(--soft);margin:0}
+.como{border-bottom:1px solid var(--line);margin-bottom:48px;padding-bottom:36px}.como h2{margin-bottom:10px}.como .g{margin-top:24px}figure{margin:0}
+.mais{border-top:1px solid var(--line);margin-top:48px;padding-top:36px}
+.mais ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 28px}
+.mais li a{font-weight:700;display:inline-block;padding:6px 0}
+.av{margin-top:36px;max-width:75ch}
+@media(max-width:820px){.hero .in,.g,.mais ul{grid-template-columns:minmax(0,1fr)}#m{height:min(56vh,420px)}}
+</style>
+</head>
+<body>
+<nav class="site" aria-label="DrinkAi pages"><div><a href="index.html" aria-current="page">DrinkAi</a><a href="docs/modelo.html">3D model</a><a href="docs/circuito.html">Circuit</a><a href="versoes/index.html">Versions</a><a href="https://github.com/Evon09/Drink-Ai">GitHub</a></div></nav>
+<header class="hero"><div class="in">
+<div><h1>DrinkAi</h1>
+<p>A small garden that flavors sparkling water. Each bottle has its own printed pump, and one motor per floor drives all of them.</p>
+<div class="bt"><a class="v" href="docs/modelo.html">See it in 3D or VR</a><a href="docs/circuito.html">See the circuit</a></div></div>
+<div id="m"></div>
+</div></header>
+<main class="in">
+<section class="como"><h2>One motor, ten pumps</h2>
+<p>Instead of one motor for each flavor, a tower in the middle turns and points at the pump you want.</p>
+<div class="g">
+<figure><img src="docs/img/por-dentro.png" alt="Inside of the machine: ten pumps around a tower" loading="lazy"><figcaption><h3>The tower picks</h3><p>It turns until its blade lines up with the slot of one pump.</p></figcaption></figure>
+<figure><img src="docs/img/bomba.png" alt="Printed peristaltic pump, taken apart" loading="lazy"><figcaption><h3>The pump doses</h3><p>Rollers squeeze a silicone tube, so the flavor only touches the tube. The motor steps set how many ml come out.</p></figcaption></figure>
+<figure><img src="docs/img/andares.png" alt="Upper floor being lifted off the lower one" loading="lazy"><figcaption><h3>The floors stack</h3><p>Need more flavors? Print another floor. All the floors use the same parts.</p></figcaption></figure>
+</div></section>
+<div class="g">
+<a href="docs/modelo.html"><img src="docs/img/maquina.png" alt="The two-floor machine with its bottles" loading="lazy"><h3>3D model</h3><p>Look inside, pull the parts apart, or see it at real size in VR.</p></a>
+<a href="docs/circuito.html"><img class="sv" src="docs/wiring.svg" data-pt="docs/ligacoes.svg" alt="Wiring diagram of the machine" loading="lazy"><h3>Circuit</h3><p>Click a wire to see where it goes and what it is for.</p></a>
+<a href="versoes/index.html"><img src="versoes/4-riacho/foto.png" alt="Older version, shaped like a stream" loading="lazy"><h3>Versions</h3><p>Every design, from the first to the current one, also in 3D.</p></a>
+</div>
+<section class="mais"><h2>Build your own</h2>
+<ul>
+<li><a href="https://github.com/Evon09/Drink-Ai/blob/main/docs/parts-and-wiring.md" data-pt="https://github.com/Evon09/Drink-Ai/blob/main/docs/projeto.md">Parts and wiring</a><p>What to buy, the pins and what to watch out for.</p></li>
+<li><a href="https://github.com/Evon09/Drink-Ai/blob/main/docs/assembly.md" data-pt="https://github.com/Evon09/Drink-Ai/blob/main/docs/montagem.md">Step by step</a><p>From the first pump to the second floor.</p></li>
+<li><a href="https://github.com/Evon09/Drink-Ai/blob/main/codigo/README.md" data-pt="https://github.com/Evon09/Drink-Ai/blob/main/codigo/README.pt.md">Test sketches</a><p>One for each step, from the bare ESP32 to the complete machine.</p></li>
+<li><a href="https://github.com/Evon09/Drink-Ai/blob/main/3d/README.md" data-pt="https://github.com/Evon09/Drink-Ai/blob/main/3d/README.pt.md">Print files</a><p>Ready-made plates for the Ender 3 and single parts.</p></li>
+</ul>
+<p class="av"><strong>Work in progress.</strong> <span>This design has not been printed or built yet, and most of the test sketches have not run on a real board.</span></p></section>
+</main>
+<script src="docs/lib/three.min.js"></script>
+<script src="docs/ver3d.js"></script>
+<script>
+const foto = () => { document.getElementById('m').innerHTML = '<img src="docs/img/maquina.png" alt="The two-floor machine with its bottles">'; };
+try { ver3d(document.getElementById('m'), { zoom: false }).abre(7).catch(foto); } catch { foto(); }
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+partdown 3
+part "Pinhão das lâminas" {
+  material "PETG"
+  color "#2fb4cc"
+  made by print(walls: 5, infill: 100)
+
+  // Um motor gira as duas lâminas juntas, uma para cada margem.
+  sketch plano on xy(56.6 mm) { outline = gear(15, module: 1.2 mm, backlash: 0.2 mm, pressure_angle: 25 deg) - (circle(d: 5.1 mm) - rect(6 mm, 2 mm, center: [0, -3.05 mm])) }
+  corpo = extrude(plano, 8.4 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(corpo.bottom, at: [0, 0])
+}

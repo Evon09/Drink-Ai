@@ -1,0 +1,739 @@
+{
+ "title": "Try it",
+ "about": "Três pedras dosam juntas, e a última encaixa",
+ "show": "world",
+ "format": "4.160",
+ "physics": 8,
+ "result": "simulated",
+ "place": "kitchen",
+ "design": {
+  "fixed": true,
+  "at": [
+   0,
+   0,
+   "1 mm"
+  ],
+  "hollow": [
+   "bambu"
+  ],
+  "flexible": [
+   "pedra[0].eixo",
+   "pedra[1].eixo",
+   "pedra[2].eixo",
+   "pedra[3].eixo",
+   "pedra[4].eixo",
+   "pedra[5].eixo",
+   "pedra[6].eixo",
+   "pedra[7].eixo",
+   "pedra[8].eixo",
+   "pedra[9].eixo",
+   "pedra[10].eixo",
+   "pedra[11].eixo"
+  ]
+ },
+ "joints": {
+  "pedra[0].giro": {
+   "sound": "motor"
+  },
+  "pedra[4].giro": {
+   "sound": "motor"
+  },
+  "pedra[7].giro": {
+   "sound": "motor"
+  }
+ },
+ "props": {
+  "copo": {
+   "model": "tumbler",
+   "size": [
+    "66 mm",
+    "66 mm",
+    "112 mm"
+   ],
+   "at": [
+    "bandeja",
+    0,
+    "-131 mm",
+    "6.3 mm"
+   ]
+  },
+  "essencias0": {
+   "at": [
+    "pedra[0].base",
+    0,
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "0 mm",
+       "0 mm",
+       "81.5 mm"
+      ],
+      [
+       "0 mm",
+       "0 mm",
+       "97.5 mm"
+      ],
+      [
+       "0 mm",
+       "0 mm",
+       "114.5 mm"
+      ]
+     ],
+     "d": "57 mm",
+     "color": "#c98a00",
+     "opacity": 0.75,
+     "ghost": true
+    }
+   ]
+  },
+  "essencias1": {
+   "at": [
+    "pedra[1].base",
+    0,
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "0 mm",
+       "0 mm",
+       "81.5 mm"
+      ],
+      [
+       "0 mm",
+       "0 mm",
+       "97.5 mm"
+      ],
+      [
+       "0 mm",
+       "0 mm",
+       "114.5 mm"
+      ]
+     ],
+     "d": "57 mm",
+     "color": "#3aa655",
+     "opacity": 0.75,
+     "ghost": true
+    }
+   ]
+  },
+  "essencias2": {
+   "at": [
+    "pedra[2].base",
+    0,
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "0 mm",
+       "0 mm",
+       "81.5 mm"
+      ],
+      [
+       "0 mm",
+       "0 mm",
+       "97.5 mm"
+      ],
+      [
+       "0 mm",
+       "0 mm",
+       "114.5 mm"
+      ]
+     ],
+     "d": "57 mm",
+     "color": "#f08a24",
+     "opacity": 0.75,
+     "ghost": true
+    }
+   ]
+  },
+  "essencias3": {
+   "at": [
+    "pedra[3].base",
+    0,
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "0 mm",
+       "0 mm",
+       "81.5 mm"
+      ],
+      [
+       "0 mm",
+       "0 mm",
+       "97.5 mm"
+      ],
+      [
+       "0 mm",
+       "0 mm",
+       "114.5 mm"
+      ]
+     ],
+     "d": "57 mm",
+     "color": "#7b4fc4",
+     "opacity": 0.75,
+     "ghost": true
+    }
+   ]
+  },
+  "essencias4": {
+   "at": [
+    "pedra[4].base",
+    0,
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "0 mm",
+       "0 mm",
+       "81.5 mm"
+      ],
+      [
+       "0 mm",
+       "0 mm",
+       "97.5 mm"
+      ],
+      [
+       "0 mm",
+       "0 mm",
+       "114.5 mm"
+      ]
+     ],
+     "d": "57 mm",
+     "color": "#e3476b",
+     "opacity": 0.75,
+     "ghost": true
+    }
+   ]
+  },
+  "essencias5": {
+   "at": [
+    "pedra[5].base",
+    0,
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "0 mm",
+       "0 mm",
+       "81.5 mm"
+      ],
+      [
+       "0 mm",
+       "0 mm",
+       "97.5 mm"
+      ],
+      [
+       "0 mm",
+       "0 mm",
+       "114.5 mm"
+      ]
+     ],
+     "d": "57 mm",
+     "color": "#2f9fd0",
+     "opacity": 0.75,
+     "ghost": true
+    }
+   ]
+  },
+  "essencias6": {
+   "at": [
+    "pedra[6].base",
+    0,
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "0 mm",
+       "0 mm",
+       "81.5 mm"
+      ],
+      [
+       "0 mm",
+       "0 mm",
+       "97.5 mm"
+      ],
+      [
+       "0 mm",
+       "0 mm",
+       "114.5 mm"
+      ]
+     ],
+     "d": "57 mm",
+     "color": "#d9c21c",
+     "opacity": 0.75,
+     "ghost": true
+    }
+   ]
+  },
+  "essencias7": {
+   "at": [
+    "pedra[7].base",
+    0,
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "0 mm",
+       "0 mm",
+       "81.5 mm"
+      ],
+      [
+       "0 mm",
+       "0 mm",
+       "97.5 mm"
+      ],
+      [
+       "0 mm",
+       "0 mm",
+       "114.5 mm"
+      ]
+     ],
+     "d": "57 mm",
+     "color": "#8a4b2a",
+     "opacity": 0.75,
+     "ghost": true
+    }
+   ]
+  },
+  "essencias8": {
+   "at": [
+    "pedra[8].base",
+    0,
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "0 mm",
+       "0 mm",
+       "81.5 mm"
+      ],
+      [
+       "0 mm",
+       "0 mm",
+       "97.5 mm"
+      ],
+      [
+       "0 mm",
+       "0 mm",
+       "114.5 mm"
+      ]
+     ],
+     "d": "57 mm",
+     "color": "#5cc9a7",
+     "opacity": 0.75,
+     "ghost": true
+    }
+   ]
+  },
+  "essencias9": {
+   "at": [
+    "pedra[9].base",
+    0,
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "0 mm",
+       "0 mm",
+       "81.5 mm"
+      ],
+      [
+       "0 mm",
+       "0 mm",
+       "97.5 mm"
+      ],
+      [
+       "0 mm",
+       "0 mm",
+       "114.5 mm"
+      ]
+     ],
+     "d": "57 mm",
+     "color": "#b0002c",
+     "opacity": 0.75,
+     "ghost": true
+    }
+   ]
+  },
+  "essencias10": {
+   "at": [
+    "pedra[10].base",
+    0,
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "0 mm",
+       "0 mm",
+       "81.5 mm"
+      ],
+      [
+       "0 mm",
+       "0 mm",
+       "97.5 mm"
+      ],
+      [
+       "0 mm",
+       "0 mm",
+       "114.5 mm"
+      ]
+     ],
+     "d": "57 mm",
+     "color": "#6f8f2a",
+     "opacity": 0.75,
+     "ghost": true
+    }
+   ]
+  },
+  "essencias11": {
+   "at": [
+    "pedra[11].base",
+    0,
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "0 mm",
+       "0 mm",
+       "81.5 mm"
+      ],
+      [
+       "0 mm",
+       "0 mm",
+       "97.5 mm"
+      ],
+      [
+       "0 mm",
+       "0 mm",
+       "114.5 mm"
+      ]
+     ],
+     "d": "57 mm",
+     "color": "#d77fb0",
+     "opacity": 0.75,
+     "ghost": true
+    }
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "22 deg",
+   "26 deg"
+  ],
+  "at": [
+   "design",
+   0,
+   "0 mm",
+   "75 mm"
+  ],
+  "span": "800 mm"
+ },
+ "scenes": [
+  {
+   "title": "Três sabores juntos",
+   "duration": "9 s",
+   "expect": [
+    "copo on bandeja",
+    "volume of copo over 165 ml"
+   ],
+   "inputs": [
+    "130 mm <= bambu.ponta <= 160 mm"
+   ],
+   "vessels": {
+    "copo": {
+     "volume": "160 ml",
+     "color": "#f2f8fa"
+    }
+   },
+   "taps": {
+    "t0": {
+     "at": [
+      "bandeja",
+      "-9 mm",
+      "-131 mm",
+      "147 mm"
+     ],
+     "d": "2 mm",
+     "rate": "0.5 ml/s * a",
+     "color": "#c98a00"
+    },
+    "t1": {
+     "at": [
+      "bandeja",
+      "0 mm",
+      "-131 mm",
+      "147 mm"
+     ],
+     "d": "2 mm",
+     "rate": "0.5 ml/s * a",
+     "color": "#e3476b"
+    },
+    "t2": {
+     "at": [
+      "bandeja",
+      "9 mm",
+      "-131 mm",
+      "147 mm"
+     ],
+     "d": "2 mm",
+     "rate": "0.5 ml/s * a",
+     "color": "#8a4b2a"
+    }
+   },
+   "steps": [
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "pedra[0].frasco",
+     "opacity": 0.3
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "pedra[1].frasco",
+     "opacity": 0.3
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "pedra[2].frasco",
+     "opacity": 0.3
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "pedra[3].frasco",
+     "opacity": 0.3
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "pedra[4].frasco",
+     "opacity": 0.3
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "pedra[5].frasco",
+     "opacity": 0.3
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "pedra[6].frasco",
+     "opacity": 0.3
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "pedra[7].frasco",
+     "opacity": 0.3
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "pedra[8].frasco",
+     "opacity": 0.3
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "pedra[9].frasco",
+     "opacity": 0.3
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "pedra[10].frasco",
+     "opacity": 0.3
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "pedra[11].frasco",
+     "opacity": 0.3
+    },
+    {
+     "t": "1 s",
+     "for": "6 s",
+     "drive": "pedra[0].giro",
+     "to": "-3600 deg",
+     "button": "Preparar a bebida"
+    },
+    {
+     "t": "1 s",
+     "for": "6 s",
+     "drive": "pedra[4].giro",
+     "to": "-3600 deg"
+    },
+    {
+     "t": "1 s",
+     "for": "6 s",
+     "drive": "pedra[7].giro",
+     "to": "-3600 deg"
+    },
+    {
+     "t": "1.2 s",
+     "for": "0.1 s",
+     "set": "a",
+     "to": 1
+    },
+    {
+     "t": "7 s",
+     "for": "0.1 s",
+     "set": "a",
+     "to": 0
+    }
+   ]
+  },
+  {
+   "title": "Mais uma pedra",
+   "duration": "7 s",
+   "expect": [
+    "joint of encaixe under 1 mm"
+   ],
+   "props": {
+    "copo": null,
+    "essencias11": null
+   },
+   "joints": {
+    "encaixe": {
+     "start": "110 mm"
+    }
+   },
+   "camera": {
+    "from": [
+     "-150 deg",
+     "28 deg"
+    ],
+    "at": [
+     "design",
+     "-60 mm",
+     "60 mm",
+     "90 mm"
+    ],
+    "span": "720 mm"
+   },
+   "steps": [
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "pedra[0].frasco",
+     "opacity": 0.3
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "pedra[1].frasco",
+     "opacity": 0.3
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "pedra[2].frasco",
+     "opacity": 0.3
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "pedra[3].frasco",
+     "opacity": 0.3
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "pedra[4].frasco",
+     "opacity": 0.3
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "pedra[5].frasco",
+     "opacity": 0.3
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "pedra[6].frasco",
+     "opacity": 0.3
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "pedra[7].frasco",
+     "opacity": 0.3
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "pedra[8].frasco",
+     "opacity": 0.3
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "pedra[9].frasco",
+     "opacity": 0.3
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "pedra[10].frasco",
+     "opacity": 0.3
+    },
+    {
+     "t": "0 s",
+     "for": "0.5 s",
+     "drive": "encaixe",
+     "to": "110 mm"
+    },
+    {
+     "t": "2 s",
+     "for": "2.4 s",
+     "drive": "encaixe",
+     "to": "0 mm",
+     "button": "Encaixar a pedra"
+    }
+   ]
+  }
+ ]
+}

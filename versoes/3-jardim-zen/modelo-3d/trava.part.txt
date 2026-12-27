@@ -1,0 +1,12 @@
+partdown 3
+part "Trava da torre" {
+  material "PETG"
+  color "#2fb4cc"
+  made by print(walls: 4, infill: 100)
+
+  // Clipe em C: encaixa de lado no canal do mancal e segura a torre.
+  sketch plano on xy { outline = circle(d: 28.4 mm) - circle(d: 18.7 mm) - rect(17.4 mm, 16 mm, center: [0, 9 mm]) }
+  corpo = extrude(plano, 1.5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(corpo.bottom, at: [0, 0])
+}

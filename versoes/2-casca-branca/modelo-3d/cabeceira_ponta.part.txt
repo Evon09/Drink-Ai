@@ -1,0 +1,52 @@
+partdown 3
+part "Cabeceira da ponta" {
+  material "PETG"
+  color "#f6f9fa"
+  made by print(walls: 4, infill: 35)
+  or made by print(process: "SLS"), material "PA12"
+
+  let h = 111 mm
+  let fim = 27.5 mm
+  let zf = 22 mm
+
+  // Fecha a ponta do corredor e segura barras e fuso.
+  sketch perfil on yz {
+    outline = path([-43 mm, 0], line([43 mm, 0]), line([43 mm, h + 3 mm]), line([35.5 mm, h + 3 mm]), arc([-35.5 mm, h + 3 mm], through: [0, h + 14.6 mm]), line([-43 mm, h + 3 mm]))
+  }
+  bloco = extrude(perfil, fim)
+  // Vazio do corredor, com teto em arco.
+  sketch vazio on yz(fim + 1 mm) {
+    outline = path([-35 mm, -1 mm], line([35 mm, -1 mm]), line([35 mm, h]), arc([-35 mm, h], through: [0, h + 12 mm]))
+  }
+  corredor = cut(vazio, depth: fim - 9 mm)
+
+  // Trilho e degraus das bombas da ponta.
+  sketch trilho_a on xz(-42.5 mm) { outline = rect(5 mm, 36.5 mm, center: [16.5 mm, 92.75 mm]) }
+  sketch trilho_b on xz(-47 mm) { outline = rect(10 mm, 36.5 mm, center: [16.5 mm, 92.75 mm]) }
+  trilho = loft([trilho_a, trilho_b])
+  sketch degraus_plano on xy(70.5 mm) { outline = rect(fim, 94 mm, center: [fim / 2, 0]) - rect(40 mm, 84 mm, center: [fim / 2, 0]) }
+  degraus = extrude(degraus_plano, 4 mm)
+
+  // Vão do acoplador da primeira bomba.
+  sketch vao_plano on yz(fim) { outline = rect(20 mm, 60 mm, center: [44 mm, 112.5 mm]) }
+  vao = cut(vao_plano, depth: 1 mm)
+
+  // Emenda com os módulos: língua de um lado, rebaixo do outro.
+  sketch lingua_plano on xz(38.8 mm) { outline = rect(18 mm, 54 mm, center: [32.5 mm, 39 mm]) }
+  lingua = extrude(lingua_plano, 3.8 mm, down: true)
+  sketch rebaixo_plano on xz(-35 mm) { outline = rect(14.4 mm, 54.6 mm, center: [20.3 mm + 0.1 mm, 39 mm]) }
+  rebaixo = cut(rebaixo_plano, depth: 4.1 mm)
+  sketch emenda_plano on xz { outline = repeat(circle(d: 3.4 mm), at: [[34.5 mm, 36 mm], [34.5 mm, 54 mm], [20.5 mm, 36 mm], [20.5 mm, 54 mm]]) }
+  emendas = cut(emenda_plano)
+  escareados = hole(lingua.back, at: [[-34.5 mm, 36 mm], [-34.5 mm, 54 mm]], d: 3.4 mm, countersink_d: 6.4 mm, depth: 4 mm)
+  sketch porca_emenda_plano on xz(-42 mm) { outline = repeat(ngon(6, across: 5.8 mm), at: [[20.5 mm, 36 mm], [20.5 mm, 54 mm]]) }
+  porca_emenda = cut(porca_emenda_plano, depth: 2 mm)
+
+  // Bucha impressa guia a ponta do fuso; quem segura é o rolamento do outro lado.
+  rolamento = hole(corredor.floor, at: [0, zf], d: 8.4 mm, depth: 7 mm)
+  passagem = hole(bloco.left, at: [0, zf], d: 8.4 mm, depth: 5 mm)
+  base = hole(bloco.bottom, at: [[20 mm, -39 mm], [20 mm, 39 mm]], d: 2.6 mm, depth: 10 mm)
+
+  frame canto = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(bloco.left, at: [0, 0])
+}

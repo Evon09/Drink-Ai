@@ -1,0 +1,20 @@
+partdown 3
+part "Coluna do bico" {
+  material "PETG"
+  color "#f6f9fa"
+  made by print(walls: 4, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+  param altura = 160 mm in 120..200 mm "Altura"
+  // Perfil em gancho, impresso de lado para as camadas não abrirem.
+  sketch perfil on yz {
+    outline = path([-5 mm, 0], line([-5 mm, altura - 26 mm]), arc([-31 mm, altura], radius: 26 mm, way: ccw), line([-52 mm, altura]), line([-52 mm, altura - 12 mm]), line([-41 mm, altura - 12 mm]), arc([-23 mm, altura - 30 mm], radius: 18 mm, way: cw), line([-23 mm, 0]))
+  }
+  corpo = extrude(perfil, 36 mm, both: true)
+  // Calha nas costas leva os 12 tubos até o bico.
+  sketch calha_plano on xz(17 mm) { outline = rect(22 mm, altura + 20 mm, center: [0, altura / 2 + 12 mm]) }
+  calha = cut(calha_plano, depth: 13 mm)
+  pes = hole(corpo.bottom, at: [[-12 mm, 14 mm], [12 mm, 14 mm]], d: 3.4 mm, depth: 14 mm)
+  bico = hole(corpo.top, at: [[-14 mm, -46 mm], [14 mm, -46 mm]], d: 2.6 mm, depth: 10 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(corpo.right, at: [0, 0])
+}

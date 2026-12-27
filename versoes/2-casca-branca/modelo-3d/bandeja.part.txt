@@ -1,0 +1,20 @@
+partdown 3
+part "Bandeja do copo" {
+  material "PETG"
+  color "#8fdcea"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+  // Disco com ondas de gota: os anéis apoiam o copo e os respingos caem entre eles.
+  sketch planta on xy { outline = circle(d: 128 mm, center: [0, -86 mm]) + rect(76 mm, 60 mm, center: [0, -30 mm]) }
+  corpo = extrude(planta, 14 mm)
+  sketch poco_plano on corpo.top { outline = circle(d: 104 mm, center: [0, -86 mm]) - (circle(d: 90 mm, center: [0, -86 mm]) - circle(d: 84.8 mm, center: [0, -86 mm])) - (circle(d: 70 mm, center: [0, -86 mm]) - circle(d: 64.8 mm, center: [0, -86 mm])) - (circle(d: 50 mm, center: [0, -86 mm]) - circle(d: 44.8 mm, center: [0, -86 mm])) - (circle(d: 30 mm, center: [0, -86 mm]) - circle(d: 24.8 mm, center: [0, -86 mm])) }
+  poco = cut(poco_plano, depth: 10 mm)
+  // Canais em cruz ligam as ondas.
+  sketch canal_plano on xy(8 mm) { outline = rect(96 mm, 8 mm, center: [0, -86 mm]) + rect(8 mm, 96 mm, center: [0, -86 mm]) }
+  canal = cut(canal_plano, depth: 4 mm)
+  coluna = hole(corpo.bottom, at: [[-12 mm, 14 mm], [12 mm, 14 mm]], d: 4.4 mm, counterbore_d: 8 mm, counterbore_depth: 5 mm)
+  sketch base_plano on xz(12 mm) { outline = repeat(circle(d: 2.6 mm), at: [[-22 mm, 8 mm], [22 mm, 8 mm]]) }
+  base = cut(base_plano, depth: 13 mm)
+  frame canto = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(corpo.bottom, at: [0, 0])
+}

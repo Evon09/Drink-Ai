@@ -1,0 +1,37 @@
+partdown 3
+part "Acoplador com fenda" {
+  material "PETG"
+  color "#2fb4cc"
+  made by print(walls: 5, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+
+  param disco_d = 20 mm in 18..22 mm "Diâmetro do disco"
+  param fenda = 7.9 mm in 7.6..8.4 mm "Largura da fenda"
+  let boca = fenda / 2 + 1.9 mm
+
+  // Disco no corredor: a lâmina do carrinho atravessa a fenda.
+  sketch disco_plano on xy(-14 mm) { outline = circle(d: disco_d) }
+  disco = extrude(disco_plano, 13.2 mm)
+  // Ressalto que encosta só no anel interno do 608.
+  sketch ressalto_plano on xy(-1 mm) { outline = circle(d: 11.4 mm) }
+  ressalto = extrude(ressalto_plano, 3.2 mm)
+  // Eixo de 8 mm com duas faces planas que levam o torque ao rotor.
+  sketch eixo_plano on xy(2 mm) { outline = circle(d: 7.95 mm) }
+  eixo = extrude(eixo_plano, 7.1 mm)
+  sketch chato_plano on xy(9 mm) { outline = circle(d: 7.95 mm) & rect(6.5 mm, 9 mm) }
+  chato = extrude(chato_plano, 12 mm)
+
+  // Fenda com entrada em V, que recentra a bomba se ela parou torta.
+  sketch fenda_plano on disco.start {
+    outline = rect(24 mm, fenda) + polygon([[-10.5 mm, -boca], [-7 mm, -fenda / 2], [-7 mm, fenda / 2], [-10.5 mm, boca]]) + polygon([[10.5 mm, -boca], [10.5 mm, boca], [7 mm, fenda / 2], [7 mm, -fenda / 2]])
+  }
+  fenda_corte = cut(fenda_plano, depth: 5.5 mm)
+
+  // Porca M3 no fundo da fenda; o parafuso aperta tudo contra o 608.
+  furo = hole(chato.end, at: [0, 0], d: 3.3 mm)
+  sketch porca_plano on xy(-2.5 mm) { outline = ngon(6, across: 5.7 mm) }
+  porca = cut(porca_plano, depth: 7 mm)
+
+  frame eixo_f = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, -14 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

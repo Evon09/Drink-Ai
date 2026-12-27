@@ -1,0 +1,28 @@
+partdown 3
+part "Mesa dos dois motores" {
+  material "PETG"
+  color "#f6f9fa"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Os dois motores ficam parados aqui embaixo; nenhum fio se mexe.
+  sketch disco_plano on xy(44 mm) { outline = circle(r: 56.3 mm) + rect(24 mm, 34 mm, center: [0, -59.5 mm], corner: 3 mm) }
+  disco = extrude(disco_plano, 4 mm)
+  sketch mancais_plano on xy(40.4 mm) { outline = circle(r: 13.3 mm) + circle(r: 8 mm, center: [0, -66 mm]) }
+  mancais = extrude(mancais_plano, 3.8 mm)
+  sketch rol_plano on xy(48 mm) { outline = circle(d: 22.15 mm) }
+  rol = cut(rol_plano, depth: 7 mm)
+  sketch vao_plano on xy(42 mm) { outline = circle(d: 17 mm) }
+  vao = cut(vao_plano, depth: 3 mm)
+  sketch pilotos_plano on xy(48 mm) { outline = repeat(circle(d: 22.4 mm), at: [[0, 35 mm], [0, -36 mm]]) }
+  pilotos = cut(pilotos_plano, depth: 5 mm)
+  sketch fuso_plano on xy(48 mm) { outline = circle(d: 8.3 mm, center: [0, -66 mm]) }
+  fuso = cut(fuso_plano, depth: 9 mm)
+  // Torre do sensor que conta os dentes inteiros.
+  sketch hall_plano on xy(47.8 mm) { outline = rect(8 mm, 7 mm, center: [21 mm, 0]) }
+  hall = extrude(hall_plano, 6 mm)
+  m3_motor = hole(disco.top.near([30 mm, 20 mm, 48 mm]), at: [[-15.500 mm, 19.500 mm], [-15.500 mm, 50.500 mm], [15.500 mm, 19.500 mm], [15.500 mm, 50.500 mm], [-15.500 mm, -51.500 mm], [-15.500 mm, -20.500 mm], [15.500 mm, -51.500 mm], [15.500 mm, -20.500 mm]], d: 3.4 mm, countersink_d: 6.2 mm)
+  m3_base = hole(disco.top.near([30 mm, 20 mm, 48 mm]), at: [[42.000 mm, 14.000 mm], [-42.000 mm, 14.000 mm], [42.000 mm, -20.000 mm], [-42.000 mm, -20.000 mm]], d: 3.4 mm, countersink_d: 6.2 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(disco.top, at: [0, 0])
+}

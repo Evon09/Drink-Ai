@@ -1,0 +1,26 @@
+partdown 3
+part "Pé do eixo" {
+  material "PETG"
+  color "#2fb4cc"
+  made by print(walls: 5, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Coroa de 42 dentes: o motor das bombas gira o eixo 3 vezes mais devagar.
+  sketch munhao_plano on xy(41.2 mm) { outline = circle(d: 7.95 mm) }
+  munhao = extrude(munhao_plano, 7.5 mm)
+  sketch ombro_plano on xy(48.2 mm) { outline = circle(r: 5.7 mm) }
+  ombro = extrude(ombro_plano, 1 mm)
+  sketch colo_plano on xy(49 mm) { outline = circle(r: 11 mm) }
+  colo = extrude(colo_plano, 7.2 mm)
+  sketch coroa_plano on xy(56 mm) { outline = gear(42, module: 1.25 mm, backlash: 0.25 mm, pressure_angle: 25 deg) }
+  coroa = extrude(coroa_plano, 6 mm)
+  // Batente: a engrenagem desce até aqui para achar o zero.
+  sketch batente_plano on xy(61.8 mm) { outline = circle(r: 18 mm) }
+  batente = extrude(batente_plano, 5.7 mm)
+  sketch soquete_plano on xy(67.5 mm) { outline = ngon(6, across: 14.4 mm) }
+  soquete = cut(soquete_plano, depth: 12.5 mm)
+  sketch ima_plano on xy(58 mm) { outline = circle(d: 5.1 mm, center: [20 mm, 0]) }
+  ima = cut(ima_plano, depth: 3 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 67.5 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,29 @@
+partdown 3
+part "Carrinho" {
+  material "PETG"
+  color "#f6f9fa"
+  made by print(walls: 5, infill: 40)
+
+  // Prato que desliza sobre os dois trilhos e leva os dois motores.
+  sketch prato_plano on xy(66.2 mm) { outline = rect(92 mm, 77.2 mm, center: [-24 mm, 0], corner: 3 mm) }
+  prato = extrude(prato_plano, 10 mm)
+  sketch piloto_plano on prato.top { outline = circle(d: 22.4 mm) + circle(d: 22.4 mm, center: [-48 mm, 15.7940 mm]) }
+  piloto = cut(piloto_plano, depth: 2.3 mm)
+  sketch eixos_plano on prato.top { outline = circle(d: 11 mm) + circle(d: 12 mm, center: [-48 mm, 15.7940 mm]) }
+  eixos = cut(eixos_plano)
+  // Dois rolamentos 608 para as lâminas das duas margens.
+  sketch assento_plano on prato.bottom { outline = repeat(circle(d: 22.1 mm), at: [[0, 18 mm], [0, -18 mm]]) }
+  assento = cut(assento_plano, depth: 7.2 mm)
+  sketch passa_plano on prato.top { outline = repeat(circle(d: 15 mm), at: [[0, 18 mm], [0, -18 mm]]) }
+  passa = cut(passa_plano, depth: 4 mm)
+  m3 = hole(prato.bottom, at: [[-15.500 mm, 15.500 mm], [-15.500 mm, -15.500 mm], [15.500 mm, 15.500 mm], [15.500 mm, -15.500 mm], [-63.500 mm, -0.294 mm], [-63.500 mm, -31.294 mm], [-32.500 mm, -0.294 mm], [-32.500 mm, -31.294 mm]], d: 3.4 mm, counterbore_d: 6.2 mm, counterbore_depth: 5 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame lado = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame motor_b = place(origin: [0, 0, 76.2 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame motor_x = place(origin: [-48 mm, 15.7940 mm, 76.2 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame eixo_b = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame eixo_x = place(origin: [-48 mm, 15.7940 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame eixo_f = place(origin: [0, -18 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame eixo_r = place(origin: [0, 18 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(prato.top, at: [0, 0])
+}

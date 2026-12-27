@@ -1,0 +1,20 @@
+partdown 3
+part "Pinhão do fuso" {
+  material "PETG"
+  color "#2fb4cc"
+  made by print(walls: 5, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  sketch plano on xy(1.5 mm) { outline = gear(16, module: 1 mm, backlash: 0.25 mm, pressure_angle: 25 deg, turn: -168.75 deg) }
+  roda = extrude(plano, 5.2 mm)
+  sketch cubo_plano on xy(6.6 mm) { outline = circle(r: 7.6 mm) }
+  cubo = extrude(cubo_plano, 7.7 mm)
+  // Apoio que gira sobre a mesa, e M3 que trava no fuso.
+  sketch pe_plano on xy(0.1 mm) { outline = circle(r: 6 mm) }
+  pe = extrude(pe_plano, 1.6 mm)
+  frame lado = place(origin: [7.6 mm, 0, 10.5 mm], z: [1, 0, 0])
+  trava = hole(lado, at: [0, 0], d: 2.6 mm, depth: 6 mm)
+  sketch furo_plano on xy { outline = circle(d: 8.1 mm) }
+  furo = cut(furo_plano)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

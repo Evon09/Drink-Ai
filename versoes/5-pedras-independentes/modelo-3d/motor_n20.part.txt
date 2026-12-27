@@ -1,0 +1,15 @@
+partdown 3
+part "Motorzinho N20 com redução" {
+  material "1018 steel"
+  color "#c9a64b"
+  bought
+  designation "Motor N20 12 V, 100 rpm, eixo D de 3 mm"
+
+  // rough: medidas usuais do N20; confira no motor comprado.
+  sketch caixa_plano on xy { outline = rect(12 mm, 10 mm) - circle(d: 3.6 mm) }
+  caixa = extrude(caixa_plano, 9 mm, down: true)
+  sketch motor_plano on xy(-9 mm) { outline = circle(d: 12 mm) & rect(12 mm, 10 mm) }
+  motor = extrude(motor_plano, 15 mm, down: true)
+  color motor.sides "#b9bec4"
+  frame face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,22 @@
+partdown 3
+part "Base da ponta" {
+  material "PETG"
+  color "#f6f9fa"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  // Fecha a ponta livre com a mesma curva do lado da eletrônica.
+  sketch piso_plano on xy { outline = rect(53.3 mm, 152 mm, center: [-0.65 mm, 0], corner: [0.2 mm, 24 mm, 24 mm, 0.2 mm]) }
+  piso = extrude(piso_plano, 4 mm)
+  sketch borda_plano on piso.top { outline = repeat(rect(27.3 mm, 3 mm), at: [[-13.65 mm, 74.5 mm], [-13.65 mm, -74.5 mm]]) }
+  borda = extrude(borda_plano, 8 mm)
+  // Trilhos em rabo de andorinha: o carrinho corre no próprio piso, sem barras compradas.
+  sketch trilhos_plano on yz(-27.3 mm) { outline = repeat(polygon([[-4 mm, 3.9 mm], [4 mm, 3.9 mm], [4 mm, 6 mm], [7 mm, 9 mm], [7 mm, 12 mm], [-7 mm, 12 mm], [-7 mm, 9 mm], [-4 mm, 6 mm]]), at: [[-22 mm, 0], [22 mm, 0]]) }
+  trilhos = extrude(trilhos_plano, 17 mm)
+  // Orelhas que recebem a capa.
+  sketch orelha_plano on piso.top { outline = repeat(rect(6 mm, 5 mm), at: [[6 mm, 69.6 mm], [6 mm, -69.6 mm]]) }
+  orelhas = extrude(orelha_plano, 10 mm)
+  orelha_furos = hole(orelhas.front, at: [[6 mm, 9 mm]], d: 2.6 mm)
+  paredes = hole(piso.bottom, at: [[-7.5 mm, 39 mm], [-7.5 mm, -39 mm]], d: 3.4 mm, countersink_d: 6.4 mm)
+  frame canto = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(piso.bottom, at: [0, 0])
+}

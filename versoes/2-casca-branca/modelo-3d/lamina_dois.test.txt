@@ -1,0 +1,54 @@
+{
+ "title": "Segunda lâmina",
+ "format": "5.160",
+ "target": 2,
+ "body": "lamina",
+ "inputs": ["0.43 N m * 1.4"],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d17c7mu22166136261;axis=z;parts=08pet,8,0 16wtp,2,0 2snm4,3,0 30fxc,10,0 3rez0,1,0 4lov6,1,0 5jfo5,10,0 6himj,71,1 6l4fr,6,1 7m32k,1,0 7ouku,10,0 92ff6,1,1 9by9b,2,0 9n6hj,40,0 9qaf9,1,0 a9fwt,2,0 b5uka,10,0 bkldu,1,0 cq4ea,2,0 d03ik,1,0 db9ba,14,0 dhmlo,2,0 fh94l,1,0 fz38m,1,1 h65nj,4,0 hcizz,2,0 hwowl,10,0 i2cci,1,0 i8g7b,1,0 l6pgx,1,0 mfezf,1,1 nf5l4,1,0 ojxsz,3,0 p1ugd,10,1 qvlsr,1,0 rkkqw,1,0 t1zjx,40,0 uh8lf,1,0;6himj:contact=-8,8,-2.742,2.75 -8,8,-8,8 23.2,34,23.252,28.748;6l4fr:contact=-8,8,-8,8 -8,8,-8,8 23.2,34,34,34;92ff6:contact=-8,8,-8,8 -8,8,-8,8 23.2,34,23.2,32;fz38m:contact=-8,8,-8,8 -8,8,-3.5,3.5 23.2,34,23.2,28;mfezf:contact=-8,8,-8,8 -8,8,-8,8 23.2,34,23.2,23.2;p1ugd:contact=-8,8,-8,8 -8,8,-8,8 23.2,34,29,34;92ff6:material=PETG;fz38m:material=PETG;6himj:material=304 stainless;p1ugd:material=PETG;0.43 N m * 1.4 @  @ 430*1.4=602;92ff6:layout=6430,0,0,-36.3,0,16,16,10.8;p1ugd:layout=7000,75.2,-11,0,0,16,16,10.8;#=1c2r35t",
+  "touches": "0=1;0:92ff6=1;0:fz38m=1;0:6himj=0.79;0:p1ugd=0.34;1=1;1:92ff6=1;1:p1ugd=1;2=1;2:92ff6=1;2:p1ugd=1",
+  "strength": "formed=",
+  "answer": "source=d17c7mu22166136261;axis=z;solid=3308574497;strength=752591957;up=[0,1,0];asked=872879934;seconds=11",
+  "edges": "1x2ktk5=x 7~7 -8~8 near max:8 max0:4.07,y 3.5~3.5 3.5~3.5 near min:3.5 min:3.5,z 31.5~31.5 28~33.2 near max:33.2 min1:28.2|furo concave [0,0,-1] from [1.91,-3.6,23.2] to [4.07,3.6,28.2] 0t7z-s0yb-123-ly2i-@mizm|cubo flat [0,0,1] from [-7.19,3.5,28.2] to [7.19,8,28.2] 0t7z-o4ff-71-b2mw-@p7bp;1rgauq5=x -7~-7 -8~8 near min:-8 min0:-4.07,y -3.5~-3.5 -3.5~-3.5 near min:-3.5 min:-3.5,z 31.5~31.5 28~33.2 near max:33.2 min1:28.2|furo concave [0,0,-1] from [-4.07,-3.6,23.2] to [-1.91,3.6,28.2] 0t7z-m3x4-123-q737-@mizm|cubo flat [0,0,1] from [-7.19,-8,28.2] to [7.19,-3.5,28.2] 0t7z-m3x4-71-o57r-@p7bp"
+ },
+ "partBox": [
+  [-8,-8,23.2],
+  [8,8,34]
+ ],
+ "partUp": [0,1,0],
+ "down": [0,-1,0],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Eixo",
+   "faces": [
+    "furo flat [0,-1,0] from [-1.91,3.6,23.2] to [1.91,3.6,28.2] 0t7z-lpm3-58-@77w3",
+    "furo flat [0,1,0] from [-1.91,-3.6,23.2] to [1.91,-3.6,28.2] 0t7z-lpm3-58-@pxjh",
+    "furo concave [0,0,-1] from [1.91,-3.6,23.2] to [4.07,3.6,28.2] 0t7z-s0yb-123-ly2i-@mizm",
+    "furo concave [0,0,-1] from [-4.07,-3.6,23.2] to [-1.91,3.6,28.2] 0t7z-m3x4-123-q737-@mizm",
+    "furo flat [0,0,-1] from [-4.07,-3.5,28.2] to [4.07,3.5,28.2] 0t7z-lpm3-86-@smk9"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Fenda A",
+   "faces": [
+    "lamina flat [0,1,0] from [-8,3.5,28] to [8,3.5,33.2] 0t7z-lpm3-97-@ts4g"
+   ],
+   "spot": ["7 mm","3.5 mm","31.5 mm"],
+   "force": [0,"-43 N",0],
+   "supports": false
+  },
+  {
+   "name": "Fenda B",
+   "faces": [
+    "lamina flat [0,-1,0] from [-8,-3.5,28] to [8,-3.5,33.2] 0t7z-lpm3-97-@mt9g"
+   ],
+   "spot": ["-7 mm","-3.5 mm","31.5 mm"],
+   "force": [0,"43 N",0],
+   "supports": false
+  }
+ ]
+}

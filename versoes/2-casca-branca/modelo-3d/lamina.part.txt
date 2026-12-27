@@ -1,0 +1,19 @@
+partdown 3
+part "Segunda lâmina" {
+  material "PETG"
+  color "#2fb4cc"
+  made by print(walls: 6, infill: 100)
+  or made by machine, material "304 stainless"
+  // Cubo que veste a ponta do eixo.
+  sketch cubo_plano on xy(23.2 mm) { outline = circle(d: 16 mm) }
+  cubo = extrude(cubo_plano, 5 mm)
+  sketch lamina_plano on xy(28 mm) { outline = rect(16 mm, 7 mm) }
+  lamina = extrude(lamina_plano, 6 mm)
+  pontas = chamfer(edges(lamina.end, lamina.sides), 0.8 mm)
+  sketch furo_plano on xy(28.2 mm) { outline = circle(d: 8.15 mm) & rect(10 mm, 7.2 mm) }
+  furo = cut(furo_plano, depth: 6 mm)
+  frame lado = place(origin: [0, 8 mm, 26 mm], z: [0, 1, 0])
+  trava = hole(lado, at: [0, 0], d: 3.2 mm)
+  frame meio = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(cubo.start, at: [0, 0])
+}

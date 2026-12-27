@@ -1,0 +1,18 @@
+partdown 3
+part "Tampa correnteza" {
+  material "PETG"
+  color "#7fd6e8"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+
+  let margem = formula(e, is: offset(round(rect(200 mm, 106 mm, center: [49.5 mm, 0]) - repeat(circle(r: 32.5 mm), at: [[-66 mm, -77 mm], [0 mm, -77 mm], [66 mm, -77 mm], [132 mm, -77 mm], [-33 mm, 77 mm], [33 mm, 77 mm], [99 mm, 77 mm], [165 mm, 77 mm]]), 6 mm), e) & rect(132 mm, 140 mm, center: [49.5 mm, 0]))
+  // Água do riacho: linhas de corrente que seguem as margens de um módulo ao outro.
+  sketch planta on xy(122 mm) { outline = margem(0 mm) & rect(131.7 mm, 140 mm, center: [49.5 mm, 0]) }
+  corpo = extrude(planta, 3 mm)
+  sketch aba_plano on xy(122 mm) { outline = (margem(-2.7 mm) - margem(-4.5 mm)) & rect(116 mm, 140 mm, center: [49.5 mm, 0]) }
+  aba = extrude(aba_plano, 3 mm, down: true)
+  sketch linhas_plano on corpo.top { outline = (stroke([-36.5 mm, -36.36 mm], spline([[-20.0 mm, -42.73 mm], [-3.5 mm, -39.64 mm], [13.0 mm, -33.27 mm], [29.5 mm, -36.36 mm], [46.0 mm, -42.73 mm], [62.5 mm, -39.64 mm], [79.0 mm, -33.27 mm], [95.5 mm, -36.36 mm], [112.0 mm, -42.73 mm], [128.5 mm, -39.64 mm], [145.0 mm, -33.27 mm]]), width: 1.7 mm) + stroke([-36.5 mm, -28.36 mm], spline([[-20.0 mm, -34.73 mm], [-3.5 mm, -31.64 mm], [13.0 mm, -25.27 mm], [29.5 mm, -28.36 mm], [46.0 mm, -34.73 mm], [62.5 mm, -31.64 mm], [79.0 mm, -25.27 mm], [95.5 mm, -28.36 mm], [112.0 mm, -34.73 mm], [128.5 mm, -31.64 mm], [145.0 mm, -25.27 mm]]), width: 1.7 mm) + stroke([-36.5 mm, -20.36 mm], spline([[-20.0 mm, -26.73 mm], [-3.5 mm, -23.64 mm], [13.0 mm, -17.27 mm], [29.5 mm, -20.36 mm], [46.0 mm, -26.73 mm], [62.5 mm, -23.64 mm], [79.0 mm, -17.27 mm], [95.5 mm, -20.36 mm], [112.0 mm, -26.73 mm], [128.5 mm, -23.64 mm], [145.0 mm, -17.27 mm]]), width: 1.7 mm) + stroke([-36.5 mm, -12.36 mm], spline([[-20.0 mm, -18.73 mm], [-3.5 mm, -15.64 mm], [13.0 mm, -9.27 mm], [29.5 mm, -12.36 mm], [46.0 mm, -18.73 mm], [62.5 mm, -15.64 mm], [79.0 mm, -9.27 mm], [95.5 mm, -12.36 mm], [112.0 mm, -18.73 mm], [128.5 mm, -15.64 mm], [145.0 mm, -9.27 mm]]), width: 1.7 mm) + stroke([-36.5 mm, 15.64 mm], spline([[-20.0 mm, 9.27 mm], [-3.5 mm, 12.36 mm], [13.0 mm, 18.73 mm], [29.5 mm, 15.64 mm], [46.0 mm, 9.27 mm], [62.5 mm, 12.36 mm], [79.0 mm, 18.73 mm], [95.5 mm, 15.64 mm], [112.0 mm, 9.27 mm], [128.5 mm, 12.36 mm], [145.0 mm, 18.73 mm]]), width: 1.7 mm) + stroke([-36.5 mm, 23.64 mm], spline([[-20.0 mm, 17.27 mm], [-3.5 mm, 20.36 mm], [13.0 mm, 26.73 mm], [29.5 mm, 23.64 mm], [46.0 mm, 17.27 mm], [62.5 mm, 20.36 mm], [79.0 mm, 26.73 mm], [95.5 mm, 23.64 mm], [112.0 mm, 17.27 mm], [128.5 mm, 20.36 mm], [145.0 mm, 26.73 mm]]), width: 1.7 mm) + stroke([-36.5 mm, 31.64 mm], spline([[-20.0 mm, 25.27 mm], [-3.5 mm, 28.36 mm], [13.0 mm, 34.73 mm], [29.5 mm, 31.64 mm], [46.0 mm, 25.27 mm], [62.5 mm, 28.36 mm], [79.0 mm, 34.73 mm], [95.5 mm, 31.64 mm], [112.0 mm, 25.27 mm], [128.5 mm, 28.36 mm], [145.0 mm, 34.73 mm]]), width: 1.7 mm) + stroke([-36.5 mm, 39.64 mm], spline([[-20.0 mm, 33.27 mm], [-3.5 mm, 36.36 mm], [13.0 mm, 42.73 mm], [29.5 mm, 39.64 mm], [46.0 mm, 33.27 mm], [62.5 mm, 36.36 mm], [79.0 mm, 42.73 mm], [95.5 mm, 39.64 mm], [112.0 mm, 33.27 mm], [128.5 mm, 36.36 mm], [145.0 mm, 42.73 mm]]), width: 1.7 mm)) & margem(-5 mm) }
+  linhas = cut(linhas_plano, depth: 1 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(corpo.top, at: [0, 0])
+}

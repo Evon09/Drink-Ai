@@ -1,0 +1,41 @@
+partdown 3
+part "Bambu com bico" {
+  material "PETG"
+  color "#8cc56a"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+
+  param ponta = 8.5 mm in 6..12 mm "Altura da ponta sobre a junta"
+  // O bico cabe 30 tubos: três andares.
+  sketch secao on xy { outline = rect(46 mm, 18 mm, center: [0, -80.5 mm], corner: 6.5 mm) - rect(37.4 mm, 12.2 mm, center: [0, -81 mm], corner: 4 mm) - rect(15 mm, 8 mm, center: [0, -72 mm]) }
+  haste = extrude(secao, 70 mm)
+  // Espiga que entra no gomo de cima.
+  sketch colar_plano on xy(58 mm) { outline = rect(38 mm, 12.8 mm, center: [0, -81 mm], corner: 4.3 mm) - rect(32 mm, 7.4 mm, center: [0, -81 mm], corner: 2 mm) - rect(20 mm, 8 mm, center: [0, -72 mm]) }
+  colar = extrude(colar_plano, 12 mm)
+  sketch espiga_plano on xy(69.8 mm) { outline = rect(37 mm, 11.8 mm, center: [0, -81 mm], corner: 3.8 mm) - rect(32 mm, 7.4 mm, center: [0, -81 mm], corner: 2 mm) - rect(20.6 mm, 8 mm, center: [0, -72 mm]) }
+  espiga = extrude(espiga_plano, 10.2 mm)
+  frame cima_d0 = place(origin: [18.5 mm, -80.5 mm, 75 mm], z: [1, 0, 0])
+  frame cima_e0 = place(origin: [-18.5 mm, -80.5 mm, 75 mm], z: [-1, 0, 0])
+  cima_md0 = hole(cima_d0, at: [0, 0], d: 2.6 mm, depth: 4 mm)
+  cima_me0 = hole(cima_e0, at: [0, 0], d: 2.6 mm, depth: 4 mm)
+  sketch janela_plano on xz(93 mm) { outline = rect(42 mm, 19 mm, center: [0, 33.7 mm], corner: 4.5 mm) }
+  janela = cut(janela_plano, depth: 10 mm)
+  sketch galho_plano on xz(88 mm) { outline = rect(46 mm, 23 mm, center: [0, 33.7 mm], corner: 6.5 mm) - rect(42 mm, 19 mm, center: [0, 33.7 mm], corner: 4.5 mm) }
+  galho = sweep(galho_plano, along: [[0, -88 mm, 33.7 mm], [0, -131 mm, 33.7 mm], [0, -131 mm, ponta]], bend: 16 mm)
+  // Nós do bambu, em sulcos rasos.
+  sketch nos_plano on yz(24 mm) { outline = repeat(rect(20 mm, 1.4 mm, center: [-80.5 mm, 0]), at: [[0, 21 mm], [0, 24 mm], [0, 57 mm], [0, 60 mm]]) }
+  nos_dir = cut(nos_plano, depth: 1.7 mm)
+  nos_esq = mirror(nos_dir, across: yz)
+  sketch frente_plano on xz(90.5 mm) { outline = repeat(rect(48 mm, 1.4 mm), at: [[0, 21 mm], [0, 24 mm], [0, 57 mm], [0, 60 mm]]) }
+  nos_frente = cut(frente_plano, depth: 1.7 mm)
+  frame baixo_d0 = place(origin: [23 mm, -80.5 mm, 5 mm], z: [1, 0, 0])
+  frame baixo_e0 = place(origin: [-23 mm, -80.5 mm, 5 mm], z: [-1, 0, 0])
+  baixo_md0 = hole(baixo_d0, at: [0, 0], d: 3.4 mm, depth: 5.2 mm, countersink_d: 6.2 mm)
+  baixo_me0 = hole(baixo_e0, at: [0, 0], d: 3.4 mm, depth: 5.2 mm, countersink_d: 6.2 mm)
+  frame baixo_d1 = place(origin: [23 mm, -80.5 mm, 15 mm], z: [1, 0, 0])
+  frame baixo_e1 = place(origin: [-23 mm, -80.5 mm, 15 mm], z: [-1, 0, 0])
+  baixo_md1 = hole(baixo_d1, at: [0, 0], d: 3.4 mm, depth: 5.2 mm, countersink_d: 6.2 mm)
+  baixo_me1 = hole(baixo_e1, at: [0, 0], d: 3.4 mm, depth: 5.2 mm, countersink_d: 6.2 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [23 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

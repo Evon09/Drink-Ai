@@ -1,0 +1,22 @@
+partdown 3
+part "Tampa do corredor" {
+  material "PETG"
+  color "#8fdcea"
+  made by print(walls: 3, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  // Arco de água: cobre o carrinho e, pelas abas, trava as bombas no lugar.
+  sketch perfil on yz {
+    outline = path([-47.3 mm, 0], line([-35 mm, 0]), arc([35 mm, 0], through: [0, 12 mm]), line([47.3 mm, 0]), line([47.3 mm, 3 mm]), line([35.5 mm, 3 mm]), arc([-35.5 mm, 3 mm], through: [0, 14.6 mm]), line([-47.3 mm, 3 mm]))
+  }
+  arco = extrude(perfil, 87.8 mm)
+  // Lingueta: a tampa vizinha cai por cima dela. A da primeira aperta a chave de segurança.
+  sketch lingua_plano on yz(-10 mm) { outline = rect(12 mm, 2.8 mm, center: [0, 9.8 mm]) }
+  lingueta = extrude(lingua_plano, 22 mm)
+  sketch ponte_plano on yz(1 mm) { outline = rect(12 mm, 4.4 mm, center: [0, 10.6 mm]) }
+  ponte = extrude(ponte_plano, 11 mm)
+  // Só dois parafusos por tampa: as linguetas seguram o resto.
+  sketch furos on xy(4 mm) { outline = circle(d: 3.6 mm, center: [10.9 mm, -39 mm]) + circle(d: 3.6 mm, center: [76.9 mm, 39 mm]) }
+  parafusos = cut(furos, depth: 6 mm)
+  frame canto = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(arco.right, at: [0, 0])
+}

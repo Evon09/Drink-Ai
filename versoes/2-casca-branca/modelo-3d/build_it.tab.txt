@@ -1,0 +1,856 @@
+{
+ "title": "Build it",
+ "about": "Imprimir, comprar e montar",
+ "show": "build",
+ "format": "4.160",
+ "buy": [
+  {
+   "name": "Filamento {material} branco",
+   "parts": [
+    "base.part",
+    "base_eletronica.part",
+    "base_ponta.part",
+    "bomba_tampa.part",
+    "cabeceira.part",
+    "cabeceira_ponta.part",
+    "capa_eletronica.part",
+    "capa_ponta.part",
+    "coluna.part",
+    "parede.part",
+    "vaga_cega.part",
+    "rolete.part"
+   ],
+   "note": "Cerca de {parts.mass as mass}, sem contar perdas. Compre 20% a mais.",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "Filamento {material} azul-água translúcido",
+   "parts": [
+    "acoplador.part",
+    "rotor.part",
+    "rotor_tampa.part",
+    "eixo_lamina.part",
+    "lamina.part",
+    "engrenagem_eixo.part",
+    "engrenagem_motor.part",
+    "bico.part",
+    "bomba_corpo.part",
+    "carrinho.part",
+    "suporte_motor.part",
+    "suporte_chave.part",
+    "acoplamento.part",
+    "anel_t8.part",
+    "tampa_corredor.part",
+    "bandeja.part",
+    "bandeja_frascos.part"
+   ],
+   "note": "Cerca de {parts.mass as mass}, sem contar perdas. Compre 20% a mais.",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "Tubo de silicone alimentício 2 × 4 mm",
+   "note": "15 m: cerca de 1,4 m por bomba, mais sobra para testes."
+  },
+  {
+   "name": "Parafuso M3 × 12 mm escareado",
+   "count": 16,
+   "note": "Unem paredes e cabeceiras."
+  },
+  {
+   "name": "Parafuso M3 × 16 mm escareado (bases)",
+   "count": 16,
+   "note": "Além dos que a lista já pede para os rotores."
+  },
+  {
+   "name": "Parafuso M3 × 10 mm (porca T8)",
+   "count": 4
+  },
+  {
+   "name": "Parafuso M3 × 12 mm (bandeja do copo e abraçadeiras)",
+   "count": 5
+  },
+  {
+   "name": "Parafuso M3 × 8 mm (placa e capas)",
+   "count": 10
+  },
+  {
+   "name": "Parafuso sem cabeça M3 × 5 mm",
+   "count": 1,
+   "note": "Trava a engrenagem do motor."
+  },
+  {
+   "name": "Parafuso M4 × 20 mm",
+   "count": 2,
+   "note": "Prendem a coluna na bandeja."
+  },
+  {
+   "name": "Porca M3 extra",
+   "count": 24,
+   "note": "16 nas emendas, 4 na cabeceira, 3 nas abraçadeiras e 1 na lâmina. As das bombas já estão na lista."
+  },
+  {
+   "name": "Fonte 12 V 5 A, plugue 5,5 × 2,1 mm",
+   "count": 1
+  },
+  {
+   "name": "Jack 5,5 × 2,1 mm de painel, furo de 12 mm",
+   "count": 1
+  },
+  {
+   "name": "Conversor buck 12 V para 5 V, 1 A ou mais",
+   "count": 1,
+   "note": "Alimenta o ESP32."
+  },
+  {
+   "name": "Capacitor eletrolítico 100 µF, 35 V",
+   "count": 2,
+   "note": "Um junto de cada DRV8825."
+  },
+  {
+   "name": "Resistor 10 kΩ",
+   "count": 2,
+   "note": "Um no EN dos drivers, outro no sensor hall."
+  },
+  {
+   "name": "Fio 22 AWG e termorretrátil",
+   "note": "Cerca de 5 m, em cores. No cabo do carrinho, use fio fino de silicone (26 AWG)."
+  },
+  {
+   "name": "Cola instantânea e cola quente"
+  },
+  {
+   "name": "Graxa branca de PTFE ou lítio",
+   "note": "Só para o fuso e os trilhos impressos."
+  },
+  {
+   "name": "Abraçadeiras plásticas pequenas",
+   "note": "Juntam os tubos em feixes."
+  },
+  {
+   "name": "Etiquetas à prova d'água",
+   "note": "Nome da essência no frasco e na bomba."
+  }
+ ],
+ "tools": [
+  "Impressora 3D com mesa de 220 × 220 mm",
+  "Chaves Allen de 1,5, 2, 2,5 e 3 mm",
+  "Chave de boca de 5,5 mm",
+  "Ferro de solda",
+  "Multímetro",
+  "Paquímetro",
+  "Tesoura",
+  "Balança de cozinha"
+ ],
+ "inputs": [
+  "8.6 mm <= rolete.d <= 9.4 mm",
+  "120 mm <= coluna.altura <= 200 mm",
+  "18.6 mm <= bomba_corpo.pista_r <= 19.2 mm",
+  "acoplador.fenda >= eixo_lamina.t + 0.8 mm"
+ ],
+ "before": [
+  {
+   "title": "Meça os motores antes de imprimir",
+   "note": "O modelo supõe corpo de {carrinho.motor_c as length} e eixo de {nema17.eixo_c as length}.\nMeça os seus dois motores com o paquímetro.\nSe forem diferentes, ajuste o carrinho antes de imprimir.\nVeja onde sai o fio do motor: no carrinho ele tem de sair para baixo, atrás. Se o plugue sair reto para trás, solde os fios direto."
+  },
+  {
+   "title": "Imprima uma bomba de teste",
+   "note": "Imprima só uma bomba completa: corpo, tampa, rotor, tampa do rotor, acoplador e quatro roletes.\nMonte pelos seis primeiros passos e teste com água.\nImprima o resto quando ela bombear bem."
+  },
+  {
+   "title": "Meça o frasco antes de imprimir",
+   "note": "A bandeja supõe frasco cilíndrico de 250 ml com até 62 mm de diâmetro.\nUse frasco próprio para alimentos.\nSe o seu for mais largo, aumente a medida da vaga antes de imprimir."
+  }
+ ],
+ "flexible": [
+  "lamina"
+ ],
+ "steps": [
+  {
+   "title": "Encaixe o rolamento na bomba",
+   "note": "Aperte o 608 até o fundo, com o polegar.\nEle deve girar livre depois de encaixado.",
+   "moves": [
+    {
+     "on": "bomba[0].corpo",
+     "up": "-y"
+    },
+    {
+     "add": "bomba[0].rolamento",
+     "on": "bomba[0].corpo",
+     "from": "-y",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Ponha a porca e o acoplador",
+   "note": "Encaixe a porca M3 no fundo da fenda do acoplador.\nPasse o eixo dele pelo rolamento, por trás da bomba.",
+   "moves": [
+    {
+     "add": "bomba[0].porca",
+     "on": "bomba[0].acoplador",
+     "from": "+y"
+    },
+    {
+     "add": "bomba[0].acoplador",
+     "on": "bomba[0].rolamento",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Monte o rotor com quatro roletes",
+   "note": "Ponha os roletes entre os dois discos.\nAperte os 4 parafusos M3 escareados devagar.\nPare enquanto cada rolete ainda gira solto.",
+   "moves": [
+    {
+     "on": "bomba[0].rotor",
+     "up": "-y"
+    },
+    {
+     "add": "bomba[0].roletes",
+     "on": "bomba[0].rotor",
+     "from": "-y"
+    },
+    {
+     "add": "bomba[0].disco",
+     "on": "bomba[0].rotor",
+     "from": "-y"
+    },
+    {
+     "add": "bomba[0].pinos",
+     "on": "bomba[0].disco",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Prenda o rotor no acoplador",
+   "note": "Alinhe as faces planas do eixo com o furo do rotor.\nAperte o M3 comprido do centro na porca do outro lado.",
+   "moves": [
+    {
+     "add": "bomba[0].rotor",
+     "on": "bomba[0].acoplador",
+     "from": "-y"
+    },
+    {
+     "add": "bomba[0].aperto",
+     "on": "bomba[0].disco",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Passe o tubo em volta do rotor",
+   "note": "Corte 1,4 m de tubo, sem emendas: ele vai da frasco ao copo.\nPrenda-o num dos rasgos de cima.\nGire o rotor com a mão e vá deitando o tubo na pista.\nPrenda a saída no outro rasgo, sem esticar.",
+   "show": [
+    "bomba[0].corpo"
+   ]
+  },
+  {
+   "title": "Feche e teste a bomba",
+   "note": "Aperte os três M3 da tampa.\nMergulhe a ponta DIREITA em água, com a tampa virada para você: é a marcada ENTRA.\nGire o rotor no sentido da seta: a água deve sair pela ESQUERDA, marcada SAI.\nSe não puxar, imprima roletes 0,2 mm maiores. Se ficar duro, 0,2 mm menores.",
+   "moves": [
+    {
+     "add": "bomba[0].tampa",
+     "on": "bomba[0].corpo",
+     "from": "-y"
+    },
+    {
+     "add": "bomba[0].fecho",
+     "on": "bomba[0].tampa",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Monte e marque as outras bombas",
+   "note": "Repita os seis passos em cada bomba.\nMarque o tubo da DIREITA com \"frasco\" e o da ESQUERDA com \"copo\".\nÉ sempre olhando a tampa de frente, nas duas fileiras.\nCole o nome da essência no rebaixo da tampa.",
+   "show": [
+    "bomba[0].corpo"
+   ]
+  },
+  {
+   "title": "Aparafuse a porca do fuso",
+   "note": "Entre com a porca T8 pelo lado do rebaixo largo.\nUse quatro M3 × 10 mm direto no plástico, sem forçar.",
+   "moves": [
+    {
+     "on": "carrinho",
+     "up": "+z"
+    },
+    {
+     "add": "porca_t8",
+     "on": "carrinho",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Ponha o motor no carrinho",
+   "note": "O fio do motor sai para baixo, no recorte de trás.\nAperte os quatro M3 × 8 mm.\nPrenda a engrenagem de 20 dentes com o parafuso sem cabeça, na face plana do eixo.",
+   "moves": [
+    {
+     "on": "carrinho",
+     "up": "+z"
+    },
+    {
+     "add": "motor_b",
+     "on": "carrinho",
+     "from": "-y"
+    },
+    {
+     "add": "m_mb",
+     "on": "carrinho",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "eng_m",
+     "on": "motor_b",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Encaixe os dois 608 de cima",
+   "note": "Desça cada rolamento entre as duas torres.\nEmpurre um para cada lado, até o fundo do assento.",
+   "moves": [
+    {
+     "add": "rol_c[0]",
+     "on": "carrinho",
+     "from": "+z",
+     "slide": [
+      0,
+      "-11 mm",
+      0
+     ],
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "rol_c[1]",
+     "on": "carrinho",
+     "from": "+z",
+     "slide": [
+      0,
+      "11 mm",
+      0
+     ],
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Cole os ímãs na engrenagem",
+   "note": "Ache o polo que aciona o sensor hall: teste com 5 V antes de colar.\nCole os dois ímãs 5 × 2 mm com esse MESMO polo para fora, rentes à face.\nEles marcam a lâmina deitada, a cada meia volta.",
+   "moves": [
+    {
+     "on": "eng_e",
+     "up": "-y"
+    },
+    {
+     "add": "imas",
+     "on": "eng_e",
+     "from": "-y",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Monte o eixo com as lâminas",
+   "note": "Cole o sensor hall no canal da torre, com a face marcada para a engrenagem.\nPasse o eixo pelos dois rolamentos.\nPonha a engrenagem de 28 dentes, ímãs para o sensor, e a segunda lâmina.\nTrave com o M3 × 20 mm e uma porca. As duas lâminas ficam no mesmo plano.",
+   "moves": [
+    {
+     "add": "hall",
+     "on": "carrinho",
+     "from": "+y",
+     "glue": true
+    },
+    {
+     "add": "eixo",
+     "on": "rol_c[1]",
+     "from": "-y"
+    },
+    {
+     "add": "eng_e",
+     "on": "eixo",
+     "from": "+y"
+    },
+    {
+     "add": "lamina",
+     "on": "eixo",
+     "from": "+y"
+    },
+    {
+     "add": "m_pin",
+     "on": "lamina",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Una as três paredes da frente",
+   "note": "Encaixe a língua de uma parede no rebaixo da outra.\nEm cada emenda, use dois M3 × 12 mm escareados pelo lado liso.\nPonha as porcas nos sextavados de fora.",
+   "moves": [
+    {
+     "on": "parede_f[0]",
+     "up": "+z"
+    },
+    {
+     "add": "parede_f[1]",
+     "on": "parede_f[0]",
+     "from": "+x"
+    },
+    {
+     "add": "parede_f[2]",
+     "on": "parede_f[1]",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Una as três paredes de trás",
+   "note": "Faça igual. É a mesma peça, virada de costas para as da frente.",
+   "moves": [
+    {
+     "on": "parede_t[0]",
+     "up": "+z"
+    },
+    {
+     "add": "parede_t[1]",
+     "on": "parede_t[0]",
+     "from": "+x"
+    },
+    {
+     "add": "parede_t[2]",
+     "on": "parede_t[1]",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Prepare a cabeceira do motor",
+   "note": "É a que tem o rasgo no chão e o entalhe em cima.\nAperte um 608 no assento e trave-o com dois M3 × 8 mm escareados, rentes à face.\nSolde dois fios de 30 cm em cada microchave, nos terminais C e NO.\nFixe a chave de zero na janela, com cola quente.\nCole o suporte e a segunda chave, e passe o fio dela pelo furo pequeno.",
+   "moves": [
+    {
+     "on": "cab_e",
+     "up": "+z"
+    },
+    {
+     "add": "rol_fuso",
+     "on": "cab_e",
+     "from": "+x",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "trava_rol",
+     "on": "cab_e",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "chave_x",
+     "on": "cab_e",
+     "from": "-x",
+     "glue": true
+    },
+    {
+     "add": "sup_chave",
+     "on": "cab_e",
+     "from": "+x",
+     "glue": true
+    },
+    {
+     "add": "chave_t",
+     "on": "sup_chave",
+     "from": "+x",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Monte o motor do fuso",
+   "note": "Prenda o motor no suporte com quatro M3 × 8 mm.\nPonha uma porca M3 em cada rasgo do acoplamento impresso.\nEncaixe o lado de 5 mm no eixo do motor e aperte só esse M3 × 12 mm.",
+   "moves": [
+    {
+     "on": "sup",
+     "up": "+z"
+    },
+    {
+     "add": "motor_x",
+     "on": "sup",
+     "from": "-x"
+    },
+    {
+     "add": "m_mx",
+     "on": "sup",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "acopl",
+     "on": "motor_x",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Prenda o suporte na cabeceira",
+   "note": "Ponha uma gota de cola em cada porca M3 e encaixe-a no sextavado, do lado do corredor.\nAperte os quatro M3 × 16 mm.\nNada pode passar da face: sobram 3 mm até o carrinho.",
+   "moves": [
+    {
+     "add": "sup",
+     "on": "cab_e",
+     "from": "-x"
+    },
+    {
+     "add": "m_sup",
+     "on": "sup",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Una as paredes à cabeceira",
+   "note": "Encaixe as duas fileiras na cabeceira.\nUse M3 × 12 mm escareados por dentro e porcas por fora.\nNenhuma cabeça pode sobrar para dentro do corredor.",
+   "moves": [
+    {
+     "add": "parede_f[0]",
+     "on": "cab_e",
+     "from": "+x"
+    },
+    {
+     "add": "parede_t[0]",
+     "on": "cab_e",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Ponha o fuso",
+   "note": "Passe o fuso pelo rolamento até o acoplamento.\nPonha a porca M3 no anel de trava impresso e enfie-o no fuso, ainda solto.",
+   "moves": [
+    {
+     "add": "fuso",
+     "on": "rol_fuso",
+     "from": "+x"
+    },
+    {
+     "add": "anel",
+     "on": "fuso",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Prenda as bases com os trilhos",
+   "note": "Lixe de leve as pontas dos trilhos, para o carrinho não enganchar nas emendas.\nVire o conjunto e prenda a base da eletrônica e as três do meio.\nUse M3 × 16 mm escareados. Confira os trilhos com uma régua antes do aperto final.",
+   "moves": [
+    {
+     "on": "cab_e",
+     "up": "-z"
+    },
+    {
+     "add": "base_e",
+     "on": "cab_e",
+     "from": "-z"
+    },
+    {
+     "add": "base",
+     "on": "parede_f[0]",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Encaixe o carrinho nos trilhos",
+   "note": "Desvire o conjunto e passe pouca graxa nos trilhos.\nEnfie as sapatas nos trilhos pela ponta aberta e empurre reto.\nQuando a porca tocar no fuso, gire o fuso com a mão.\nSe o carrinho pegar, lixe as sapatas: ele tem de correr só com um dedo.",
+   "moves": [
+    {
+     "on": "base[1]",
+     "up": "+z"
+    },
+    {
+     "add": "carrinho",
+     "on": "base[1]",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Feche com a outra cabeceira",
+   "note": "Junte a base da ponta e a cabeceira com dois M3 × 16 mm escareados.\nEncaixe as línguas nas paredes e a ponta do fuso na bucha.\nParafuse as emendas com o carrinho longe dessa ponta.",
+   "moves": [
+    {
+     "on": "cab_d",
+     "up": "+z"
+    },
+    {
+     "add": "base_p",
+     "on": "cab_d",
+     "from": "-z"
+    },
+    {
+     "on": "base[1]",
+     "up": "+z"
+    },
+    {
+     "add": "cab_d",
+     "on": "parede_f[2]",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Trave o fuso e teste",
+   "note": "Aperte o lado de 8 mm do acoplamento, com o nariz encostado no rolamento.\nEncoste o anel no outro lado do rolamento e aperte.\nGire o fuso com a mão: o carrinho deve ir de ponta a ponta sem prender.\nPasse pouca graxa no fuso.",
+   "show": [
+    "fuso"
+   ]
+  },
+  {
+   "title": "Ponha a capa da ponta",
+   "note": "Ela esconde a ponta do fuso, que gira.\nDesça reto e use dois M3 × 8 mm, na frente e atrás.",
+   "moves": [
+    {
+     "add": "capa_p",
+     "on": "base_p",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Prenda a bandeja e os pés",
+   "note": "Prenda a bandeja redonda com dois M3 × 12 mm, de dentro da borda da base para fora.\nCole seis pés sob as bases e dois sob a bandeja.",
+   "moves": [
+    {
+     "on": "base[1]",
+     "up": "+z"
+    },
+    {
+     "add": "bandeja",
+     "on": "base[1]",
+     "from": "-y"
+    },
+    {
+     "add": "pe",
+     "on": "base[1]",
+     "from": "-z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Monte a coluna e o bico",
+   "note": "Parafuse a coluna por baixo da bandeja, com dois M4 × 20 mm.\nPonha o bico em cima com dois M3 × 12 mm.",
+   "moves": [
+    {
+     "add": "coluna",
+     "on": "bandeja",
+     "from": "+z"
+    },
+    {
+     "add": "bico",
+     "on": "coluna",
+     "from": "+z"
+    },
+    {
+     "add": "m_bico",
+     "on": "bico",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Solde a placa de controle",
+   "note": "Fuso: STEP no GPIO 19 e DIR no GPIO 18.\nBomba: STEP no GPIO 26 e DIR no GPIO 25.\nNos dois DRV8825: RST, SLP e M2 em 3V3 (1/16 de passo).\nPonha 100 µF entre VMOT e GND, junto de cada driver.\nUna todos os GND.",
+   "moves": [
+    {
+     "on": "placa",
+     "up": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Regule a corrente dos drivers",
+   "note": "Faça isto com os motores fora da placa.\nCom 12 V ligados, meça entre o trimpot e o GND.\nAjuste 0,50 V em cada um: cerca de 1,0 A.\nMais corrente aquece o motor e pode amolecer o PETG.\nTire da tomada antes de seguir.",
+   "show": [
+    "placa"
+   ]
+  },
+  {
+   "title": "Fixe a placa e ligue os fios",
+   "note": "Fixe a placa com quatro M3 × 8 mm.\n12 V: do jack para VMOT e para o conversor. Os 5 V dele vão ao VIN do ESP32.\nChave de zero: GPIO 33 e GND.\nSensor hall: 5 V, GND e saída no GPIO 32, com 10 kΩ para 3V3.\nChave da tampa: entre o GPIO 27 e os pinos EN, com 10 kΩ de EN para 3V3.\nSem a primeira tampa, os drivers devem desligar.",
+   "moves": [
+    {
+     "add": "placa",
+     "on": "base_e",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Passe o cabo por baixo do carrinho",
+   "note": "Junte os 4 fios do motor e os 3 do sensor lado a lado: cabo chato, até 14 × 1,5 mm.\nDesça-o pela fenda no meio do carrinho até o chão, entre os trilhos, e saia pelo rasgo da cabeceira.\nDeixe uma dobra de 30 cm no chão e prenda só a ponta da cabeceira.\nLeve o carrinho de ponta a ponta: o cabo não pode tocar no fuso.",
+   "show": [
+    "motor_b"
+   ]
+  },
+  {
+   "title": "Ponha a capa da eletrônica",
+   "note": "Prenda o jack no furo de trás.\nDesça a capa e use quatro M3 × 8 mm nas laterais.",
+   "moves": [
+    {
+     "add": "capa",
+     "on": "base_e",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Deite as fendas das bombas",
+   "note": "Gire o acoplador de cada bomba até a fenda ficar na horizontal.\nGire também a lâmina do carrinho até ficar na horizontal.\nDepois disso, o sensor hall acha a posição sozinho ao ligar.",
+   "show": [
+    "eixo"
+   ]
+  },
+  {
+   "title": "Teste as bandejas e prenda-as",
+   "note": "Encha cada bandeja vazia com 1 cm de água por uma hora. Se pingar, imprima de novo com mais paredes.\nEncoste-a atrás da base e use dois M3 × 8 mm por dentro da borda.\nEla apoia direto na mesa: o peso dos frascos não vai para a máquina.",
+   "moves": [
+    {
+     "add": "band_f",
+     "on": "base[1]",
+     "from": "+y"
+    },
+    {
+     "add": "m_band",
+     "on": "base[1]",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key",
+     "slide": [
+      0,
+      "11 mm",
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Desça as bombas nos trilhos",
+   "note": "Deixe o carrinho numa ponta enquanto encaixa as bombas da outra.\nDesça cada bomba até o degrau, com os tubos para cima.\nFeche as vagas livres com as tampas cegas.\nPasse o carrinho com a mão: a lâmina tem de atravessar todas as fendas.",
+   "moves": [
+    {
+     "add": "bomba",
+     "on": "parede_f[0]",
+     "from": "+z"
+    },
+    {
+     "add": "vaga",
+     "on": "parede_f[0]",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Feche o corredor",
+   "note": "Comece pela tampa mais longe da eletrônica e venha voltando.\nCada tampa desce reta sobre a lingueta da anterior.\nA última, junto da eletrônica, aperta a chave de segurança.\nAperte dois M3 × 10 mm por tampa, direto no plástico.\nPara abrir, tire da tomada e comece por essa última.",
+   "moves": [
+    {
+     "add": "tampa[2]",
+     "on": "parede_f[2]",
+     "from": "+z"
+    },
+    {
+     "add": "tampa[1]",
+     "on": "parede_f[1]",
+     "from": "+z"
+    },
+    {
+     "add": "tampa[0]",
+     "on": "parede_f[0]",
+     "from": "+z"
+    },
+    {
+     "add": "m_tampa",
+     "on": "tampa[0]",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Leve os tubos até o bico",
+   "note": "Os tubos marcados \"copo\" (lado SAI) descem pela calha da coluna.\nPasse cada um num furo do bico e deixe 5 mm para fora.\nOs marcados \"frasco\" (lado ENTRA) vão para trás, por cima das tampas.\nJunte-os em feixes. Na fileira de trás, olhe a máquina por trás.",
+   "show": [
+    "bico"
+   ]
+  },
+  {
+   "title": "Encha e encaixe os frascos",
+   "note": "Fure cada tampa: 4 mm para o tubo e 1,5 mm para o ar.\nEtiquete, encha com até 250 ml e enfie o tubo até o fundo.\nPonha um frasco em cada vaga. Comece pelas mais perto da máquina.\nGuarde longe do sol e lave o frasco a cada troca de essência.",
+   "moves": [
+    {
+     "add": "frascos",
+     "on": "band_f[0]",
+     "from": "+z"
+    },
+    {
+     "add": "tampas_f",
+     "on": "frascos[0]",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Teste o sentido das duas fileiras",
+   "note": "As fileiras são espelhadas: o motor da bomba inverte entre elas.\nTeste uma bomba da frente com água. Se puxar do copo, troque o DIR.\nAs de trás usam sempre o DIR oposto ao da frente.\nGrave no programa a fileira de cada bomba.",
+   "show": [
+    "carrinho"
+   ]
+  },
+  {
+   "title": "Programe a ordem de partida",
+   "note": "Ao ligar, ou quando a tampa fechar de novo, nesta ordem:\n1. Não mova o carrinho. Gire só o motor da bomba, devagar.\n2. Ache as duas bordas do sinal do hall e pare no meio delas: lâmina deitada.\n3. Só então leve o carrinho, devagar, até a chave de zero.\nSem sinal em 1,2 volta, pare tudo e mostre erro.",
+   "show": [
+    "hall"
+   ]
+  },
+  {
+   "title": "Acerte as paradas no programa",
+   "note": "Comece devagar, a 20 mm/s. O fuso anda 8 mm por volta.\nA bomba só pode parar com a lâmina deitada: a cada meia volta.\nMeia volta da bomba são 2240 micropassos do motor (1/16).\nSó mova o carrinho com a lâmina deitada.",
+   "show": [
+    "eixo"
+   ]
+  },
+  {
+   "title": "Lave e calibre cada bomba",
+   "note": "Passe água morna com detergente neutro e enxágue bem.\nDose 20 voltas de água num copo sobre a balança.\nDivida os gramas por 20: são os ml por volta dessa bomba.\nEspere algo perto de 0,25 ml. É estimativa: use o valor medido.",
+   "show": [
+    "bomba[0].tampa"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+partdown 3
+part "Base com motores" {
+  material "PETG"
+  color "#f6f9fa"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  let seixo = formula(d, is: offset(round(circle(r: 108 mm) - circle(r: 48 mm, center: [0, -130 mm]), 5 mm), d))
+  sketch piso_plano on xy { outline = seixo(0 mm) }
+  piso = extrude(piso_plano, 3 mm)
+  sketch parede_plano on xy(2.8 mm) { outline = seixo(0 mm) - seixo(-2.4 mm) }
+  parede = extrude(parede_plano, 41.2 mm)
+  
+  // Encaixe das folhas e dos parafusos do andar de cima.
+  sketch reforco_plano on xy(37 mm) { outline = turn(spin(rect(24 mm, 42 mm, center: [98 mm, 0]), count: 5, step: 60 deg), -30 deg) & seixo(-1 mm) }
+  reforco = extrude(reforco_plano, 6 mm)
+  sketch bossas_plano on xy(32 mm) { outline = (repeat(circle(d: 9 mm), at: [[99.500 mm, 0.000 mm], [30.747 mm, 94.630 mm], [-30.747 mm, 94.630 mm], [-99.500 mm, 0.000 mm]]) + rect(9 mm, 9 mm, center: [103 mm, 0]) + turn(rect(9 mm, 9 mm, center: [103 mm, 0]), 72 deg) + turn(rect(9 mm, 9 mm, center: [103 mm, 0]), 108 deg) + turn(rect(9 mm, 9 mm, center: [103 mm, 0]), 180 deg)) & seixo(-1 mm) }
+  bossas = extrude(bossas_plano, 12 mm)
+  sketch vaga_plano on xy(44 mm) { outline = turn(spin(rect(20 mm, 36.8 mm, center: [103 mm, 0]), count: 5, step: 60 deg), -30 deg) }
+  vaga = cut(vaga_plano, depth: 4.4 mm)
+  sketch colunas_plano on xy(2.8 mm) { outline = repeat(circle(d: 9 mm), at: [[42.000 mm, 14.000 mm], [-42.000 mm, 14.000 mm], [42.000 mm, -20.000 mm], [-42.000 mm, -20.000 mm]]) }
+  colunas = extrude(colunas_plano, 41.2 mm)
+  sketch apoios_plano on xy(2.8 mm) { outline = repeat(circle(d: 7 mm), at: grid(center: [77 mm, 0], count: [2, 2], step: [26 mm, 78 mm])) + repeat(circle(d: 9 mm), at: [[-12 mm, -65 mm], [12 mm, -65 mm]]) }
+  apoios = extrude(apoios_plano, 6.2 mm)
+  // Tomada da fonte atrás, e respiros sob os motores.
+  sketch tomada_plano on xz(-100 mm) { outline = circle(d: 8 mm, center: [0, 16 mm]) }
+  tomada = cut(tomada_plano, depth: 12 mm)
+  sketch respiros_plano on xy(3 mm) { outline = repeat(slot(from: [0, -9 mm], to: [0, 9 mm], width: 2.6 mm), at: [[-12 mm, 35 mm], [-6 mm, 35 mm], [0, 35 mm], [6 mm, 35 mm], [12 mm, 35 mm], [-12 mm, -36 mm], [-6 mm, -36 mm], [0, -36 mm], [6 mm, -36 mm], [12 mm, -36 mm]]) }
+  respiros = cut(respiros_plano, depth: 4 mm)
+  m3_andar = hole(bossas.top.near([99.5 mm, 0, 44 mm]), at: [[99.500 mm, 0.000 mm], [30.747 mm, 94.630 mm], [-30.747 mm, 94.630 mm], [-99.500 mm, 0.000 mm]], d: 2.6 mm, depth: 10 mm)
+  m3_mesa = hole(colunas.top.near([42 mm, 14 mm, 44 mm]), at: [[42.000 mm, 14.000 mm], [-42.000 mm, 14.000 mm], [42.000 mm, -20.000 mm], [-42.000 mm, -20.000 mm]], d: 2.6 mm, depth: 12 mm)
+  m3_placa = hole(apoios.top.near([64 mm, 39 mm, 9 mm]), at: grid(center: [77 mm, 0], count: [2, 2], step: [26 mm, 78 mm]), d: 2.6 mm, depth: 6 mm)
+  m3_bandeja = hole(piso.bottom, at: [[-12 mm, 65 mm], [12 mm, 65 mm]], d: 2.6 mm, depth: 7.5 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(piso.bottom, at: [0, 0])
+}

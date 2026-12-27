@@ -1,0 +1,54 @@
+{
+ "title": "Test blade",
+ "format": "5.160",
+ "target": 2,
+ "body": "eixo",
+ "inputs": ["0.43 N m * 1.4"],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d17c7mu22166136261;axis=z;parts=08pet,8,0 16wtp,2,0 2snm4,3,0 30fxc,10,0 3rez0,1,0 4lov6,1,0 5jfo5,10,0 6himj,71,1 6l4fr,6,2 7m32k,1,0 7ouku,10,0 92ff6,1,1 9by9b,2,0 9n6hj,40,0 9qaf9,1,0 a9fwt,2,0 b5uka,10,0 bkldu,1,0 cq4ea,2,0 d03ik,1,0 db9ba,14,2 dhmlo,2,0 fh94l,1,0 h65nj,4,0 hcizz,2,0 hwowl,10,0 i2cci,1,0 i8g7b,1,0 l6pgx,1,0 mfezf,1,1 nf5l4,1,0 ojxsz,3,0 p1ugd,10,1 qvlsr,1,0 rkkqw,1,0 t1zjx,40,0 uh8lf,1,0 wf5a4,1,1;6himj:contact=-8,8,-2.7,2.8 -3.5,3.5,-3.5,3.5 -34,28,23.3,28;6l4fr:contact=-8,8,-8,-3,8,8 -3.5,3.5,-3.5,-3.5,3.5,3.5 -34,28,-34,-34,-34,-34;92ff6:contact=-8,8,-8,8 -3.5,3.5,-3.5,3.5 -34,28,-32,28;db9ba:contact=-8,8,-8,-8,8,8 -3.5,3.5,-3.5,-3.5,3.5,3.5 -34,28,-27,5,-20,12;mfezf:contact=-8,8,-8,8 -3.5,3.5,-3.5,3.5 -34,28,12,23;p1ugd:contact=-8,8,-8,8 -3.5,3.5,-3.5,3.5 -34,28,28,28;wf5a4:contact=-8,8,-8,8 -3.5,3.5,-3.5,3.5 -34,28,23.2,28;92ff6:material=PETG;mfezf:material=PETG;0.43 N m * 1.4 @  @ 430*1.4=602;92ff6:layout=6430,0,0,-36.3,0,16,7,62;#=w7v3g4",
+  "touches": "0=1;0:92ff6=1;0:mfezf=1;1=1;1:92ff6=1;2=1;2:92ff6=1",
+  "strength": "formed=",
+  "answer": "source=d17c7mu22166136261;axis=z;solid=3479120905;strength=722446757;up=[0,1,0];asked=1917733552;seconds=13",
+  "edges": "1b9p10h=z 12~23 -27~28 median min0:24.4 min:-27|trava hole [0,-1,0] from [-1.6,-3.5,24.4] to [1.6,3.5,27.6] 0t7z-lpm3-314-@uhrr;2yjd6g=x 7~7 -8~8 near max:8 max0:5.7,y 3.5~3.5 3.5~3.5 near min:3.5 min:3.5,z -31.5~-31.5 -33.2~28 near min:-33.2 min1:-28.1|encosto convex [0,0,1] from [4.5,-3.5,-28.1] to [5.7,3.5,-27] 0t7z-s0yb-98-48bh-@rm4c|lamina flat [0,0,1] from [4.5,-3.5,-28.1] to [8,3.5,-28.1] 0t7z-s0yb-77-3kwi-@qbci;ni12oa=x -7~-7 -8~8 near min:-8 min0:-5.7,y -3.5~-3.5 -3.5~-3.5 near min:-3.5 min:-3.5,z -31.5~-31.5 -33.2~28 near min:-33.2 min1:-28.1|encosto convex [0,0,1] from [-5.7,-3.5,-28.1] to [-4.5,3.5,-27] 0t7z-m3x4-98-14b4-@rm4c|lamina flat [0,0,1] from [-8,-3.5,-28.1] to [-4.5,3.5,-28.1] 0t7z-m3x4-77-ol2j-@qbci"
+ },
+ "partBox": [
+  [-8,-3.5,-34],
+  [8,3.5,28]
+ ],
+ "partUp": [0,1,0],
+ "down": [0,-1,0],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Engrenagem",
+   "faces": [
+    "haste convex [0,0,1] from [1.88,-3.5,-27] to [3.98,3.5,28] 0t7z-s0yb-122-nn09-@7k2w",
+    "haste convex [0,0,1] from [-3.98,-3.5,-27] to [-1.88,3.5,28] 0t7z-m3x4-122-zy1y-@7k2w"
+   ],
+   "between": {
+    "z": ["12 mm","23 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Fenda A",
+   "faces": [
+    "lamina flat [0,1,0] from [-8,3.5,-33.2] to [8,3.5,28] 0t7z-lpm3-30-@z1z5"
+   ],
+   "spot": ["7 mm","3.5 mm","-31.5 mm"],
+   "force": [0,"-43 N",0],
+   "supports": false
+  },
+  {
+   "name": "Fenda B",
+   "faces": [
+    "lamina flat [0,-1,0] from [-8,-3.5,-33.2] to [8,-3.5,28] 0t7z-lpm3-30-@48h3"
+   ],
+   "spot": ["-7 mm","-3.5 mm","-31.5 mm"],
+   "force": [0,"43 N",0],
+   "supports": false
+  }
+ ]
+}

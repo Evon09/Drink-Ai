@@ -1,0 +1,41 @@
+partdown 3
+part "Tampa da bomba" {
+  material "PETG"
+  color "#f6f9fa"
+  made by print(walls: 3, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+
+  param largura = 43 mm in 42..43.4 mm "Largura"
+  param espessura = 3.6 mm in 3.2..5 mm "Espessura"
+
+  // Placa que fecha a bomba e mantém o tubo na pista.
+  sketch placa_plano on xy { outline = rect(largura, 44.5 mm, center: [0, 0.75 mm], corner: 4 mm) }
+  placa = extrude(placa_plano, espessura)
+  borda = chamfer(edges(placa.end, placa.sides), 0.8 mm)
+
+  // Mancal do lado de fora do rotor.
+  sketch mancal_plano on placa.bottom { outline = circle(d: 10.5 mm) }
+  mancal = cut(mancal_plano, depth: 2.4 mm)
+
+  // Rebaixo para colar a etiqueta da essência.
+  sketch etiqueta_plano on placa.top { outline = rect(34 mm, 8 mm, center: [0, 12.2 mm], corner: 3.9 mm) }
+  etiqueta = cut(etiqueta_plano, depth: 0.6 mm)
+
+  // Anel gravado mostra onde o rotor gira.
+  sketch anel_plano on placa.top {
+    outline = circle(r: 10 mm, center: [0, -5.5 mm]) - circle(r: 8.6 mm, center: [0, -5.5 mm])
+  }
+  anel = cut(anel_plano, depth: 0.6 mm)
+
+  // Sentido visto de frente: entra pela direita, sai pela esquerda.
+  sketch sentido_plano on placa.top {
+    seta = polygon([[-2 mm, 0.6 mm], [4.5 mm, 3.8 mm], [-2 mm, 7 mm]])
+    sai = text("SAI", height: 3 mm, font: bold, at: [-12 mm, 18 mm], align: center)
+    entra = text("ENTRA", height: 3 mm, font: bold, at: [12 mm, 18 mm], align: center)
+  }
+  sentido = cut(sentido_plano, depth: 0.6 mm)
+
+  parafusos = hole(placa.top, at: [[-18 mm, -18 mm], [18 mm, -18 mm], [0, 20.8 mm]], d: 3.4 mm)
+  frame dentro = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(placa.bottom, at: [0, 0])
+}

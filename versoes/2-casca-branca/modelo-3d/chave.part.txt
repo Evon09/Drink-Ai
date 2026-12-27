@@ -1,0 +1,14 @@
+partdown 3
+part "Microchave" {
+  material "ABS"
+  color "#2b2e33"
+  bought
+  designation "KW12-3 / SS-5GL, 20x6,4x10"
+  // Corpo e alavanca; a alavanca aponta para +Z.
+  sketch corpo_plano on xy { outline = rect(20 mm, 6.4 mm) }
+  corpo = extrude(corpo_plano, 10 mm)
+  sketch lamina_plano on xz { outline = polygon([[-9 mm, 10 mm], [-8 mm, 10 mm], [8 mm, 11.2 mm], [8 mm, 11.7 mm], [-9 mm, 10.6 mm]]) }
+  alavanca = extrude(lamina_plano, 4 mm, both: true)
+  color alavanca "#b9bec4"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

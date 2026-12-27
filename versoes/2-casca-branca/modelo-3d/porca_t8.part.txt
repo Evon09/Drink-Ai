@@ -1,0 +1,14 @@
+partdown 3
+part "Porca T8 de bronze" {
+  material "360 brass"
+  color "#c9a14a"
+  bought
+  designation "T8 avanço 8 mm, flange 22 mm"
+  sketch flange_plano on xy { outline = circle(d: 22 mm) }
+  flange = extrude(flange_plano, 3.5 mm)
+  sketch corpo_plano on xy { outline = circle(d: 10.2 mm) }
+  corpo = extrude(corpo_plano, 10 mm, down: true)
+  furo = hole(flange.top, at: [0, 0], d: 8.1 mm)
+  furos = hole(flange.top, at: ring(center: [0, 0], d: 16 mm, count: 4, start: 45 deg), d: 3.4 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

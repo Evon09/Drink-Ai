@@ -1,0 +1,78 @@
+[English](README.md) · **Português**
+
+# Arquivos para imprimir
+
+Feitos para uma Ender-3 ou parecida, com mesa de 220 × 220 mm, em **PETG**. As mesas prontas têm uma cor só cada. Já estão com paredes e preenchimento por peça, mas nem todo fatiador lê isso: confira com a tabela.
+
+> [!WARNING]
+> Nada disto foi impresso ainda. Comece pela [bomba de teste](uma-bomba-de-teste.3mf), monte e veja se ela puxa água. Base e casca têm 216 mm: cabem na mesa, mas **sem aba (brim)**.
+
+## Peças da máquina
+
+| Arquivo | Peça | Cor | Um andar | Cada andar a mais | Paredes | Preenchimento | Suporte |
+|---|---|---|---|---|---|---|---|
+| [base](stl/base.stl) | Base seixo | branco | 1 | 1 | 3 | 15% |  |
+| [casca](stl/casca.stl) | Casca do andar | branco | 1 | 1 | 3 | 15% | sim |
+| [mesa-torre](stl/mesa-torre.stl) | Mesa da torre | branco | 1 | 1 | 4 | 25% |  |
+| [torre](stl/torre.stl) | Torre giratória | azul-água | 1 | 1 | 5 | 40% |  |
+| [pescoco](stl/pescoco.stl) | Pescoço da torre | azul-água | 1 | 1 | 5 | 40% |  |
+| [bucha](stl/bucha.stl) | Bucha do andar de baixo | azul-água | 1 |  | 5 | 60% |  |
+| [eixo-garra](stl/eixo-garra.stl) | Eixo com garra | azul-água |  | 1 | 6 | 60% |  |
+| [pino-guia](stl/pino-guia.stl) | Pino-guia | azul translúcido | 5 | 4 | 5 | 100% |  |
+| [fim-linha](stl/fim-linha.stl) | Suporte da chave do topo | azul-água | 1 |  | 4 | 40% |  |
+| [pinhao](stl/pinhao.stl) | Pinhão da torre | azul-água | 1 |  | 5 | 100% |  |
+| [lamina](stl/lamina.stl) | Lâmina do motor | azul-água | 1 | 1 | 6 | 100% |  |
+| [calco-driver](stl/calco-driver.stl) | Calço do driver | azul-água | 1 | 1 | 3 | 40% |  |
+| [lago](stl/lago.stl) | Lago com ondas | azul translúcido | 1 |  | 3 | 20% |  |
+| [bandeja](stl/bandeja.stl) | Laguinho do copo | azul translúcido | 1 |  | 3 | 15% |  |
+| [gomo](stl/gomo.stl) | Gomo de bambu | verde | 1 |  | 4 | 30% | sim |
+| [bico](stl/bico.stl) | Bambu com bico | verde | 1 |  | 4 | 30% | sim |
+| [broto](stl/broto.stl) | Broto do bambu | verde | 1 |  | 4 | 20% |  |
+| [ponteira](stl/ponteira.stl) | Ponteira de 32 tubos | verde | 1 |  | 4 | 40% |  |
+| [folha](stl/folha.stl) | Vitória-régia dos frascos | verde | 5 | 1 para 2 frascos | 4 | 100% |  |
+| [poste](stl/poste.stl) | Poste de bambu | verde |  | 1 por folha | 4 | 20% |  |
+| [pedra](stl/pedra.stl) | Pedra do jardim | branco | 1 |  | 2 | 10% |  |
+| [pedra-2](stl/pedra-2.stl) | Pedra do jardim | branco | 1 |  | 2 | 10% |  |
+| [pedra-3](stl/pedra-3.stl) | Pedra do jardim | branco | 1 |  | 2 | 10% |  |
+| [pedra-4](stl/pedra-4.stl) | Pedra do jardim | branco | 1 |  | 2 | 10% |  |
+
+## Peças de cada bomba
+
+| Arquivo | Peça | Cor | Por bomba | Paredes | Preenchimento | Suporte |
+|---|---|---|---|---|---|---|
+| [bomba-corpo](stl/bomba-corpo.stl) | Corpo da bomba | azul translúcido | 1 | 4 | 30% |  |
+| [acoplador](stl/acoplador.stl) | Acoplador com fenda | azul-água | 1 | 5 | 60% |  |
+| [rotor](stl/rotor.stl) | Rotor | azul-água | 1 | 4 | 50% | sim |
+| [rotor-tampa](stl/rotor-tampa.stl) | Tampa do rotor | azul-água | 1 | 4 | 50% |  |
+| [rolete](stl/rolete.stl) | Rolete | branco | 4 | 4 | 100%, camada de 0,12 mm |  |
+| [bomba-tampa](stl/bomba-tampa.stl) | Tampa da bomba | branco | 1 | 3 | 30% |  |
+
+- **Folhas:** 100% de preenchimento, para não vazar. Teste com água antes de usar.
+- **Casca:** suporte só nos rebaixos rasos do topo.
+- **Rotor:** o disco fica a 0,5 mm da mesa, por isso pede um suporte bem fino. Tire todos os restos, ou ele raspa na tampa.
+- **Lâmina, pinhão e eixo com garra:** são as peças que mais fazem força. Imprima devagar e bem quente.
+
+## Mesas prontas
+
+O conjunto todo faz a máquina do modelo: **dois andares, com 10 bombas embaixo e 4 em cima**. Para um andar só, apague no fatiador o que sobra ou use os arquivos soltos de [stl](stl).
+
+| Mesa | Cor | Peças |
+|---|---|---|
+| [mesa01-branco-casca-do-andar](mesa01-branco-casca-do-andar.3mf) | branco | Casca do andar |
+| [mesa02-branco-casca-do-andar](mesa02-branco-casca-do-andar.3mf) | branco | Casca do andar |
+| [mesa03-branco-base-seixo](mesa03-branco-base-seixo.3mf) | branco | Base seixo |
+| [mesa04-branco-base-seixo](mesa04-branco-base-seixo.3mf) | branco | Base seixo |
+| [mesa05-branco-mesa-da-torre-e-mais](mesa05-branco-mesa-da-torre-e-mais.3mf) | branco | Mesa da torre, Pedra do jardim × 3, Tampa da bomba × 3, Rolete × 29 |
+| [mesa06-branco-mesa-da-torre-e-mais](mesa06-branco-mesa-da-torre-e-mais.3mf) | branco | Mesa da torre, Tampa da bomba × 4, Pedra do jardim, Rolete × 13 |
+| [mesa07-branco-tampa-da-bomba-e-mais](mesa07-branco-tampa-da-bomba-e-mais.3mf) | branco | Tampa da bomba × 7, Rolete × 14 |
+| [mesa08-azul-agua-torre-giratoria-e-mais](mesa08-azul-agua-torre-giratoria-e-mais.3mf) | azul-água | Torre giratória × 2, Lâmina do motor × 2 |
+| [mesa09-azul-agua-pescoco-da-torre-e-mais](mesa09-azul-agua-pescoco-da-torre-e-mais.3mf) | azul-água | Pescoço da torre × 2, Eixo com garra, Suporte da chave do topo, Tampa do rotor × 7, Acoplador com fenda |
+| [mesa10-azul-agua-tampa-do-rotor-e-mais](mesa10-azul-agua-tampa-do-rotor-e-mais.3mf) | azul-água | Tampa do rotor × 7, Rotor × 14, Bucha do andar de baixo, Calço do driver × 2, Acoplador com fenda × 2 |
+| [mesa11-azul-agua-acoplador-com-fenda-e-mais](mesa11-azul-agua-acoplador-com-fenda-e-mais.3mf) | azul-água | Acoplador com fenda × 11, Pinhão da torre |
+| [mesa12-translucido-lago-com-ondas](mesa12-translucido-lago-com-ondas.3mf) | azul translúcido | Lago com ondas |
+| [mesa13-translucido-laguinho-do-copo-e-mais](mesa13-translucido-laguinho-do-copo-e-mais.3mf) | azul translúcido | Laguinho do copo, Corpo da bomba × 7, Pino-guia × 4 |
+| [mesa14-translucido-corpo-da-bomba-e-mais](mesa14-translucido-corpo-da-bomba-e-mais.3mf) | azul translúcido | Corpo da bomba × 7, Pino-guia × 5 |
+| [mesa15-verde-vitoria-regia-dos-frascos-e-mais](mesa15-verde-vitoria-regia-dos-frascos-e-mais.3mf) | verde | Vitória-régia dos frascos × 2, Ponteira de 32 tubos, Gomo de bambu |
+| [mesa16-verde-vitoria-regia-dos-frascos-e-mais](mesa16-verde-vitoria-regia-dos-frascos-e-mais.3mf) | verde | Vitória-régia dos frascos × 2, Broto do bambu, Poste de bambu × 2 |
+| [mesa17-verde-vitoria-regia-dos-frascos](mesa17-verde-vitoria-regia-dos-frascos.3mf) | verde | Vitória-régia dos frascos × 2 |
+| [mesa18-verde-vitoria-regia-dos-frascos-e-mais](mesa18-verde-vitoria-regia-dos-frascos-e-mais.3mf) | verde | Vitória-régia dos frascos, Bambu com bico |

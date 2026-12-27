@@ -1,0 +1,29 @@
+partdown 3
+part "Tampa da bomba" {
+  material "PETG"
+  color "#f6f9fa"
+  made by print(walls: 3, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+
+  param espessura = 3.6 mm in 3.2..5 mm "Espessura"
+  let cunha = formula(is: round(polygon([[-(61 mm * tan(15 deg) - 0.2 mm), -21 mm], [61 mm * tan(15 deg) - 0.2 mm, -21 mm], [103 mm * tan(15 deg) - 0.2 mm, 21 mm], [-(103 mm * tan(15 deg) - 0.2 mm), 21 mm]]) & circle(r: 102.5 mm, center: [0, -82 mm]), 3 mm))
+  // Fecha a bomba por baixo e mantém o tubo na pista.
+  sketch placa_plano on xy { outline = cunha() }
+  placa = extrude(placa_plano, espessura)
+  // Mancal do lado de fora do rotor.
+  sketch mancal_plano on placa.bottom { outline = circle(d: 10.5 mm) }
+  mancal = cut(mancal_plano, depth: 2.4 mm)
+  // Saída: rasgo comprido deixa o tubo descer inclinado, sem dobra que estrangule.
+  sketch saida_plano on placa.top { outline = slot(from: [-16.9 mm, 8.5 mm], to: [-16.9 mm, 16.5 mm], width: 3.7 mm) }
+  saida = cut(saida_plano)
+  // O rotor sempre gira no mesmo sentido: entra pela direita, sai pela esquerda.
+  sketch sentido_plano on placa.top {
+    seta = polygon([[3 mm, -9.4 mm], [-3.5 mm, -12.6 mm], [3 mm, -15.8 mm]])
+    sai = text("SAI", height: 3 mm, font: bold, at: [-9 mm, 11.5 mm], align: center)
+    entra = text("ENTRA", height: 3 mm, font: bold, at: [9.5 mm, 15 mm], align: center)
+  }
+  sentido = cut(sentido_plano, depth: 0.6 mm)
+  parafusos = hole(placa.top, at: [[-14.2 mm, -17.6 mm], [14.2 mm, -17.6 mm], [22 mm, 14.5 mm]], d: 3.4 mm, countersink_d: 6.2 mm)
+  frame dentro = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(placa.bottom, at: [0, 0])
+}

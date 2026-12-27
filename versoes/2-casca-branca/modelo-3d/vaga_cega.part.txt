@@ -1,0 +1,19 @@
+partdown 3
+part "Tampa cega de vaga" {
+  material "PETG"
+  color "#f6f9fa"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  // Fecha uma vaga sem bomba: o corredor não fica aberto aos dedos.
+  sketch a on xy { outline = rect(38.4 mm, 36 mm, center: [0, -2 mm]) }
+  sketch b on xy(4 mm) { outline = rect(33.4 mm, 36 mm, center: [0, -2 mm]) }
+  encaixe = loft([a, b])
+  sketch c on xy(4 mm) { outline = rect(33.4 mm, 36 mm, center: [0, -2 mm]) }
+  sketch d on xy(9.2 mm) { outline = rect(43 mm, 44.5 mm, center: [0, 0.75 mm], corner: 4 mm) }
+  cone = loft([c, d])
+  sketch face_plano on xy(9 mm) { outline = rect(43 mm, 44.5 mm, center: [0, 0.75 mm], corner: 4 mm) }
+  face = extrude(face_plano, 3 mm)
+  borda = chamfer(edges(face.end, face.sides), 0.8 mm)
+  frame costas = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

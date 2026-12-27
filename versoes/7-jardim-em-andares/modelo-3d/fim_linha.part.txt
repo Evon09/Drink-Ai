@@ -1,0 +1,21 @@
+partdown 3
+part "Suporte da chave do topo" {
+  material "PETG"
+  color "#2fb4cc"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Encaixa no pescoço do último andar; o pino do centro do lago aperta a chave.
+  sketch prato_plano on xy(58 mm) { outline = circle(r: 27.6 mm) }
+  prato = extrude(prato_plano, 2.4 mm)
+  sketch caixa_plano on xy(58.2 mm) { outline = rect(24.4 mm, 10.8 mm) }
+  caixa = extrude(caixa_plano, 8.2 mm, down: true)
+  sketch vaga_plano on xy(60.4 mm) { outline = rect(20.5 mm, 6.9 mm) }
+  vaga = cut(vaga_plano, depth: 8.4 mm)
+  sketch fios_plano on xy(60.4 mm) { outline = repeat(circle(d: 9 mm), at: [[0, 14 mm], [0, -14 mm]]) + rect(16 mm, 3 mm) }
+  fios = cut(fios_plano)
+  m3 = hole(prato.top, at: [[24 mm, 0], [-24 mm, 0]], d: 3.4 mm)
+  frame eixo = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame chave = place(origin: [0, 0, 52 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(prato.top, at: [0, 0])
+}

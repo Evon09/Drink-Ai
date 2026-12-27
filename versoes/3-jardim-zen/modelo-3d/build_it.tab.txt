@@ -1,0 +1,773 @@
+{
+ "title": "Build it",
+ "about": "Imprimir, comprar e montar",
+ "show": "build",
+ "format": "4.160",
+ "buy": [
+  {
+   "name": "Filamento {material} branco",
+   "parts": [
+    "base.part",
+    "casca.part",
+    "mesa_torre.part",
+    "pedra.part",
+    "bomba_tampa.part",
+    "rolete.part"
+   ],
+   "note": "Cerca de {parts.mass as mass}, sem contar perdas. Compre 20% a mais.",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "Filamento {material} azul-água translúcido",
+   "parts": [
+    "lago.part",
+    "bandeja.part",
+    "bomba_corpo.part",
+    "torre.part",
+    "pinhao.part",
+    "lamina.part",
+    "trava.part",
+    "acoplador.part",
+    "rotor.part",
+    "rotor_tampa.part"
+   ],
+   "note": "Cerca de {parts.mass as mass}, sem contar perdas. Compre 20% a mais.",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "Filamento {material} verde-folha",
+   "parts": [
+    "folha.part",
+    "bambu.part",
+    "ponteira.part"
+   ],
+   "note": "Cerca de {parts.mass as mass}, sem contar perdas. Compre 20% a mais.",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "Tubo de silicone alimentício 2 × 4 mm",
+   "note": "12 m: cerca de 1 m por bomba, mais sobra para testes."
+  },
+  {
+   "name": "Parafuso sem cabeça M3 × 5 mm",
+   "count": 1,
+   "note": "Trava a lâmina no eixo do motor."
+  },
+  {
+   "name": "Fonte 12 V 5 A, plugue 5,5 × 2,1 mm",
+   "count": 1
+  },
+  {
+   "name": "Rabicho com jack fêmea 5,5 × 2,1 mm",
+   "count": 1,
+   "note": "Fio de até 3,5 mm, para passar sob a base."
+  },
+  {
+   "name": "Conversor buck 12 V para 5 V, 1 A ou mais",
+   "count": 1,
+   "note": "Alimenta o ESP32."
+  },
+  {
+   "name": "Capacitor eletrolítico 100 µF, 35 V",
+   "count": 2,
+   "note": "Um junto de cada DRV8825."
+  },
+  {
+   "name": "Resistor 10 kΩ",
+   "count": 2,
+   "note": "Um no EN dos drivers, outro no sensor hall."
+  },
+  {
+   "name": "Fio fino de silicone 26 AWG e termorretrátil",
+   "note": "Cerca de 5 m, em cores."
+  },
+  {
+   "name": "Cola para PETG, cola instantânea e cola quente"
+  },
+  {
+   "name": "Graxa branca de PTFE ou lítio",
+   "note": "Só na pista, no mancal e na coroa da torre."
+  },
+  {
+   "name": "Etiquetas à prova d'água"
+  }
+ ],
+ "tools": [
+  "Impressora 3D com mesa de 220 × 220 mm",
+  "Chaves Allen de 1,5, 2 e 2,5 mm",
+  "Ferro de solda",
+  "Multímetro",
+  "Paquímetro",
+  "Tesoura",
+  "Balança de cozinha"
+ ],
+ "inputs": [
+  "8.6 mm <= rolete.d <= 9.4 mm",
+  "18.6 mm <= bomba_corpo.pista_r <= 19.2 mm",
+  "acoplador.fenda >= lamina.espessura + 1.4 mm",
+  "130 mm <= bambu.ponta <= 160 mm",
+  "nema17.corpo_c <= 43 mm"
+ ],
+ "before": [
+  {
+   "title": "Meça os motores antes de imprimir",
+   "note": "O modelo supõe corpo de {nema17.corpo_c as length} e eixo de {nema17.eixo_c as length}.\nCorpo maior: aumente a altura da casca na mesma medida.\nEixo diferente: ajuste a lâmina e o pinhão antes de imprimir."
+  },
+  {
+   "title": "Confira a mesa da impressora",
+   "note": "Base e casca têm 216 mm: cabem em 220 × 220 mm, mas sem aba (brim).\nImprima primeiro só a primeira camada da base e veja se ela não sai da mesa."
+  },
+  {
+   "title": "Imprima uma bomba de teste",
+   "note": "Imprima uma bomba completa: corpo, tampa, rotor, tampa do rotor, acoplador e quatro roletes.\nMonte pelos seis primeiros passos e teste com água.\nImprima o resto quando ela bombear bem."
+  },
+  {
+   "title": "Meça o frasco antes de imprimir",
+   "note": "A folha supõe frasco cilíndrico de 250 ml com até 62 mm de diâmetro.\nUse frasco próprio para alimentos."
+  }
+ ],
+ "steps": [
+  {
+   "title": "Encaixe o rolamento na bomba",
+   "note": "Aperte o 608 até o fundo, com o polegar.\nEle deve girar livre.",
+   "moves": [
+    {
+     "on": "bomba[0].corpo",
+     "up": "-z"
+    },
+    {
+     "add": "bomba[0].rolamento",
+     "on": "bomba[0].corpo",
+     "from": "-z",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Ponha a porca e o acoplador",
+   "note": "Encaixe a porca M3 no fundo da fenda.\nPasse o eixo pelo rolamento, por trás da bomba.",
+   "moves": [
+    {
+     "add": "bomba[0].porca",
+     "on": "bomba[0].acoplador",
+     "from": "+z"
+    },
+    {
+     "add": "bomba[0].acoplador",
+     "on": "bomba[0].rolamento",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Monte o rotor com quatro roletes",
+   "note": "Ponha os roletes entre os dois discos.\nAperte os 4 M3 × 16 escareados devagar.\nPare enquanto cada rolete ainda gira solto.",
+   "moves": [
+    {
+     "on": "bomba[0].rotor",
+     "up": "-z"
+    },
+    {
+     "add": "bomba[0].roletes",
+     "on": "bomba[0].rotor",
+     "from": "-z"
+    },
+    {
+     "add": "bomba[0].disco",
+     "on": "bomba[0].rotor",
+     "from": "-z"
+    },
+    {
+     "add": "bomba[0].pinos",
+     "on": "bomba[0].disco",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Prenda o rotor no acoplador",
+   "note": "Alinhe as faces planas do eixo com o furo.\nAperte o M3 × 30 do centro na porca.",
+   "moves": [
+    {
+     "add": "bomba[0].rotor",
+     "on": "bomba[0].acoplador",
+     "from": "-z"
+    },
+    {
+     "add": "bomba[0].aperto",
+     "on": "bomba[0].disco",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Passe o tubo em volta do rotor",
+   "note": "Corte 1 m de tubo, sem emendas.\nDeixe 35 cm do lado ENTRA e prenda-o no rasgo da borda.\nGire o rotor com a mão e deite o tubo na pista.\nO outro lado sai pelo rasgo comprido da tampa, descendo inclinado, sem vinco.",
+   "show": [
+    "bomba[0].corpo"
+   ]
+  },
+  {
+   "title": "Feche e teste a bomba",
+   "note": "Aperte os três M3 × 10 da tampa.\nMergulhe a ponta ENTRA em água e gire no sentido da seta: a água sai por SAI.\nSe não puxar, imprima roletes 0,2 mm maiores. Se ficar duro, 0,2 mm menores.",
+   "moves": [
+    {
+     "add": "bomba[0].tampa",
+     "on": "bomba[0].corpo",
+     "from": "-z"
+    },
+    {
+     "add": "bomba[0].fecho",
+     "on": "bomba[0].tampa",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Monte e marque as outras bombas",
+   "note": "Repita em cada bomba. Todas são iguais e giram no mesmo sentido.\nDá para começar com menos e completar depois.\nMarque cada tubo SAI com o nome da essência.",
+   "show": [
+    "bomba[0].corpo"
+   ]
+  },
+  {
+   "title": "Prenda os motores na torre",
+   "note": "Vire a torre de cabeça para baixo.\nOs dois motores entram por cima, com o fio voltado para o centro.\nAperte oito M3 × 8 escareados, rentes à face.",
+   "moves": [
+    {
+     "on": "torre",
+     "up": "-z"
+    },
+    {
+     "add": "motor_t",
+     "on": "torre",
+     "from": "+z"
+    },
+    {
+     "add": "motor_b",
+     "on": "torre",
+     "from": "+z"
+    },
+    {
+     "add": "m_mt",
+     "on": "torre",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "m_mb",
+     "on": "torre",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Cole o sensor e os ímãs",
+   "note": "Ache o polo que aciona o sensor hall, com 5 V, antes de colar.\nCole os dois ímãs com esse MESMO polo para fora, rentes ao disco da lâmina.\nCole o sensor no rebaixo da torre, com a face marcada para o disco.",
+   "moves": [
+    {
+     "add": "hall",
+     "on": "torre",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "add": "imas",
+     "on": "lamina",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Ponha a lâmina e o pinhão",
+   "note": "Encaixe a lâmina no eixo do motor da ponta até o fundo.\nTrave com o M3 sem cabeça na face plana do eixo.\nAperte o pinhão no outro motor até a face ficar a uns 4,7 mm do motor.",
+   "moves": [
+    {
+     "add": "lamina",
+     "on": "motor_b",
+     "from": "-z"
+    },
+    {
+     "add": "pinhao",
+     "on": "motor_t",
+     "from": "-z",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Prepare a mesa da torre",
+   "note": "Solde dois fios de 30 cm em cada microchave, em C e NO.\nCole uma no rebaixo da frente, alavanca para cima.\nPasse os fios pelo furo pequeno ao lado.",
+   "moves": [
+    {
+     "on": "mesa",
+     "up": "+z"
+    },
+    {
+     "add": "chave_z",
+     "on": "mesa",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Encaixe a torre na mesa",
+   "note": "Passe pouca graxa na pista e no mancal.\nDesça a torre reta, girando até os dentes casarem.\nEmpurre a trava em C de lado, no canal do mancal.\nA torre deve girar com um dedo, sem balançar.",
+   "moves": [
+    {
+     "add": "torre",
+     "on": "mesa",
+     "from": "+z"
+    },
+    {
+     "add": "trava",
+     "on": "mesa",
+     "from": [
+      0.2588,
+      -0.9659,
+      0
+     ],
+     "by": "snap"
+    }
+   ]
+  },
+  {
+   "title": "Passe os fios pelo mancal oco",
+   "note": "Os 8 fios dos motores e os 3 do sensor descem pelo furo do meio. Passe-os sem os plugues.\nDeixe um laço frouxo em cima: eles torcem 270°.\nGire a torre de ponta a ponta: nada pode repuxar.",
+   "show": [
+    "torre"
+   ]
+  },
+  {
+   "title": "Solde a placa de controle",
+   "note": "Torre: STEP no GPIO 19 e DIR no 18.\nBomba: STEP no GPIO 26 e DIR no 25.\nNos dois DRV8825: RST, SLP e M2 em 3V3 (1/16 de passo).\nPonha 100 µF entre VMOT e GND, junto de cada driver. Una todos os GND.",
+   "moves": [
+    {
+     "on": "placa",
+     "up": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Regule a corrente dos drivers",
+   "note": "Faça isto com os motores fora da placa.\nCom 12 V, meça entre o trimpot e o GND: ajuste 0,50 V, cerca de 1,0 A.\nMais corrente aquece o motor e pode amolecer o PETG.\nTire da tomada antes de seguir.",
+   "show": [
+    "placa"
+   ]
+  },
+  {
+   "title": "Prenda a bandeja do copo",
+   "note": "Vire o conjunto e use dois M3 × 10 escareados.\nCole os seis pés.",
+   "moves": [
+    {
+     "on": "base",
+     "up": "-z"
+    },
+    {
+     "add": "bandeja",
+     "on": "base",
+     "from": "-z"
+    },
+    {
+     "add": "m_band",
+     "on": "bandeja",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "pe",
+     "on": "base",
+     "from": "-z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Aparafuse o bambu",
+   "note": "Dois M3 × 16 mm por baixo da bandeja.\nEle fica encostado na concha, com a abertura para dentro.",
+   "moves": [
+    {
+     "add": "bambu",
+     "on": "bandeja",
+     "from": "+z"
+    },
+    {
+     "add": "m_bambu",
+     "on": "bandeja",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "on": "base",
+     "up": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Desça as bombas em roda",
+   "note": "Desça cada uma reta, com a fenda para cima.\nO tubo SAI corre por baixo das bombas até a porta da frente.\nMetade vai por cada lado, cinco tubos empilhados.\nO tubo ENTRA encaixa no rasgo da borda.",
+   "moves": [
+    {
+     "add": "bomba",
+     "on": "base",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Prenda cada bomba com um M3",
+   "note": "Um M3 × 8 escareado por bomba, por fora da borda.\nA cabeça tem de ficar rente, para a casca descer.",
+   "moves": [
+    {
+     "add": "m_fixa[0]",
+     "on": "base",
+     "from": [
+      0.7071,
+      -0.7071,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "m_fixa[1]",
+     "on": "base",
+     "from": [
+      0.9659,
+      -0.2588,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "m_fixa[2]",
+     "on": "base",
+     "from": [
+      0.9659,
+      0.2588,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "m_fixa[3]",
+     "on": "base",
+     "from": [
+      0.7071,
+      0.7071,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "m_fixa[4]",
+     "on": "base",
+     "from": [
+      0.2588,
+      0.9659,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "m_fixa[5]",
+     "on": "base",
+     "from": [
+      -0.2588,
+      0.9659,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "m_fixa[6]",
+     "on": "base",
+     "from": [
+      -0.7071,
+      0.7071,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "m_fixa[7]",
+     "on": "base",
+     "from": [
+      -0.9659,
+      0.2588,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "m_fixa[8]",
+     "on": "base",
+     "from": [
+      -0.9659,
+      -0.2588,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "m_fixa[9]",
+     "on": "base",
+     "from": [
+      -0.7071,
+      -0.7071,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Leve os tubos até a ponteira",
+   "note": "Suba os dez tubos por dentro do bambu.\nPasse cada um num furo da ponteira e deixe 3 mm para fora.\nEncaixe a ponteira e fixe com uma gota de cola quente por fora.",
+   "moves": [
+    {
+     "add": "ponteira",
+     "on": "bambu",
+     "from": "-y",
+     "glue": true,
+     "slide": [
+      0,
+      0,
+      "-20 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Fixe a placa no poço seco",
+   "note": "Use quatro M3 × 6 mm.\nPasse o rabicho de 12 V pelo furo do fundo e prenda-o por dentro com uma abraçadeira.",
+   "moves": [
+    {
+     "on": "base",
+     "up": "+z"
+    },
+    {
+     "add": "placa",
+     "on": "base",
+     "from": "+z"
+    },
+    {
+     "add": "m_placa",
+     "on": "placa",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Cole a chave da casca",
+   "note": "Cole a segunda microchave no apoio da frente, alavanca para cima.\nPasse os fios por cima da borda da mesa até o outro furo pequeno.",
+   "moves": [
+    {
+     "add": "chave_c",
+     "on": "base",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Ligue os fios da placa",
+   "note": "12 V vão a VMOT e ao conversor; os 5 V dele vão ao VIN do ESP32.\nChave de zero: GPIO 33 e GND.\nSensor hall: 5 V, GND e saída no GPIO 32, com 10 kΩ para 3V3.\nChave da casca: entre o GPIO 27 e os pinos EN, com 10 kΩ de EN para 3V3.\nSem a casca, os drivers devem desligar.",
+   "show": [
+    "placa"
+   ]
+  },
+  {
+   "title": "Feche o poço com a mesa",
+   "note": "Alinhe antes todas as fendas e a lâmina, de lado para o centro.\nDesça a mesa sobre o poço, com a chave de zero para a frente.\nAperte três M3 × 16 mm.\nA lâmina entra na fenda da bomba que estiver embaixo.\nDepois, para trocar uma bomba, só gire a torre para longe dela.",
+   "moves": [
+    {
+     "add": "mesa",
+     "on": "base",
+     "from": "+z"
+    },
+    {
+     "add": "m_mesa",
+     "on": "mesa",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Teste a volta da torre",
+   "note": "Confira se todas as fendas seguem alinhadas.\nGire a torre com a mão: a lâmina atravessa as dez fendas sem raspar.",
+   "show": [
+    "torre"
+   ]
+  },
+  {
+   "title": "Cole o lago e as pedras",
+   "note": "Cole o lago na casca com cola em TODA a área: colados, os dois ficam bem mais rígidos.\nEmpilhe e cole três pedras; elas são o puxador.\nPedras de verdade também servem.",
+   "moves": [
+    {
+     "add": "lago",
+     "on": "casca",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "pedra_a",
+     "on": "lago",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "pedra_b",
+     "on": "pedra_a",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "pedra_c",
+     "on": "pedra_b",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "pedra_d",
+     "on": "lago",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Vista a casca",
+   "note": "Desça reto, com a concha atrás do bambu.\nOs tubos ENTRA saem pelos arcos de baixo.\nNo fim do curso ela aperta a chave de segurança.\nPara abrir: tire da tomada e puxe pelas pedras.",
+   "moves": [
+    {
+     "add": "casca",
+     "on": "base",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Teste e encaixe as folhas",
+   "note": "Encha cada folha com 5 mm de água por uma hora. Se pingar, imprima com mais paredes.\nEmpurre a lingueta para baixo da base.\nO rabicho de 12 V sai entre duas folhas.",
+   "moves": [
+    {
+     "add": "folha[0]",
+     "on": "base",
+     "from": [
+      0.866,
+      -0.5,
+      0
+     ]
+    },
+    {
+     "add": "folha[1]",
+     "on": "base",
+     "from": [
+      0.866,
+      0.5,
+      0
+     ]
+    },
+    {
+     "add": "folha[2]",
+     "on": "base",
+     "from": [
+      0.0,
+      1.0,
+      0
+     ]
+    },
+    {
+     "add": "folha[3]",
+     "on": "base",
+     "from": [
+      -0.866,
+      0.5,
+      0
+     ]
+    },
+    {
+     "add": "folha[4]",
+     "on": "base",
+     "from": [
+      -0.866,
+      -0.5,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Encha e encaixe os frascos",
+   "note": "Fure cada tampa: 4 mm para o tubo e 1,5 mm para o ar.\nEtiquete, encha com até 250 ml e enfie o tubo até o fundo.\nGuarde longe do sol e lave a cada troca.",
+   "moves": [
+    {
+     "add": "frascos",
+     "on": "folha[0]",
+     "from": "+z"
+    },
+    {
+     "add": "tampas_f",
+     "on": "frascos[0]",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Programe a ordem de partida",
+   "note": "Ao ligar, ou quando a casca voltar, nesta ordem:\n1. Não mova a torre. Gire só o motor da bomba, devagar.\n2. Ache as duas bordas do sinal do hall e pare no meio: lâmina alinhada.\n3. Só então leve a torre, devagar, até a chave de zero, na frente.\nSem sinal em 1,2 volta, pare tudo e mostre erro.",
+   "show": [
+    "hall"
+   ]
+  },
+  {
+   "title": "Acerte os movimentos no programa",
+   "note": "A chave de zero fica na frente; meça uma vez quantos passos há dela até a primeira bomba.\nDepois, cada bomba fica 30° adiante: 4000 micropassos a cada três bombas.\nCalcule sempre a partir do zero, para não somar erro.\nMeia volta da bomba são 1600 micropassos. Passe um pouco e volte, para a lâmina ficar solta na fenda.\nNunca cruze a frente: o curso é de 270°.",
+   "show": [
+    "torre"
+   ]
+  },
+  {
+   "title": "Lave e calibre cada bomba",
+   "note": "Passe água morna com detergente neutro e enxágue bem.\nDose 20 voltas de água num copo sobre a balança.\nDivida os gramas por 20: são os ml por volta dessa bomba.\nEspere algo perto de 0,25 ml. É estimativa: use o valor medido.",
+   "show": [
+    "bomba[0].tampa"
+   ]
+  }
+ ]
+}

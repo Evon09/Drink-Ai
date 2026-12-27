@@ -1,0 +1,36 @@
+partdown 3
+part "Casca de um andar" {
+  material "PETG"
+  color "#f6f9fa"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Tubo aberto: o andar de cima apoia e aparafusa no topo.
+  let seixo = formula(d, is: offset(round(circle(r: 108 mm) - circle(r: 48 mm, center: [0, -130 mm]), 5 mm), d))
+  sketch planta on xy(3 mm) { outline = seixo(0 mm) - seixo(-2 mm) }
+  corpo = extrude(planta, 141 mm)
+  
+  // Encaixe das folhas e dos parafusos do andar de cima.
+  sketch reforco_plano on xy(137 mm) { outline = turn(spin(rect(24 mm, 42 mm, center: [98 mm, 0]), count: 5, step: 60 deg), -30 deg) & seixo(-1 mm) }
+  reforco = extrude(reforco_plano, 6 mm)
+  sketch bossas_plano on xy(132 mm) { outline = (repeat(circle(d: 9 mm), at: [[99.500 mm, 0.000 mm], [30.747 mm, 94.630 mm], [-30.747 mm, 94.630 mm], [-99.500 mm, 0.000 mm]]) + rect(9 mm, 9 mm, center: [103 mm, 0]) + turn(rect(9 mm, 9 mm, center: [103 mm, 0]), 72 deg) + turn(rect(9 mm, 9 mm, center: [103 mm, 0]), 108 deg) + turn(rect(9 mm, 9 mm, center: [103 mm, 0]), 180 deg)) & seixo(-1 mm) }
+  bossas = extrude(bossas_plano, 12 mm)
+  sketch vaga_plano on xy(144 mm) { outline = turn(spin(rect(20 mm, 36.8 mm, center: [103 mm, 0]), count: 5, step: 60 deg), -30 deg) }
+  vaga = cut(vaga_plano, depth: 4.4 mm)
+  // Arcos dos tubos dos frascos, portas dos tubos da ponteira e respiros.
+  sketch arcos_plano on xy(29.5 mm) { outline = turn(spin(rect(12 mm, 6 mm, center: [104 mm, 16.9 mm]), count: 10, step: 30 deg), -45 deg) }
+  arcos = cut(arcos_plano, depth: 14 mm)
+  sketch porta_plano on xy(70 mm) { outline = repeat(rect(6 mm, 8 mm), at: [[-16.5 mm, -81 mm], [16.5 mm, -81 mm]]) }
+  porta = cut(porta_plano, depth: 60 mm)
+  sketch respiros_plano on xy(107 mm) { outline = spin(spin(rect(12 mm, 3 mm, center: [107 mm, 0]), count: 3, step: 4 deg), count: 7, step: 30 deg) }
+  respiros = cut(respiros_plano, depth: 28 mm)
+  frame aba0 = place(origin: [87.3738 mm, 63.4808 mm, 12 mm], z: [0.809017, 0.587785, 0])
+  m3_aba0 = hole(aba0, at: [0, 0], d: 3.4 mm, depth: 8 mm)
+  frame aba1 = place(origin: [-87.3738 mm, 63.4808 mm, 12 mm], z: [-0.809017, 0.587785, 0])
+  m3_aba1 = hole(aba1, at: [0, 0], d: 3.4 mm, depth: 8 mm)
+  frame aba2 = place(origin: [-87.3738 mm, -63.4808 mm, 12 mm], z: [-0.809017, -0.587785, 0])
+  m3_aba2 = hole(aba2, at: [0, 0], d: 3.4 mm, depth: 8 mm)
+  m3_andar = hole(bossas.top.near([99.5 mm, 0, 144 mm]), at: [[99.500 mm, 0.000 mm], [30.747 mm, 94.630 mm], [-30.747 mm, 94.630 mm], [-99.500 mm, 0.000 mm]], d: 2.6 mm, depth: 10 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 144 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

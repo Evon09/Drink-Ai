@@ -1,0 +1,16 @@
+partdown 3
+part "Parafuso M3" {
+  material "304 stainless"
+  color "#b9bec4"
+  bought
+  designation "ISO 4762 M3 x {comprimento:mm}"
+  param comprimento = 8 mm in 6..45 mm "Comprimento"
+  // Cabeça cilíndrica com sextavado interno.
+  sketch cabeca_plano on xy { outline = circle(d: 5.5 mm) }
+  cabeca = extrude(cabeca_plano, 3 mm)
+  sketch haste_plano on xy { outline = circle(d: 2.95 mm) }
+  haste = extrude(haste_plano, comprimento, down: true)
+  sketch chave_plano on cabeca.top { outline = ngon(6, across: 2.5 mm) }
+  chave = cut(chave_plano, depth: 1.5 mm)
+  frame assento = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

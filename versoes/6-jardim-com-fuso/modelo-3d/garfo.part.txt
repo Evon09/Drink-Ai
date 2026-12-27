@@ -1,0 +1,18 @@
+partdown 3
+part "Garfo do elevador" {
+  material "PETG"
+  color "#f6f9fa"
+  made by print(walls: 5, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Única peça que anda: leva a porca T8 e abraça a engrenagem, que impede o garfo de girar.
+  sketch plano on xy(8.2 mm) { outline = (circle(r: 23.5 mm) + rect(20 mm, 46 mm, center: [0, -43 mm]) + circle(r: 11.5 mm, center: [0, -66 mm])) - circle(r: 16.3 mm) - rect(32.6 mm, 30 mm, center: [0, 15 mm]) }
+  braco = extrude(plano, 4 mm)
+  sketch nervura_plano on xy(12 mm) { outline = repeat(rect(3 mm, 31 mm), at: [[-8.5 mm, -38 mm], [8.5 mm, -38 mm]]) - circle(r: 20 mm) }
+  nervura = extrude(nervura_plano, 5 mm)
+  sketch porca_plano on xy(12.2 mm) { outline = circle(d: 10.6 mm, center: [0, -66 mm]) }
+  porca = cut(porca_plano, depth: 6 mm)
+  m3 = hole(braco.top.near([0, -74 mm, 12.2 mm]), at: ring(center: [0, -66 mm], d: 16 mm, count: 4, start: 45 deg), d: 2.6 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(braco.bottom, at: [0, 0])
+}

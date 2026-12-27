@@ -1,0 +1,21 @@
+partdown 3
+part "Placa ESP32 + 2 DRV8825" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#2f7d4f"
+  bought
+  designation "ESP32 DevKit, 2x DRV8825, placa 86x34"
+  // rough: componentes representados por blocos.
+  sketch placa_plano on xy { outline = rect(86 mm, 34 mm, corner: 2 mm) - repeat(circle(d: 3.2 mm), at: grid(center: [0, 0], count: [2, 2], step: [78 mm, 26 mm])) }
+  placa = extrude(placa_plano, 1.6 mm)
+  sketch esp_plano on placa.top { outline = rect(48 mm, 26 mm, center: [-8 mm, 0], corner: 1 mm) }
+  esp = extrude(esp_plano, 9 mm)
+  sketch modulo_plano on esp.top { outline = rect(18 mm, 16 mm, center: [-20 mm, 0]) }
+  modulo = extrude(modulo_plano, 3 mm)
+  sketch drv_plano on placa.top { outline = repeat(rect(14 mm, 14 mm), at: [[27 mm, -8 mm], [27 mm, 8 mm]]) }
+  drv = extrude(drv_plano, 10 mm)
+  sketch dis_plano on drv.top { outline = repeat(rect(9 mm, 1.4 mm), at: [[27 mm, -11 mm], [27 mm, -8 mm], [27 mm, -5 mm], [27 mm, 5 mm], [27 mm, 8 mm], [27 mm, 11 mm]]) }
+  dis = extrude(dis_plano, 5 mm)
+  color esp.top "#2b2e33"
+  color modulo.top "#b9bec4"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

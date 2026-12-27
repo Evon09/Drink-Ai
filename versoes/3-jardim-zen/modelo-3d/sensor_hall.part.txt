@@ -1,0 +1,10 @@
+partdown 3
+part "Sensor hall" {
+  material "ABS"
+  color "#2b2e33"
+  bought
+  designation "Sensor hall A3144, TO-92"
+  sketch plano on xy { outline = rect(4 mm, 3 mm) }
+  corpo = extrude(plano, 1.5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

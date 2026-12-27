@@ -1,0 +1,13 @@
+partdown 3
+part "Fuso T8" {
+  material "304 stainless"
+  color "#a9afb5"
+  bought
+  designation "T8 passo 2 mm, avanço 8 mm, {comprimento:mm}"
+  param comprimento = 350 mm in 200..1000 mm "Comprimento"
+  // rough: rosca não desenhada; o diâmetro externo é 8 mm.
+  sketch plano on xy { outline = circle(d: 8 mm) }
+  corpo = extrude(plano, comprimento)
+  pontas = chamfer(edges(corpo.top + corpo.bottom), 0.6 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Plaquinha do motor" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#2f7d4f"
+  bought
+  designation "MOSFET canal N em plaquinha, cerca de 14 x 8 mm"
+
+  // rough: a plaquinha ainda não foi escolhida.
+  sketch plano on xy { outline = rect(14 mm, 8 mm) }
+  placa = extrude(plano, 1.6 mm)
+  sketch ci on placa.top { outline = rect(6 mm, 5 mm) }
+  chip = extrude(ci, 2 mm)
+  color chip.top "#2b2e33"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

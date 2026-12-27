@@ -1,0 +1,24 @@
+partdown 3
+part "Engrenagem que sobe" {
+  material "PETG"
+  color "#2fb4cc"
+  made by print(walls: 5, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Desliza no eixo sextavado e engata uma bomba por vez.
+  param dentes: count = 70 in 70..70 "Dentes"
+  sketch roda_plano on xy { outline = gear(dentes, module: 1.5 mm, backlash: 0.25 mm, pressure_angle: 25 deg) - spin(rect(18 mm, 20 mm, center: [34 mm, 0], corner: 4 mm), count: 6) }
+  roda = extrude(roda_plano, 5 mm)
+  sketch cubo_plano on xy(4.8 mm) { outline = circle(r: 19 mm) }
+  cubo = extrude(cubo_plano, 11.2 mm)
+  // Garganta onde o garfo segura.
+  sketch garganta_plano on xy(12.6 mm) { outline = circle(r: 24 mm) - circle(r: 16 mm) }
+  garganta = cut(garganta_plano, depth: 4.6 mm)
+  sketch furo_plano on xy { outline = ngon(6, across: 22.5 mm) }
+  furo = cut(furo_plano)
+  // Pontas dos dentes chanfradas para entrar de lado.
+  sketch bisel_plano on xz { outline = polygon([[0, 0], [52.2 mm, 0], [54.2 mm, 1.2 mm], [54.2 mm, 3.8 mm], [52.2 mm, 5 mm], [30 mm, 5 mm], [30 mm, 17 mm], [0, 17 mm]]) }
+  bisel = cut(bisel_plano, axis: y, outside: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(roda.bottom, at: [0, 0])
+}

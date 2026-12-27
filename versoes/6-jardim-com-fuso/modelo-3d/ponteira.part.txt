@@ -1,0 +1,18 @@
+partdown 3
+part "Ponteira de 20 tubos" {
+  material "PETG"
+  color "#8cc56a"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Cada tubo tem seu furo, e as essências só se juntam no copo.
+  sketch fora on xy(149.5 mm) { outline = rect(44.6 mm, 22.6 mm, center: [0, -145.000 mm], corner: 7 mm) }
+  corpo = extrude(fora, 8 mm)
+  borda = fillet(edges(corpo.bottom, corpo.sides), 1.5 mm)
+  sketch dentro on xy(157.5 mm) { outline = rect(40.3 mm, 18.3 mm, center: [0, -145.000 mm], corner: 6.1 mm) }
+  encaixe = cut(dentro, depth: 5 mm)
+  sketch tubos_plano on xy(153 mm) { outline = repeat(circle(d: 4.2 mm), at: [[-14.700 mm, -149.600 mm], [-9.800 mm, -149.600 mm], [-4.900 mm, -149.600 mm], [0.000 mm, -149.600 mm], [4.900 mm, -149.600 mm], [9.800 mm, -149.600 mm], [14.700 mm, -149.600 mm], [-14.700 mm, -145.000 mm], [-9.800 mm, -145.000 mm], [-4.900 mm, -145.000 mm], [0.000 mm, -145.000 mm], [4.900 mm, -145.000 mm], [9.800 mm, -145.000 mm], [14.700 mm, -145.000 mm], [-14.700 mm, -140.400 mm], [-9.800 mm, -140.400 mm], [-4.900 mm, -140.400 mm], [0.000 mm, -140.400 mm], [4.900 mm, -140.400 mm], [9.800 mm, -140.400 mm]]) }
+  tubos = cut(tubos_plano, depth: 5 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, -145.000 mm, 157.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

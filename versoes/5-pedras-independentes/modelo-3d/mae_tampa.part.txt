@@ -1,0 +1,19 @@
+partdown 3
+part "Laguinho da pedra-mãe" {
+  material "PETG"
+  color "#7fd6e8"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+
+  let casa = formula(e, is: offset(round(circle(r: 62 mm, center: [0, -10 mm]) - circle(r: 63 mm, center: [0, -131 mm]), 5 mm), e))
+  sketch planta on xy(56 mm) { outline = casa(0 mm) }
+  corpo = extrude(planta, 4 mm)
+  borda = chamfer(edges(corpo.top, corpo.sides), 2.4 mm)
+  sketch aba_plano on xy(56 mm) { outline = casa(-2.7 mm) - casa(-4.7 mm) }
+  aba = extrude(aba_plano, 3 mm, down: true)
+  // Ondas de gota em volta das pedras.
+  sketch ondas_plano on corpo.top { outline = ((circle(r: 28.7 mm, center: [-14 mm, 8 mm]) - circle(r: 27 mm, center: [-14 mm, 8 mm])) + (circle(r: 35.7 mm, center: [-14 mm, 8 mm]) - circle(r: 34 mm, center: [-14 mm, 8 mm])) + (circle(r: 42.7 mm, center: [-14 mm, 8 mm]) - circle(r: 41 mm, center: [-14 mm, 8 mm])) + (circle(r: 49.7 mm, center: [-14 mm, 8 mm]) - circle(r: 48 mm, center: [-14 mm, 8 mm])) + (circle(r: 56.7 mm, center: [-14 mm, 8 mm]) - circle(r: 55 mm, center: [-14 mm, 8 mm])) + (circle(r: 63.7 mm, center: [-14 mm, 8 mm]) - circle(r: 62 mm, center: [-14 mm, 8 mm])) + (circle(r: 70.7 mm, center: [-14 mm, 8 mm]) - circle(r: 69 mm, center: [-14 mm, 8 mm])) + (circle(r: 77.7 mm, center: [-14 mm, 8 mm]) - circle(r: 76 mm, center: [-14 mm, 8 mm])) + (circle(r: 84.7 mm, center: [-14 mm, 8 mm]) - circle(r: 83 mm, center: [-14 mm, 8 mm]))) & casa(-6 mm) }
+  ondas = cut(ondas_plano, depth: 1 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(corpo.top, at: [0, 0])
+}

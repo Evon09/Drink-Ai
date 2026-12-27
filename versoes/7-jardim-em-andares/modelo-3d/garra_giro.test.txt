@@ -1,0 +1,49 @@
+{
+ "title": "Garra travada",
+ "format": "5.160",
+ "target": 2,
+ "body": "pescoco[0]",
+ "inputs": [
+  "0.43 N m * 6 / 32.5 mm / 2"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=dp2czci2166136261;axis=z;parts=07cml,1,1 08pet,6,0 0dpsn,3,1 0uga6,4,0 1jlnq,1,0 30fxc,14,0 5jfo5,14,0 5kwe2,1,0 5plso,14,0 6himj,34,2 7ouku,14,0 87qvf,1,0 99akf,2,1 9n6hj,175,10 9qaf9,1,0 a9fwt,3,1 abdxh,4,0 b5uka,14,0 d03ik,1,0 d4kfx,1,1 db9ba,14,0 eezv3,1,0 hcizz,3,0 hwowl,14,0 juzan,1,1 k3vmy,1,0 kgx5a,2,1 lo2hj,9,0 mki3a,2,0 nqmml,2,0 ojxsz,2,1 p1ugd,14,0 p7inv,1,0 qvlsr,1,0 rsvne,14,0 ruiaw,7,1 t1zjx,56,0 u09q9,2,1 uh8lf,1,0 wf5a4,2,0 wsw3b,2,1 xl76m,2,1;07cml:contact=-37,37,-37,36.7 -37,37,-37,37 4,75.2,69.2,75.2;0dpsn:contact=-37,37,-37,-35 -37,37,-2.5,2 4,75.2,4,10;6himj:contact=-37,37,33.3,33.3,37,37 -37,37,-16.7,11.3,-11.3,16.7 4,75.2,4,4,11.6,11.6;99akf:contact=-37,37,-37,37 -37,37,-37,37 4,75.2,4,4;9n6hj:contact=-37,37,-24.9,-0.9,4.9,24.9 -37,37,-23.9,-3.3,3.3,23.9 4,75.2,4,7.2,12,20.9;a9fwt:contact=-37,37,-37,-16.4 -37,37,-21.1,21.1 4,75.2,4,44;d4kfx:contact=-37,37,-16,16 -37,37,-16,16 4,75.2,4,21;juzan:contact=-37,37,-13.7,13.7 -37,37,-2.9,2.9 4,75.2,49,67;kgx5a:contact=-37,37,-37,37 -37,37,-37,37 4,75.2,4,4;ojxsz:contact=-37,37,-37,37 -37,37,-37,37 4,75.2,75.2,75.2;ruiaw:contact=-37,37,16.9,37 -37,37,-37,-16.9 4,75.2,72.2,75.2;u09q9:contact=-37,37,-37,37 -37,37,-37,37 4,75.2,4,75.2;wsw3b:contact=-37,37,33,37 -37,37,-17,17 4,75.2,4,7;xl76m:contact=-37,37,33,37 -37,37,-17,17 4,75.2,7,19.6;u09q9:material=PETG;99akf:material=PETG;kgx5a:material=PETG;d4kfx:material=PETG;0.43 N m * 6 / 32.5 mm / 2 @  @ 430*6/32.5/2=39.69231;u09q9:layout=87000,72,1.9,7.1,77.7,74,73.9,71.2;07cml:layout=7090,0,-0.1,0,117.1,74,73.9,71.2;#=50r436",
+  "touches": "0=1;0:u09q9=1;0:99akf=1;0:kgx5a=1;0:d4kfx=0.61;1=1;1:u09q9=1;1:07cml=1;2=1;2:u09q9=1;2:07cml=1",
+  "strength": "formed=",
+  "answer": "source=dp2czci2166136261;axis=z;solid=3687349035;strength=344675337;up=[0,0,1];asked=690461669;seconds=27"
+ },
+ "partBox": [
+  [-37,-37,4],
+  [37,37,75.2]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Aba na torre",
+   "faces": [
+    "aba flat [0,0,-1] from [-15.9,-26.6,4] to [27.6,26.6,4] 0t7z-lpm3-43-@w6zb"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Dente 1",
+   "faces": [
+    "dente0 flat [0,-0.99,0.11] from [28.4,-5.49,68.2] to [36.2,-4.7,75.2] 0t7z-lpm3-101-@hrwg"
+   ],
+   "force": [0,"39.69 N",0],
+   "supports": false
+  },
+  {
+   "name": "Dente 2",
+   "faces": [
+    "dente1 flat [0.93,0.34,0.11] from [-7.96,28.29,68.2] to [-4.56,35.89,75.2] 0t7z-lpm3-103-@g55x"
+   ],
+   "force": ["-37.3 N","-13.58 N",0],
+   "supports": false
+  }
+ ]
+}

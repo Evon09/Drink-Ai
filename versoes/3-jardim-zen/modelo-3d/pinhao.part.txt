@@ -1,0 +1,16 @@
+partdown 3
+part "Pinhão da torre" {
+  material "PETG"
+  color "#2fb4cc"
+  made by print(walls: 5, infill: 100)
+  or made by machine, material "Acetal" (density: 1410 kg/m3)
+
+  // 12 dentes, módulo 1,5: a torre ganha 5 vezes o torque do motor.
+  sketch plano on xy { outline = gear(12, module: 1.5 mm, backlash: 0.25 mm, pressure_angle: 25 deg) }
+  corpo = extrude(plano, 7.6 mm)
+  // why: furo justo no eixo de 5 mm com face plana; entra apertado.
+  sketch furo_plano on xy(7.6 mm) { outline = circle(d: 5.1 mm) - rect(6 mm, 2 mm, center: [0, 3.05 mm]) }
+  furo = cut(furo_plano)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(corpo.bottom, at: [0, 0])
+}

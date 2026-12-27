@@ -1,0 +1,28 @@
+partdown 3
+part "Lâmina do motor" {
+  material "PETG"
+  color "#2fb4cc"
+  made by print(walls: 6, infill: 100)
+  or made by machine, material "304 stainless"
+
+  param espessura = 8.4 mm in 8..8.8 mm "Espessura da lâmina"
+  param comprimento = 17 mm in 15..18 mm "Comprimento da lâmina"
+  // Disco dos ímãs: marca a lâmina alinhada a 0 e 180 graus.
+  sketch disco_plano on xy(5.5 mm) { outline = circle(d: 34.6 mm) }
+  disco = extrude(disco_plano, 4 mm)
+  sketch cubo_plano on xy(9.4 mm) { outline = circle(d: 17 mm) }
+  cubo = extrude(cubo_plano, 8.4 mm)
+  // Lâmina que atravessa as fendas das bombas quando está alinhada.
+  sketch lamina_plano on xy(17.7 mm) { outline = rect(comprimento, espessura, corner: 1.2 mm) }
+  lamina = extrude(lamina_plano, 5.4 mm)
+  pontas = chamfer(edges(lamina.end, lamina.sides), 0.6 mm)
+  sketch furo_plano on xy(22.3 mm) { outline = circle(d: 5.15 mm) - rect(6 mm, 2 mm, center: [0, 3.08 mm]) }
+  furo = cut(furo_plano, depth: 18 mm)
+  sketch imas_plano on xy(7.6 mm) { outline = repeat(circle(d: 5.1 mm), at: [[14.2 mm, 0], [-14.2 mm, 0]]) }
+  imas = cut(imas_plano, depth: 3 mm)
+  // M3 sem cabeça aperta na face plana do eixo.
+  frame lado = place(origin: [0, 8.5 mm, 13.6 mm], z: [0, 1, 0])
+  trava = hole(lado, at: [0, 0], d: 2.6 mm, depth: 7.5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(disco.start, at: [0, 0])
+}

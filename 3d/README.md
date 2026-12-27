@@ -1,0 +1,78 @@
+**English** · [Português](README.pt.md)
+
+# Print files
+
+Made for an Ender-3 or similar, with a 220 × 220 mm bed, in **PETG**. Each ready-made plate uses a single color. They already carry walls and infill per part, but not every slicer reads that: check them against the table.
+
+> [!WARNING]
+> None of this has been printed yet. Start with the [test pump](uma-bomba-de-teste.3mf), build it and see if it draws water. The base and the shell are 216 mm: they fit the bed, but **without a brim**.
+
+## Machine parts
+
+| File | Part | Color | One floor | Each extra floor | Walls | Infill | Supports |
+|---|---|---|---|---|---|---|---|
+| [base](stl/base.stl) | Pebble base | white | 1 | 1 | 3 | 15% |  |
+| [casca](stl/casca.stl) | Floor shell | white | 1 | 1 | 3 | 15% | yes |
+| [mesa-torre](stl/mesa-torre.stl) | Tower table | white | 1 | 1 | 4 | 25% |  |
+| [torre](stl/torre.stl) | Turning tower | aqua | 1 | 1 | 5 | 40% |  |
+| [pescoco](stl/pescoco.stl) | Tower neck | aqua | 1 | 1 | 5 | 40% |  |
+| [bucha](stl/bucha.stl) | Lower floor bushing | aqua | 1 |  | 5 | 60% |  |
+| [eixo-garra](stl/eixo-garra.stl) | Shaft with claw | aqua |  | 1 | 6 | 60% |  |
+| [pino-guia](stl/pino-guia.stl) | Guide pin | translucent blue | 5 | 4 | 5 | 100% |  |
+| [fim-linha](stl/fim-linha.stl) | Top switch holder | aqua | 1 |  | 4 | 40% |  |
+| [pinhao](stl/pinhao.stl) | Tower pinion | aqua | 1 |  | 5 | 100% |  |
+| [lamina](stl/lamina.stl) | Motor blade | aqua | 1 | 1 | 6 | 100% |  |
+| [calco-driver](stl/calco-driver.stl) | Driver spacer | aqua | 1 | 1 | 3 | 40% |  |
+| [lago](stl/lago.stl) | Pond with ripples | translucent blue | 1 |  | 3 | 20% |  |
+| [bandeja](stl/bandeja.stl) | Cup pond | translucent blue | 1 |  | 3 | 15% |  |
+| [gomo](stl/gomo.stl) | Bamboo segment | green | 1 |  | 4 | 30% | yes |
+| [bico](stl/bico.stl) | Bamboo with spout | green | 1 |  | 4 | 30% | yes |
+| [broto](stl/broto.stl) | Bamboo shoot | green | 1 |  | 4 | 20% |  |
+| [ponteira](stl/ponteira.stl) | 32-tube nozzle | green | 1 |  | 4 | 40% |  |
+| [folha](stl/folha.stl) | Bottle lily pad | green | 5 | 1 per 2 bottles | 4 | 100% |  |
+| [poste](stl/poste.stl) | Bamboo post | green |  | 1 per pad | 4 | 20% |  |
+| [pedra](stl/pedra.stl) | Garden stone | white | 1 |  | 2 | 10% |  |
+| [pedra-2](stl/pedra-2.stl) | Garden stone | white | 1 |  | 2 | 10% |  |
+| [pedra-3](stl/pedra-3.stl) | Garden stone | white | 1 |  | 2 | 10% |  |
+| [pedra-4](stl/pedra-4.stl) | Garden stone | white | 1 |  | 2 | 10% |  |
+
+## Parts of each pump
+
+| File | Part | Color | Per pump | Walls | Infill | Supports |
+|---|---|---|---|---|---|---|
+| [bomba-corpo](stl/bomba-corpo.stl) | Pump body | translucent blue | 1 | 4 | 30% |  |
+| [acoplador](stl/acoplador.stl) | Slotted coupler | aqua | 1 | 5 | 60% |  |
+| [rotor](stl/rotor.stl) | Rotor | aqua | 1 | 4 | 50% | yes |
+| [rotor-tampa](stl/rotor-tampa.stl) | Rotor cover | aqua | 1 | 4 | 50% |  |
+| [rolete](stl/rolete.stl) | Roller | white | 4 | 4 | 100%, 0.12 mm layers |  |
+| [bomba-tampa](stl/bomba-tampa.stl) | Pump cover | white | 1 | 3 | 30% |  |
+
+- **Bottle pads:** 100% infill, so they do not leak. Test them with water before use.
+- **Shell:** supports only in the shallow recesses at the top.
+- **Rotor:** the disk sits 0.5 mm above the bed, so it needs a very thin support. Remove every bit of it, or it scrapes the cover.
+- **Blade, pinion and shaft with claw:** these take the most force. Print them slowly and hot.
+
+## Ready-made plates
+
+The whole set makes the machine in the model: **two floors, with 10 pumps below and 4 above**. For a single floor, delete the extra parts in the slicer or use the single files in [stl](stl).
+
+| Plate | Color | Parts |
+|---|---|---|
+| [mesa01-branco-casca-do-andar](mesa01-branco-casca-do-andar.3mf) | white | Floor shell |
+| [mesa02-branco-casca-do-andar](mesa02-branco-casca-do-andar.3mf) | white | Floor shell |
+| [mesa03-branco-base-seixo](mesa03-branco-base-seixo.3mf) | white | Pebble base |
+| [mesa04-branco-base-seixo](mesa04-branco-base-seixo.3mf) | white | Pebble base |
+| [mesa05-branco-mesa-da-torre-e-mais](mesa05-branco-mesa-da-torre-e-mais.3mf) | white | Tower table, Garden stone × 3, Pump cover × 3, Roller × 29 |
+| [mesa06-branco-mesa-da-torre-e-mais](mesa06-branco-mesa-da-torre-e-mais.3mf) | white | Tower table, Pump cover × 4, Garden stone, Roller × 13 |
+| [mesa07-branco-tampa-da-bomba-e-mais](mesa07-branco-tampa-da-bomba-e-mais.3mf) | white | Pump cover × 7, Roller × 14 |
+| [mesa08-azul-agua-torre-giratoria-e-mais](mesa08-azul-agua-torre-giratoria-e-mais.3mf) | aqua | Turning tower × 2, Motor blade × 2 |
+| [mesa09-azul-agua-pescoco-da-torre-e-mais](mesa09-azul-agua-pescoco-da-torre-e-mais.3mf) | aqua | Tower neck × 2, Shaft with claw, Top switch holder, Rotor cover × 7, Slotted coupler |
+| [mesa10-azul-agua-tampa-do-rotor-e-mais](mesa10-azul-agua-tampa-do-rotor-e-mais.3mf) | aqua | Rotor cover × 7, Rotor × 14, Lower floor bushing, Driver spacer × 2, Slotted coupler × 2 |
+| [mesa11-azul-agua-acoplador-com-fenda-e-mais](mesa11-azul-agua-acoplador-com-fenda-e-mais.3mf) | aqua | Slotted coupler × 11, Tower pinion |
+| [mesa12-translucido-lago-com-ondas](mesa12-translucido-lago-com-ondas.3mf) | translucent blue | Pond with ripples |
+| [mesa13-translucido-laguinho-do-copo-e-mais](mesa13-translucido-laguinho-do-copo-e-mais.3mf) | translucent blue | Cup pond, Pump body × 7, Guide pin × 4 |
+| [mesa14-translucido-corpo-da-bomba-e-mais](mesa14-translucido-corpo-da-bomba-e-mais.3mf) | translucent blue | Pump body × 7, Guide pin × 5 |
+| [mesa15-verde-vitoria-regia-dos-frascos-e-mais](mesa15-verde-vitoria-regia-dos-frascos-e-mais.3mf) | green | Bottle lily pad × 2, 32-tube nozzle, Bamboo segment |
+| [mesa16-verde-vitoria-regia-dos-frascos-e-mais](mesa16-verde-vitoria-regia-dos-frascos-e-mais.3mf) | green | Bottle lily pad × 2, Bamboo shoot, Bamboo post × 2 |
+| [mesa17-verde-vitoria-regia-dos-frascos](mesa17-verde-vitoria-regia-dos-frascos.3mf) | green | Bottle lily pad × 2 |
+| [mesa18-verde-vitoria-regia-dos-frascos-e-mais](mesa18-verde-vitoria-regia-dos-frascos-e-mais.3mf) | green | Bottle lily pad, Bamboo with spout |

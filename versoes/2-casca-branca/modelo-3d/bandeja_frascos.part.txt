@@ -1,0 +1,35 @@
+partdown 3
+part "Bandeja de 6 frascos" {
+  material "PETG"
+  color "#8fdcea"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  // rough: vagas de 64,4 mm para frasco PET de 250 ml com 60 mm; meça o frasco antes de imprimir.
+  let vaga = 64.4 mm
+  let l = 131.8 mm
+  let p = 196.4 mm
+  // why: apoia direto na mesa, para o peso dos frascos não carregar a máquina.
+  sketch planta on xy { outline = rect(l, p, center: [l / 2, p / 2], corner: 20 mm) }
+  corpo = extrude(planta, 36 mm)
+  sketch dentro_plano on corpo.top { outline = rect(l - 3.2 mm, p - 3.2 mm, center: [l / 2, p / 2], corner: 18.4 mm) }
+  dentro = cut(dentro_plano, depth: 34.4 mm)
+  // Aletas mantêm cada frasco na sua vaga; um vazamento se espalha pela bandeja toda.
+  sketch aletas_plano on xy(1.5 mm) {
+    a = rect(36 mm, 1.6 mm, center: [l / 2, 1.6 mm + vaga]) + rect(1.6 mm, 36 mm, center: [l / 2, 1.6 mm + vaga])
+    b = rect(36 mm, 1.6 mm, center: [l / 2, 1.6 mm + 2 * vaga]) + rect(1.6 mm, 36 mm, center: [l / 2, 1.6 mm + 2 * vaga])
+    c = rect(14 mm, 1.6 mm, center: [8 mm, 1.6 mm + vaga])
+    d = rect(14 mm, 1.6 mm, center: [8 mm, 1.6 mm + 2 * vaga])
+    e = rect(14 mm, 1.6 mm, center: [l - 8 mm, 1.6 mm + vaga])
+    f = rect(14 mm, 1.6 mm, center: [l - 8 mm, 1.6 mm + 2 * vaga])
+    g = rect(1.6 mm, 14 mm, center: [l / 2, 8 mm])
+    h = rect(1.6 mm, 14 mm, center: [l / 2, p - 8 mm])
+  }
+  aletas = extrude(aletas_plano, 26 mm)
+  // Dois blocos recebem os parafusos que vêm da borda da base.
+  sketch blocos_plano on xy(1 mm) { outline = rect(11.5 mm, 5 mm, center: [19.75 mm, 2.5 mm]) + rect(11.5 mm, 5 mm, center: [112.05 mm, 2.5 mm]) }
+  blocos = extrude(blocos_plano, 18 mm)
+  sketch m3_plano on xz(1 mm) { outline = repeat(circle(d: 2.6 mm), at: [[22 mm, 12 mm], [110 mm, 12 mm]]) }
+  m3 = cut(m3_plano, depth: 7 mm)
+  frame canto = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(corpo.bottom, at: [0, 0])
+}

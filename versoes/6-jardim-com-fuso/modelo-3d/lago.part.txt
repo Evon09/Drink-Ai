@@ -1,0 +1,31 @@
+partdown 3
+part "Lago com ondas" {
+  material "PETG"
+  color "#7fd6e8"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+
+  let seixo = formula(d, is: offset(round(circle(r: 108 mm) - circle(r: 48 mm, center: [0, -130 mm]), 5 mm), d))
+  let a = [-30 mm, 34 mm]
+  let b = [46 mm, 8 mm]
+  // Espelho d'água: ondas de gota em volta das pedras, como areia rastelada.
+  sketch planta on xy(118.8 mm) { outline = seixo(-4.5 mm) }
+  corpo = extrude(planta, 3 mm)
+  borda = chamfer(edges(corpo.top, corpo.sides), 1.6 mm)
+  sketch ondas_plano on corpo.top {
+    limite = seixo(-10 mm)
+    maiores = (circle(r: 28.7 mm, center: a) - circle(r: 27 mm, center: a)) + (circle(r: 35.7 mm, center: a) - circle(r: 34 mm, center: a)) + (circle(r: 42.7 mm, center: a) - circle(r: 41 mm, center: a)) + (circle(r: 49.7 mm, center: a) - circle(r: 48 mm, center: a)) + (circle(r: 56.7 mm, center: a) - circle(r: 55 mm, center: a)) + (circle(r: 63.7 mm, center: a) - circle(r: 62 mm, center: a)) + (circle(r: 70.7 mm, center: a) - circle(r: 69 mm, center: a)) + (circle(r: 77.7 mm, center: a) - circle(r: 76 mm, center: a)) + (circle(r: 84.7 mm, center: a) - circle(r: 83 mm, center: a)) + (circle(r: 91.7 mm, center: a) - circle(r: 90 mm, center: a)) + (circle(r: 98.7 mm, center: a) - circle(r: 97 mm, center: a)) + (circle(r: 105.7 mm, center: a) - circle(r: 104 mm, center: a)) + (circle(r: 112.7 mm, center: a) - circle(r: 111 mm, center: a)) + (circle(r: 119.7 mm, center: a) - circle(r: 118 mm, center: a))
+    menores = (circle(r: 17.7 mm, center: b) - circle(r: 16 mm, center: b)) + (circle(r: 24.7 mm, center: b) - circle(r: 23 mm, center: b)) + (circle(r: 31.7 mm, center: b) - circle(r: 30 mm, center: b))
+    outline = (maiores & limite) - circle(r: 36 mm, center: b) - rect(62 mm, 14 mm, center: [40 mm, -42 mm], corner: 6 mm) + (menores & limite)
+  }
+  ondas = cut(ondas_plano, depth: 1 mm)
+  sketch nome_plano on corpo.top { outline = text("DrinkAi", height: 8 mm, font: bold, at: [40 mm, -46 mm], align: center) }
+  nome = cut(nome_plano, depth: 0.8 mm)
+  // Passagem do fuso, escondido pelo bambu.
+  sketch fuso_plano on corpo.top { outline = circle(d: 8.5 mm, center: [0, -66 mm]) }
+  fuso = cut(fuso_plano)
+  sketch cama_plano on corpo.top { outline = circle(d: 20.3 mm, center: [0, -66 mm]) }
+  cama = cut(cama_plano, depth: 1.5 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(corpo.bottom, at: [0, 0])
+}

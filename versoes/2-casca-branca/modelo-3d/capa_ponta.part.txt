@@ -1,0 +1,19 @@
+partdown 3
+part "Capa da ponta" {
+  material "PETG"
+  color "#f6f9fa"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+  let h = 126 mm
+  // Espelha a capa da eletrônica e esconde a ponta do fuso.
+  sketch planta on xy { outline = rect(25.6 mm, 152 mm, center: [12.8 mm, 0], corner: [0.5 mm, 24 mm, 24 mm, 0.5 mm]) }
+  corpo = extrude(planta, h)
+  topo = fillet(edges(corpo.top, corpo.sides), 8 mm)
+  oco = shell(open: corpo.bottom, wall: 2 mm)
+  sketch boca_plano on yz(3 mm) { outline = rect(141 mm, 116 mm, center: [0, 57 mm]) }
+  boca = cut(boca_plano, depth: 5 mm)
+  furo = hole(corpo.front, at: [[5.6 mm, 9 mm]], d: 3.4 mm, depth: 6 mm)
+  furo_t = hole(corpo.back, at: [[-5.6 mm, 9 mm]], d: 3.4 mm, depth: 6 mm)
+  frame canto = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(corpo.top, at: [0, 0])
+}

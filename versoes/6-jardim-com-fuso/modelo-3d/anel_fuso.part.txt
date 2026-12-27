@@ -1,0 +1,15 @@
+partdown 3
+part "Anel do fuso" {
+  material "PETG"
+  color "#2fb4cc"
+  made by print(walls: 5, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Trava o fuso por baixo da mesa, para ele não subir.
+  sketch plano on xy { outline = circle(r: 8 mm) - circle(d: 8.1 mm) }
+  corpo = extrude(plano, 5 mm)
+  frame lado = place(origin: [8 mm, 0, 2.5 mm], z: [1, 0, 0])
+  trava = hole(lado, at: [0, 0], d: 2.6 mm, depth: 6 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(corpo.bottom, at: [0, 0])
+}

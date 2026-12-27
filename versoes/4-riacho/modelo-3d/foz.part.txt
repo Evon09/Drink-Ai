@@ -1,0 +1,23 @@
+partdown 3
+part "Foz do riacho" {
+  material "PETG"
+  color "#f6f9fa"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  let boca = formula(e, is: offset(round(rect(140 mm, 106 mm, center: [-26 mm, 0], corner: 26 mm) - repeat(circle(r: 32.5 mm), at: [[-49.5 mm, -77 mm], [-16.5 mm, 77 mm]]) - circle(r: 63 mm, center: [68.89999999999998 mm, -76.0 mm]), 5 mm), e) & rect(100 mm, 140 mm, center: [50 mm, 0]))
+  // Fim do riacho: abraça o copo, como a margem de um lago.
+  sketch piso_plano on xy { outline = boca(0 mm) }
+  piso = extrude(piso_plano, 3 mm)
+  sketch parede_plano on xy(2.8 mm) { outline = (boca(0 mm) - boca(-2.4 mm)) + (rect(2.4 mm, 9 mm, center: [1.2 mm, -48.5 mm]) & boca(0 mm)) }
+  parede = extrude(parede_plano, 119.2 mm)
+  sketch bossa_plano on xy(2.8 mm) { outline = repeat(circle(d: 9 mm), at: [[4.644 mm, -49.294 mm], [13.644 mm, -33.706 mm]]) & boca(-1 mm) }
+  bossa = extrude(bossa_plano, 7 mm)
+  furos = hole(piso.bottom, at: [[4.644 mm, 49.294 mm], [13.644 mm, 33.706 mm]], d: 2.6 mm, depth: 8 mm)
+  // Porta dos tubos, atrás do bambu.
+  sketch porta_plano on xy(40 mm) { outline = move(turn(rect(18 mm, 9 mm), 60 deg), by: [14.340 mm, -44.500 mm]) }
+  porta = cut(porta_plano, depth: 28 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame lago = place(origin: [-44.5493 mm, -10.5000 mm, 0], z: [0, 0, 1], x: [0.500000, 0.866025, 0])
+  frame print_bed = place(piso.bottom, at: [0, 0])
+}
