@@ -69,7 +69,7 @@ const PARES = [
 ['Ver o segundo andar chegar', 'Watch the second floor arrive'],
 ['Quer mais essências? Imprima outro andar. Todos usam as mesmas peças.', 'Need more flavors? Print another floor. All the floors use the same parts.'],
 ['Veja por dentro, separe as peças ou veja em tamanho real em VR.', 'Look inside, pull the parts apart, or see it at real size in VR.'],
-['Clique num fio para ver aonde ele vai e para que serve.', 'Click a wire to see where it goes and what it is for.'],
+['Ligue os cabos passo a passo em 3D e veja para que serve cada peça.', 'Connect the cables step by step in 3D, and see what each part is for.'],
 ['Todos os desenhos, do primeiro ao atual, também em 3D.', 'Every design, from the first to the current one, also in 3D.'],
 ['Monte a sua', 'Build your own'],
 ['Peças e ligações', 'Parts and wiring'],
@@ -85,7 +85,7 @@ const PARES = [
 ['Bomba peristáltica impressa, desmontada', 'Printed peristaltic pump, taken apart'],
 ['Andar de cima sendo levantado do de baixo', 'Upper floor being lifted off the lower one'],
 ['A máquina de dois andares com os frascos', 'The two-floor machine with its bottles'],
-['Esquema das ligações da máquina', 'Wiring diagram of the machine'],
+['Os cabos dentro da máquina, em 3D', 'The cables inside the machine, in 3D'],
 ['Versão antiga, em forma de riacho', 'Older version, shaped like a stream'],
 
 /* 3D model page */

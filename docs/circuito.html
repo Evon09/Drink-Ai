@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DrinkAi: circuito</title>
-<meta name="description" content="The DrinkAi circuit: click a wire to see where it goes and what it is for.">
+<meta name="description" content="Build the DrinkAi circuit in 3D, cable by cable, and see what each part does.">
 <meta property="og:title" content="DrinkAi: circuit">
-<meta property="og:description" content="The DrinkAi circuit: click a wire to see where it goes and what it is for.">
+<meta property="og:description" content="Build the DrinkAi circuit in 3D, cable by cable, and see what each part does.">
 <meta property="og:image" content="https://evon09.github.io/Drink-Ai/docs/img/social.png">
 <meta property="og:url" content="https://evon09.github.io/Drink-Ai/docs/circuito.html">
 <meta name="twitter:card" content="summary_large_image">
@@ -14,45 +14,86 @@
 <link rel="stylesheet" href="site.css">
 <script src="i18n.js"></script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1a1f);--ink:light-dark(#173540,#e6f5f9);--soft:light-dark(#46656f,#a3c2cb);--line:light-dark(#c6e0e8,#27454f);--card:light-dark(#eef7fa,#12252c)}
-*{box-sizing:border-box;min-width:0}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1a1f);--ink:light-dark(#173540,#e6f5f9);--soft:light-dark(#46656f,#a3c2cb);--line:light-dark(#c6e0e8,#27454f);--card:light-dark(#eef7fa,#12252c);--studio:light-dark(#dcebf0,#a9c3cc)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 "M PLUS Rounded 1c","Nunito","Segoe UI",sans-serif}
-main{max-width:1400px;margin:auto;padding:24px max(2vw,12px) 48px}
-h1{font-size:32px;line-height:1.1;font-weight:800;margin:0 0 6px}h2{font-size:22px;font-weight:800;margin:0 0 4px}
-main>p{margin:0 0 18px;color:var(--soft);max-width:70ch}
-#d{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:#fff}
-#d svg{display:block;width:100%;min-width:900px;height:auto}
-.fio{cursor:pointer;transition:opacity .15s}.tem .fio:not(.on){opacity:.18}.fio.on .l{stroke-width:5}.fio.on .r{stroke-width:3.5}
-.fio:focus-visible{outline:3px solid #173540;outline-offset:3px;border-radius:6px}
-#info{position:sticky;bottom:12px;margin:14px 0 26px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 20px;min-height:132px}
-#info p{margin:0 0 4px}#info b{font-weight:700}
-ul{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
-button{font:inherit;font-weight:700;text-align:left;width:100%;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:14px;min-height:44px;padding:8px 14px;cursor:pointer;display:flex;gap:10px;align-items:center}
-button i{flex:none;width:22px;height:6px;border-radius:3px}button[aria-pressed=true]{background:#b5dc3a;border-color:#b5dc3a;color:#22380a}
+h1,h2,h3{font-weight:800;line-height:1.15;margin:0}h1{font-size:28px}h2{font-size:24px;outline:0}h3{font-size:17px}p{margin:0}a{color:inherit;font-weight:700}
+button{font:inherit;font-weight:700;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:14px;min-height:44px;padding:6px 16px;cursor:pointer}
+button[aria-pressed=true],button.v{background:#b5dc3a;border-color:#b5dc3a;color:#22380a}button:disabled{opacity:.4;cursor:default}
+button.txt{background:none;border:0;padding:0;min-height:32px;text-decoration:underline;text-underline-offset:3px;text-align:left}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-@media(max-width:600px){#info{position:static}}
+header{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;padding:12px max(1.4vw,12px)}
+#abas{display:flex;gap:4px;flex-wrap:wrap}#abas button{border-color:transparent;background:none}#abas button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+#guia{display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr) minmax(360px,420px);gap:0 1.4vw;padding:0 max(1.4vw,12px) 14px}
+.cheio{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}.cheio main{flex:1;min-height:0}.cheio #guia{height:100%}
+#palco{color-scheme:light;position:relative;overflow:hidden;border-radius:18px;background:var(--studio);color:#173540;min-height:0}
+#palco canvas{display:block;position:absolute;inset:0;cursor:grab}#palco canvas:active{cursor:grabbing}#palco canvas:focus-visible{outline:3px solid #173540;outline-offset:-4px;border-radius:18px}
+#aviso{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;font-weight:700}
+.rotulos{position:absolute;inset:0;pointer-events:none;overflow:hidden}.rotulos svg{position:absolute;inset:0;width:100%;height:100%}.rotulos line{stroke:#173540;stroke-width:1.6}.rotulos circle{fill:#173540;stroke:#fff;stroke-width:1.5}
+.rotulos div{position:absolute;left:0;top:0;background:#fff;border:2px solid var(--c,#fff);border-radius:10px;padding:2px 9px;font-size:14px;line-height:1.35;font-weight:700;white-space:nowrap}
+.rotulos .forte{background:#b5dc3a;border-color:#b5dc3a}.rotulos .mini{font-size:13px;line-height:1.2;padding:0 6px;border:0;border-radius:6px;white-space:pre}.rotulos .apaga{background:#ffffff9c;color:#173540;font-weight:500}
+#botoes{position:absolute;right:12px;top:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}#botoes button{background:#ffffffe6;border-color:transparent;font-size:15px;min-height:40px;padding:4px 14px}#botoes button[aria-pressed=true]{background:#b5dc3a}
+#ficha{position:absolute;left:12px;bottom:12px;max-width:min(360px,calc(100% - 24px));background:#fff;border-radius:16px;padding:14px 48px 14px 18px;display:grid;gap:4px;font-size:15px;line-height:1.4}
+#ficha .x{position:absolute;right:4px;top:4px;width:40px;min-height:40px;padding:0;border:0;background:none;font-size:24px;line-height:1}#ficha h3 i{display:inline-block;width:18px;height:8px;border-radius:4px;margin-right:8px;vertical-align:middle}
+#lado{grid-row:1/3;grid-column:2;display:flex;flex-direction:column;min-height:0}
+#painel{flex:1;overflow:auto;display:flex;flex-direction:column;gap:14px;padding:2px 8px 18px 2px;align-items:stretch}#painel>*{flex:none}
+#pe{display:flex;gap:10px;padding-top:12px;border-top:2px solid var(--line)}#pe button{flex:1;min-height:52px}#pe .v{flex:2}
+.onde{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;color:var(--soft);font-size:15px;margin-bottom:-8px}.selo{background:var(--card);color:var(--ink);border-radius:8px;padding:1px 9px;font-weight:700}.selo.r{background:light-dark(#fbdcd6,#5a2118);color:light-dark(#7c1f10,#ffd9d1)}
+#painel ol{margin:0;padding-left:26px;display:grid;gap:8px}#painel li::marker{font-weight:800}
+.cuidado{background:light-dark(#fdeee9,#43201a);border-radius:14px;padding:12px 16px}.dica{color:var(--soft);font-size:15px}
+.fios{display:grid;gap:2px}.fios button{display:flex;gap:12px;align-items:center;text-align:left;font-weight:500;border-color:transparent;padding:5px 10px;background:var(--card)}
+.fios button:hover{border-color:var(--line)}.fios button[aria-pressed=true]{background:#b5dc3a;border-color:#b5dc3a}.fios i{flex:none;width:26px;height:9px;border-radius:5px;box-shadow:0 0 0 2px light-dark(#fff,#fff)}
+.fios em{font-style:normal;color:var(--soft);font-size:14px;margin-left:8px}.fios small{display:block;font-size:14px;line-height:1.35;color:var(--soft)}.fios button[aria-pressed=true] :is(em,small){color:#22380a}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:2px}legend{font-weight:800;padding:0;margin-bottom:4px}fieldset label{display:flex;gap:12px;align-items:flex-start;padding:8px 0;cursor:pointer}input[type=checkbox]{flex:none;width:24px;height:24px;margin:0;accent-color:#7fae14}input:checked+span{color:var(--soft)}
+#trilho{padding-top:12px;display:grid;gap:10px}.caps{display:flex;gap:12px}.caps>div{flex:1 1 0}.caps span{display:block;font-size:14px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.caps .on span{color:var(--ink);font-weight:800}
+.caps>div>div{display:flex;gap:3px}.caps button{flex:1;min-height:28px;height:28px;padding:0;border:0;background:none;position:relative;border-radius:6px}.caps button::before{content:"";position:absolute;inset:9px 0;border-radius:5px;background:var(--line)}.caps button:hover::before{background:var(--soft)}.caps .fez::before{background:#7fae14}.caps [aria-current]::before{background:var(--ink);inset:6px 0}
+.op{display:flex;gap:8px;flex-wrap:wrap}.op button{display:flex;gap:9px;align-items:center}.cx{width:18px;height:18px;border-radius:5px;border:2px solid currentColor;display:grid;place-items:center}[aria-pressed=true] .cx::after{content:"";width:8px;height:8px;border-radius:2px;background:currentColor}
+.cap{display:grid;gap:8px}.fez-t,.cap .fez{color:var(--soft);font-size:14px;margin-left:10px}.pecas{display:flex;flex-wrap:wrap;gap:8px}
+dl{margin:0;display:grid;gap:2px}dt{font-weight:800}dd{margin:0 0 10px}
+.linha{display:grid;gap:6px;font-weight:800}.bombas{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.bombas button{padding:0;border-color:var(--c)}.bombas button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#173540}.doses{display:flex;gap:6px}.doses button{flex:1}
+.leit{grid-template-columns:1fr 1fr;gap:6px}.leit div{background:var(--card);border-radius:12px;padding:6px 14px}.leit dt{font-weight:500;font-size:14px;color:var(--soft)}.leit dd{margin:0;font-weight:800;font-size:19px;font-variant-numeric:tabular-nums}
+#painel #etapas{padding:0;list-style:none;gap:2px}#etapas li{padding:7px 14px;border-radius:12px;color:var(--soft)}#etapas b{display:block}#etapas span{display:none}#etapas .fez{color:var(--ink)}#etapas .on{background:#b5dc3a;color:#22380a}#etapas .on span{display:block;font-size:15px;line-height:1.4}
+#esquema{max-width:1400px;margin:auto;padding:0 max(2vw,12px) 48px}#esquema>p{margin:0 0 18px;color:var(--soft);max-width:70ch}
+#d{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:#fff}#d svg{display:block;width:100%;min-width:900px;height:auto}
+.fio{cursor:pointer;transition:opacity .15s}.tem .fio:not(.on){opacity:.18}.fio.on .l{stroke-width:5}.fio.on .r{stroke-width:3.5}.fio:focus-visible{outline:3px solid #173540;outline-offset:3px;border-radius:6px}
+#info{position:sticky;bottom:12px;margin:14px 0 26px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 20px;min-height:132px}#info p{margin:0 0 4px}#info button{margin-top:8px}
+#lista{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}#lista button{text-align:left;width:100%;display:flex;gap:10px;align-items:center;padding:8px 14px}#lista i{flex:none;width:22px;height:6px;border-radius:3px}
+@media(max-width:900px){.cheio{height:auto;display:block;overflow:visible}.cheio #guia{height:auto}header{padding-block:8px}h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#abas{flex-wrap:nowrap;overflow-x:auto;gap:2px;width:100%;justify-content:space-between}#abas::-webkit-scrollbar{display:none}#abas{scrollbar-width:none}#abas button{flex:none;padding:6px 9px;font-size:14.5px}.rotulos div{font-size:13px;padding:1px 7px}.rotulos .mini{font-size:12px;padding:0 4px}
+#guia{display:block;padding-bottom:0}#palco{position:sticky;top:0;height:44vh;height:44svh;min-height:260px;z-index:2;margin:0 -12px;border-radius:0 0 18px 18px}#botoes button{font-size:14px;padding:4px 11px}
+.caps{gap:5px}.caps span{display:none}.caps>div>div{gap:2px}.caps button{pointer-events:none;height:14px;min-height:14px}.caps button::before{inset:4px 0}.caps [aria-current]::before{inset:2px 0}.op button{font-size:15px;padding:4px 12px}
+#painel{overflow:visible;padding:16px 0 20px}#pe{position:sticky;bottom:0;background:var(--bg);padding:10px 0 max(10px,env(safe-area-inset-bottom));z-index:2}#info{position:static}}
+@media print{#palco,#pe,#trilho,#abas{display:none}.cheio{height:auto;overflow:visible}}
 </style>
 </head>
 <body>
 <nav class="site" aria-label="Páginas do DrinkAi"><div><a href="../index.html">DrinkAi</a><a href="modelo.html">Modelo 3D</a><a href="materiais.html">Materiais</a><a href="circuito.html" aria-current="page">Circuito</a><a href="app.html">Aplicativo</a><a href="../versoes/index.html">Versões</a><a href="https://github.com/Evon09/Drink-Ai">GitHub</a></div></nav>
+<header><h1>Circuito</h1><div id="abas" role="tablist" aria-label="Circuito"></div></header>
 <main>
-<h1>Circuito</h1>
+<div id="guia" role="tabpanel">
+<div id="palco"><div id="aviso" role="status"></div><div id="botoes"></div><div id="ficha" aria-live="polite" hidden></div></div>
+<div id="trilho"></div>
+<div id="lado"><div id="painel"></div><div id="pe"></div></div>
+</div>
+<div id="esquema" role="tabpanel" hidden>
 <p>Clique num fio, no desenho ou na lista, para ver de onde vem, para onde vai e o cuidado que ele pede. Ainda não foi montado nem testado.</p>
 <div id="d"></div>
 <div id="info" aria-live="polite"></div>
 <h2>Todos os fios</h2>
 <ul id="lista"></ul>
+</div>
 </main>
 <script src="circuito.js"></script>
 <script>
+{
 const l = window.lingua === 'en' ? 1 : 0, d = document.getElementById('d'), info = document.getElementById('info'), lista = document.getElementById('lista');
 d.innerHTML = esquema(l); let atual = null;
 const el = (t, s, b) => { const p = document.createElement(t); if (b) { const n = document.createElement('b'); n.textContent = b + ' '; p.append(n); } p.append(s); return p; };
+const ver3D = id => { const b = document.createElement('button'); b.type = 'button'; b.textContent = ['Ver este fio em 3D', 'See this wire in 3D'][l]; b.onclick = () => guiaPasso(PASSO_DO_FIO[id]); return b; };
 function mostra(id) {
   atual = atual === id ? null : id; const f = FIOS.find(x => x.id === atual);
   d.classList.toggle('tem', !!f); d.querySelectorAll('.fio').forEach(g => g.classList.toggle('on', g.dataset.f === atual));
   lista.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === atual));
-  info.replaceChildren(...(f ? [el('h2', f.nome[l]), el('p', f.de[l], ['De:', 'From:'][l]), el('p', f.para[l], ['Para:', 'To:'][l]), el('p', f.nota[l])] : [el('h2', ['Nenhum fio escolhido', 'No wire selected'][l]), el('p', ['Clique num fio para começar.', 'Click a wire to start.'][l])]));
+  info.replaceChildren(...(f ? [el('h2', f.nome[l]), el('p', f.de[l], ['De:', 'From:'][l]), el('p', f.para[l], ['Para:', 'To:'][l]), el('p', f.nota[l]), ver3D(f.id)] : [el('h2', ['Nenhum fio escolhido', 'No wire selected'][l]), el('p', ['Clique num fio para começar.', 'Click a wire to start.'][l])]));
 }
 for (const f of FIOS) {
   const li = lista.appendChild(document.createElement('li')), b = li.appendChild(document.createElement('button')), i = b.appendChild(document.createElement('i'));
@@ -60,6 +101,13 @@ for (const f of FIOS) {
 }
 d.addEventListener('click', e => { const g = e.target.closest('.fio'); if (g) mostra(g.dataset.f); else if (atual) mostra(atual); });
 atual = 'x'; mostra('x');
+}
 </script>
+<script src="circuito-passos.js"></script>
+<script src="circuito-pecas.js"></script>
+<script src="lib/three.min.js"></script>
+<script src="ver3d.js"></script>
+<script src="circuito3d.js"></script>
+<script src="guia.js"></script>
 </body>
 </html>

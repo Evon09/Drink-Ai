@@ -7,7 +7,7 @@
 >
 > **Há 230 V dentro do rodapé, e um erro ali pode dar choque ou fogo.** Se você nunca mexeu com a rede elétrica, peça a um eletricista para fazer essa parte. Em todo caso, peça a um para conferir antes de ligar.
 
-A lista de compras, com as quantidades para a sua máquina, está na página [Materiais](https://evon09.github.io/Drink-Ai/docs/materiais.html?lang=pt). Para ver onde cada peça fica, use o [modelo 3D](https://evon09.github.io/Drink-Ai/docs/modelo.html?lang=pt): ele separa as peças, mostra o nome de cada uma e tem um botão que põe o segundo andar.
+A lista de compras, com as quantidades para a sua máquina, está na página [Materiais](https://evon09.github.io/Drink-Ai/docs/materiais.html?lang=pt). Para ver onde cada peça fica, use o [modelo 3D](https://evon09.github.io/Drink-Ai/docs/modelo.html?lang=pt): ele separa as peças, mostra o nome de cada uma e tem um botão que põe o segundo andar. Para os cabos, abra o [guia 3D do circuito](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=pt).
 
 **A máquina se monta em cinco módulos, um de cada vez, na bancada:**
 
@@ -33,6 +33,8 @@ As configurações de cada peça estão em [3d](../3d/README.pt.md).
 
 ## As placas
 
+Em 3D: [veja estes cabos no guia](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=pt#passo-soquetes).
+
 Solde tudo antes, seguindo o [esquema](projeto.md#ligações).
 
 1. **Placa principal.** Corte a placa perfurada de 7 × 9 cm em 60 × 80 mm. Solde soquetes para o ESP32 e o driver, o borne dos 12 V, o porta-fusível de 4 A, o conversor de 5 V, embaixo do ESP32, e seis plugues com nome: ANDARES, FRASCOS, TORRE, SENSOR, ZERO e CASCA.
@@ -45,6 +47,8 @@ Solde tudo antes, seguindo o [esquema](projeto.md#ligações).
 ![A placa principal, a placa do andar e a fonte](img/eletronica.png)
 
 ## O rodapé
+
+Em 3D: [veja estes cabos no guia](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=pt#passo-deita).
 
 > [!CAUTION]
 > Nada na parede até a tampa da rede estar parafusada. O terra, verde e amarelo, é obrigatório: a carcaça da sua fonte é de metal.
@@ -85,6 +89,8 @@ Faça as outras do mesmo jeito e marque cada tubo SAI com o andar e a essência.
 
 ## A torre de baixo
 
+Em 3D: [veja estes cabos no guia](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=pt#passo-andar).
+
 1. Descubra o polo do ímã que aciona o sensor hall, com 5 V, **antes de colar**. Cole os dois ímãs com esse mesmo polo para fora, rentes ao disco da lâmina, e o sensor no rebaixo da torre, com a face marcada para o disco. Ponha um plugue de 3 vias no sensor.
 2. Prenda os dois motores na torre por cima, com os fios para o centro: oito M3 × 8 escareados, rentes à face. Cada motor termina num plugue de 4 vias.
 3. Encaixe a lâmina no eixo do motor da ponta até o fundo e trave com o M3 sem cabeça. No outro motor, aperte o pinhão até ficar a 4,7 mm da face.
@@ -104,6 +110,8 @@ Faça as outras do mesmo jeito e marque cada tubo SAI com o andar e a essência.
 
 ## O andar de baixo
 
+Em 3D: [veja estes cabos no guia](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=pt#passo-ir).
+
 1. Rosqueie três pinos-guia embaixo da base, com a mão ou com uma moeda. O quarto furo, atrás e à esquerda, fica vazio: ali embaixo passa a rede.
 2. Cole a chave da casca no apoio da frente, alavanca para cima. Desça o HW-201 em pé nos dois trilhos da frente do poço, com as lâmpadas em cima e viradas para o centro.
 3. Desça os cabos SENSOR, ZERO e CASCA pela abertura ao lado da janela grande, junto com os dois da torre. O maior plugue passa inteiro.
@@ -120,6 +128,8 @@ Faça as outras do mesmo jeito e marque cada tubo SAI com o andar e a essência.
 
 ## Outro andar
 
+Em 3D: [veja estes cabos no guia](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=pt#passo-cima).
+
 O corpo é igual ao de baixo, com três diferenças: a torre leva só o motor da ponta, não há chave de zero nem sensor infravermelho, e no lugar da bucha entra o **eixo com garra**.
 
 1. Rosqueie os quatro pinos-guia embaixo da base.
@@ -133,6 +143,8 @@ O corpo é igual ao de baixo, com três diferenças: a torre leva só o motor da
 
 ## O topo
 
+Em 3D: [veja estes cabos no guia](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=pt#passo-topo).
+
 1. Encaixe o broto no alto do bambu. Com três andares, vai antes um gomo de 138 mm.
 2. Solde dois fios de 12 cm na microchave, em C e NO, com um plugue de 2 vias. Ele entra nos pinos LAÇO e EN do soquete que ficou livre no último pescoço. O suporte encaixa em dois furos, sem parafuso. Sem o lago, os motores devem ficar desligados.
 3. Rosqueie cinco pinos-guia embaixo do lago, com a mão: quatro na borda e um no centro, que aperta a chave. Cole as pedras.
@@ -140,6 +152,8 @@ O corpo é igual ao de baixo, com três diferenças: a torre leva só o motor da
 5. Fure cada tampa de frasco: 4 mm para o tubo e 1,5 mm para o ar. Etiquete, encha e enfie o tubo até o fundo.
 
 ## As etiquetas dos frascos (opcional)
+
+Em 3D: [veja estes cabos no guia](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=pt#passo-etiqueta).
 
 1. Cole fita de cobre nas duas linguetas de cada leitor, com um pingo de solda de 0,7 mm na ponta. Solde os fios, cubra com cola quente e ponha um plugue de 3 vias por folha.
 2. Encaixe o leitor nos dois furos rasos da folha, com os fios na canaleta. As linguetas devem ceder e voltar.

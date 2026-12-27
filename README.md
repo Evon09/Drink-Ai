@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://evon09.github.io/Drink-Ai/?lang=en"><b>Site</b></a> ·
   <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?lang=en"><b>3D model and VR</b></a> ·
-  <a href="https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=en"><b>Interactive circuit</b></a> ·
+  <a href="https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=en"><b>3D circuit guide</b></a> ·
   <a href="https://evon09.github.io/Drink-Ai/docs/app.html?lang=en"><b>App</b></a> ·
   <a href="https://evon09.github.io/Drink-Ai/versoes/?lang=en"><b>Versions</b></a>
 </p>
@@ -79,6 +79,15 @@ Open the [3D model](https://evon09.github.io/Drink-Ai/docs/modelo.html?lang=en) 
 
 ## The circuit
 
+<p align="center"><a href="https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=en"><img src="docs/img/guia-3d.gif" width="560" alt="Wires growing between the boards, plugs dropping into place and a pump pouring. Click to open the guide"></a></p>
+
+The [3D guide](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=en) shows the wiring cable by cable, from the empty board to the last check:
+
+- **Step by step:** 29 steps, plus 8 if you want the second floor and the bottle tags
+- **Parts:** what each one is, what it is for and what happens if it goes wrong
+- **See it work:** pick a pump and follow the signals until the drink pours
+- **Schematic:** every wire on one page, also below
+
 ![Wiring diagram](docs/wiring.svg)
 
 Before you connect anything:
@@ -98,7 +107,7 @@ Before you connect anything:
 | Test each part as I connect it | [Test sketches](codigo) for the Arduino IDE |
 | Print it | [3d](3d): ready-made `.3mf` plates and single parts in [3d/stl](3d/stl) |
 | Try the screens | [App](https://evon09.github.io/Drink-Ai/docs/app.html?lang=en) |
-| Click on each wire | [Interactive circuit](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=en) |
+| Connect the cables step by step | [3D circuit guide](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=en) |
 | See the other designs | [Gallery](https://evon09.github.io/Drink-Ai/versoes/?lang=en), or the [versoes](versoes) folder |
 
 **Start with one pump.** Print the [test pump](3d/uma-bomba-de-teste.3mf) and see if it draws water before you print the rest.

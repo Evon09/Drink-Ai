@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://evon09.github.io/Drink-Ai/?lang=pt"><b>Site</b></a> ·
   <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?lang=pt"><b>Modelo 3D e VR</b></a> ·
-  <a href="https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=pt"><b>Circuito interativo</b></a> ·
+  <a href="https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=pt"><b>Guia 3D do circuito</b></a> ·
   <a href="https://evon09.github.io/Drink-Ai/docs/app.html?lang=pt"><b>Aplicativo</b></a> ·
   <a href="https://evon09.github.io/Drink-Ai/versoes/?lang=pt"><b>Versões</b></a>
 </p>
@@ -79,6 +79,15 @@ Abra o [Modelo 3D](https://evon09.github.io/Drink-Ai/docs/modelo.html?lang=pt) n
 
 ## O circuito
 
+<p align="center"><a href="https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=pt"><img src="docs/img/guia-3d.pt.gif" width="560" alt="Fios crescem entre as placas, plugues descem no lugar e uma bomba serve a dose. Clique para abrir o guia"></a></p>
+
+O [guia 3D](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=pt) mostra a montagem cabo por cabo, da placa vazia até a última conferida:
+
+- **Passo a passo:** 29 passos, mais 8 se você quiser o segundo andar e as etiquetas dos frascos
+- **Peças:** o que é cada uma, para que serve e o que acontece se der errado
+- **Ver funcionando:** escolha uma bomba e acompanhe os sinais até a dose sair
+- **Esquema:** todos os fios numa página, também aqui embaixo
+
 ![Esquema das ligações](docs/ligacoes.svg)
 
 Antes de ligar qualquer coisa:
@@ -98,7 +107,7 @@ Antes de ligar qualquer coisa:
 | Testar cada parte ao ligar | [Códigos de teste](codigo/README.pt.md) para o Arduino IDE |
 | Imprimir | [3d](3d/README.pt.md): mesas prontas em `.3mf` e peças soltas em [3d/stl](3d/stl) |
 | Experimentar as telas | [Aplicativo](https://evon09.github.io/Drink-Ai/docs/app.html?lang=pt) |
-| Clicar em cada fio | [Circuito interativo](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=pt) |
+| Ligar os cabos passo a passo | [Guia 3D do circuito](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=pt) |
 | Ver os outros desenhos | [Galeria](https://evon09.github.io/Drink-Ai/versoes/?lang=pt), ou a pasta [versoes](versoes/README.pt.md) |
 
 **Comece por uma bomba.** Imprima a [bomba de teste](3d/uma-bomba-de-teste.3mf) e veja se ela puxa água antes de imprimir o resto.

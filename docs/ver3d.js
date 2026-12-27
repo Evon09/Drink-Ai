@@ -38,6 +38,8 @@ function riscos(p, t) {
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(pts), 3)); return g;
 }
 
+window.ver3dMalha = malha;   // usado também pelo guia do circuito
+
 window.ver3d = function (el, op = {}) {
   const r = new T.WebGLRenderer({ antialias: true, alpha: true });
   r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.toneMapping = T.NeutralToneMapping;

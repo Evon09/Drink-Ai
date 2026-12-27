@@ -6,7 +6,7 @@ Um ESP32, um motor que gira a torre e um motor de bomba por andar. Cada essênci
 
 Ainda não foi montado nem testado.
 
-**Circuito interativo:** abra [circuito.html](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=pt) e clique em cada fio.
+**Guia 3D do circuito:** [monte os cabos passo a passo](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=pt), veja [para que serve cada peça](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=pt#pecas) ou clique em cada fio no [esquema](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=pt#esquema).
 
 ## Como funciona
 

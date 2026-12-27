@@ -7,7 +7,7 @@
 >
 > **There is 230 V inside the plinth, and a mistake there can cause a shock or a fire.** If you have never worked with mains wiring, have an electrician do that part. Either way, ask one to check it before you power it.
 
-The shopping list, with the quantities for your machine, is on the [Materials](https://evon09.github.io/Drink-Ai/docs/materiais.html?lang=en) page. To see where each part goes, use the [3D model](https://evon09.github.io/Drink-Ai/docs/modelo.html?lang=en): it pulls the parts apart, shows their names and has a button that adds the second floor.
+The shopping list, with the quantities for your machine, is on the [Materials](https://evon09.github.io/Drink-Ai/docs/materiais.html?lang=en) page. To see where each part goes, use the [3D model](https://evon09.github.io/Drink-Ai/docs/modelo.html?lang=en): it pulls the parts apart, shows their names and has a button that adds the second floor. For the cables, open the [3D circuit guide](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=en).
 
 **The machine goes together as five modules, one at a time, on the bench:**
 
@@ -33,6 +33,8 @@ The settings of each part are in [3d](../3d).
 
 ## The boards
 
+In 3D: [see these cables in the guide](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=en#passo-soquetes).
+
 Solder everything first, following the [diagram](parts-and-wiring.md#wiring).
 
 1. **Main board.** Cut the 7 × 9 cm perfboard to 60 × 80 mm. Solder sockets for the ESP32 and the driver, the 12 V terminal, the 4 A fuse holder, the 5 V converter, under the ESP32, and six named plugs: ANDARES (floors), FRASCOS (bottles), TORRE (tower), SENSOR, ZERO (home) and CASCA (shell).
@@ -45,6 +47,8 @@ Solder everything first, following the [diagram](parts-and-wiring.md#wiring).
 ![The main board, a floor board and the supply](img/eletronica.png)
 
 ## The plinth
+
+In 3D: [see these cables in the guide](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=en#passo-deita).
 
 > [!CAUTION]
 > Nothing goes into the wall until the mains cover is screwed on. The green and yellow earth wire is mandatory: your supply has a metal case.
@@ -85,6 +89,8 @@ Make the others the same way and label each SAI tube with its floor and flavor. 
 
 ## The lower tower
 
+In 3D: [see these cables in the guide](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=en#passo-andar).
+
 1. Find which pole of the magnet triggers the hall sensor, at 5 V, **before gluing**. Glue both magnets with that same pole facing out, flush with the blade disk, and the sensor in the tower recess, marked face toward the disk. Put a 3-way plug on the sensor.
 2. Fit both motors on the tower from above, wires toward the center: eight countersunk M3 × 8, flush with the face. Each motor ends in a 4-way plug.
 3. Push the blade fully onto the shaft of the outer motor and lock it with the grub screw. On the other motor, press the pinion until it is 4.7 mm from the face.
@@ -104,6 +110,8 @@ Make the others the same way and label each SAI tube with its floor and flavor. 
 
 ## The lower floor
 
+In 3D: [see these cables in the guide](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=en#passo-ir).
+
 1. Screw three guide pins under the base, by hand or with a coin. The fourth hole, at the back left, stays empty: the mains run right below it.
 2. Glue the shell switch on the front support, lever up. Lower the HW-201 upright into the two rails at the front of the well, lamps at the top and facing the center.
 3. Drop the SENSOR, ZERO and CASCA cables through the opening next to the large window, together with the two from the tower. The largest plug passes whole.
@@ -120,6 +128,8 @@ Make the others the same way and label each SAI tube with its floor and flavor. 
 
 ## Another floor
 
+In 3D: [see these cables in the guide](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=en#passo-cima).
+
 The body is the same as the lower one, with three differences: the tower only takes the outer motor, there is no home switch or infrared sensor, and the bushing is replaced by the **shaft with claw**.
 
 1. Screw the four guide pins under the base.
@@ -133,6 +143,8 @@ The body is the same as the lower one, with three differences: the tower only ta
 
 ## The top
 
+In 3D: [see these cables in the guide](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=en#passo-topo).
+
 1. Push the shoot onto the top of the bamboo. With three floors, a 138 mm segment goes in first.
 2. Solder two 12 cm wires to the microswitch, at C and NO, with a 2-way plug. It goes on the LOOP and EN pins of the socket left free at the last neck. The holder pushes into two holes, with no screws. Without the pond, the motors should stay off.
 3. Screw five guide pins under the pond by hand: four at the edge and one in the center, which presses the switch. Glue the stones.
@@ -140,6 +152,8 @@ The body is the same as the lower one, with three differences: the tower only ta
 5. Drill each bottle cap: 4 mm for the tube and 1.5 mm for air. Label, fill, and push the tube to the bottom.
 
 ## The bottle tags (optional)
+
+In 3D: [see these cables in the guide](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=en#passo-etiqueta).
 
 1. Stick copper tape on both tongues of each reader, with a 0.7 mm drop of solder at the tip. Solder the wires, cover them with hot glue and give each pad a 3-way plug.
 2. Fit the reader into the two shallow holes in the pad, with the wires in the channel. The tongues should give and spring back.
