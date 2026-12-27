@@ -17,8 +17,9 @@ part "Mesa da torre" {
   mancal = extrude(mancal_plano, 12.9 mm)
   sketch oco_plano on xy(66.6 mm) { outline = circle(d: 22 mm) }
   oco = cut(oco_plano)
-  // Vala para a ponta do eixo do motor da torre.
-  sketch vala_plano on xy(53.8 mm) { outline = circle(r: 41.6 mm) - circle(r: 33.4 mm) }
+  // Vala para a ponta do eixo do motor da torre. O pedaço cheio atrás é o batente:
+  // a ponta do eixo encosta nele antes que o braço alcance a casca da frente.
+  sketch vala_plano on xy(53.8 mm) { outline = circle(r: 41.6 mm) - circle(r: 33.4 mm) - polygon([[0, 0], [37.004 mm, 47.231 mm], [0, 80 mm], [-37.004 mm, 47.231 mm]]) }
   vala = cut(vala_plano, depth: 11 mm)
   // Berço da chave de zero, na frente, onde a torre nunca para.
   sketch zero_plano on xy(53.8 mm) { outline = rect(20.6 mm, 6.8 mm, center: [0, -53.6 mm]) }
@@ -27,11 +28,11 @@ part "Mesa da torre" {
   fios = hole(disco.top.near([0, 55 mm, 53.8 mm]), at: [[-13.9 mm, -49.7 mm], [13.9 mm, -49.7 mm]], d: 3.5 mm)
   parafusos = hole(disco.top.near([0, 55 mm, 53.8 mm]), at: [[0, 53.5 mm], [-26.750 mm, -46.332 mm], [26.750 mm, -46.332 mm]], d: 3.4 mm, counterbore_d: 6 mm, counterbore_depth: 8 mm)
   // Janela do sensor infravermelho: entra por cima, com os fios descendo para o poço seco.
-  sketch olho_plano on xy(53.8 mm) { outline = turn(rect(6 mm, 10.4 mm, center: [19.2 mm, 0]), -75 deg) }
+  sketch olho_plano on xy(53.8 mm) { outline = turn(rect(6 mm, 10.4 mm, center: [21.0 mm, 0]), -75 deg) }
   olho = cut(olho_plano, depth: 6.5 mm)
-  sketch olho_fios on xy(48 mm) { outline = turn(rect(3.6 mm, 8 mm, center: [19.2 mm, 0]), -75 deg) }
+  sketch olho_fios on xy(48 mm) { outline = turn(rect(3.6 mm, 8 mm, center: [21.0 mm, 0]), -75 deg) }
   olho_passa = cut(olho_fios, depth: 8 mm)
-  frame olho_ir = place(origin: [4.9693 mm, -18.5458 mm, 47.3 mm], z: [0, 0, 1], x: [0.965926, 0.258819, 0])
+  frame olho_ir = place(origin: [5.4352 mm, -20.2844 mm, 47.3 mm], z: [0, 0, 1], x: [0.965926, 0.258819, 0])
   frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame eixo = place(origin: [0, 0, 62.8 mm], z: [0, 0, 1], x: [0.707107, -0.707107, 0])
   frame print_bed = place(disco.bottom, at: [0, 0])

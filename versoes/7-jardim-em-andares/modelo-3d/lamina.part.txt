@@ -11,10 +11,10 @@ part "Lâmina do motor" {
   sketch disco_plano on xy(5.5 mm) { outline = circle(d: 34.6 mm) }
   disco = extrude(disco_plano, 4 mm)
   sketch cubo_plano on xy(9.4 mm) { outline = circle(d: 17 mm) }
-  cubo = extrude(cubo_plano, 8.4 mm)
+  cubo = extrude(cubo_plano, 7.8 mm)
   // Lâmina que atravessa as fendas das bombas quando está alinhada.
-  sketch lamina_plano on xy(17.7 mm) { outline = rect(comprimento, espessura, corner: 1.2 mm) }
-  lamina = extrude(lamina_plano, 5.4 mm)
+  sketch lamina_plano on xy(17.1 mm) { outline = rect(comprimento, espessura, corner: 1.2 mm) }
+  lamina = extrude(lamina_plano, 6 mm)
   pontas = chamfer(edges(lamina.end, lamina.sides), 0.6 mm)
   sketch furo_plano on xy(22.3 mm) { outline = circle(d: 5.15 mm) - rect(6 mm, 2 mm, center: [0, 3.08 mm]) }
   furo = cut(furo_plano, depth: 18 mm)

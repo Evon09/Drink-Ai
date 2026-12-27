@@ -19,6 +19,8 @@ A lâmina sempre termina alinhada com a fenda. Por isso a dose anda de meia em m
 
 ## Peças de um andar com 10 bombas
 
+**Para outro tamanho de máquina:** a página [Materiais](https://evon09.github.io/Drink-Ai/docs/materiais.html?lang=pt) refaz a lista com os andares e as bombas que você escolher.
+
 | Peça | Qtd | € aprox. |
 |---|---|---|
 | Motor NEMA17 (o do projeto é o JOY-IT NEMA17-04, 1,68 A) | 2 | 24 |
@@ -26,14 +28,15 @@ A lâmina sempre termina alinhada com a fenda. Por isso a dose anda de meia em m
 | Driver DRV8825 | 2 | 5 |
 | Fonte 12 V 5 A, plugue 5,5 × 2,1 mm, e rabicho com jack fêmea | 1 | 12 |
 | Conversor 12 V para 5 V, 1 A ou mais | 1 | 2 |
-| Sensor hall A3144, 2 ímãs de 5 × 2 mm, 3 microchaves KW12-3, resistores e 2 capacitores de 100 µF, 35 V | | 5 |
+| Sensor hall A3144, 2 ímãs de 5 × 2 mm, 3 microchaves KW12-3, resistores e 2 capacitores de 100 µF, 35 V | | 3 |
 | Sensor infravermelho TCRT5000, com resistores de 220 Ω e 10 kΩ | 1 | 1 |
 | Rolamento 608 | 10 | 5 |
 | Tubo de silicone alimentício, 2 mm por dentro e 4 mm por fora | 10 m | 9 |
 | Frasco PET de 250 ml, próprio para alimentos, até 62 mm de diâmetro | 10 | 10 |
 | Parafusos M3 | 26 | 2 |
-| Filamento PETG, cerca de 1,8 kg mais as perdas | 2 kg | 36 |
-| **Total** | | **117** |
+| Fios 22 e 26 AWG, 6 pés de borracha, graxa branca, cola e termorretrátil | | 10 |
+| Filamento PETG, cerca de 1,7 kg mais as perdas | 1,9 kg | 34 |
+| **Total** | | **123** |
 
 Os preços são estimativas, ninguém conferiu loja por loja. Dá para começar com 2 ou 3 bombas e completar depois.
 
@@ -72,12 +75,14 @@ O tubo é um pedaço só por essência, do fundo do frasco até o bico. As medid
 |---|---|---|---|---|---|---|---|---|---|---|
 | Primeiro andar, cortar em cm | 80 | 80 | 90 | 95 | 95 | 100 | 95 | 90 | 85 | 80 |
 | Segundo andar, cortar em cm | 65 | 65 | 75 | 80 | 80 | 85 | 80 | 80 | 70 | 65 |
+| Terceiro andar, cortar em cm | 80 | 85 | 90 | 95 | 100 | 100 | 100 | 95 | 85 | 85 |
 
 - **Um andar com 10 bombas:** 8,9 m. Compre 10 m.
 - **A máquina do modelo, com 14 bombas:** 11,6 m. Compre 12 m.
-- **Dois andares cheios:** 16,4 m. Compre 20 m.
+- **Dois andares cheios:** 16,4 m. Compre 17 m.
+- **Três andares cheios:** 25,5 m. Compre 26 m.
 
-No segundo andar, as medidas das bombas 3 a 8 são por comparação com o primeiro: o modelo só desenha as outras quatro.
+O modelo desenha o primeiro andar inteiro e as bombas 1, 2, 9 e 10 do segundo. As outras medidas são por comparação.
 
 ## Medidas
 
@@ -86,7 +91,7 @@ No segundo andar, as medidas das bombas 3 a 8 são por comparação com o primei
 | Largura × fundo | 34 × 35 cm | 34 × 35 cm |
 | Altura, com as pedras | cerca de 19 cm | cerca de 33 cm |
 | Essências | 10 | 20 |
-| Filamento | cerca de 1,8 kg | cerca de 2,9 kg, com 14 bombas |
+| Filamento | cerca de 1,7 kg | cerca de 2,9 kg, com 14 bombas |
 
 **Limite: três andares.** Com três, encoste numa parede e prenda o topo nela, porque a máquina fica fácil de tombar. O conector, a fonte e os 32 furos da ponteira também param em três.
 
@@ -128,7 +133,7 @@ Embaixo da torre há uma coroa de doze dentes, um a cada 30°. O sensor infraver
 2. Ao chegar, acha as duas bordas do dente e para no meio.
 3. Só então a bomba gira. Se falhar duas vezes, a máquina para e avisa.
 
-O sensor **não evita** perder passo: ele descobre e corrige. Um só basta, porque as torres dos andares giram juntas. As bombas já tinham o sensor hall para isso.
+O sensor **não evita** perder passo: ele descobre e corrige. Um só basta, porque as torres dos andares giram juntas. Se tudo falhar, um batente na mesa segura a torre antes de ela tocar a casca. As bombas já tinham o sensor hall para isso.
 
 ### Por onde passam os fios e os tubos
 

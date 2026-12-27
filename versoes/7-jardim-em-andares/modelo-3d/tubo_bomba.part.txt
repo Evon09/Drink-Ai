@@ -7,7 +7,7 @@ part "Tubo dentro da bomba" {
 
   // Volta em U: entra por ENTRA, abraça o rotor e desce por SAI. Os roletes amassam o tubo.
   tubo = tube(along: spline([[16.90 mm, 21.00 mm, 16.30 mm], [16.90 mm, 14.00 mm, 16.30 mm], [16.90 mm, 7.00 mm, 16.30 mm], [16.90 mm, 0.00 mm, 16.30 mm], [16.32 mm, -4.37 mm, 16.30 mm], [14.64 mm, -8.45 mm, 16.30 mm], [11.95 mm, -11.95 mm, 16.30 mm], [8.45 mm, -14.64 mm, 16.30 mm], [4.37 mm, -16.32 mm, 16.30 mm], [0.00 mm, -16.90 mm, 16.30 mm], [-4.37 mm, -16.32 mm, 16.30 mm], [-8.45 mm, -14.64 mm, 16.30 mm], [-11.95 mm, -11.95 mm, 16.30 mm], [-14.64 mm, -8.45 mm, 16.30 mm], [-16.32 mm, -4.37 mm, 16.30 mm], [-16.90 mm, 0.00 mm, 16.70 mm], [-16.90 mm, 4.60 mm, 18.60 mm], [-16.90 mm, 8.90 mm, 22.40 mm], [-16.90 mm, 10.60 mm, 26.00 mm], [-16.90 mm, 11.30 mm, 29.60 mm]]), d: 4 mm)
-  sketch roletes_plano on xy(23 mm) { outline = repeat(circle(r: 4.6 mm), at: ring(center: [0, 0], d: 25.6 mm, count: 4, start: 45 deg)) }
+  sketch roletes_plano on xy(23 mm) { outline = repeat(circle(r: 4.8 mm), at: ring(center: [0, 0], d: 25.6 mm, count: 4, start: 45 deg)) }
   roletes = cut(roletes_plano, depth: 11 mm)
   frame eixo = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

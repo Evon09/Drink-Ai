@@ -5,12 +5,12 @@
 > [!WARNING]
 > This project has not been built or tested yet. Take your time, check every measurement and ask someone who knows electronics to look at the circuit before you power it.
 
-The shopping list is in [parts-and-wiring.md](parts-and-wiring.md). To see where each part goes, use the [3D model](https://evon09.github.io/Drink-Ai/docs/modelo.html?lang=en): it pulls the parts apart, shows their names and has a button that adds the second floor.
+The shopping list, with the quantities for your machine, is on the [Materials](https://evon09.github.io/Drink-Ai/docs/materiais.html?lang=en) page. To see where each part goes, use the [3D model](https://evon09.github.io/Drink-Ai/docs/modelo.html?lang=en): it pulls the parts apart, shows their names and has a button that adds the second floor.
 
 ## Before you print everything
 
 1. **Choose how many floors.** The lower one works by itself, with the pond on top. Start with it.
-2. **Measure the motors and the bottles.** The motor body can be up to 43 mm. The model assumes a 22 mm shaft: with another length, the blade and the pinion must change. The bottle can be up to 62 mm in diameter and 128 mm tall with its cap.
+2. **Measure the motors and the bottles.** The motor body can be up to 43 mm. The model assumes a 22 mm shaft: with another length, the blade and the pinion must change. The bottle can be up to 62 mm in diameter and 128 mm tall with its cap, or 123 mm if it carries a tag.
 3. **Check the bed.** The base and the shell are 216 mm and fit a 220 × 220 mm bed, but without a brim. Print only the first layer of the base and see that it stays on the bed.
 4. **Print one pump and one joint.** A complete pump, a guide pin, a neck and a shaft with claw. If the pump draws water and the claw drops in without force, print the rest.
 
@@ -23,7 +23,7 @@ The settings of each part are in [3d](../3d).
 3. Put a drop of grease on each rotor axle and slide on the four rollers. They should spin freely.
 4. Cut the tube to the length in the [table](parts-and-wiring.md#how-much-tube-to-buy), with no joints. Leave 35 cm on the ENTRA (in) side, in the notch at the edge. Turn the rotor by hand and lay the tube in the track. The other end leaves through the long slot in the cover, with no kinks.
 5. Put the second disk on the tips of the axles and press the cover onto its two pins. It takes no screws.
-6. Dip the ENTRA end in water and turn in the direction of the arrow. Water must come out of SAI (out). If it does not draw, print rollers 0.2 mm larger. If it is stiff, 0.2 mm smaller.
+6. Dip the ENTRA end in water and turn in the direction of the arrow. Water must come out of SAI (out). Stop and lift the SAI end: the water must not run back. If it does, or if the pump does not draw, print rollers 0.2 mm larger. If it is stiff, 0.2 mm smaller.
 
 Make the others the same way and label each SAI tube with its floor and flavor. Run **[test 3](../codigo)** to measure the ml per turn.
 
@@ -35,8 +35,8 @@ Make the others the same way and label each SAI tube with its floor and flavor. 
 4. Fit both motors on the tower from above, wires toward the center: eight countersunk M3 × 8, flush with the face.
 5. Push the blade fully onto the shaft of the outer motor and lock it with the grub screw. On the other motor, press the pinion until it is 4.7 mm from the face.
 6. Screw the neck to the tower with four countersunk M3 × 10: two near the center and two on the arm. The neck doubles the thickness of the motor arm. Solder the motor, the sensor and the 100 µF capacitor to the driver. **[Test 4](../codigo)**.
-7. Glue the home switch in the front recess of the table, lever up, and pass its wires through the hole next to it. Solder four 25 cm wires to the infrared sensor, insulate its legs and press it from above into the window in the table until it sits flush.
-8. Put a little grease on the track and the bearing surface. Lower the tower, turning it until the teeth mesh. Raise the bushing from under the table and tighten two M3 × 8, one on each side of the neck. The tower should turn with one finger.
+7. Glue the home switch in the front recess of the table, with the lever up and its tip toward pump 1, and pass its wires through the hole next to it. Solder four 25 cm wires to the infrared sensor, insulate its legs and press it from above into the window in the table until it sits flush.
+8. Put a little grease on the track and the bearing surface. Lower the tower with its arm away from the front, turning it until the teeth mesh. Raise the bushing from under the table and tighten two M3 × 8, one on each side of the neck. The tower should turn with one finger and stop at the end stop on both sides of the front, without touching the shell.
 9. Pass the harness through the bushing, without plugs: 4 wires for the tower motor and 12 for the bus. Leave a loose loop in the well, because the wires twist by 270°.
 
 ## The base

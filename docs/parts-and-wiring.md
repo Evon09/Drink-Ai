@@ -19,6 +19,8 @@ The blade always ends lined up with the slot. That is why the dose moves in half
 
 ## Parts for one floor with 10 pumps
 
+**For another size:** the [Materials](https://evon09.github.io/Drink-Ai/docs/materiais.html?lang=en) page redoes the list for the floors and pumps you pick.
+
 | Part | Qty | Approx. € |
 |---|---|---|
 | NEMA17 motor (the design uses the JOY-IT NEMA17-04, 1.68 A) | 2 | 24 |
@@ -26,14 +28,15 @@ The blade always ends lined up with the slot. That is why the dose moves in half
 | DRV8825 driver | 2 | 5 |
 | 12 V 5 A supply, 5.5 × 2.1 mm plug, and a female jack lead | 1 | 12 |
 | 12 V to 5 V converter, 1 A or more | 1 | 2 |
-| A3144 hall sensor, two 5 × 2 mm magnets, 3 KW12-3 microswitches, resistors and two 100 µF, 35 V capacitors | | 5 |
+| A3144 hall sensor, two 5 × 2 mm magnets, 3 KW12-3 microswitches, resistors and two 100 µF, 35 V capacitors | | 3 |
 | TCRT5000 infrared sensor, with 220 Ω and 10 kΩ resistors | 1 | 1 |
 | 608 bearing | 10 | 5 |
 | Food-grade silicone tube, 2 mm inside and 4 mm outside | 10 m | 9 |
 | 250 ml PET bottle, food grade, up to 62 mm in diameter | 10 | 10 |
 | M3 screws | 26 | 2 |
-| PETG filament, about 1.8 kg plus waste | 2 kg | 36 |
-| **Total** | | **117** |
+| 22 and 26 AWG wire, 6 rubber feet, white grease, glue and heat-shrink | | 10 |
+| PETG filament, about 1.7 kg plus waste | 1.9 kg | 34 |
+| **Total** | | **123** |
 
 The prices are estimates and have not been checked shop by shop. You can start with 2 or 3 pumps and add the rest later.
 
@@ -72,12 +75,14 @@ Each flavor uses a single piece of tube, from the bottom of the bottle to the sp
 |---|---|---|---|---|---|---|---|---|---|---|
 | First floor, cut in cm | 80 | 80 | 90 | 95 | 95 | 100 | 95 | 90 | 85 | 80 |
 | Second floor, cut in cm | 65 | 65 | 75 | 80 | 80 | 85 | 80 | 80 | 70 | 65 |
+| Third floor, cut in cm | 80 | 85 | 90 | 95 | 100 | 100 | 100 | 95 | 85 | 85 |
 
 - **One floor with 10 pumps:** 8.9 m. Buy 10 m.
 - **The machine in the model, with 14 pumps:** 11.6 m. Buy 12 m.
-- **Two full floors:** 16.4 m. Buy 20 m.
+- **Two full floors:** 16.4 m. Buy 17 m.
+- **Three full floors:** 25.5 m. Buy 26 m.
 
-On the second floor, the lengths for pumps 3 to 8 are worked out from the first one: the model only draws the other four.
+The model draws all of the first floor and pumps 1, 2, 9 and 10 of the second. The other lengths are by comparison.
 
 ## Size
 
@@ -86,7 +91,7 @@ On the second floor, the lengths for pumps 3 to 8 are worked out from the first 
 | Width × depth | 34 × 35 cm | 34 × 35 cm |
 | Height, with the stones | about 19 cm | about 33 cm |
 | Flavors | 10 | 20 |
-| Filament | about 1.8 kg | about 2.9 kg, with 14 pumps |
+| Filament | about 1.7 kg | about 2.9 kg, with 14 pumps |
 
 **Limit: three floors.** With three, stand it against a wall and tie the top to it, because it becomes easy to tip over. The connector, the supply and the 32 nozzle holes also stop at three.
 
@@ -128,7 +133,7 @@ Under the tower there is a ring of twelve teeth, one every 30°. The infrared se
 2. On arrival, it finds both edges of the tooth and stops in the middle.
 3. Only then does the pump turn. If it fails twice, the machine stops and says so.
 
-The sensor does **not prevent** lost steps: it finds and corrects them. One is enough, because the towers of all floors turn together. The pumps already had the hall sensor for this.
+The sensor does **not prevent** lost steps: it finds and corrects them. One is enough, because the towers of all floors turn together. If everything fails, an end stop on the table holds the tower before it touches the shell. The pumps already had the hall sensor for this.
 
 ### Where the wires and tubes run
 

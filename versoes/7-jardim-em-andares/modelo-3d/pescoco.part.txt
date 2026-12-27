@@ -34,6 +34,9 @@ part "Pescoço da torre" {
   berco_b = mirror(berco, across: xz)
   sketch batente_plano on xy(7.8 mm) { outline = rect(2 mm, 38.2 mm, center: [31.7 mm, 0]) }
   batente = extrude(batente_plano, 5 mm)
+  // Passagem da cabeça dos dois parafusos da frente, rente ao berço.
+  sketch passa_plano on xy(15.2 mm) { outline = repeat(circle(d: 6.6 mm), at: [[53 mm, 21.6 mm], [53 mm, -21.6 mm]]) }
+  passa = cut(passa_plano, depth: 7.2 mm)
   m3 = hole(aba.end.near([10 mm, 21 mm, 8 mm]), at: [[11.650 mm, 20.178 mm], [11.650 mm, -20.178 mm], [53.000 mm, 21.600 mm], [53.000 mm, -21.600 mm]], d: 3.4 mm, countersink_d: 6.2 mm)
   // Passagens para a chave chegar aos dois parafusos de trás.
   sketch acesso_plano on xy(68.2 mm) { outline = repeat(circle(d: 6.4 mm), at: [[11.650 mm, 20.178 mm], [11.650 mm, -20.178 mm]]) }

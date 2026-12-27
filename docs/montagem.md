@@ -5,12 +5,12 @@
 > [!WARNING]
 > Este projeto ainda não foi montado nem testado. Siga com calma, confira cada medida e peça para alguém que entende de eletrônica olhar o circuito antes de ligar.
 
-A lista de compras está em [projeto.md](projeto.md). Para ver onde cada peça fica, use o [modelo 3D](https://evon09.github.io/Drink-Ai/docs/modelo.html?lang=pt): ele separa as peças, mostra o nome de cada uma e tem um botão que põe o segundo andar.
+A lista de compras, com as quantidades para a sua máquina, está na página [Materiais](https://evon09.github.io/Drink-Ai/docs/materiais.html?lang=pt). Para ver onde cada peça fica, use o [modelo 3D](https://evon09.github.io/Drink-Ai/docs/modelo.html?lang=pt): ele separa as peças, mostra o nome de cada uma e tem um botão que põe o segundo andar.
 
 ## Antes de imprimir tudo
 
 1. **Escolha quantos andares.** O de baixo funciona sozinho, com o lago por cima. Comece por ele.
-2. **Meça os motores e os frascos.** O corpo do motor pode ter até 43 mm. O modelo supõe eixo de 22 mm: com outro tamanho, a lâmina e o pinhão precisam mudar. O frasco pode ter até 62 mm de diâmetro e 128 mm de altura com a tampa.
+2. **Meça os motores e os frascos.** O corpo do motor pode ter até 43 mm. O modelo supõe eixo de 22 mm: com outro tamanho, a lâmina e o pinhão precisam mudar. O frasco pode ter até 62 mm de diâmetro e 128 mm de altura com a tampa, ou 123 mm se levar etiqueta.
 3. **Confira a mesa.** Base e casca têm 216 mm e cabem em 220 × 220 mm, mas sem aba (brim). Imprima só a primeira camada da base e veja se ela não sai da mesa.
 4. **Imprima uma bomba e uma junta.** Uma bomba completa, um pino-guia, um pescoço e um eixo com garra. Se a bomba puxar água e a garra encaixar sem forçar, imprima o resto.
 
@@ -23,7 +23,7 @@ As configurações de cada peça estão em [3d](../3d/README.pt.md).
 3. Ponha uma gota de graxa em cada eixo do rotor e encaixe os quatro roletes. Eles devem girar soltos.
 4. Corte o tubo no tamanho da [tabela](projeto.md#quanto-tubo-comprar), sem emendas. Deixe 35 cm do lado ENTRA, no rasgo da borda. Gire o rotor com a mão e deite o tubo na pista. O outro lado sai pelo rasgo comprido da tampa, sem vinco.
 5. Ponha o segundo disco nas pontas dos eixos e aperte a tampa nos dois pinos. Não vai nenhum parafuso.
-6. Mergulhe a ponta ENTRA em água e gire no sentido da seta. A água tem de sair por SAI. Se não puxar, imprima roletes 0,2 mm maiores. Se ficar duro, 0,2 mm menores.
+6. Mergulhe a ponta ENTRA em água e gire no sentido da seta. A água tem de sair por SAI. Pare e levante a ponta SAI: a água não pode voltar. Se voltar ou não puxar, imprima roletes 0,2 mm maiores. Se ficar duro, 0,2 mm menores.
 
 Faça as outras do mesmo jeito e marque cada tubo SAI com o andar e a essência. **[Teste 3](../codigo/README.pt.md)** para medir os ml por volta.
 
@@ -35,8 +35,8 @@ Faça as outras do mesmo jeito e marque cada tubo SAI com o andar e a essência.
 4. Prenda os dois motores na torre por cima, com os fios para o centro: oito M3 × 8 escareados, rentes à face.
 5. Encaixe a lâmina no eixo do motor da ponta até o fundo e trave com o M3 sem cabeça. No outro motor, aperte o pinhão até ficar a 4,7 mm da face.
 6. Aparafuse o pescoço na torre com quatro M3 × 10 escareados: dois perto do centro e dois no braço. É ele que dobra a espessura do braço do motor. Solde no driver o motor, o sensor e o capacitor de 100 µF. **[Teste 4](../codigo/README.pt.md)**.
-7. Cole a chave de zero no rebaixo da frente da mesa, alavanca para cima, e passe os fios pelo furo ao lado. Solde quatro fios de 25 cm no sensor infravermelho, isole as pernas e aperte-o por cima na janela da mesa, até ficar rente.
-8. Passe pouca graxa na pista e no mancal. Desça a torre girando até os dentes casarem. Suba a bucha por baixo da mesa e aperte dois M3 × 8, um de cada lado do pescoço. A torre deve girar com um dedo.
+7. Cole a chave de zero no rebaixo da frente da mesa, com a alavanca para cima e a ponta dela para o lado da bomba 1, e passe os fios pelo furo ao lado. Solde quatro fios de 25 cm no sensor infravermelho, isole as pernas e aperte-o por cima na janela da mesa, até ficar rente.
+8. Passe pouca graxa na pista e no mancal. Desça a torre com o braço longe da frente, girando até os dentes casarem. Suba a bucha por baixo da mesa e aperte dois M3 × 8, um de cada lado do pescoço. A torre deve girar com um dedo e parar no batente dos dois lados da frente, sem tocar a casca.
 9. Passe o chicote pela bucha, sem os plugues: 4 fios do motor da torre e 12 do barramento. Deixe um laço frouxo no poço, porque os fios torcem 270°.
 
 ## A base

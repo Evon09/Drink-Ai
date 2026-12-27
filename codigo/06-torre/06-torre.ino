@@ -25,7 +25,7 @@ void loop() {
   if (s[0] == '+' || s[0] == '-') {
     const long n = constrain(s.toInt(), -200, 200);
     if (!torreSabe) { Serial.println("Aperte z primeiro."); return; }
-    if (torrePos + n < 0 || torrePos + n > CURSO + VAGA / 2) { Serial.println("Passaria do fim do curso."); return; }
+    if (torrePos + n < 0 || torrePos + n > TORRE_ZERO + CURSO + 150) { Serial.println("Passaria do fim do curso."); return; }
     if (!liga()) { diz(false, ""); return; }
     andaTorre(n);
     ajuste += n;

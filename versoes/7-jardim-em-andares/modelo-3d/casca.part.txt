@@ -24,7 +24,7 @@ part "Casca do andar" {
   respiros = cut(respiros_plano, depth: 28 mm)
   // Pino que aperta a chave de segurança.
   sketch pino_a on xy(54.1 mm) { outline = move(turn(rect(6 mm, 7 mm, center: [6 mm, 68 mm]), -20 deg), by: [0, -131 mm]) }
-  sketch pino_b on xy(63 mm) { outline = move(turn(rect(6 mm, 0.8 mm, center: [6 mm, 64.8 mm]), -20 deg), by: [0, -131 mm]) }
+  sketch pino_b on xy(60.4 mm) { outline = move(turn(rect(6 mm, 0.8 mm, center: [6 mm, 64.8 mm]), -20 deg), by: [0, -131 mm]) }
   pino = loft([pino_a, pino_b])
   // Reforços e encaixes das folhas do andar de cima.
   sketch reforco_plano on xy(topo - 7 mm) { outline = turn(spin(rect(24 mm, 66 mm, center: [98 mm, 0]), count: 5, step: 60 deg), -30 deg) & seixo(-5 mm) }

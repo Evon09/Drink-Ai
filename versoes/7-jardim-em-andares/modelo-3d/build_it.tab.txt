@@ -141,7 +141,7 @@
   "Balança de cozinha"
  ],
  "inputs": [
-  "8.6 mm <= rolete.d <= 9.4 mm",
+  "9 mm <= rolete.d <= 9.8 mm",
   "18.6 mm <= bomba_corpo.pista_r <= 19.2 mm",
   "acoplador.fenda >= lamina.espessura + 1.4 mm",
   "casca.topo = 144 mm",
@@ -174,7 +174,7 @@
   },
   {
    "title": "Meça o frasco antes de imprimir",
-   "note": "A folha supõe frasco cilíndrico de 250 ml, com até 62 mm de diâmetro e 128 mm de altura com tampa.\nUse frasco próprio para alimentos.\nA etiqueta levanta o frasco em 5 mm."
+   "note": "A folha supõe frasco cilíndrico de 250 ml, com até 62 mm de diâmetro e 128 mm de altura com tampa, ou 123 mm se usar a etiqueta.\nUse frasco próprio para alimentos.\nA etiqueta levanta o frasco em 5 mm."
   },
   {
    "title": "Escolha se quer as etiquetas",
@@ -241,7 +241,7 @@
   },
   {
    "title": "Feche e teste a bomba",
-   "note": "Ponha o segundo disco nas pontas dos eixos e aperte a tampa nos dois pinos.\nMergulhe a ponta ENTRA em água e gire no sentido da seta: a água sai por SAI.\nSe não puxar, imprima roletes 0,2 mm maiores. Se ficar duro, 0,2 mm menores.",
+   "note": "Ponha o segundo disco nas pontas dos eixos e aperte a tampa nos dois pinos.\nMergulhe a ponta ENTRA em água e gire no sentido da seta: a água sai por SAI.\nPare e levante a ponta SAI: a água não pode voltar.\nSe voltar ou não puxar, imprima roletes 0,2 mm maiores. Se ficar duro, 0,2 mm menores.",
    "moves": [
     {
      "add": "bomba[0].disco",
@@ -435,7 +435,7 @@
   },
   {
    "title": "Cole a chave de zero",
-   "note": "Solde dois fios de 30 cm, em C e NO.\nCole no rebaixo da frente, alavanca para cima, e passe os fios pelo furo ao lado.",
+   "note": "Solde dois fios de 30 cm, em C e NO.\nCole no rebaixo da frente, alavanca para cima e a ponta dela para o lado da bomba 1. Passe os fios pelo furo ao lado.",
    "moves": [
     {
      "on": "mesa[0]",
@@ -464,7 +464,7 @@
   },
   {
    "title": "Encaixe a torre e a bucha",
-   "note": "Pouca graxa na pista e no mancal. Desça a torre girando até os dentes casarem.\nSuba a bucha por baixo da mesa e aperte dois M3 × 8, um de cada lado do pescoço.\nA torre deve girar com um dedo, sem sair.",
+   "note": "Pouca graxa na pista e no mancal. Desça a torre com o braço longe da frente, girando até os dentes casarem.\nSuba a bucha por baixo da mesa e aperte dois M3 × 8, um de cada lado do pescoço.\nA torre deve girar com um dedo e parar no batente dos dois lados da frente, sem tocar a casca.",
    "moves": [
     {
      "add": "torre[0]",

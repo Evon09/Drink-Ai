@@ -11,7 +11,7 @@
 // ---- Torre ----
 #define TORRE_INVERTE 0           // 1 se a torre fugir da chave de zero
 #define TORRE_RPM 60              // velocidade do motor. A torre gira 6 vezes mais devagar
-#define TORRE_ZERO 0              // micropassos entre a chave de zero e a bomba 1. Ache com o teste 6
+#define TORRE_ZERO 64             // micropassos da chave de zero até a bomba 1. 64 é a conta do desenho: ache o seu com o teste 6
 #define TORRE_FOLGA 200           // passa um pouco e volta, para a folga dos dentes não contar
 
 // ---- Sensor infravermelho da torre (TCRT5000 no GPIO 36) ----

@@ -15,7 +15,7 @@ part "Chicote do segundo andar" {
   color motor2.sides "#2e9e4f"
   motor3 = tube(along: [[60.8 mm, 16.3 mm, 38 mm], [48.1 mm, 16.3 mm, 38 mm], [48.1 mm, 13.7 mm, 26 mm], [48.1 mm, 13.7 mm, 12.7 mm]], d: 1.5 mm, bend: 2.5 mm)
   color motor3.sides "#e8e8e8"
-  hall = tube(along: [[82 mm, 17 mm, 0.1 mm], [82 mm, 27 mm, 0.1 mm], [82 mm, 27 mm, 9.4 mm], [82 mm, 23.4 mm, 9.4 mm], [57 mm, 23.4 mm, 9.4 mm], [57 mm, 23.4 mm, 18 mm], [56 mm, 14.5 mm, 18 mm], [56 mm, 14.5 mm, 12.7 mm]], d: 1.8 mm, bend: 1.5 mm)
+  hall = tube(along: [[82 mm, 17 mm, 0.1 mm], [82 mm, 22.1 mm, 0.1 mm], [82 mm, 22.1 mm, 9.4 mm], [57 mm, 22.1 mm, 9.4 mm], [57 mm, 22.1 mm, 18 mm], [56 mm, 14.5 mm, 18 mm], [56 mm, 14.5 mm, 12.7 mm]], d: 1.8 mm, bend: 1.5 mm)
   color hall.sides "#d9a400"
   frame eixo = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
