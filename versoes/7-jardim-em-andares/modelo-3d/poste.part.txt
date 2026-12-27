@@ -5,8 +5,8 @@ part "Poste de bambu" {
   made by print(walls: 4, infill: 20)
   or made by print(process: "SLS"), material "PA12"
 
-  // Apoia a folha de cima na folha de baixo.
-  param altura = 142.3 mm in 100..160 mm "Altura"
+  // Apoia cada folha na de baixo. Os curtos apoiam as folhas do primeiro andar na mesa.
+  param altura = 142.3 mm in 40..160 mm "Altura"
   sketch plano on xy { outline = circle(d: 16 mm) - circle(d: 10 mm) }
   corpo = extrude(plano, altura)
   sketch nos_plano on xy(altura * 0.36) { outline = circle(d: 18 mm) - circle(d: 14.4 mm) }

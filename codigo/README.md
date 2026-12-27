@@ -17,7 +17,7 @@ One sketch for each build step, from the bare ESP32 to the complete machine. Con
 Open the test from **File > Sketchbook**, click **Upload** and open the **Serial Monitor** at **115200**, with **New Line**. If it does not upload, hold BOOT until it starts.
 
 > [!IMPORTANT]
-> Do not plug in the USB cable while the 12 V supply is on: the converter and the USB would fight over the 5 V. To test with the motors, disconnect the converter wire from the ESP32 and keep the GNDs joined.
+> Do not plug in the USB cable while the 12 V supply is on: the converter and the USB would fight over the 5 V. To test with the motors, take the 5 V jumper off the main board.
 
 ## The tests
 
@@ -30,12 +30,12 @@ Open the test from **File > Sketchbook**, click **Upload** and open the **Serial
 | [05-chaves](05-chaves/05-chaves.ino) | The switches and the lid loop | Opening a lid shows "ABERTO" (open) | Always open: 4.7 kΩ resistor on EN, or the switch on the wrong contact |
 | [06-torre](06-torre/06-torre.ino) | The tower on the base, **without the pumps** | Goes from 1 to 10 and stops straight at each slot | Runs away from the switch: `TORRE_INVERTE`. Stops crooked: `TORRE_ZERO` |
 | [07-um-andar](07-um-andar/07-um-andar.ino) | A complete floor, with water | `3 5` gives 5 ml from pump 3 | Wrong dose: repeat test 3. "Perdeu passo" (lost steps): the pump is too stiff |
-| [08-dois-andares](08-dois-andares/08-dois-andares.ino) | The second floor, with `ANDARES` set to 2 | Two flavors pour at the same time | Only one turns: connector, STEP A and STEP B |
+| [08-dois-andares](08-dois-andares/08-dois-andares.ino) | The second floor, with `ANDARES` set to 2 | Two flavors pour at the same time | Only one turns: a badly pressed ANDARES cable, or STEP A and STEP B swapped on the floor board |
 | [09-maquina-completa](09-maquina-completa/09-maquina-completa.ino) | Everything | Pick a recipe in the monitor and drink | Go back to the test of the part that failed |
 | [10-sensor-torre](10-sensor-torre/10-sensor-torre.ino) | The infrared sensor, with the tower on the base and **without the pumps**. Do it right after test 6 | It tells you the numbers to put in `ajustes.h`, and the tower finds its place at all ten stops | Too many or too few flips: adjust the HW-201 trimpot, or move wires away from its lamps |
 | [11-etiquetas](11-etiquetas/11-etiquetas.ino) | The reader board and a tagged bottle (optional) | The monitor names the flavor when you place the bottle, and "sem frasco" (no bottle) when you take it away | Always "sem frasco": the tongue does not touch the copper. Fault: shorted or wet |
 
-Until the top switch exists, join LOOP (LAÇO) and EN with a wire in tests 4 to 6. Remove that wire when you fit the pond.
+Until the top switch exists, put a jumper between LOOP (LAÇO) and EN on the waiting socket, at the top of the neck, in tests 4 to 6. Remove that jumper when you fit the pond.
 
 ## Settings
 

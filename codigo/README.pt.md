@@ -17,7 +17,7 @@ Um código para cada etapa da montagem, do ESP32 sozinho até a máquina complet
 Abra o teste em **File > Sketchbook**, clique em **Upload** e abra o **Serial Monitor** em **115200**, com **New Line**. Se não gravar, segure BOOT até começar.
 
 > [!IMPORTANT]
-> Não ligue o cabo USB com a fonte de 12 V na tomada: o conversor e o USB brigariam pelos 5 V. Para testar com os motores, tire do ESP32 o fio que vem do conversor e deixe os GND unidos.
+> Não ligue o cabo USB com a fonte de 12 V na tomada: o conversor e o USB brigariam pelos 5 V. Para testar com os motores, tire o jumper dos 5 V da placa principal.
 
 ## Os testes
 
@@ -30,12 +30,12 @@ Abra o teste em **File > Sketchbook**, clique em **Upload** e abra o **Serial Mo
 | [05-chaves](05-chaves/05-chaves.ino) | As chaves e o laço das tampas | Abrir uma tampa mostra "ABERTO" | Sempre aberto: resistor de 4,7 kΩ do EN, ou chave no contato errado |
 | [06-torre](06-torre/06-torre.ino) | A torre na base, **sem as bombas** | Vai de 1 a 10 e para reta em cada vaga | Foge da chave: `TORRE_INVERTE`. Para torta: `TORRE_ZERO` |
 | [07-um-andar](07-um-andar/07-um-andar.ino) | Um andar completo, com água | `3 5` dá 5 ml da bomba 3 | Dose errada: repita o teste 3. "Perdeu passo": bomba dura demais |
-| [08-dois-andares](08-dois-andares/08-dois-andares.ino) | O segundo andar, com `ANDARES` em 2 | Duas essências caem ao mesmo tempo | Só um gira: conector, STEP A e STEP B |
+| [08-dois-andares](08-dois-andares/08-dois-andares.ino) | O segundo andar, com `ANDARES` em 2 | Duas essências caem ao mesmo tempo | Só um gira: cabo ANDARES mal prensado, ou STEP A e STEP B trocados na placa do andar |
 | [09-maquina-completa](09-maquina-completa/09-maquina-completa.ino) | Tudo | Escolha a receita no monitor e beba | Volte ao teste da parte que falhou |
 | [10-sensor-torre](10-sensor-torre/10-sensor-torre.ino) | O sensor infravermelho, com a torre na base e **sem as bombas**. Faça logo depois do teste 6 | Ele diz os números para pôr em `ajustes.h`, e a torre acha o lugar nas dez paradas | Trocas a mais ou a menos: ajuste o trimpot do HW-201, ou tire os fios da frente dele |
 | [11-etiquetas](11-etiquetas/11-etiquetas.ino) | A leitora e um frasco com etiqueta (opcional) | O monitor diz o sabor ao pôr o frasco, e "sem frasco" ao tirar | Sempre "sem frasco": lingueta sem tocar o cobre. Defeito: curto ou molhado |
 
-Enquanto a chave do topo não existe, una o LAÇO e o EN com um fio nos testes 4 a 6. Tire esse fio quando montar o lago.
+Enquanto a chave do topo não existe, ponha um jumper entre LAÇO e EN no soquete de espera, no alto do pescoço, nos testes 4 a 6. Tire esse jumper quando montar o lago.
 
 ## Ajustes
 

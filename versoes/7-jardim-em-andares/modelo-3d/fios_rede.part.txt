@@ -1,0 +1,27 @@
+partdown 3
+part "Fios da rede, com luvas" {
+  material "Copper" (density: 3000 kg/m3)
+  color "#8a5a2b"
+  bought
+  designation "Fio 0,75 mm², 1 m, com 5 terminais fêmea isolados e 4 terminais de garfo"
+  // Marrom: fase, passa pela tecla. Azul: neutro. Verde: terra, vai na carcaça da fonte.
+  luva_l = tube(along: [[-22.00 mm, 71.10 mm, -17.80 mm], [-22.00 mm, 60.50 mm, -17.80 mm]], d: 7.4 mm, bend: 1 mm)
+  color luva_l.sides "#d9d9d9"
+  luva_n = tube(along: [[-6.00 mm, 71.10 mm, -33.80 mm], [-6.00 mm, 60.50 mm, -33.80 mm]], d: 7.4 mm, bend: 1 mm)
+  color luva_n.sides "#d9d9d9"
+  luva_t = tube(along: [[-22.00 mm, 71.10 mm, -33.80 mm], [-22.00 mm, 60.50 mm, -33.80 mm]], d: 7.4 mm, bend: 1 mm)
+  color luva_t.sides "#d9d9d9"
+  sw1 = tube(along: [[22.00 mm, 79.10 mm, -25.80 mm], [22.00 mm, 68.00 mm, -25.80 mm]], d: 6.4 mm, bend: 1 mm)
+  color sw1.sides "#d9d9d9"
+  sw2 = tube(along: [[32.00 mm, 79.10 mm, -25.80 mm], [32.00 mm, 68.00 mm, -25.80 mm]], d: 6.4 mm, bend: 1 mm)
+  color sw2.sides "#d9d9d9"
+  fase_a = tube(along: [[-22.00 mm, 61.00 mm, -17.80 mm], [-22.00 mm, 57.50 mm, -17.80 mm], [19.00 mm, 57.50 mm, -17.80 mm], [22.00 mm, 64.00 mm, -21.80 mm], [22.00 mm, 68.50 mm, -25.80 mm]], d: 2.6 mm, bend: 2.5 mm)
+  color fase_a.sides "#8a5a2b"
+  fase_b = tube(along: [[32.00 mm, 68.50 mm, -25.80 mm], [32.00 mm, 60.00 mm, -25.80 mm], [63.50 mm, 57.00 mm, -24.80 mm], [63.50 mm, 50.00 mm, -25.70 mm], [63.50 mm, 40.00 mm, -25.70 mm]], d: 2.6 mm, bend: 2.5 mm)
+  color fase_b.sides "#8a5a2b"
+  neutro = tube(along: [[-6.00 mm, 61.00 mm, -33.80 mm], [-6.00 mm, 57.50 mm, -31.30 mm], [55.00 mm, 57.50 mm, -31.30 mm], [55.00 mm, 49.00 mm, -25.70 mm], [55.00 mm, 40.00 mm, -25.70 mm]], d: 2.6 mm, bend: 2.5 mm)
+  color neutro.sides "#2f6fd0"
+  terra = tube(along: [[-22.00 mm, 61.00 mm, -33.80 mm], [-22.00 mm, 57.50 mm, -35.80 mm], [46.50 mm, 57.50 mm, -35.80 mm], [46.50 mm, 50.50 mm, -30.80 mm], [46.50 mm, 47.00 mm, -25.70 mm], [46.50 mm, 40.00 mm, -25.70 mm]], d: 2.6 mm, bend: 2 mm)
+  color terra.sides "#7bb52c"
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Fios de 12 V" {
+  material "Copper" (density: 3000 kg/m3)
+  color "#c0392b"
+  bought
+  designation "Fio de silicone 18 AWG vermelho e preto, 15 cm, com 2 terminais de garfo"
+  menos = tube(along: [[38.00 mm, 40.00 mm, -25.70 mm], [38.00 mm, 46.60 mm, -25.70 mm], [38.00 mm, 49.40 mm, -29.70 mm], [38.00 mm, 49.40 mm, -34.40 mm], [-27.50 mm, 49.40 mm, -34.40 mm], [-27.50 mm, 46.50 mm, -34.40 mm]], d: 2.2 mm, bend: 1.4 mm)
+  color menos.sides "#2b2e33"
+  mais = tube(along: [[29.50 mm, 40.00 mm, -25.70 mm], [29.50 mm, 46.60 mm, -25.70 mm], [29.50 mm, 49.40 mm, -30.60 mm], [-22.50 mm, 49.40 mm, -30.60 mm], [-22.50 mm, 46.50 mm, -30.60 mm]], d: 2.2 mm, bend: 1.4 mm)
+  color mais.sides "#c0392b"
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

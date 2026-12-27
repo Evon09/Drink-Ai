@@ -5,7 +5,7 @@ part "Pino-guia" {
   made by print(walls: 6, infill: 100)
   or made by print(process: "SLS"), material "PA12"
 
-  // Rosqueia com a mão sob o andar de cima e sob o lago; entra no copo da casca de baixo.
+  // Rosqueia com a mão sob cada andar e sob o lago; entra no copo do rodapé ou da casca de baixo.
   sketch perfil on xz { meio = polygon([[0, -13 mm], [4.6 mm, -13 mm], [5.8 mm, -11.6 mm], [5.8 mm, -11.4 mm], [3.8 mm, -9.4 mm], [3.8 mm, -6.6 mm], [5.8 mm, -4.6 mm], [5.8 mm, 0], [0, 0]]) }
   corpo = revolve(perfil, axis: y)
   sketch rosca_plano on xy(-0.1 mm) { outline = circle(d: 8.5 mm) }

@@ -3,8 +3,8 @@ part "Fios das etiquetas, segundo andar" {
   material "Copper" (density: 3000 kg/m3)
   color "#2b2e33"
   bought
-  designation "Fio 28 AWG, 6 pedaços de 25 cm"
-  // Fios que não giram: saem do leitor, correm nas canaletas e entram no poço por baixo da aba da mesa.
+  designation "Fio 28 AWG, 3 fios de 35 cm por folha, com plugue de 3 vias"
+  // Fios que não giram: saem do leitor, correm nas canaletas, sobem o poço e plugam na leitora.
   fio00 = tube(along: [[125.62 mm, -41.85 mm, 0.90 mm], [118.81 mm, -45.20 mm, 0.90 mm], [116.48 mm, -46.35 mm, -0.55 mm], [109.57 mm, -49.75 mm, -0.55 mm], [108.98 mm, -51.84 mm, 2.10 mm], [106.18 mm, -56.69 mm, 2.10 mm], [102.87 mm, -55.82 mm, 2.10 mm], [95.25 mm, -51.42 mm, 2.00 mm], [52.39 mm, -26.67 mm, 2.00 mm], [52.39 mm, -26.67 mm, 43.40 mm], [41.91 mm, -20.62 mm, 43.40 mm], [41.91 mm, -20.62 mm, 30.00 mm]], d: 0.85 mm, bend: 1.2 mm)
   color fio00.sides "#e3476b"
   fio01 = tube(along: [[103.32 mm, -55.04 mm, 2.10 mm], [95.70 mm, -50.64 mm, 2.00 mm], [52.84 mm, -25.89 mm, 2.00 mm], [52.84 mm, -25.89 mm, 43.40 mm], [42.36 mm, -19.84 mm, 43.40 mm], [42.36 mm, -19.84 mm, 30.00 mm]], d: 0.85 mm, bend: 1.2 mm)
@@ -17,5 +17,15 @@ part "Fios das etiquetas, segundo andar" {
   color fio11.sides "#2b2e33"
   fio12 = tube(along: [[-125.62 mm, -41.85 mm, 0.90 mm], [-118.81 mm, -45.20 mm, 0.90 mm], [-116.48 mm, -46.35 mm, -0.55 mm], [-109.57 mm, -49.75 mm, -0.55 mm], [-108.98 mm, -51.84 mm, 2.10 mm], [-102.18 mm, -63.61 mm, 2.10 mm], [-98.87 mm, -62.74 mm, 2.10 mm], [-91.25 mm, -58.34 mm, 2.00 mm], [-48.39 mm, -33.59 mm, 2.00 mm], [-48.39 mm, -33.59 mm, 43.40 mm], [-37.91 mm, -27.54 mm, 43.40 mm], [-37.91 mm, -27.54 mm, 30.00 mm]], d: 0.85 mm, bend: 1.2 mm)
   color fio12.sides "#d9a400"
+  rabicho_fio0 = tube(along: [[42.36 mm, -19.84 mm, 33.00 mm], [42.36 mm, -19.84 mm, 29.50 mm], [45.49 mm, -3.17 mm, 29.60 mm], [43.58 mm, 13.43 mm, 29.60 mm], [35.81 mm, 28.23 mm, 29.60 mm], [23.24 mm, 39.23 mm, 34.60 mm], [23.24 mm, 40.50 mm, 38.60 mm], [23.24 mm, 32.80 mm, 38.20 mm], [23.24 mm, 32.80 mm, 33.40 mm]], d: 2 mm, bend: 1.6 mm)
+  color rabicho_fio0.sides "#2b2e33"
+  sketch plugue_fio0_plano on xy(21.8 mm) { outline = rect(7.4 mm, 2.5 mm, center: [23.24 mm, 32.8 mm]) }
+  plugue_fio0 = extrude(plugue_fio0_plano, 12 mm)
+  color plugue_fio0 "#1b1d20"
+  rabicho_fio1 = tube(along: [[-38.36 mm, -26.76 mm, 33.00 mm], [-38.36 mm, -26.76 mm, 29.50 mm], [-44.64 mm, -9.28 mm, 29.60 mm], [-44.70 mm, 9.02 mm, 29.60 mm], [-37.55 mm, 25.87 mm, 29.60 mm], [-24.36 mm, 38.55 mm, 29.60 mm], [-7.24 mm, 45.02 mm, 34.60 mm], [-7.24 mm, 40.50 mm, 38.60 mm], [-7.24 mm, 32.80 mm, 38.20 mm], [-7.24 mm, 32.80 mm, 33.40 mm]], d: 2 mm, bend: 1.6 mm)
+  color rabicho_fio1.sides "#2b2e33"
+  sketch plugue_fio1_plano on xy(21.8 mm) { outline = rect(7.4 mm, 2.5 mm, center: [-7.24 mm, 32.8 mm]) }
+  plugue_fio1 = extrude(plugue_fio1_plano, 12 mm)
+  color plugue_fio1 "#1b1d20"
   frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

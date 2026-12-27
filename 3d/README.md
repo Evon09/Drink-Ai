@@ -5,7 +5,7 @@
 Made for an Ender-3 or similar, with a 220 × 220 mm bed, in **PETG**. Each ready-made plate uses a single color. They already carry walls and infill per part, but not every slicer reads that: check them against the table.
 
 > [!WARNING]
-> None of this has been printed yet. Start with the [test pump](uma-bomba-de-teste.3mf), build it and see if it draws water. The base and the shell are 216 mm: they fit the bed, but **without a brim**.
+> None of this has been printed yet. Start with the [test pump](uma-bomba-de-teste.3mf), build it and see if it draws water. The plinth, the base and the shell are 216 mm: they fit the bed, but **without a brim**.
 
 ## Machine parts
 
@@ -18,7 +18,7 @@ Made for an Ender-3 or similar, with a 220 × 220 mm bed, in **PETG**. Each read
 | [pescoco](stl/pescoco.stl) | Tower neck | aqua | 1 | 1 | 5 | 40% |  |
 | [bucha](stl/bucha.stl) | Lower floor bushing | aqua | 1 |  | 5 | 60% |  |
 | [eixo-garra](stl/eixo-garra.stl) | Shaft with claw | aqua |  | 1 | 6 | 60% |  |
-| [pino-guia](stl/pino-guia.stl) | Guide pin | translucent blue | 5 | 4 | 6 | 100% |  |
+| [pino-guia](stl/pino-guia.stl) | Guide pin | translucent blue | 8 | 4 | 6 | 100% |  |
 | [fim-linha](stl/fim-linha.stl) | Top switch holder | aqua | 1 |  | 4 | 40% |  |
 | [pinhao](stl/pinhao.stl) | Tower pinion | aqua | 1 |  | 5 | 100% |  |
 | [lamina](stl/lamina.stl) | Motor blade | aqua | 1 | 1 | 6 | 100% |  |
@@ -32,6 +32,11 @@ Made for an Ender-3 or similar, with a 220 × 220 mm bed, in **PETG**. Each read
 | [poste](stl/poste.stl) | Bamboo post | green |  | 1 per pad | 4 | 20% |  |
 | [leitor](stl/leitor.stl) | Bottle reader | translucent blue | 10 | 1 per bottle | 3 | 40% |  |
 | [etiqueta](stl/etiqueta.stl) | Bottle tag | green | 10 | 1 per bottle | 3 | 100% |  |
+| [rodape](stl/rodape.stl) | Power plinth | white | 1 |  | 4 | 15% |  |
+| [painel](stl/painel.stl) | Inlet panel | white | 1 |  | 4 | 100% |  |
+| [tampa-rede](stl/tampa-rede.stl) | Mains cover | yellow | 1 |  | 4 | 60% |  |
+| [pilar](stl/pilar.stl) | Little pond pillar | green | 1 |  | 3 | 20% |  |
+| [poste-2](stl/poste-2.stl) | Short post, for the first floor | green | 5 |  | 4 | 20% |  |
 | [pedra](stl/pedra.stl) | Garden stone | white | 1 |  | 2 | 10% |  |
 | [pedra-2](stl/pedra-2.stl) | Garden stone | white | 1 |  | 2 | 10% |  |
 | [pedra-3](stl/pedra-3.stl) | Garden stone | white | 1 |  | 2 | 10% |  |
@@ -49,6 +54,8 @@ Made for an Ender-3 or similar, with a 220 × 220 mm bed, in **PETG**. Each read
 | [bomba-tampa](stl/bomba-tampa.stl) | Pump cover | white | 1 | 3 | 30% |  |
 
 - **Bottle pads:** 100% infill, so they do not leak. Test them with water before use.
+- **Mains cover and inlet panel:** they sit close to the 230 V. If you find a filament that does not spread flame, use it for these two.
+- **Measure your supply and your inlet** before printing the plinth, the cover and the panel. The drawing assumes an 85 × 58 × 33 mm supply and a 31.5 × 27.5 mm cutout.
 - **Shell:** supports only in the shallow recesses at the top.
 - **Pump cover:** the outside goes on the bed, pins facing up. The tower also goes top face down.
 - **Tower:** 6 walls and 80% infill, because it holds the motor at the end of its arm.
@@ -63,21 +70,23 @@ The whole set makes the machine in the model: **two floors, with 10 pumps below 
 |---|---|---|
 | [mesa01-branco-casca-do-andar](mesa01-branco-casca-do-andar.3mf) | white | Floor shell |
 | [mesa02-branco-casca-do-andar](mesa02-branco-casca-do-andar.3mf) | white | Floor shell |
-| [mesa03-branco-base-seixo](mesa03-branco-base-seixo.3mf) | white | Pebble base |
+| [mesa03-branco-rodape-de-energia](mesa03-branco-rodape-de-energia.3mf) | white | Power plinth |
 | [mesa04-branco-base-seixo](mesa04-branco-base-seixo.3mf) | white | Pebble base |
-| [mesa05-branco-mesa-da-torre-e-mais](mesa05-branco-mesa-da-torre-e-mais.3mf) | white | Tower table, Garden stone × 3, Pump cover × 3, Roller × 29 |
-| [mesa06-branco-mesa-da-torre-e-mais](mesa06-branco-mesa-da-torre-e-mais.3mf) | white | Tower table, Pump cover × 4, Garden stone, Roller × 13 |
-| [mesa07-branco-tampa-da-bomba-e-mais](mesa07-branco-tampa-da-bomba-e-mais.3mf) | white | Pump cover × 7, Roller × 14 |
-| [mesa08-azul-agua-torre-giratoria-e-mais](mesa08-azul-agua-torre-giratoria-e-mais.3mf) | aqua | Turning tower × 2, Motor blade × 2 |
-| [mesa09-azul-agua-pescoco-da-torre-e-mais](mesa09-azul-agua-pescoco-da-torre-e-mais.3mf) | aqua | Tower neck × 2, Shaft with claw, Top switch holder, Lower floor bushing, Rotor cover × 5 |
-| [mesa10-azul-agua-tampa-do-rotor-e-mais](mesa10-azul-agua-tampa-do-rotor-e-mais.3mf) | aqua | Rotor cover × 9, Rotor × 14, Slotted coupler × 3 |
-| [mesa11-azul-agua-acoplador-com-fenda-e-mais](mesa11-azul-agua-acoplador-com-fenda-e-mais.3mf) | aqua | Slotted coupler × 11, Tower pinion |
-| [mesa12-translucido-lago-com-ondas](mesa12-translucido-lago-com-ondas.3mf) | translucent blue | Pond with ripples |
-| [mesa13-translucido-laguinho-do-copo-e-mais](mesa13-translucido-laguinho-do-copo-e-mais.3mf) | translucent blue | Cup pond, Bottle reader × 5, Pump body × 3, Guide pin × 2 |
-| [mesa14-translucido-leitor-do-frasco-e-mais](mesa14-translucido-leitor-do-frasco-e-mais.3mf) | translucent blue | Bottle reader × 9, Pump body × 5, Guide pin × 4 |
-| [mesa15-translucido-corpo-da-bomba-e-mais](mesa15-translucido-corpo-da-bomba-e-mais.3mf) | translucent blue | Pump body × 6, Guide pin × 3 |
-| [mesa16-verde-vitoria-regia-dos-frascos-e-mais](mesa16-verde-vitoria-regia-dos-frascos-e-mais.3mf) | green | Bottle lily pad × 2, Bottle tag × 2, Bamboo segment, Bamboo shoot |
-| [mesa17-verde-vitoria-regia-dos-frascos-e-mais](mesa17-verde-vitoria-regia-dos-frascos-e-mais.3mf) | green | Bottle lily pad × 2, Bottle tag × 2 |
+| [mesa05-branco-base-seixo](mesa05-branco-base-seixo.3mf) | white | Pebble base |
+| [mesa06-branco-mesa-da-torre-e-mais](mesa06-branco-mesa-da-torre-e-mais.3mf) | white | Tower table, Garden stone × 3, Pump cover × 3, Roller × 29 |
+| [mesa07-branco-mesa-da-torre-e-mais](mesa07-branco-mesa-da-torre-e-mais.3mf) | white | Tower table, Pump cover × 4, Garden stone, Roller × 19 |
+| [mesa08-branco-tampa-da-bomba-e-mais](mesa08-branco-tampa-da-bomba-e-mais.3mf) | white | Pump cover × 7, Inlet panel, Roller × 8 |
+| [mesa09-azul-agua-torre-giratoria-e-mais](mesa09-azul-agua-torre-giratoria-e-mais.3mf) | aqua | Turning tower × 2, Motor blade × 2 |
+| [mesa10-azul-agua-pescoco-da-torre-e-mais](mesa10-azul-agua-pescoco-da-torre-e-mais.3mf) | aqua | Tower neck × 2, Shaft with claw, Top switch holder, Lower floor bushing, Rotor cover × 5 |
+| [mesa11-azul-agua-tampa-do-rotor-e-mais](mesa11-azul-agua-tampa-do-rotor-e-mais.3mf) | aqua | Rotor cover × 9, Rotor × 14, Slotted coupler × 3 |
+| [mesa12-azul-agua-acoplador-com-fenda-e-mais](mesa12-azul-agua-acoplador-com-fenda-e-mais.3mf) | aqua | Slotted coupler × 11, Tower pinion |
+| [mesa13-translucido-lago-com-ondas-e-mais](mesa13-translucido-lago-com-ondas-e-mais.3mf) | translucent blue | Pond with ripples, Guide pin |
+| [mesa14-translucido-laguinho-do-copo-e-mais](mesa14-translucido-laguinho-do-copo-e-mais.3mf) | translucent blue | Cup pond, Bottle reader × 5, Pump body × 3, Guide pin × 3 |
+| [mesa15-translucido-leitor-do-frasco-e-mais](mesa15-translucido-leitor-do-frasco-e-mais.3mf) | translucent blue | Bottle reader × 9, Pump body × 5, Guide pin × 4 |
+| [mesa16-translucido-corpo-da-bomba-e-mais](mesa16-translucido-corpo-da-bomba-e-mais.3mf) | translucent blue | Pump body × 6, Guide pin × 4 |
+| [mesa17-verde-vitoria-regia-dos-frascos-e-mais](mesa17-verde-vitoria-regia-dos-frascos-e-mais.3mf) | green | Bottle lily pad × 2, Bottle tag × 2, Bamboo shoot, Bamboo post × 4 |
 | [mesa18-verde-vitoria-regia-dos-frascos-e-mais](mesa18-verde-vitoria-regia-dos-frascos-e-mais.3mf) | green | Bottle lily pad × 2, Bottle tag × 2 |
-| [mesa19-verde-vitoria-regia-dos-frascos-e-mais](mesa19-verde-vitoria-regia-dos-frascos-e-mais.3mf) | green | Bottle lily pad, Bamboo with spout, Bottle tag × 3 |
-| [mesa20-verde-etiqueta-do-frasco-e-mais](mesa20-verde-etiqueta-do-frasco-e-mais.3mf) | green | Bottle tag × 5, 32-tube nozzle, Bamboo post × 2 |
+| [mesa19-verde-vitoria-regia-dos-frascos-e-mais](mesa19-verde-vitoria-regia-dos-frascos-e-mais.3mf) | green | Bottle lily pad × 2, Bottle tag × 2 |
+| [mesa20-verde-vitoria-regia-dos-frascos-e-mais](mesa20-verde-vitoria-regia-dos-frascos-e-mais.3mf) | green | Bottle lily pad, Little pond pillar, Bamboo with spout, Bottle tag |
+| [mesa21-verde-etiqueta-do-frasco-e-mais](mesa21-verde-etiqueta-do-frasco-e-mais.3mf) | green | Bottle tag × 7, 32-tube nozzle, Bamboo segment, Bamboo post × 3 |
+| [mesa22-amarelo-tampa-da-rede-eletrica](mesa22-amarelo-tampa-da-rede-eletrica.3mf) | yellow | Mains cover |

@@ -41,13 +41,15 @@ Take off the lid, lower the new floor, plug in one connector, pass the tubes and
 - **An infrared sensor on the tower**, which notices lost steps and corrects them before pouring
 - **Bottle tags**, optional: a resistor under each bottle tells the machine which flavor is there
 - **Rails and channels** for the tubes and wires
+- **The supply inside**, in a closed plinth, and a common computer power cord
+- **A modular circuit:** boards, motors and sensors are joined by plugs, with no soldering inside the machine
 - **One ESP32** and common DRV8825 drivers
 - **No rails or special bearings:** just one 608 per pump
-- **Only 26 screws on the first floor** and 18 on each extra one. The pumps click together
+- **Only 27 screws on the first floor** and 18 on each extra one. The pumps click together
 - **Printed in PETG** on an Ender 3, one color per part
 - **A safety loop** that is meant to stop the motors when the lid opens
 
-One floor with 10 pumps costs **about €124**, filament included. The prices are estimates. You can start with two or three pumps: the [Materials](https://evon09.github.io/Drink-Ai/docs/materiais.html?lang=en) page redoes the sums for your size.
+One floor with 10 pumps costs **about €146**, filament included. The prices are estimates. You can start with two or three pumps: the [Materials](https://evon09.github.io/Drink-Ai/docs/materiais.html?lang=en) page redoes the sums for your size.
 
 | Two floors | A single floor | Back |
 |---|---|---|
@@ -81,7 +83,8 @@ Open the [3D model](https://evon09.github.io/Drink-Ai/docs/modelo.html?lang=en) 
 
 Before you connect anything:
 
-- **Unplug it** to touch the wires and to add or remove a floor.
+- **Unplug it** to touch the plugs and to add or remove a floor.
+- **There is 230 V in the plinth.** It stays in a closed box, and the earth wire is mandatory. Ask an electrician to check that part before you power it.
 - **Set the drivers** to 0.50 V before connecting the motors. A hot motor softens the plastic.
 - **Get a second opinion:** the circuit has not been tested yet. Show it to someone who knows electronics before you power it.
 

@@ -1,12 +1,32 @@
 partdown 3
-part "Plaquinha do driver, na torre" {
+part "Placa do andar" {
   material "FR4" (density: 1850 kg/m3)
   color "#2f7d4f"
   bought
-  designation "Placa perfurada, cortada em 24 x 34 mm"
-  sketch placa_plano on xy { outline = rect(24 mm, 34 mm, corner: 1 mm) - repeat(circle(d: 3.2 mm), at: grid(center: [0, 0], count: [2, 2], step: [18 mm, 28 mm])) }
+  designation "Placa perfurada, cortada em 40 x 34 mm, com soquetes e plugues"
+  // Igual em todos os andares: ENTRA vem de baixo, SAI vai para o andar de cima.
+  sketch placa_plano on xy { outline = rect(40 mm, 34 mm, corner: 1 mm) }
   placa = extrude(placa_plano, 1.6 mm)
-  frame drv = place(origin: [0, 3 mm, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
-  frame cap = place(origin: [0, -11 mm, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  sketch soq_drv_plano on xy(1.5 mm) { outline = rect(2.5 mm, 20.3 mm, center: [4.15 mm, -6 mm]) + rect(2.5 mm, 20.3 mm, center: [16.85 mm, -6 mm]) }
+  soq_drv = extrude(soq_drv_plano, 8.6 mm)
+  color soq_drv "#1b1d20"
+  sketch entra_plano on xy(1.5 mm) { outline = rect(8.90 mm, 27.92 mm, center: [-14.9 mm, 0 mm]) }
+  entra = extrude(entra_plano, 9.2 mm)
+  color entra "#23262b"
+  sketch entra_oco on xy(1.5 mm + 9.2 mm) { outline = rect(6.50 mm, 25.52 mm, center: [-14.9 mm, 0 mm]) + rect(3 mm, 4.4 mm, center: [-18.50 mm, 0.00 mm]) }
+  entra_dentro = cut(entra_oco, depth: 6.6 mm)
+  sketch sai_plano on xy(1.5 mm) { outline = rect(8.90 mm, 27.92 mm, center: [-4.9 mm, 0 mm]) }
+  sai = extrude(sai_plano, 9.2 mm)
+  color sai "#23262b"
+  sketch sai_oco on xy(1.5 mm + 9.2 mm) { outline = rect(6.50 mm, 25.52 mm, center: [-4.9 mm, 0 mm]) + rect(3 mm, 4.4 mm, center: [-8.50 mm, 0.00 mm]) }
+  sai_dentro = cut(sai_oco, depth: 6.6 mm)
+  sketch motor_plano on xy(1.5 mm) { outline = rect(12.40 mm, 5.75 mm, center: [8.7 mm, 7.4 mm]) }
+  motor = extrude(motor_plano, 7 mm)
+  color motor "#eef0ea"
+  sketch hall_plano on xy(1.5 mm) { outline = rect(9.90 mm, 5.75 mm, center: [6.6 mm, 13.2 mm]) }
+  hall = extrude(hall_plano, 7 mm)
+  color hall "#eef0ea"
+  frame drv = place(origin: [10.5 mm, -6 mm, 10.1 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame cap = place(origin: [16 mm, 13.2 mm, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -22,17 +22,17 @@ part "Pescoço da torre" {
   sketch dente2a on xy(68.1 mm) { outline = turn(rect(7.8 mm, 11 mm, center: [32.3 mm, 0]), 235 deg) }
   sketch dente2b on xy(75.2 mm) { outline = turn(rect(7.8 mm, 9.4 mm, center: [32.3 mm, 0]), 235 deg) }
   dente2 = loft([dente2a, dente2b])
-  // Janela por onde o chicote vai ao driver da torre.
-  sketch janela_plano on yz(16.5 mm) { outline = rect(11 mm, 11 mm, center: [0, 34 mm], corner: 5 mm) }
+  // Janela por onde passam os dois plugues da placa do andar.
+  sketch janela_plano on yz(16.5 mm) { outline = rect(12 mm, 14 mm, center: [0, 34 mm], corner: 4 mm) }
   janela = cut(janela_plano, depth: 8 mm)
   // Segunda janela, para o cabo do motor da torre descer pelo centro.
   sketch janela2_plano on xz(16.5 mm) { outline = rect(11 mm, 11 mm, center: [0, 34 mm], corner: 5 mm) }
   janela2 = cut(janela2_plano, depth: 8 mm)
-  // Berço do driver: a plaquinha entra deslizando, e o motor a trava no lugar.
+  // Berço da placa do andar: ela entra deslizando, e o motor a trava no lugar.
   sketch berco_plano on yz(58.6 mm) { outline = polygon([[13.4 mm, 7.8 mm], [19.1 mm, 7.8 mm], [19.1 mm, 15 mm], [16.3 mm, 15 mm], [16.3 mm, 14 mm], [17.3 mm, 12.95 mm], [17.3 mm, 11 mm], [13.4 mm, 11 mm]]) }
-  berco = extrude(berco_plano, 26 mm, down: true)
+  berco = extrude(berco_plano, 40.4 mm, down: true)
   berco_b = mirror(berco, across: xz)
-  sketch batente_plano on xy(7.8 mm) { outline = rect(2 mm, 38.2 mm, center: [31.7 mm, 0]) }
+  sketch batente_plano on xy(7.8 mm) { outline = rect(2 mm, 38.2 mm, center: [17.2 mm, 0]) }
   batente = extrude(batente_plano, 5 mm)
   // Passagem da cabeça dos dois parafusos da frente, rente ao berço.
   sketch passa_plano on xy(15.2 mm) { outline = repeat(circle(d: 6.6 mm), at: [[53 mm, 21.6 mm], [53 mm, -21.6 mm]]) }

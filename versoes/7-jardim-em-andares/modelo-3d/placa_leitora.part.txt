@@ -1,16 +1,29 @@
 partdown 3
-part "Plaquinha leitora" {
+part "Placa leitora dos frascos" {
   material "FR4" (density: 1850 kg/m3)
-  color "#2b5fa8"
+  color "#2f7d4f"
   bought
-  designation "Multiplexador CD74HC4067, 16 canais, 40 x 18 mm"
-
-  sketch placa_plano on xz { outline = rect(40 mm, 18 mm, center: [0, 9 mm]) }
+  designation "Placa perfurada 45 x 16 mm com o módulo CD74HC4067 e plugues"
+  // Desce em pé no berço. ENTRA vem de baixo, SAI vai para o andar de cima.
+  sketch placa_plano on xz { outline = rect(45 mm, 16 mm, center: [0, 8 mm]) }
   placa = extrude(placa_plano, 0.8 mm, both: true)
-  sketch ci_plano on xz(-0.3 mm) { outline = rect(16 mm, 6 mm, center: [0, 9 mm]) }
-  ci = extrude(ci_plano, 2 mm, down: true)
+  sketch modulo_plano on xz(-3.2 mm) { outline = rect(40 mm, 18 mm, center: [0, 9.4 mm]) }
+  modulo = extrude(modulo_plano, 1.6 mm)
+  color modulo "#2b5fa8"
+  sketch pinos_plano on xz(-3.3 mm) { outline = rect(35 mm, 2.4 mm, center: [0, 13.4 mm]) + rect(20 mm, 2.4 mm, center: [0, 2.6 mm]) }
+  pinos = extrude(pinos_plano, 2.8 mm)
+  color pinos "#1b1d20"
+  sketch ci_plano on xz(-4.4 mm) { outline = rect(16 mm, 6 mm, center: [0, 9 mm]) }
+  ci = extrude(ci_plano, 1.4 mm)
   color ci "#1b1d20"
-  sketch pinos_plano on xz(-0.3 mm) { outline = rect(35 mm, 2.4 mm, center: [0, 16.4 mm]) + rect(20 mm, 2.4 mm, center: [0, 1.6 mm]) }
-  pinos = extrude(pinos_plano, 8 mm, down: true)
+  sketch entra_plano on xz(0.7 mm) { outline = rect(20.3 mm, 8.9 mm, center: [-10.8 mm, 6.8 mm]) + rect(20.3 mm, 8.9 mm, center: [10.8 mm, 6.8 mm]) }
+  entra = extrude(entra_plano, 9.2 mm)
+  color entra "#23262b"
+  sketch entra_oco on xz(9.9 mm) { outline = rect(17.9 mm, 6.5 mm, center: [-10.8 mm, 6.8 mm]) + rect(17.9 mm, 6.5 mm, center: [10.8 mm, 6.8 mm]) }
+  oco = cut(entra_oco, depth: 6.6 mm)
+  // Pente de 15 pinos: um plugue de 3 vias por folha.
+  sketch pente_plano on xy(15.9 mm) { outline = rect(38.1 mm, 2.5 mm) }
+  pente = extrude(pente_plano, 2.4 mm)
+  color pente "#1b1d20"
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

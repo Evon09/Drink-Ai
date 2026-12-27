@@ -1,0 +1,18 @@
+partdown 3
+part "Pilar do laguinho" {
+  material "PETG"
+  color "#8cc56a"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Sustenta a bandeja do copo. A lingueta encaixa nos mesmos dois pinos do rodapé.
+  let c = [0, -131 mm]
+  sketch topo_plano on xy(-8.2 mm) { outline = circle(r: 36 mm, center: c) - circle(r: 24 mm, center: c) + (rect(40 mm, 56 mm, center: [0, -78 mm], corner: 3 mm) - circle(r: 30 mm, center: c)) - repeat(circle(d: 7.9 mm), at: [[-12 mm, -58 mm], [12 mm, -58 mm]]) }
+  topo = extrude(topo_plano, 4 mm)
+  sketch parede_plano on xy(-46 mm) { outline = circle(r: 36 mm, center: c) - circle(r: 33.6 mm, center: c) + repeat(circle(d: 12.5 mm) , at: [[0, -161 mm], [26 mm, -116 mm], [-26 mm, -116 mm]]) }
+  parede = extrude(parede_plano, 38 mm)
+  sketch nos_plano on xy(-22 mm) { outline = circle(r: 38 mm, center: c) - circle(r: 35.2 mm, center: c) }
+  nos = cut(nos_plano, depth: 1.8 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(topo.end, at: [0, 0])
+}

@@ -3,18 +3,67 @@
 # Montagem
 
 > [!WARNING]
-> Este projeto ainda não foi montado nem testado. Siga com calma, confira cada medida e peça para alguém que entende de eletrônica olhar o circuito antes de ligar.
+> Este projeto ainda não foi montado nem testado. Siga com calma e confira cada medida.
+>
+> **Há 230 V dentro do rodapé, e um erro ali pode dar choque ou fogo.** Se você nunca mexeu com a rede elétrica, peça a um eletricista para fazer essa parte. Em todo caso, peça a um para conferir antes de ligar.
 
 A lista de compras, com as quantidades para a sua máquina, está na página [Materiais](https://evon09.github.io/Drink-Ai/docs/materiais.html?lang=pt). Para ver onde cada peça fica, use o [modelo 3D](https://evon09.github.io/Drink-Ai/docs/modelo.html?lang=pt): ele separa as peças, mostra o nome de cada uma e tem um botão que põe o segundo andar.
+
+**A máquina se monta em cinco módulos, um de cada vez, na bancada:**
+
+| Módulo | O que tem | Como prende no resto |
+|---|---|---|
+| Rodapé | Fonte, tomada e placa principal | Fica embaixo de tudo |
+| Bombas | Dez iguais, fecham com encaixes | Trilho e pino, sem parafuso |
+| Torre | Motores e placa do andar | Dois parafusos |
+| Andar | Base, bombas, torre e casca | Seis plugues e dois parafusos |
+| Topo | Lago, pedras e chave | Um plugue e dois parafusos |
+
+Toda a solda é na bancada. Dentro da máquina, só plugues.
 
 ## Antes de imprimir tudo
 
 1. **Escolha quantos andares.** O de baixo funciona sozinho, com o lago por cima. Comece por ele.
-2. **Meça os motores e os frascos.** O corpo do motor pode ter até 43 mm. O modelo supõe eixo de 22 mm: com outro tamanho, a lâmina e o pinhão precisam mudar. O frasco pode ter até 62 mm de diâmetro e 128 mm de altura com a tampa, ou 123 mm se levar etiqueta.
-3. **Confira a mesa.** Base e casca têm 216 mm e cabem em 220 × 220 mm, mas sem aba (brim). Imprima só a primeira camada da base e veja se ela não sai da mesa.
-4. **Imprima uma bomba e uma junta.** Uma bomba completa, um pino-guia, um pescoço e um eixo com garra. Se a bomba puxar água e a garra encaixar sem forçar, imprima o resto.
+2. **Meça a fonte e a tomada.** O rodapé, a tampa da rede e o painel seguem estas medidas: fonte de 85 × 58 × 33 mm e recorte de 31,5 × 27,5 mm. As suas são outras? Mude antes de imprimir.
+3. **Meça os motores e os frascos.** O corpo do motor pode ter até 43 mm. O modelo supõe eixo de 22 mm: com outro tamanho, a lâmina e o pinhão precisam mudar. O frasco pode ter até 62 mm de diâmetro e 128 mm de altura com a tampa, ou 123 mm se levar etiqueta.
+4. **Confira a mesa.** Rodapé, base e casca têm 216 mm e cabem em 220 × 220 mm, mas sem aba (brim). Imprima só a primeira camada da base e veja se ela não sai da mesa.
+5. **Imprima uma bomba e uma junta.** Uma bomba completa, um pino-guia, um pescoço e um eixo com garra. Se a bomba puxar água e a garra encaixar sem forçar, imprima o resto.
 
 As configurações de cada peça estão em [3d](../3d/README.pt.md).
+
+## As placas
+
+Solde tudo antes, seguindo o [esquema](projeto.md#ligações).
+
+1. **Placa principal.** Use a placa perfurada de 7 × 9 cm inteira. Solde soquetes para o ESP32 e o driver, o borne dos 12 V, o porta-fusível de 4 A, o conversor de 5 V e seis plugues com nome: ANDARES, FRASCOS, TORRE, SENSOR, ZERO e CASCA.
+2. **Jumper dos 5 V.** Ponha um entre a saída do conversor e o VIN do ESP32. Tire-o sempre que usar o USB com os 12 V ligados.
+3. **Placas dos andares.** São todas iguais, de 40 × 34 mm, com um DRV8825 em soquete, um capacitor de 100 µF entre VMOT e GND e quatro plugues: ENTRA, SAI, motor e sensor.
+4. **Confira com o multímetro.** 12 V e GND não podem apitar entre si em nenhuma placa.
+5. **Regule os drivers** fora da máquina, com 12 V e sem motor: 0,50 V no trimpot. **[Testes 1 e 2](../codigo/README.pt.md)**.
+6. **Cabos chatos.** Prense os plugues com um alicate de bico liso. O fio vermelho fica sempre na via 1.
+
+![A placa principal, a placa do andar e a fonte](img/eletronica.png)
+
+## O rodapé
+
+> [!CAUTION]
+> Nada na parede até a tampa da rede estar parafusada. O terra, verde e amarelo, é obrigatório: a carcaça da sua fonte é de metal.
+
+1. Cole os seis pés embaixo. Deite a placa principal no meio do rodapé e empurre para o lado da janela do USB. Ela entra sob os trilhos e passa por um ressalto, sem parafuso.
+2. Desça a fonte com os parafusos virados para a tomada e aperte a parte de trás até os dois ganchos estalarem.
+3. Encaixe a tomada e a tecla no painel, por fora. Ponha um fusível retardado de 2 A.
+4. Desça o painel nas ranhuras e ligue três fios de 0,75 mm²:
+   - **Fase, marrom:** tomada, tecla e borne L.
+   - **Neutro, azul:** tomada e borne N.
+   - **Terra, verde e amarelo:** direto da tomada ao borne de terra.
+5. Use terminais fêmea isolados na tomada e na tecla, e garfos na fonte. Puxe cada fio: nenhum pode sair. Junte os três com uma abraçadeira perto do borne.
+6. Feche a tampa amarela com três M3 × 10. A lâmina dela separa a rede dos 12 V.
+7. Ligue o vermelho no +V e o preto no −V, e os dois no borne azul da placa.
+8. Com tudo fora da parede, meça o terra: menos de 1 Ω entre o pino do meio da tomada e a carcaça da fonte.
+9. Tire o ESP32 e os drivers dos soquetes. Ligue numa tomada com terra, protegida pelo diferencial do quadro. Meça 12 V no borne e acerte o conversor em 5,0 V. Tire da parede e encaixe os módulos.
+10. Cole três pés no pilar do laguinho. Encaixe o pilar e a bandeja nos dois pinos da frente do rodapé, sem parafuso. Encaixe o gomo na bandeja e o bico no gomo, até os botões estalarem. Com um andar só, use o gomo também: sem ele não cabe um copo.
+
+![O rodapé aberto e fechado](img/rodape.png)
 
 ## Uma bomba
 
@@ -35,60 +84,63 @@ Faça as outras do mesmo jeito e marque cada tubo SAI com o andar e a essência.
 
 ## A torre de baixo
 
-1. Descubra o polo do ímã que aciona o sensor hall, com 5 V, **antes de colar**. Cole os dois ímãs com esse mesmo polo para fora, rentes ao disco da lâmina, e o sensor no rebaixo da torre, com a face marcada para o disco.
-2. Regule a corrente dos drivers fora da máquina, com 12 V e os motores desligados deles: 0,50 V no trimpot. **[Teste 2](../codigo/README.pt.md)**.
-3. Solde um DRV8825 e um capacitor de 100 µF, entre VMOT e GND, numa plaquinha de 24 × 34 mm. É o mesmo módulo da placa principal. Deslize a plaquinha nos trilhos do pescoço. Ela não leva parafuso: depois de tudo montado, o motor não a deixa sair.
-4. Prenda os dois motores na torre por cima, com os fios para o centro: oito M3 × 8 escareados, rentes à face.
-5. Encaixe a lâmina no eixo do motor da ponta até o fundo e trave com o M3 sem cabeça. No outro motor, aperte o pinhão até ficar a 4,7 mm da face.
-6. Aparafuse o pescoço na torre com quatro M3 × 10 escareados: dois perto do centro e dois no braço. É ele que dobra a espessura do braço do motor. Solde na plaquinha o motor e o sensor. **[Teste 4](../codigo/README.pt.md)**.
-7. Cole a chave de zero no rebaixo da frente da mesa, com a alavanca para cima e a ponta dela para o lado da bomba 1, e passe os fios pelo furo ao lado.
-8. Prepare o sensor infravermelho antes de montar, porque depois o trimpot fica escondido:
+1. Descubra o polo do ímã que aciona o sensor hall, com 5 V, **antes de colar**. Cole os dois ímãs com esse mesmo polo para fora, rentes ao disco da lâmina, e o sensor no rebaixo da torre, com a face marcada para o disco. Ponha um plugue de 3 vias no sensor.
+2. Prenda os dois motores na torre por cima, com os fios para o centro: oito M3 × 8 escareados, rentes à face. Cada motor termina num plugue de 4 vias.
+3. Encaixe a lâmina no eixo do motor da ponta até o fundo e trave com o M3 sem cabeça. No outro motor, aperte o pinhão até ficar a 4,7 mm da face.
+4. Deslize a placa do andar nos trilhos do pescoço, sem parafuso. Aparafuse o pescoço na torre com quatro M3 × 10 escareados.
+5. Plugue os cabos:
+   - **Cabo de ligação**, 40 cm, plugue nas duas pontas: de ENTRA até a placa principal, pelo centro da torre.
+   - **Cabo de espera**, 20 cm: de SAI até o alto do pescoço, com um soquete na ponta. É ali que entra o andar de cima, ou a chave do topo.
+   - O motor da bomba e o sensor, na mesma placa. O cabo do motor da torre desce pelo centro. **[Teste 4](../codigo/README.pt.md)**.
+6. Cole a chave de zero no rebaixo da frente da mesa, com a alavanca para cima e a ponta dela para o lado da bomba 1. Passe os fios, de 40 cm, pelo furo ao lado e só então clique as pontas no plugue.
+7. Prepare o sensor infravermelho antes de montar, porque depois o trimpot fica escondido:
    - Corte 9 cm de fita isolante preta com 11 mm de largura e enrole no miolo da roda da bucha, por dentro dos dentes.
    - Endireite as duas lâmpadas do HW-201, até ficarem em pé na placa, lado a lado.
-   - Solde três fios de 15 cm: VCC, GND e OUT. Para regular, ligue só o VCC em 3V3 e o GND.
+   - Faça um cabo de 3 fios e 40 cm, com o plugue SENSOR na ponta. Para regular, ligue só o VCC em 3V3 e o GND.
    - Segure o módulo a 10 mm da roda. A luz dele tem de acender no dente e apagar no vão. Deixe o trimpot no meio entre o ponto em que o dente apaga e o ponto em que o vão acende.
-9. Passe pouca graxa na pista e no mancal. Desça a torre com o braço longe da frente, girando até os dentes casarem. Suba a bucha por baixo da mesa, com a roda para baixo, e aperte dois M3 × 8, um de cada lado do pescoço. A torre deve girar com um dedo e parar no batente dos dois lados da frente, sem tocar a casca.
-10. Passe o chicote pela bucha, sem os plugues: 4 fios do motor da torre e 12 do barramento. Deixe um laço frouxo no poço, porque os fios torcem 270°, e prenda-o ao pino da placa, abaixo da roda de dentes. Fio solto na frente das lâmpadas engana o sensor.
+8. Passe pouca graxa na pista e no mancal. Passe os dois cabos pelo mancal e desça a torre com o braço longe da frente, girando até os dentes casarem.
+9. A bucha tem uma fenda: abrace os cabos com ela, por baixo, e suba. Os plugues não precisam sair. Aperte dois M3 × 8, um de cada lado do pescoço. A torre deve girar com um dedo e parar no batente dos dois lados da frente, sem tocar a casca.
 
-## A base
+## O andar de baixo
 
-1. Prenda a bandeja do copo por baixo, com dois M3 × 10 escareados, e cole os seis pés.
-2. Encaixe o gomo na bandeja e o bico no gomo, até os botões estalarem nos furos. Com um andar só, use o gomo também: sem ele não cabe um copo.
-3. Na placa de 86 × 34 mm vão o ESP32, o conversor de 5 V, o DRV8825 da torre e o capacitor dele. Encaixe-a nos dois pinos do poço e aperte dois M3 × 8 nos outros cantos. Passe o rabicho de 12 V pelo furo do fundo, desvie do pé de borracha e deixe-o sair entre duas folhas, atrás. A fonte fica na mesa, fora da máquina.
-4. Cole a chave da casca no apoio da frente, alavanca para cima. Desça o HW-201 em pé nos dois trilhos da frente do poço, com as lâmpadas em cima e viradas para o centro. Ele só encaixa, sem parafuso.
-5. Ligue os fios como no [esquema](projeto.md#ligações). **[Teste 5](../codigo/README.pt.md)**.
-6. Ponha a mesa na base, ainda sem as bombas, com a chave de zero para a frente e três M3 × 16. Faça o **[teste 6](../codigo/README.pt.md)** e o **teste 10**, que ensina o sensor da torre. Tire da tomada e solte a mesa.
-7. Se quiser as etiquetas, deite agora os fios delas no sulco do piso e nas calhas do poço, e encaixe a leitora nos dois rasgos.
-8. Desça as bombas com a fenda alinhada **de lado para o centro**. Deite cada tubo SAI numa raia dos pentes do piso, até a porta da frente, metade por cada lado. Cada bomba desce num trilho da borda e num pino do fundo, sem parafuso.
-9. Alinhe a lâmina e todas as fendas de lado para o centro. Desça a mesa com a chave de zero para a frente e aperte três M3 × 16, girando a torre para alcançá-los.
-10. Junte as pontas dos tubos com fita, passe o feixe pelo bico e ponha cada tubo num furo da ponteira, com 3 mm para fora. Ela só encaixa, sem cola.
-11. Gire a torre com a mão: a lâmina atravessa as dez fendas sem raspar.
-12. Vista a casca de cima para baixo, com a concha para a frente e os tubos ENTRA saindo pelos arcos. Aperte cada um no seu trilho, com o dedo. Dois M3 × 8 escareados, um de cada lado, perto da borda de baixo.
-13. Encha cada folha com 5 mm de água por uma hora. Se pingar, imprima com mais paredes. Depois encaixe a lingueta dela embaixo da base.
+1. Rosqueie três pinos-guia embaixo da base, com a mão ou com uma moeda. O quarto furo, atrás, fica vazio: ali embaixo está a tomada.
+2. Cole a chave da casca no apoio da frente, alavanca para cima. Desça o HW-201 em pé nos dois trilhos da frente do poço, com as lâmpadas em cima e viradas para o centro.
+3. Desça os cabos SENSOR, ZERO, CASCA e FRASCOS pela passagem da base. O maior plugue passa inteiro.
+4. **Teste antes das bombas.** Ponha a mesa na base, com a chave de zero para a frente e três M3 × 16. Deixe o andar ao lado do rodapé e ligue os plugues. Use o USB com o jumper dos 5 V fora. Faça os **[testes 5, 6 e 10](../codigo/README.pt.md)**, tire da parede e solte a mesa.
+5. Se quiser as etiquetas, deite agora os fios delas no sulco do piso e nas calhas do poço. Clique um plugue de 3 vias em cada cabo, encaixe a leitora nos dois rasgos e ligue os plugues no pente dela, na ordem das bombas.
+6. Desça as bombas com a fenda alinhada **de lado para o centro**. Deite cada tubo SAI numa raia dos pentes do piso, até a porta da frente, metade por cada lado. Cada bomba desce num trilho da borda e num pino do fundo, sem parafuso.
+7. Alinhe a lâmina e todas as fendas de lado para o centro. Desça a mesa com a chave de zero para a frente e aperte três M3 × 16, girando a torre para alcançá-los.
+8. Gire a torre com a mão: a lâmina atravessa as dez fendas sem raspar.
+9. Vista a casca de cima para baixo, com a concha para a frente e os tubos ENTRA saindo pelos arcos. Aperte cada um no seu trilho, com o dedo. Dois M3 × 8 escareados, um de cada lado, perto da borda de baixo.
+10. **Tire da tomada.** Com o andar em pé ao lado do rodapé, ligue os seis plugues pelo nome. Nenhum entra ao contrário. Deite a sobra dos cabos sobre a placa, longe do centro, porque ali eles torcem 270°. Fio solto na frente das lâmpadas engana o sensor.
+11. Desça o andar com os três pinos nos copos do rodapé e aperte dois M3 × 8 por fora, um de cada lado.
+12. Junte as pontas dos tubos com fita, passe o feixe pelo bico e ponha cada tubo num furo da ponteira, com 3 mm para fora. Ela só encaixa, sem cola.
+13. Encha cada folha com 5 mm de água por uma hora. Se pingar, imprima com mais paredes. Depois ponha um poste curto embaixo dela e empurre a lingueta para o vão entre a base e o rodapé.
 
 ## Outro andar
 
-O corpo é igual ao de baixo, com três diferenças: a torre leva só o motor da ponta, não há chave de zero, e no lugar da bucha entra o **eixo com garra**, com o chicote de 10 fios por dentro.
+O corpo é igual ao de baixo, com três diferenças: a torre leva só o motor da ponta, não há chave de zero nem sensor infravermelho, e no lugar da bucha entra o **eixo com garra**.
 
-1. Rosqueie os quatro pinos-guia embaixo da base, com a mão ou com uma moeda. A rosca já vem impressa.
-2. Ponha um poste no olho de cada folha de baixo. As folhas de cima apoiam neles e no topo da casca de baixo.
-3. **Tire da tomada.** Com ajuda, uma pessoa segura o andar e a outra liga o conector de 10 vias.
-4. Desça com os quatro pinos nos copos. Ele para 6 mm acima. Pelo furo do topo, gire a garra com a mão até ela cair no lugar. Só há uma posição. Se travar, não force: a lâmina está torta.
-5. Aperte dois M3 × 8 escareados por fora, um de cada lado, logo abaixo da junta. Eles entram na canaleta dos pinos e seguram o andar.
-6. Passe os tubos do andar novo pela abertura de trás do bambu, até a ponteira.
-7. Em [ajustes.h](../codigo/libraries/DrinkAi/src/ajustes.h), mude `ANDARES`. **[Teste 8](../codigo/README.pt.md)**.
+1. Rosqueie os quatro pinos-guia embaixo da base.
+2. Passe o cabo chato pelo eixo com garra ainda sem o plugue de baixo, e então prense o plugue. É o único que se prensa com a peça no lugar.
+3. Ponha um poste no olho de cada folha de baixo. As folhas de cima apoiam neles e no topo da casca de baixo.
+4. **Tire da tomada.** Tire o lago e solte o plugue da chave do topo. Com ajuda, uma pessoa segura o andar novo e a outra liga o cabo dele nesse mesmo soquete.
+5. Desça com os quatro pinos nos copos. Ele para 6 mm acima. Pelo furo do topo, gire a garra com a mão até ela cair no lugar. Só há uma posição. Se travar, não force: a lâmina está torta.
+6. Aperte dois M3 × 8 escareados por fora, um de cada lado, logo abaixo da junta. Eles entram na canaleta dos pinos e seguram o andar.
+7. Passe os tubos do andar novo pela abertura de trás do bambu, até a ponteira. Com etiquetas, ligue também o cabo de 10 vias, por dentro do bambu.
+8. Em [ajustes.h](../codigo/libraries/DrinkAi/src/ajustes.h), mude `ANDARES`. **[Teste 8](../codigo/README.pt.md)**.
 
 ## O topo
 
 1. Encaixe o broto no alto do bambu.
-2. Ponha a microchave no suporte do topo. Solde C no LAÇO e NO no EN do último plugue. O suporte entra em dois furos do último pescoço, sem parafuso. Sem o lago, os motores devem ficar desligados.
+2. Solde dois fios de 12 cm na microchave, em C e NO, com um plugue de 2 vias. Ele entra nos pinos LAÇO e EN do soquete que ficou livre no último pescoço. O suporte encaixa em dois furos, sem parafuso. Sem o lago, os motores devem ficar desligados.
 3. Rosqueie cinco pinos-guia embaixo do lago, com a mão: quatro na borda e um no centro, que aperta a chave. Cole as pedras.
 4. Feche com dois M3 × 8 por fora, como entre os andares.
 5. Fure cada tampa de frasco: 4 mm para o tubo e 1,5 mm para o ar. Etiquete, encha e enfie o tubo até o fundo.
 
 ## As etiquetas dos frascos (opcional)
 
-1. Cole fita de cobre nas duas linguetas de cada leitor, com um pingo de solda de 0,7 mm na ponta. Solde os fios e cubra com cola quente.
+1. Cole fita de cobre nas duas linguetas de cada leitor, com um pingo de solda de 0,7 mm na ponta. Solde os fios, cubra com cola quente e ponha um plugue de 3 vias por folha.
 2. Encaixe o leitor nos dois furos rasos da folha, com os fios na canaleta. As linguetas devem ceder e voltar.
 3. Em cada etiqueta, deite o resistor na cova e passe as pernas pelos furos. Cole os dois anéis de fita de cobre por baixo e solde uma perna em cada um. Meça entre os anéis.
 4. Cole a etiqueta sob o frasco com fita dupla-face, bem no centro.
@@ -99,3 +151,5 @@ Mantenha os contatos secos. Molhado ou sujo, o leitor avisa que não reconheceu 
 ## Antes de beber
 
 Lave tudo com água morna e detergente neutro, enxágue bem e faça o **[teste 7](../codigo/README.pt.md)** só com água.
+
+**Vazou?** Tire da parede primeiro e só depois seque. Não abra o rodapé com o cabo ligado.

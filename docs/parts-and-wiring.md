@@ -26,22 +26,24 @@ The blade always ends lined up with the slot. That is why the dose moves in half
 | NEMA17 motor (the design uses the JOY-IT NEMA17-04, 1.68 A) | 2 | 24 |
 | ESP32 DevKit board, with a **WROOM** module | 1 | 6 |
 | DRV8825 driver | 2 | 5 |
-| 12 V 5 A supply, 5.5 × 2.1 mm plug, and a female jack lead | 1 | 12 |
+| Metal 12 V 5 A switching supply, with 5 screw terminals, 85 × 58 × 33 mm | 1 | 9 |
+| C14 inlet with a 2 A fuse, rocker switch, earthed power cord, 0.75 mm² wire and insulated terminals | 1 | 7.5 |
 | 12 V to 5 V converter, 1 A or more | 1 | 2 |
-| 7 × 9 cm perfboard, to cut both small boards from | 1 | 1 |
+| 7 × 9 cm perfboard: one whole and one to cut | 2 | 2 |
+| 16-way flat cable, 3 plugs and 4 box headers, JST-XH kit, female header strips, terminal and fuse holder with 4 A | | 9.6 |
 | A3144 hall sensor, two 5 × 2 mm magnets, 3 KW12-3 microswitches, resistors and two 100 µF, 35 V capacitors | | 3 |
 | HW-201 infrared module, with three wires | 1 | 1 |
 | 608 bearing | 10 | 5 |
 | Food-grade silicone tube, 2 mm inside and 4 mm outside | 10 m | 9 |
 | 250 ml PET bottle, food grade, up to 62 mm in diameter | 10 | 10 |
-| M3 screws | 26 | 2 |
-| 22 and 26 AWG wire, 6 rubber feet, white grease, glue, heat-shrink and black electrical tape | | 10 |
-| PETG filament, about 1.7 kg plus waste | 1.9 kg | 34 |
-| **Total** | | **124** |
+| M3 screws | 27 | 2 |
+| 18 and 26 AWG wire, 9 rubber feet, white grease, glue, heat-shrink and black electrical tape | | 10 |
+| PETG filament, about 2 kg plus waste | 2.3 kg | 41 |
+| **Total** | | **146** |
 
 The prices are estimates and have not been checked shop by shop. You can start with 2 or 3 pumps and add the rest later.
 
-**Each extra floor:** 1 NEMA17, 1 DRV8825 with its capacitor, 1 hall sensor, 2 magnets, 1 pair of 10-way JST-XH connectors, and what its pumps need (bearing, tube and bottle).
+**Each extra floor:** 1 NEMA17, 1 DRV8825 with its capacitor, 1 hall sensor, 2 magnets, one 40 × 34 mm board with its plugs, 60 cm of flat cable, and what its pumps need (bearing, tube and bottle).
 
 ### Bottle tags (optional)
 
@@ -53,18 +55,18 @@ Each bottle carries a resistor of a different value underneath. When you place t
 | 5 mm copper tape, with conductive glue | 1 roll | 3 |
 | 1% resistors, one value per flavor | 1 kit | 4 |
 | Thin wire, 28 AWG | 5 m | 2 |
+| 10-way flat cable, with plugs and headers | 1 kit | 3 |
 
 The values are 680 Ω, 1 k, 1.5 k, 2.2 k, 3.3 k, 4.7 k, 6.8 k, 10 k, 15 k, 22 k, 33 k and 47 kΩ. That makes 12 different flavors. Two bottles of the same flavor can share a value.
 
 ### M3 screws
 
-One floor takes 26 and each extra floor takes 18. The pumps take none: they click together.
+One floor takes 27 and each extra floor takes 18. The pumps take none: they click together.
 
 | Type | One floor | Each extra floor |
 |---|---|---|
-| Countersunk × 8 | 14 | 10 |
-| Countersunk × 10 | 6 | 4 |
-| Socket head × 8 | 2 |  |
+| Countersunk × 8 | 16 | 10 |
+| Countersunk × 10 | 7 | 4 |
 | Socket head × 16 | 3 | 3 |
 | Grub screw × 5 | 1 | 1 |
 
@@ -90,11 +92,11 @@ The model draws all of the first floor and pumps 1, 2, 9 and 10 of the second. T
 | | One floor | Two floors |
 |---|---|---|
 | Width × depth | 34 × 35 cm | 34 × 35 cm |
-| Height, with the stones | about 19 cm | about 33 cm |
+| Height, with the stones | about 24 cm | about 38 cm |
 | Flavors | 10 | 20 |
-| Filament | about 1.7 kg | about 3 kg, with 14 pumps |
+| Filament | about 2 kg | about 3.3 kg, with 14 pumps |
 
-**Limit: three floors.** With three, stand it against a wall and tie the top to it, because it becomes easy to tip over. The connector, the supply and the 32 nozzle holes also stop at three.
+**Limit: three floors.** With three, stand it against a wall and tie the top to it, because it becomes easy to tip over. The cable, the supply and the 32 nozzle holes also stop at three.
 
 ## Wiring
 
@@ -112,23 +114,46 @@ The model draws all of the first floor and pumps 1, 2, 9 and 10 of the second. T
 | Tags: SIG | 34 | every floor reader, with a single 10 kΩ to 3V3 |
 | Tags: EN, floors 1, 2 and 3 | 4, 5, 15 | that floor's reader, with 10 kΩ to 3V3 |
 | Home switch | 33 | microswitch and GND |
-| Lid loop | 27 | shell switch, connectors, top switch and EN |
+| Lid loop | 27 | shell switch, floor cables, top switch and EN |
 
 - **EN:** joins every driver, with 4.7 kΩ to 3V3. Each DRV8825 already pulls this pin down a little, so a larger resistor leaves the signal at the limit with three floors.
-- **Supply:** it stays on the table behind the machine, so mains power never gets near the water. The plug is 5.5 × 2.1 mm. Check on its label that the center is positive. The model draws a 110 × 50 × 32 mm brick, but any size works.
-- **Drivers:** they are all the same, one DRV8825 with a capacitor per motor. The tower one sits on the main board, and each floor has its own on a small board next to the motor.
+- **Supply:** it sits inside the plinth, under everything. The model assumes 85 × 58 × 33 mm. Measure yours: the plinth and the cover change with it.
+- **5 V:** it goes through a jumper to the ESP32 VIN. Take the jumper off to use USB with the 12 V on.
+- **4 A fuse:** at the 12 V input of the main board. In a short, it should open before the thin wires heat up.
+- **Drivers:** they are all the same, one DRV8825 with a capacitor per motor. The tower one sits on the main board, and each floor has its own on the floor board, next to the motor. All are socketed: they come out without a soldering iron.
 - **Driver mode:** RST, SLP and M2 at a high level give 1/16 steps. Use 3V3 for the tower driver and 5 V for the floor ones.
 - **Tower sensor:** VCC to 3V3, **never 5 V**, and GND. It needs no resistor: the module has its own.
 - **Tag reader:** power it from 3V3, never 5 V, because its reading goes straight to the ESP32.
 - **Current:** set the trimpot to 0.50 V, about 1.0 A per motor. More than that heats the motor and can soften the PETG.
 
-![Three identical drivers, the main board and the supply](img/eletronica.png)
+![The main board, a floor board and the supply](img/eletronica.png)
 
-### Connector between floors
+### The 230 V side
 
-Ten ways, in this order: 12 V, GND, 5 V, LOOP, EN, DIR, STEP A, STEP B, HALL A, HALL B. Each floor uses STEP A and HALL A, and passes the B lines up as A. That way every floor is wired the same.
+1. **Live, brown:** inlet with a 2 A fuse, switch, L terminal of the supply.
+2. **Neutral, blue:** inlet, N terminal.
+3. **Earth, green and yellow:** straight from the inlet to the earth terminal.
 
-The tags use a separate flat cable with 9 wires, down the inside of the bamboo: 3V3, GND, S0, S1, S2, S3, SIG, EN A, EN B.
+All of it sits in a closed box inside the plinth, under a yellow cover with three screws. A wall separates that box from the board, and a blade on the cover drops between the 230 V and the 12 V terminals. The cover has a drip edge, and the floor has holes to drain any drops.
+
+![The plinth, open and closed](img/rodape.png)
+
+### The plugs
+
+Every part of the circuit is a module that comes out of the machine without a soldering iron.
+
+| Plug | Ways | Goes to |
+|---|---|---|
+| ANDARES (floors) | 16 | flat cable up the tower |
+| FRASCOS (bottles) | 10 | tag readers (optional) |
+| TORRE (tower) | 4 | tower motor |
+| SENSOR | 3 | HW-201 module |
+| ZERO (home) | 2 | home switch |
+| CASCA (shell) | 2 | shell switch |
+
+**ANDARES**, in order: 12 V on 1 to 3, GND on 4 to 6, 5 V on 7, LOOP on 8, EN on 9, DIR on 10, STEP A, B and C on 11 to 13, HALL A, B and C on 14 to 16. Each floor uses STEP A and HALL A, and passes B up as A and C up as B. That way every floor board is the same.
+
+**FRASCOS**, in order: 3V3, GND, S0, S1, S2, S3, SIG, EN A, EN B, EN C. It runs up inside the bamboo and shifts the same way.
 
 ### How the tower notices lost steps
 
@@ -144,8 +169,8 @@ The sensor does **not prevent** lost steps: it finds and corrects them. It only 
 
 ![Tubes and wires in place, without the shell](img/tubos.png)
 
-- **Wires:** the 10-way cable goes up the hollow center of the tower, so it turns with the tower and does not wind up. On each floor a branch leaves through the window in the neck to the driver, next to the motor.
-- **In the well:** leave a loose loop under the bushing. That is the only place where the wires twist, by 270° at most.
+- **Wires:** the 16-way flat cable goes up the hollow center of the tower, so it turns with the tower and does not wind up. On each floor it leaves through the window in the neck to the floor board, next to the motor, and comes back to climb to the next one.
+- **In the plinth:** leave the spare cable loose under the center. That is the only place where it twists, by 270° at most.
 - **Tag wires:** they leave each reader through a channel in the pad, run in a groove in the base floor and climb snap-in raceways to the reader board, in the well.
 - **Hoses:** each one is a single piece from bottle to spout. It comes down from the bottle in a rail outside the shell, enters the pump, goes around the rotor and leaves underneath. There are no joints or fittings. The pump cover locks the hose at the way in and the way out, so the rollers cannot drag it. Then it lies in one lane of the floor combs, half on each side, and goes up inside the bamboo to the spout. None passes near the tower.
 - **Bends:** the tightest ones have a radius of about 5.5 mm, where the hose enters the pump and at the top of the rail. If yours kinks there, leave a little more slack.
@@ -154,12 +179,13 @@ The sensor does **not prevent** lost steps: it finds and corrects them. It only 
 
 ## Watch out
 
-- **Unplug it** before opening it, before connecting any wire, and before adding or removing a floor.
+- **Unplug it** before opening it, before touching any plug, and before adding or removing a floor.
+- **There is 230 V in the plinth.** Open the yellow cover only with the cord out of the wall. Turning the switch off is not enough: it cuts a single wire, and the other one may be live. The earth wire is mandatory, because the supply has a metal case. PETG is not made to hold back fire: if you find a filament that does not spread flame, use it for the cover and the panel.
 - **The lid loop is a help, not a guarantee.** It does not notice a middle shell that was unscrewed and lifted together with everything above it.
-- **Do not lift the machine by the bottle pads.** In the simulation, a pad fell below the margin we want when pulled with 53 N. Lift it by the base of the lower floor, without the bottles.
+- **Do not lift the machine by the bottle pads.** In the simulation, a pad fell below the margin we want when pulled with 53 N. Lift it by the plinth, without the bottles.
 - **Food:** only the tube and the bottle touch the flavor. Use food-grade ones and wash them at every change.
-- **Get a second opinion:** show the circuit to someone who knows electronics before you power it.
+- **Get a second opinion:** show the circuit to someone who knows electronics, and the 230 V part to an electrician, before you power it.
 
 ## What is still assumed
 
-The model assumes a motor with a 40 mm body and a 22 mm shaft, and a 60 × 130 mm bottle. Measure yours before printing. The 0.25 ml per turn is also a calculation: [test 3](../codigo) shows the real value. The HW-201 rails assume a 32 × 14 mm board, up to 15 mm wide and 2 mm thick, with the 5 mm lamps side by side at one end. Check yours before printing the base.
+The model assumes a motor with a 40 mm body and a 22 mm shaft, and a 60 × 130 mm bottle. Measure yours before printing. The 85 × 58 × 33 mm supply and the 31.5 × 27.5 mm inlet cutout are also common sizes, not measurements of yours. The 0.25 ml per turn is also a calculation: [test 3](../codigo) shows the real value. The HW-201 rails assume a 32 × 14 mm board, up to 15 mm wide and 2 mm thick, with the 5 mm lamps side by side at one end. Check yours before printing the base.

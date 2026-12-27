@@ -41,13 +41,15 @@ Tire a tampa, desça o andar novo, ligue um conector, passe os tubos e devolva a
 - **Um sensor infravermelho na torre**, que percebe passo perdido e corrige antes de dosar
 - **Etiquetas nos frascos**, opcionais: um resistor embaixo de cada um diz à máquina qual sabor está ali
 - **Trilhos e canaletas** para os tubos e os fios
+- **Fonte por dentro**, num rodapé fechado, com um cabo de força comum de computador
+- **Circuito modular:** placas, motores e sensores se ligam por plugues, sem solda dentro da máquina
 - **Um ESP32** e drivers DRV8825 comuns
 - **Sem trilho nem rolamento especial:** só um 608 por bomba
-- **Só 26 parafusos no primeiro andar** e 18 em cada andar a mais. As bombas fecham com encaixes
+- **Só 27 parafusos no primeiro andar** e 18 em cada andar a mais. As bombas fecham com encaixes
 - **Impressa em PETG** numa Ender 3, uma cor por peça
 - **Um laço de segurança** que deve parar os motores quando a tampa abre
 
-Um andar com 10 bombas sai por **cerca de 124 €**, com o filamento. Os preços são estimativas. Dá para começar com duas ou três bombas: a página [Materiais](https://evon09.github.io/Drink-Ai/docs/materiais.html?lang=pt) refaz a conta para o seu tamanho.
+Um andar com 10 bombas sai por **cerca de 146 €**, com o filamento. Os preços são estimativas. Dá para começar com duas ou três bombas: a página [Materiais](https://evon09.github.io/Drink-Ai/docs/materiais.html?lang=pt) refaz a conta para o seu tamanho.
 
 | Dois andares | Um andar só | Costas |
 |---|---|---|
@@ -81,7 +83,8 @@ Abra o [Modelo 3D](https://evon09.github.io/Drink-Ai/docs/modelo.html?lang=pt) n
 
 Antes de ligar qualquer coisa:
 
-- **Tire da tomada** para mexer nos fios e para pôr ou tirar um andar.
+- **Tire da tomada** para mexer nos plugues e para pôr ou tirar um andar.
+- **Há 230 V no rodapé.** Eles ficam numa caixa fechada, e o fio terra é obrigatório. Peça a um eletricista para conferir essa parte antes de ligar.
 - **Regule os drivers** em 0,50 V antes de ligar os motores. Motor quente amolece o plástico.
 - **Peça uma segunda opinião:** o circuito ainda não foi testado. Mostre para alguém que entende antes de ligar.
 
