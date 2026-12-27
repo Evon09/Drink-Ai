@@ -13,10 +13,10 @@ A lista de compras, com as quantidades para a sua máquina, está na página [Ma
 
 | Módulo | O que tem | Como prende no resto |
 |---|---|---|
-| Rodapé | Fonte, tomada e placa principal | Fica embaixo de tudo |
+| Rodapé | Fonte, cabo de força e placa principal | Fica embaixo de tudo |
 | Bombas | Dez iguais, fecham com encaixes | Trilho e pino, sem parafuso |
 | Torre | Motores e placa do andar | Dois parafusos |
-| Andar | Base, bombas, torre e casca | Seis plugues e dois parafusos |
+| Andar | Base, bombas, torre e casca | Cinco plugues e dois parafusos |
 | Topo | Lago, pedras e chave | Um plugue e dois parafusos |
 
 Toda a solda é na bancada. Dentro da máquina, só plugues.
@@ -24,7 +24,7 @@ Toda a solda é na bancada. Dentro da máquina, só plugues.
 ## Antes de imprimir tudo
 
 1. **Escolha quantos andares.** O de baixo funciona sozinho, com o lago por cima. Comece por ele.
-2. **Meça a fonte e a tomada.** O rodapé, a tampa da rede e o painel seguem estas medidas: fonte de 85 × 58 × 33 mm e recorte de 31,5 × 27,5 mm. As suas são outras? Mude antes de imprimir.
+2. **Meça a fonte.** O rodapé, o telhado e a tampa da rede supõem 85 × 58 × 33 mm. A sua é outra? Mude antes de imprimir.
 3. **Meça os motores e os frascos.** O corpo do motor pode ter até 43 mm. O modelo supõe eixo de 22 mm: com outro tamanho, a lâmina e o pinhão precisam mudar. O frasco pode ter até 62 mm de diâmetro e 128 mm de altura com a tampa, ou 123 mm se levar etiqueta.
 4. **Confira a mesa.** Rodapé, base e casca têm 216 mm e cabem em 220 × 220 mm, mas sem aba (brim). Imprima só a primeira camada da base e veja se ela não sai da mesa.
 5. **Imprima uma bomba e uma junta.** Uma bomba completa, um pino-guia, um pescoço e um eixo com garra. Se a bomba puxar água e a garra encaixar sem forçar, imprima o resto.
@@ -35,7 +35,7 @@ As configurações de cada peça estão em [3d](../3d/README.pt.md).
 
 Solde tudo antes, seguindo o [esquema](projeto.md#ligações).
 
-1. **Placa principal.** Use a placa perfurada de 7 × 9 cm inteira. Solde soquetes para o ESP32 e o driver, o borne dos 12 V, o porta-fusível de 4 A, o conversor de 5 V e seis plugues com nome: ANDARES, FRASCOS, TORRE, SENSOR, ZERO e CASCA.
+1. **Placa principal.** Corte a placa perfurada de 7 × 9 cm em 60 × 80 mm. Solde soquetes para o ESP32 e o driver, o borne dos 12 V, o porta-fusível de 4 A, o conversor de 5 V, embaixo do ESP32, e seis plugues com nome: ANDARES, FRASCOS, TORRE, SENSOR, ZERO e CASCA.
 2. **Jumper dos 5 V.** Ponha um entre a saída do conversor e o VIN do ESP32. Tire-o sempre que usar o USB com os 12 V ligados.
 3. **Placas dos andares.** São todas iguais, de 40 × 34 mm, com um DRV8825 em soquete, um capacitor de 100 µF entre VMOT e GND e quatro plugues: ENTRA, SAI, motor e sensor.
 4. **Confira com o multímetro.** 12 V e GND não podem apitar entre si em nenhuma placa.
@@ -49,19 +49,20 @@ Solde tudo antes, seguindo o [esquema](projeto.md#ligações).
 > [!CAUTION]
 > Nada na parede até a tampa da rede estar parafusada. O terra, verde e amarelo, é obrigatório: a carcaça da sua fonte é de metal.
 
-1. Cole os seis pés embaixo. Deite a placa principal no meio do rodapé e empurre para o lado da janela do USB. Ela entra sob os trilhos e passa por um ressalto, sem parafuso.
-2. Desça a fonte com os parafusos virados para a tomada e aperte a parte de trás até os dois ganchos estalarem.
-3. Encaixe a tomada e a tecla no painel, por fora. Ponha um fusível retardado de 2 A.
-4. Desça o painel nas ranhuras e ligue três fios de 0,75 mm²:
-   - **Fase, marrom:** tomada, tecla e borne L.
-   - **Neutro, azul:** tomada e borne N.
-   - **Terra, verde e amarelo:** direto da tomada ao borne de terra.
-5. Use terminais fêmea isolados na tomada e na tecla, e garfos na fonte. Puxe cada fio: nenhum pode sair. Junte os três com uma abraçadeira perto do borne.
-6. Feche a tampa amarela com três M3 × 10. A lâmina dela separa a rede dos 12 V.
-7. Ligue o vermelho no +V e o preto no −V, e os dois no borne azul da placa.
-8. Com tudo fora da parede, meça o terra: menos de 1 Ω entre o pino do meio da tomada e a carcaça da fonte.
-9. Tire o ESP32 e os drivers dos soquetes. Ligue numa tomada com terra, protegida pelo diferencial do quadro. Meça 12 V no borne e acerte o conversor em 5,0 V. Tire da parede e encaixe os módulos.
-10. Cole três pés no pilar do laguinho. Encaixe o pilar e a bandeja nos dois pinos da frente do rodapé, sem parafuso. Encaixe o gomo na bandeja e o bico no gomo, até os botões estalarem. Com um andar só, use o gomo também: sem ele não cabe um copo.
+1. Cole os seis pés embaixo. Se for usar as etiquetas, deslize a leitora deitada nos dois trilhos do lado direito e ligue nela os fios das folhas, na ordem das bombas. Eles passam pelos rasgos da parede e por sulcos no piso, alguns embaixo da placa: por isso vão antes dela.
+2. Incline a placa principal, enfie a borda de fora sob as duas abas e deite. Ela cai atrás de dois ressaltos, sem parafuso, com o USB virado para a janela.
+3. Ponha o prensa-cabo PG9 no furo de trás, com a porca por dentro. Passe o cabo de força e deixe 1 cm da capa para dentro. Aperte até a capa não escorregar, nem puxando com força. Quem segura o cabo é a capa, nunca os fios.
+4. Ponha a fonte no berço, com os parafusos virados para o cabo. Ela só pousa: quem segura é o telhado.
+5. Prense um garfo isolado em cada fio e ligue na fonte:
+   - **Fase, marrom:** borne L.
+   - **Neutro, azul:** borne N.
+   - **Terra, verde e amarelo:** borne de terra. Deixe este 2 cm mais longo: num puxão, ele é o último a soltar.
+6. Ligue o vermelho no +V e o preto no −V, e os dois no borne azul da placa. Puxe cada fio: nenhum pode sair. Se a fonte tiver a chavinha 115/230, ela fica em 230.
+7. Com tudo fora da parede, meça o terra: menos de 1 Ω entre o pino terra da ficha e a carcaça da fonte.
+8. Entre com a traseira do telhado amarelo sob as duas garras e abaixe a frente. A lâmina de dentro separa a rede dos 12 V. Feche a tampa da rede com três M3 × 10: ela também prende o telhado.
+9. Tire o ESP32 e os drivers dos soquetes. Ligue numa tomada com terra, protegida pelo diferencial do quadro. Meça 12 V no borne e acerte o conversor em 5,0 V.
+10. Deixe a fonte ligada meia hora. O telhado pode ficar morno. Se não der para manter a mão nele, tire da parede e procure a causa. Depois tire da parede e encaixe os módulos.
+11. Deixe a bandeja do copo na mesa, levante a frente do rodapé e desça: os dois pinos dela entram por baixo. Encaixe nela o gomo de 166 mm, que é o mais longo, e o bico no gomo, até os botões estalarem.
 
 ![O rodapé aberto e fechado](img/rodape.png)
 
@@ -103,19 +104,19 @@ Faça as outras do mesmo jeito e marque cada tubo SAI com o andar e a essência.
 
 ## O andar de baixo
 
-1. Rosqueie três pinos-guia embaixo da base, com a mão ou com uma moeda. O quarto furo, atrás, fica vazio: ali embaixo está a tomada.
+1. Rosqueie três pinos-guia embaixo da base, com a mão ou com uma moeda. O quarto furo, atrás e à esquerda, fica vazio: ali embaixo passa a rede.
 2. Cole a chave da casca no apoio da frente, alavanca para cima. Desça o HW-201 em pé nos dois trilhos da frente do poço, com as lâmpadas em cima e viradas para o centro.
-3. Desça os cabos SENSOR, ZERO, CASCA e FRASCOS pela passagem da base. O maior plugue passa inteiro.
+3. Desça os cabos SENSOR, ZERO e CASCA pela abertura ao lado da janela grande, junto com os dois da torre. O maior plugue passa inteiro.
 4. **Teste antes das bombas.** Ponha a mesa na base, com a chave de zero para a frente e três M3 × 16. Deixe o andar ao lado do rodapé e ligue os plugues. Use o USB com o jumper dos 5 V fora. Faça os **[testes 5, 6 e 10](../codigo/README.pt.md)**, tire da parede e solte a mesa.
-5. Se quiser as etiquetas, deite agora os fios delas no sulco do piso e nas calhas do poço. Clique um plugue de 3 vias em cada cabo, encaixe a leitora nos dois rasgos e ligue os plugues no pente dela, na ordem das bombas.
-6. Desça as bombas com a fenda alinhada **de lado para o centro**. Deite cada tubo SAI numa raia dos pentes do piso, até a porta da frente, metade por cada lado. Cada bomba desce num trilho da borda e num pino do fundo, sem parafuso.
-7. Alinhe a lâmina e todas as fendas de lado para o centro. Desça a mesa com a chave de zero para a frente e aperte três M3 × 16, girando a torre para alcançá-los.
-8. Gire a torre com a mão: a lâmina atravessa as dez fendas sem raspar.
+5. Desça as bombas com a fenda alinhada **de lado para o centro**. Deite cada tubo SAI numa raia dos pentes do piso, até a porta da frente, metade por cada lado. Cada bomba desce num trilho da borda e num pino do fundo, sem parafuso.
+6. Alinhe a lâmina e todas as fendas de lado para o centro. Desça a mesa com a chave de zero para a frente e aperte três M3 × 16, girando a torre para alcançá-los.
+7. Gire a torre com a mão: a lâmina atravessa as dez fendas sem raspar.
+8. Deixe a torre no meio da volta e prenda os cinco cabos com uma abraçadeira no furo ao lado da abertura. Assim eles torcem só dentro do pescoço oco, e não raspam no telhado da fonte.
 9. Vista a casca de cima para baixo, com a concha para a frente e os tubos ENTRA saindo pelos arcos. Aperte cada um no seu trilho, com o dedo. Dois M3 × 8 escareados, um de cada lado, perto da borda de baixo.
-10. **Tire da tomada.** Com o andar em pé ao lado do rodapé, ligue os seis plugues pelo nome. Nenhum entra ao contrário. Deite a sobra dos cabos sobre a placa, longe do centro, porque ali eles torcem 270°. Fio solto na frente das lâmpadas engana o sensor.
-11. Desça o andar com os três pinos nos copos do rodapé e aperte dois M3 × 8 por fora, um de cada lado.
+10. **Tire da tomada.** Com o andar em pé ao lado do rodapé, ligue os cinco plugues pelo nome: ANDARES, TORRE, SENSOR, ZERO e CASCA. Nenhum entra ao contrário. O FRASCOS vem da leitora e já está ligado. Deite a sobra dos cabos sobre a placa. Fio solto na frente das lâmpadas engana o sensor.
+11. Desça o andar com os três pinos nos copos do rodapé: o telhado da fonte entra na janela da base. Aperte dois M3 × 8 por fora, um de cada lado.
 12. Junte as pontas dos tubos com fita, passe o feixe pelo bico e ponha cada tubo num furo da ponteira, com 3 mm para fora. Ela só encaixa, sem cola.
-13. Encha cada folha com 5 mm de água por uma hora. Se pingar, imprima com mais paredes. Depois ponha um poste curto embaixo dela e empurre a lingueta para o vão entre a base e o rodapé.
+13. Encha cada folha com 5 mm de água por uma hora. Se pingar, imprima com mais paredes. As de baixo ficam na mesa: empurre a lingueta para baixo do rodapé. O cabo de força sai atrás, entre dois frascos.
 
 ## Outro andar
 
@@ -123,16 +124,16 @@ O corpo é igual ao de baixo, com três diferenças: a torre leva só o motor da
 
 1. Rosqueie os quatro pinos-guia embaixo da base.
 2. Passe o cabo chato pelo eixo com garra ainda sem o plugue de baixo, e então prense o plugue. É o único que se prensa com a peça no lugar.
-3. Ponha um poste no olho de cada folha de baixo. As folhas de cima apoiam neles e no topo da casca de baixo.
+3. Ponha um poste no olho de cada folha de baixo: de 170 mm no primeiro andar, porque ele nasce na mesa, e de 142 mm nos outros. As folhas de cima apoiam neles e no topo da casca de baixo.
 4. **Tire da tomada.** Tire o lago e solte o plugue da chave do topo. Com ajuda, uma pessoa segura o andar novo e a outra liga o cabo dele nesse mesmo soquete.
 5. Desça com os quatro pinos nos copos. Ele para 6 mm acima. Pelo furo do topo, gire a garra com a mão até ela cair no lugar. Só há uma posição. Se travar, não force: a lâmina está torta.
 6. Aperte dois M3 × 8 escareados por fora, um de cada lado, logo abaixo da junta. Eles entram na canaleta dos pinos e seguram o andar.
-7. Passe os tubos do andar novo pela abertura de trás do bambu, até a ponteira. Com etiquetas, ligue também o cabo de 10 vias, por dentro do bambu.
+7. Passe os tubos do andar novo pela abertura de trás do bambu, até a ponteira. Com etiquetas, ligue também o cabo de 10 vias: ele sai da leitora pelo corte na frente do rodapé e sobe por dentro do bambu. A leitora deste andar fica em pé, no berço do poço.
 8. Em [ajustes.h](../codigo/libraries/DrinkAi/src/ajustes.h), mude `ANDARES`. **[Teste 8](../codigo/README.pt.md)**.
 
 ## O topo
 
-1. Encaixe o broto no alto do bambu.
+1. Encaixe o broto no alto do bambu. Com três andares, vai antes um gomo de 138 mm.
 2. Solde dois fios de 12 cm na microchave, em C e NO, com um plugue de 2 vias. Ele entra nos pinos LAÇO e EN do soquete que ficou livre no último pescoço. O suporte encaixa em dois furos, sem parafuso. Sem o lago, os motores devem ficar desligados.
 3. Rosqueie cinco pinos-guia embaixo do lago, com a mão: quatro na borda e um no centro, que aperta a chave. Cole as pedras.
 4. Feche com dois M3 × 8 por fora, como entre os andares.

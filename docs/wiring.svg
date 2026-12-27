@@ -10,12 +10,12 @@
 <text x="38" y="172.5" font-size="12.5" fill="#1a1a1a" text-anchor="start" font-family="Consolas,monospace">N</text>
 <text x="38" y="190.5" font-size="12.5" fill="#1a1a1a" text-anchor="start" font-family="Consolas,monospace">⏚</text>
 <rect x="30" y="236" width="170" height="60" rx="10" fill="#fdf0ec" stroke="#c2452d" stroke-width="1.8"/>
-<text x="115" y="258" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="700">Inlet, 230 V</text>
-<text x="115" y="282" font-size="12.5" fill="#555" text-anchor="middle">2 A fuse and switch</text>
+<text x="115" y="258" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="700">Power cord</text>
+<text x="115" y="282" font-size="12.5" fill="#555" text-anchor="middle">230 V, earthed</text>
 <g class="fio" data-f="rede"><polyline points="70,236 70,200" fill="none" stroke="transparent" stroke-width="16"/><polyline class="l" points="70,236 70,200" fill="none" stroke="#c2452d" stroke-width="2.4" stroke-linejoin="round"/></g>
 <g class="fio" data-f="rede"><polyline points="85,236 85,200" fill="none" stroke="transparent" stroke-width="16"/><polyline class="l" points="85,236 85,200" fill="none" stroke="#c2452d" stroke-width="2.4" stroke-linejoin="round"/></g>
 <g class="fio" data-f="rede"><polyline points="100,236 100,200" fill="none" stroke="transparent" stroke-width="16"/><polyline class="l" points="100,236 100,200" fill="none" stroke="#c2452d" stroke-width="2.4" stroke-linejoin="round"/></g>
-<text x="112" y="223" font-size="12" fill="#c2452d" text-anchor="start" font-weight="700">boxed in</text>
+<text x="112" y="223" font-size="12" fill="#c2452d" text-anchor="start" font-weight="700">covered</text>
 <g class="fio" data-f="gnd"><path class="l" d="M200 180H216" stroke="#4a4a4a" stroke-width="2.4"/><rect class="r" x="216" y="170" width="40.8" height="20" rx="10" fill="#fff" stroke="#4a4a4a" stroke-width="1.8"/><text x="236.4" y="184.5" font-size="12" text-anchor="middle" fill="#4a4a4a" font-weight="700">GND</text></g>
 <g class="fio" data-f="fonte"><polyline points="200,150 290,150" fill="none" stroke="transparent" stroke-width="16"/><polyline class="l" points="200,150 290,150" fill="none" stroke="#b8860b" stroke-width="2.4" stroke-linejoin="round"/></g>
 <rect x="290" y="110" width="150" height="90" rx="10" fill="#f2f8fa" stroke="#173540" stroke-width="1.8"/>

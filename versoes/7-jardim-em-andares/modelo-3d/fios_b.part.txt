@@ -17,14 +17,14 @@ part "Fios das etiquetas, segundo andar" {
   color fio11.sides "#2b2e33"
   fio12 = tube(along: [[-125.62 mm, -41.85 mm, 0.90 mm], [-118.81 mm, -45.20 mm, 0.90 mm], [-116.48 mm, -46.35 mm, -0.55 mm], [-109.57 mm, -49.75 mm, -0.55 mm], [-108.98 mm, -51.84 mm, 2.10 mm], [-102.18 mm, -63.61 mm, 2.10 mm], [-98.87 mm, -62.74 mm, 2.10 mm], [-91.25 mm, -58.34 mm, 2.00 mm], [-48.39 mm, -33.59 mm, 2.00 mm], [-48.39 mm, -33.59 mm, 43.40 mm], [-37.91 mm, -27.54 mm, 43.40 mm], [-37.91 mm, -27.54 mm, 30.00 mm]], d: 0.85 mm, bend: 1.2 mm)
   color fio12.sides "#d9a400"
-  rabicho_fio0 = tube(along: [[42.36 mm, -19.84 mm, 33.00 mm], [42.36 mm, -19.84 mm, 29.50 mm], [45.49 mm, -3.17 mm, 29.60 mm], [43.58 mm, 13.43 mm, 29.60 mm], [35.81 mm, 28.23 mm, 29.60 mm], [23.24 mm, 39.23 mm, 34.60 mm], [23.24 mm, 40.50 mm, 38.60 mm], [23.24 mm, 32.80 mm, 38.20 mm], [23.24 mm, 32.80 mm, 33.40 mm]], d: 2 mm, bend: 1.6 mm)
+  rabicho_fio0 = tube(along: [[42.36 mm, -19.84 mm, 33.00 mm], [42.36 mm, -19.84 mm, 29.50 mm], [42.90 mm, 7.17 mm, 35.00 mm], [42.35 mm, 6.85 mm, 38.90 mm], [45.12 mm, 8.45 mm, 38.90 mm], [45.12 mm, 8.45 mm, 33.40 mm]], d: 2 mm, bend: 1.4 mm)
   color rabicho_fio0.sides "#2b2e33"
-  sketch plugue_fio0_plano on xy(21.8 mm) { outline = rect(7.4 mm, 2.5 mm, center: [23.24 mm, 32.8 mm]) }
+  sketch plugue_fio0_plano on xy(21.8 mm) { outline = turn(rect(2.5 mm, 7.4 mm, center: [43.3 mm, -15.24 mm]), 30 deg) }
   plugue_fio0 = extrude(plugue_fio0_plano, 12 mm)
   color plugue_fio0 "#1b1d20"
-  rabicho_fio1 = tube(along: [[-38.36 mm, -26.76 mm, 33.00 mm], [-38.36 mm, -26.76 mm, 29.50 mm], [-44.64 mm, -9.28 mm, 29.60 mm], [-44.70 mm, 9.02 mm, 29.60 mm], [-37.55 mm, 25.87 mm, 29.60 mm], [-24.36 mm, 38.55 mm, 29.60 mm], [-7.24 mm, 45.02 mm, 34.60 mm], [-7.24 mm, 40.50 mm, 38.60 mm], [-7.24 mm, 32.80 mm, 38.20 mm], [-7.24 mm, 32.80 mm, 33.40 mm]], d: 2 mm, bend: 1.6 mm)
+  rabicho_fio1 = tube(along: [[-38.36 mm, -26.76 mm, 33.00 mm], [-38.36 mm, -26.76 mm, 29.50 mm], [-42.64 mm, -8.61 mm, 29.60 mm], [-42.54 mm, 9.10 mm, 29.60 mm], [-35.39 mm, 25.29 mm, 29.60 mm], [-22.38 mm, 37.30 mm, 29.60 mm], [-5.66 mm, 43.13 mm, 29.60 mm], [12.00 mm, 41.81 mm, 29.60 mm], [27.66 mm, 33.57 mm, 35.00 mm], [27.11 mm, 33.25 mm, 38.90 mm], [29.88 mm, 34.85 mm, 38.90 mm], [29.88 mm, 34.85 mm, 33.40 mm]], d: 2 mm, bend: 1.4 mm)
   color rabicho_fio1.sides "#2b2e33"
-  sketch plugue_fio1_plano on xy(21.8 mm) { outline = rect(7.4 mm, 2.5 mm, center: [-7.24 mm, 32.8 mm]) }
+  sketch plugue_fio1_plano on xy(21.8 mm) { outline = turn(rect(2.5 mm, 7.4 mm, center: [43.3 mm, 15.24 mm]), 30 deg) }
   plugue_fio1 = extrude(plugue_fio1_plano, 12 mm)
   color plugue_fio1 "#1b1d20"
   frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

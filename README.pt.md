@@ -41,7 +41,7 @@ Tire a tampa, desça o andar novo, ligue um conector, passe os tubos e devolva a
 - **Um sensor infravermelho na torre**, que percebe passo perdido e corrige antes de dosar
 - **Etiquetas nos frascos**, opcionais: um resistor embaixo de cada um diz à máquina qual sabor está ali
 - **Trilhos e canaletas** para os tubos e os fios
-- **Fonte por dentro**, num rodapé fechado, com um cabo de força comum de computador
+- **Fonte por dentro**, num rodapé fino de 28 mm, embaixo da torre. Copo e frascos ficam direto na mesa
 - **Circuito modular:** placas, motores e sensores se ligam por plugues, sem solda dentro da máquina
 - **Um ESP32** e drivers DRV8825 comuns
 - **Sem trilho nem rolamento especial:** só um 608 por bomba
@@ -49,7 +49,7 @@ Tire a tampa, desça o andar novo, ligue um conector, passe os tubos e devolva a
 - **Impressa em PETG** numa Ender 3, uma cor por peça
 - **Um laço de segurança** que deve parar os motores quando a tampa abre
 
-Um andar com 10 bombas sai por **cerca de 146 €**, com o filamento. Os preços são estimativas. Dá para começar com duas ou três bombas: a página [Materiais](https://evon09.github.io/Drink-Ai/docs/materiais.html?lang=pt) refaz a conta para o seu tamanho.
+Um andar com 10 bombas sai por **cerca de 138 €**, com o filamento. Os preços são estimativas. Dá para começar com duas ou três bombas: a página [Materiais](https://evon09.github.io/Drink-Ai/docs/materiais.html?lang=pt) refaz a conta para o seu tamanho.
 
 | Dois andares | Um andar só | Costas |
 |---|---|---|

@@ -3,59 +3,59 @@ part "Placa principal" {
   material "FR4" (density: 1850 kg/m3)
   color "#2f7d4f"
   bought
-  designation "Placa perfurada inteira, 7 x 9 cm, com soquetes e plugues"
+  designation "Placa perfurada 7 x 9 cm, cortada em 60 x 80 mm, com soquetes e plugues"
   // Tudo encaixa: ESP32 e driver em soquetes, cada cabo no seu plugue com nome.
-  sketch placa_plano on xy { outline = rect(70 mm, 90 mm, corner: 1 mm) - repeat(circle(d: 3 mm), at: grid(center: [0, 0], count: [2, 2], step: [64 mm, 84 mm])) }
+  sketch placa_plano on xy { outline = rect(60 mm, 80 mm, corner: 1 mm) }
   placa = extrude(placa_plano, 1.6 mm)
-  sketch soq_esp_plano on xy(1.5 mm) { outline = rect(38.1 mm, 2.5 mm, center: [-10.2 mm, 3.3000000000000007 mm]) + rect(38.1 mm, 2.5 mm, center: [-10.2 mm, 28.7 mm]) }
+  sketch soq_esp_plano on xy(1.5 mm) { outline = rect(38.1 mm, 2.5 mm, center: [-7.4 mm, -36.7 mm]) + rect(38.1 mm, 2.5 mm, center: [-7.4 mm, -11.3 mm]) }
   soq_esp = extrude(soq_esp_plano, 8.6 mm)
   color soq_esp "#1b1d20"
-  sketch soq_drv_plano on xy(1.5 mm) { outline = rect(2.5 mm, 20.3 mm, center: [18.65 mm, 21 mm]) + rect(2.5 mm, 20.3 mm, center: [31.35 mm, 21 mm]) }
+  sketch soq_drv_plano on xy(1.5 mm) { outline = rect(2.5 mm, 20.3 mm, center: [-7.35 mm, 26.5 mm]) + rect(2.5 mm, 20.3 mm, center: [5.35 mm, 26.5 mm]) }
   soq_drv = extrude(soq_drv_plano, 8.6 mm)
   color soq_drv "#1b1d20"
-  sketch andares_plano on xy(1.5 mm) { outline = rect(8.90 mm, 27.92 mm, center: [27 mm, -6 mm]) }
+  sketch andares_plano on xy(1.5 mm) { outline = rect(8.90 mm, 27.92 mm, center: [23 mm, 22 mm]) }
   andares = extrude(andares_plano, 9.2 mm)
   color andares "#23262b"
-  sketch andares_oco on xy(1.5 mm + 9.2 mm) { outline = rect(6.50 mm, 25.52 mm, center: [27 mm, -6 mm]) + rect(3 mm, 4.4 mm, center: [23.40 mm, -6.00 mm]) }
+  sketch andares_oco on xy(1.5 mm + 9.2 mm) { outline = rect(6.50 mm, 25.52 mm, center: [23 mm, 22 mm]) + rect(3 mm, 4.4 mm, center: [19.40 mm, 22.00 mm]) }
   andares_dentro = cut(andares_oco, depth: 6.6 mm)
-  sketch frascos_plano on xy(1.5 mm) { outline = rect(8.90 mm, 20.30 mm, center: [10 mm, -10 mm]) }
+  sketch frascos_plano on xy(1.5 mm) { outline = rect(8.90 mm, 20.30 mm, center: [25 mm, -25 mm]) }
   frascos = extrude(frascos_plano, 9.2 mm)
   color frascos "#23262b"
-  sketch frascos_oco on xy(1.5 mm + 9.2 mm) { outline = rect(6.50 mm, 17.90 mm, center: [10 mm, -10 mm]) + rect(3 mm, 4.4 mm, center: [6.40 mm, -10.00 mm]) }
+  sketch frascos_oco on xy(1.5 mm + 9.2 mm) { outline = rect(6.50 mm, 17.90 mm, center: [25 mm, -25 mm]) + rect(3 mm, 4.4 mm, center: [21.40 mm, -25.00 mm]) }
   frascos_dentro = cut(frascos_oco, depth: 6.6 mm)
-  sketch torre_plano on xy(1.5 mm) { outline = rect(5.75 mm, 12.40 mm, center: [27 mm, -29 mm]) }
+  sketch torre_plano on xy(1.5 mm) { outline = rect(5.75 mm, 12.40 mm, center: [13.6 mm, 28 mm]) }
   torre = extrude(torre_plano, 7 mm)
   color torre "#eef0ea"
-  sketch sensor_plano on xy(1.5 mm) { outline = rect(5.75 mm, 9.90 mm, center: [10 mm, -29 mm]) }
+  sketch sensor_plano on xy(1.5 mm) { outline = rect(5.75 mm, 9.90 mm, center: [13.6 mm, 15 mm]) }
   sensor = extrude(sensor_plano, 7 mm)
   color sensor "#eef0ea"
-  sketch zero_c_plano on xy(1.5 mm) { outline = rect(5.75 mm, 7.40 mm, center: [-5 mm, -12 mm]) }
+  sketch zero_c_plano on xy(1.5 mm) { outline = rect(7.40 mm, 5.75 mm, center: [5 mm, 10.2 mm]) }
   zero_c = extrude(zero_c_plano, 7 mm)
   color zero_c "#eef0ea"
-  sketch casca_c_plano on xy(1.5 mm) { outline = rect(5.75 mm, 7.40 mm, center: [-5 mm, -26 mm]) }
+  sketch casca_c_plano on xy(1.5 mm) { outline = rect(7.40 mm, 5.75 mm, center: [-5 mm, 10.2 mm]) }
   casca_c = extrude(casca_c_plano, 7 mm)
   color casca_c "#eef0ea"
   // Fusível de 4 A na entrada dos 12 V: um curto abre aqui, não nos fios finos.
-  sketch fusivel_plano on xy(1.5 mm) { outline = rect(22.6 mm, 9 mm, center: [-21 mm, -14 mm]) }
+  sketch fusivel_plano on xy(1.5 mm) { outline = rect(22.6 mm, 9 mm, center: [7 mm, 1 mm]) }
   porta_fusivel = extrude(fusivel_plano, 5 mm)
   color porta_fusivel "#1b1d20"
-  sketch vidro_plano on yz(-31 mm) { outline = circle(d: 5.2 mm, center: [-14 mm, 8 mm]) }
+  sketch vidro_plano on yz(-3 mm) { outline = circle(d: 5.2 mm, center: [1 mm, 8 mm]) }
   vidro = extrude(vidro_plano, 20 mm)
   color vidro "#dfe6e4"
   // Jumper dos 5 V: tire-o para usar o USB e os 12 V juntos.
-  sketch jumper_plano on xy(1.5 mm) { outline = rect(5.1 mm, 2.5 mm, center: [-16 mm, 38 mm]) }
+  sketch jumper_plano on xy(1.5 mm) { outline = rect(5.1 mm, 2.5 mm, center: [-22 mm, 2 mm]) }
   jumper = extrude(jumper_plano, 8 mm)
   color jumper "#d23a2e"
-  // Borne de parafuso dos 12 V.
-  sketch borne_plano on xy(1.5 mm) { outline = rect(10.2 mm, 8 mm, center: [27 mm, 36.4 mm]) }
+  // Borne de parafuso dos 12 V, virado para a fonte.
+  sketch borne_plano on xy(1.5 mm) { outline = rect(8 mm, 10.2 mm, center: [24.5 mm, 0]) }
   borne = extrude(borne_plano, 10 mm)
   color borne "#2f6fd0"
-  sketch nomes_plano on xy(1.5 mm) { outline = turn(text("ANDARES", height: 2.6 mm, font: bold, at: [-6 mm, -32.8 mm], align: center), 90 deg) + turn(text("FRASCOS", height: 2.6 mm, font: bold, at: [-10 mm, -3.6 mm], align: center), 90 deg) + turn(text("TORRE", height: 2.6 mm, font: bold, at: [-29 mm, -32.6 mm], align: center), 90 deg) + turn(text("SENSOR", height: 2.4 mm, font: bold, at: [-29 mm, -15.4 mm], align: center), 90 deg) + turn(text("ZERO", height: 2.4 mm, font: bold, at: [-12 mm, 10 mm], align: center), 90 deg) + turn(text("CASCA", height: 2.4 mm, font: bold, at: [-26 mm, 10 mm], align: center), 90 deg) + text("12 V", height: 2.4 mm, font: bold, at: [27 mm, 41 mm], align: center) + text("DrinkAi", height: 5 mm, font: bold, at: [-22 mm, -34 mm], align: center) }
+  sketch nomes_plano on xy(1.5 mm) { outline = turn(text("ANDARES", height: 2 mm, font: bold, at: [22 mm, -29.7 mm], align: center), 90 deg) + text("FRASCOS", height: 2 mm, font: bold, at: [23.6 mm, -37.8 mm], align: center) + turn(text("TORRE", height: 2.2 mm, font: bold, at: [28 mm, -9.6 mm], align: center), 90 deg) + text("SENSOR", height: 1.6 mm, font: bold, at: [13.9 mm, 7.1 mm], align: center) + text("ZERO", height: 1.9 mm, font: bold, at: [5 mm, 14.3 mm], align: center) + text("CASCA", height: 1.9 mm, font: bold, at: [-5 mm, 14.3 mm], align: center) + text("12 V", height: 1.7 mm, font: bold, at: [25.2 mm, 5.7 mm], align: center) + text("DrinkAi", height: 3 mm, font: bold, at: [-14 mm, -6.6 mm], align: center) }
   nomes = extrude(nomes_plano, 0.2 mm)
   color nomes "#ffffff"
-  frame esp = place(origin: [-10.2 mm, 16 mm, 10.1 mm], z: [0, 0, 1], x: [1, 0, 0])
-  frame drv = place(origin: [25 mm, 21 mm, 10.1 mm], z: [0, 0, 1], x: [1, 0, 0])
-  frame cap = place(origin: [14.6 mm, 38.6 mm, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
-  frame buck = place(origin: [1 mm, 37.6 mm, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame esp = place(origin: [-7.4 mm, -24 mm, 10.1 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame drv = place(origin: [-1 mm, 26.5 mm, 10.1 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame cap = place(origin: [-14 mm, 20 mm, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame buck = place(origin: [-6 mm, -24 mm, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

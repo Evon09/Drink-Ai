@@ -41,7 +41,7 @@ Take off the lid, lower the new floor, plug in one connector, pass the tubes and
 - **An infrared sensor on the tower**, which notices lost steps and corrects them before pouring
 - **Bottle tags**, optional: a resistor under each bottle tells the machine which flavor is there
 - **Rails and channels** for the tubes and wires
-- **The supply inside**, in a closed plinth, and a common computer power cord
+- **The supply inside**, in a slim 28 mm plinth, under the tower. The cup and the bottles sit right on the table
 - **A modular circuit:** boards, motors and sensors are joined by plugs, with no soldering inside the machine
 - **One ESP32** and common DRV8825 drivers
 - **No rails or special bearings:** just one 608 per pump
@@ -49,7 +49,7 @@ Take off the lid, lower the new floor, plug in one connector, pass the tubes and
 - **Printed in PETG** on an Ender 3, one color per part
 - **A safety loop** that is meant to stop the motors when the lid opens
 
-One floor with 10 pumps costs **about €146**, filament included. The prices are estimates. You can start with two or three pumps: the [Materials](https://evon09.github.io/Drink-Ai/docs/materiais.html?lang=en) page redoes the sums for your size.
+One floor with 10 pumps costs **about €138**, filament included. The prices are estimates. You can start with two or three pumps: the [Materials](https://evon09.github.io/Drink-Ai/docs/materiais.html?lang=en) page redoes the sums for your size.
 
 | Two floors | A single floor | Back |
 |---|---|---|

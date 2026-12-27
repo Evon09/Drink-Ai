@@ -7,96 +7,95 @@ part "Rodapé de energia" {
 
   // Medidas da fonte metálica. Meça a sua antes de imprimir.
   param fonte_l = 58 mm in 50..58 mm "Largura da fonte"
-  param fonte_c = 85 mm in 78..88 mm "Comprimento da fonte"
-  param fonte_a = 33 mm in 28..34 mm "Altura da fonte"
-  param divisa = 42.2 mm in 38..46 mm "Divisa entre o terra e o -V no borne"
-  let teto = -41.1 mm + fonte_a + 0.2 mm
-  let fim = 45.4 mm - fonte_c - 0.8 mm
-  let lado = 13.6 mm + fonte_l + 0.8 mm
+  param fonte_c = 85 mm in 78..85 mm "Comprimento da fonte"
+  let meia = fonte_l / 2 + 0.4 mm
+  let fim = 42.9 mm - fonte_c - 0.8 mm
   let seixo = formula(d, is: offset(round(circle(r: 108 mm) - circle(r: 63 mm, center: [0, -131 mm]), 5 mm), d))
-  // Andar zero: a mesma junta dos outros andares, com a fonte e a placa principal dentro.
-  sketch piso_plano on xy(-46 mm) { outline = seixo(0 mm) }
-  piso = extrude(piso_plano, 2.4 mm)
-  sketch parede_plano on xy(-43.800000000000004 mm) { outline = seixo(0 mm) - seixo(-2.2 mm) }
-  parede = extrude(parede_plano, 43.8 mm)
-  // Nicho recuado da tomada: a base de cima faz de beiral.
-  sketch nicho_plano on xy(0.1 mm) { outline = turn(rect(120 mm, 30 mm, center: [0 mm, 111 mm]), 30 deg) }
-  nicho = cut(nicho_plano, depth: 43.7 mm)
+  // Baixo e chanfrado: some atrás dos frascos, e a máquina parece flutuar. A fonte sobe no vão seco do andar.
+  sketch planta on xy(-28 mm) { outline = seixo(0 mm) }
+  corpo = extrude(planta, 28 mm)
+  pe_fino = chamfer(edges(corpo.bottom, corpo.sides), 6 mm)
+  oco = shell(open: corpo.top, wall: 2.4 mm)
+  // Recorte atrás: o cabo de força sai rente, entre dois frascos.
+  sketch nicho_plano on xy(0.1 mm) { outline = turn(rect(49.8 mm, 30 mm, center: [8.5 mm, 111 mm]), 30 deg) }
+  nicho = cut(nicho_plano, depth: 28.2 mm)
   // why: a rede de 230 V fica numa caixa fechada, separada da placa e dos 12 V por paredes.
-  sketch caixa_plano on xy(-43.800000000000004 mm) { outline = turn(rect(divisa + 43 mm, 2 mm, center: [divisa / 2 - 20.9 mm, 53 mm]) + rect(1.6 mm, 8.2 mm, center: [divisa, 49.8 mm]) + rect(2 mm, 46 mm, center: [-41.4 mm, 75 mm]) + rect(2 mm, 45 mm, center: [lado + 1 mm, 57.5 mm]), 30 deg) & seixo(-1 mm) }
-  caixa = extrude(caixa_plano, teto - -43.800000000000004 mm)
-  // Ranhuras do painel da tomada: ele desce pronto, e a tampa o prende.
-  sketch guia_painel on xy(-43.800000000000004 mm) { outline = turn(rect(8 mm, 9.6 mm, center: [-43.4 mm, 93.2 mm]) + rect(8 mm, 9.6 mm, center: [43.4 mm, 93.2 mm]), 30 deg) & seixo(0 mm) }
-  guias_painel = extrude(guia_painel, teto - -43.800000000000004 mm)
-  sketch soleira_plano on xy(-43.800000000000004 mm) { outline = turn(rect(84 mm, 1.8 mm, center: [0 mm, 97.1 mm]) + rect(84 mm, 1.8 mm, center: [0 mm, 92.6 mm]), 30 deg) }
-  soleira = extrude(soleira_plano, 2.2 mm)
-  sketch ranhura_plano on xy(0.1 mm) { outline = turn(rect(85 mm, 2.6 mm, center: [0 mm, 94.85 mm]), 30 deg) }
-  ranhura = cut(ranhura_plano, depth: 43.7 mm)
+  sketch caixa_plano on xy(-25.8 mm) { outline = turn(rect(15.4 mm, 1.6 mm, center: [-8.4 mm, 49.6 mm]) + rect(2 mm, 47 mm, center: [-15.4 mm, 72.3 mm]) + rect(2 mm, 50.2 mm, center: [meia + 1.8 mm, 70.7 mm]) + rect(48.8 mm, 2.4 mm, center: [8.4 mm, 94.6 mm]), 30 deg) & seixo(-6.2 mm) }
+  caixa = extrude(caixa_plano, 23.2 mm)
+  sketch caixa_baixa on xy(-25.8 mm) { outline = turn(rect(1.6 mm, 7.6 mm, center: [-0.75 mm, 46.6 mm]) + rect(2 mm, 4 mm, center: [meia + 1.8 mm, 44.6 mm]), 30 deg) }
+  caixa_c = extrude(caixa_baixa, 21.3 mm)
+  sketch caixa_alta on xy(-21.4 mm) { outline = turn(rect(2 mm, 56 mm, center: [-15.4 mm, 76.8 mm]) + rect(2 mm, 59.4 mm, center: [meia + 1.8 mm, 75.3 mm]) + rect(48.8 mm, 2.4 mm, center: [8.4 mm, 94.6 mm]), 30 deg) & seixo(-0.4 mm) }
+  caixa_b = extrude(caixa_alta, 18.8 mm)
+  // Furo do prensa-cabo PG9: segura o cabo pela capa, e um puxão não chega nos fios.
+  frame saida = place(origin: [-44.4359 mm, 84.9652 mm, -14 mm], z: [-0.5, 0.8660254, 0], x: [0.8660254, 0.5, 0])
+  prensa = hole(saida, at: [0, 0], d: 15.6 mm, depth: 3 mm)
   // Colunas dos três parafusos da tampa da rede.
-  sketch colunas_plano on xy(-43.800000000000004 mm) { outline = turn(repeat(circle(d: 8 mm), at: [[-36.6 mm, 57.4 mm], [lado - 3.4 mm, 62 mm], [44 mm, 84 mm]]), 30 deg) }
-  colunas = extrude(colunas_plano, teto - -43.800000000000004 mm)
-  sketch furos_plano on xy(teto + 0.1 mm) { outline = turn(repeat(circle(d: 2.6 mm), at: [[-36.6 mm, 57.4 mm], [lado - 3.4 mm, 62 mm], [44 mm, 84 mm]]), 30 deg) }
+  sketch colunas_plano on xy(-25.8 mm) { outline = turn(repeat(circle(d: 8 mm), at: [[-9.5 mm, 55.5 mm], [26.4 mm, 53.5 mm], [25.4 mm, 88 mm]]), 30 deg) }
+  colunas = extrude(colunas_plano, 23.2 mm)
+  sketch furos_plano on xy(-2.5 mm) { outline = turn(repeat(circle(d: 2.6 mm), at: [[-9.5 mm, 55.5 mm], [26.4 mm, 53.5 mm], [25.4 mm, 88 mm]]), 30 deg) }
   furos = cut(furos_plano, depth: 11 mm)
-  // Berço da fonte: quatro apoios, cantos, e dois ganchos que estalam atrás.
-  sketch apoio_plano on xy(-43.800000000000004 mm) { outline = turn(repeat(rect(9 mm, 9 mm), at: [[20 mm, 38 mm], [lado - 6.4 mm, 38 mm], [20 mm, fim + 7 mm], [lado - 6.4 mm, fim + 7 mm]]), 30 deg) }
-  apoio = extrude(apoio_plano, 2.7 mm)
-  sketch canto_plano on xy(-43.800000000000004 mm) { outline = turn(rect(2 mm, 14 mm, center: [12.6 mm, fim + 9 mm]) + rect(2 mm, 14 mm, center: [lado + 1 mm, fim + 9 mm]) + rect(6 mm, 2 mm, center: [16 mm, 46.6 mm]) + rect(6 mm, 2 mm, center: [lado - 2.4 mm, 46.6 mm]), 30 deg) }
-  canto = extrude(canto_plano, 6.2 mm)
-  sketch gancho_plano on xy(-43.800000000000004 mm) { outline = turn(repeat(rect(12 mm, 2.4 mm), at: [[28 mm, fim - 1.2 mm], [lado - 14.4 mm, fim - 1.2 mm]]), 30 deg) }
-  gancho = extrude(gancho_plano, teto - -43.800000000000004 mm + 0.2 mm)
-  sketch dente_a on xy(teto + 0.1 mm) { outline = turn(rect(12 mm, 4 mm, center: [28 mm, fim - 0.4 mm]), 30 deg) }
-  sketch dente_b on xy(teto + 2.6 mm) { outline = turn(rect(12 mm, 2.2 mm, center: [28 mm, fim - 1.3 mm]), 30 deg) }
-  dente = loft([dente_a, dente_b])
-  sketch dente_c on xy(teto + 0.1 mm) { outline = turn(rect(12 mm, 4 mm, center: [lado - 14.4 mm, fim - 0.4 mm]), 30 deg) }
-  sketch dente_d on xy(teto + 2.6 mm) { outline = turn(rect(12 mm, 2.2 mm, center: [lado - 14.4 mm, fim - 1.3 mm]), 30 deg) }
-  dente2 = loft([dente_c, dente_d])
-  // Berço da placa principal: desliza sob dois trilhos e passa por um ressalto. Sem parafuso.
-  sketch pes_plano on xy(-43.800000000000004 mm) { outline = turn(rect(68 mm, 3 mm, center: [-52 mm, -37.3 mm]) + rect(68 mm, 3 mm, center: [-52 mm, 49.3 mm]) + rect(4 mm, 40 mm, center: [-85 mm, 6 mm]) + rect(3 mm, 60 mm, center: [-52 mm, 6 mm]), 30 deg) }
-  pes = extrude(pes_plano, 6.2 mm)
-  sketch trilho_plano on xy(-43.800000000000004 mm) { outline = turn(rect(42 mm, 2 mm, center: [-68 mm, -40.4 mm]) + rect(42 mm, 2 mm, center: [-68 mm, 52.4 mm]) + rect(2 mm, 95 mm, center: [-88.4 mm, 6 mm]), 30 deg) & seixo(-1 mm) }
-  trilho = extrude(trilho_plano, 10.4 mm)
-  sketch aba_plano on xy(-35.6 mm) { outline = turn(rect(28 mm, 3.2 mm, center: [-75 mm, -39.8 mm]) + rect(28 mm, 3.2 mm, center: [-75 mm, 51.8 mm]), 30 deg) }
-  aba = extrude(aba_plano, 2.2 mm)
-  sketch ressalto_plano on xy(-43.800000000000004 mm) { outline = turn(rect(2 mm, 16 mm, center: [-15.6 mm, -20 mm]) + rect(2 mm, 16 mm, center: [-15.6 mm, 30 mm]), 30 deg) }
-  ressalto = extrude(ressalto_plano, 7 mm)
+  // Berço da fonte: quatro apoios e cantos baixos. Quem a segura é o telhado.
+  sketch apoio_plano on xy(-25.8 mm) { outline = turn(repeat(rect(9 mm, 9 mm), at: [[-22 mm, 34 mm], [22 mm, 34 mm], [-22 mm, fim + 8 mm], [22 mm, fim + 8 mm]]), 30 deg) }
+  apoio = extrude(apoio_plano, 2.2 mm)
+  sketch canto_baixo on xy(-25.8 mm) { outline = turn(repeat(rect(1.5 mm, 12 mm), at: [[0 mm - meia - 0.75 mm, 30 mm], [0 mm - meia - 0.75 mm, -22 mm]]), 30 deg) }
+  canto_b = extrude(canto_baixo, 4.4 mm)
+  sketch canto_plano on xy(-25.8 mm) { outline = turn(repeat(rect(2 mm, 14 mm), at: [[meia + 1 mm, 24 mm], [meia + 1 mm, -26 mm]]) + repeat(rect(8 mm, 1.8 mm), at: [[-20 mm, fim - 0.9 mm], [22 mm, fim - 0.9 mm]]) + repeat(rect(5 mm, 1.6 mm), at: [[-24 mm, 43.7 mm], [27 mm, 43.7 mm]]), 30 deg) }
+  canto = extrude(canto_plano, 7.6 mm)
+  // Duas garras em cunha prendem a traseira do telhado; a tampa da rede trava a frente.
+  frame gf1 = place(origin: [-8.6603 mm, -5.0000 mm, 0], z: [0.8660254, 0.5, 0], x: [-0.5, 0.8660254, 0])
+  sketch garra_p1 on gf1 { outline = polygon([[fim - 7.7 mm, -25.8 mm], [fim - 5.7 mm, -25.8 mm], [fim - 5.7 mm, -5.5 mm], [fim - 2.4 mm, -2.2 mm], [fim - 2.4 mm, -0.6 mm], [fim - 7.7 mm, -0.6 mm]]) }
+  garra1 = extrude(garra_p1, 12 mm)
+  frame gf2 = place(origin: [13.8564 mm, 8.0000 mm, 0], z: [0.8660254, 0.5, 0], x: [-0.5, 0.8660254, 0])
+  sketch garra_p2 on gf2 { outline = polygon([[fim - 7.7 mm, -25.8 mm], [fim - 5.7 mm, -25.8 mm], [fim - 5.7 mm, -5.5 mm], [fim - 2.4 mm, -2.2 mm], [fim - 2.4 mm, -0.6 mm], [fim - 7.7 mm, -0.6 mm]]) }
+  garra2 = extrude(garra_p2, 12 mm)
+  // Berço da placa principal: a borda de fora entra sob duas abas, a de dentro cai atrás de dois ressaltos.
+  sketch pes_plano on xy(-25.8 mm) { outline = turn(rect(40 mm, 3 mm, center: [-68.5 mm, 34.5 mm]) + rect(56 mm, 3 mm, center: [-61.9 mm, -41.5 mm]) + rect(3 mm, 24 mm, center: [-89.5 mm, 16.5 mm]) + rect(3 mm, 24 mm, center: [-89.5 mm, -25.5 mm]) + rect(3 mm, 20 mm, center: [-34.5 mm, -25.5 mm]) + rect(3 mm, 20 mm, center: [-34.5 mm, 8.5 mm]), 30 deg) & seixo(-6 mm) }
+  pes = extrude(pes_plano, 3.2 mm)
+  sketch batente_plano on xy(-25.8 mm) { outline = turn(rect(2 mm, 16 mm, center: [-92.9 mm, 10.5 mm]) + rect(2 mm, 16 mm, center: [-92.9 mm, -23.5 mm]) + rect(14 mm, 2 mm, center: [-81.5 mm, 37.9 mm]) + rect(14 mm, 2 mm, center: [-81.5 mm, -44.9 mm]), 30 deg) & seixo(-5 mm) }
+  batente = extrude(batente_plano, 7.2 mm)
+  sketch aba_plano on xy(-20.7 mm) { outline = turn(rect(3.4 mm, 12 mm, center: [-91.7 mm, 10.5 mm]) + rect(3.4 mm, 12 mm, center: [-91.7 mm, -23.5 mm]), 30 deg) }
+  aba = extrude(aba_plano, 2.1 mm)
+  sketch ressalto_plano on xy(-25.8 mm) { outline = turn(rect(1.4 mm, 8 mm, center: [-30.5 mm, 1.0 mm]) + rect(1.4 mm, 8 mm, center: [-30.5 mm, -29.5 mm]), 30 deg) }
+  ressalto = extrude(ressalto_plano, 4.6 mm)
+  // Trilhos da leitora das etiquetas (opcional): ela desliza deitada.
+  sketch trilho_l on xy(-25.8 mm) { outline = turn(rect(20 mm, 4.4 mm, center: [48.4 mm, 24.1 mm]) + rect(20 mm, 4.4 mm, center: [48.4 mm, -24.1 mm]) + rect(2 mm, 50 mm, center: [38.3 mm, 0 mm]), 30 deg) }
+  trilho = extrude(trilho_l, 8.4 mm)
+  sketch rasgo_l on xy(-19.4 mm) { outline = turn(rect(20 mm, 45.8 mm, center: [49.3 mm, 0 mm]), 30 deg) }
+  rasgo = cut(rasgo_l, depth: 2 mm)
+  // Sulcos dos fios das etiquetas: entram sob cada folha e correm por baixo da placa.
+  sketch entrada_plano on xy(-25.6 mm) { outline = turn(spin(rect(20 mm, 3.6 mm, center: [104 mm, 4 mm]), count: 5, step: 60 deg), -30 deg) }
+  entrada = cut(entrada_plano, depth: 1.6 mm)
+  sketch entrada_b on xy(-24 mm) { outline = turn(spin(rect(9 mm, 3.6 mm, center: [104.6 mm, 4 mm]), count: 5, step: 60 deg), -30 deg) }
+  entrada_alta = cut(entrada_b, depth: 1.8 mm)
+  sketch sulco_plano on xy(-25.6 mm) { outline = turn(rect(52 mm, 4 mm, center: [-72 mm, -4 mm]) + rect(6.5 mm, 92 mm, center: [-46 mm, 0 mm]), 30 deg) }
+  sulco = cut(sulco_plano, depth: 1.2 mm)
   // Janela do USB: programa sem abrir nada.
-  sketch usb_janela on xy(-16.2 mm) { outline = turn(rect(14 mm, 13 mm, center: [-104 mm, 22 mm]), 30 deg) }
-  usb = cut(usb_janela, depth: 12 mm)
+  sketch usb_janela on xy(-4 mm) { outline = turn(rect(16 mm, 14 mm, center: [-104 mm, -27.5 mm]), 30 deg) }
+  usb = cut(usb_janela, depth: 13 mm)
   // Escoa qualquer pingo para fora, longe da fonte e da placa.
-  sketch dreno_plano on xy(-43.5 mm) { outline = turn(circle(d: 3 mm, center: [101.6 mm, 0]), -48 deg) + turn(circle(d: 3 mm, center: [101.6 mm, 0]), -18 deg) + turn(circle(d: 3 mm, center: [101.6 mm, 0]), 24 deg) + turn(circle(d: 3 mm, center: [101.6 mm, 0]), 162 deg) + turn(circle(d: 3 mm, center: [101.6 mm, 0]), 222 deg) + circle(d: 4 mm, center: [0, -61 mm]) }
+  sketch dreno_plano on xy(-25.5 mm) { outline = turn(circle(d: 3 mm, center: [89 mm, 0]), -42 deg) + turn(circle(d: 3 mm, center: [89 mm, 0]), -14 deg) + turn(circle(d: 3 mm, center: [89 mm, 0]), 16 deg) + turn(circle(d: 3 mm, center: [89 mm, 0]), 44 deg) + turn(circle(d: 3 mm, center: [89 mm, 0]), 76 deg) + turn(circle(d: 3 mm, center: [89 mm, 0]), 168 deg) + circle(d: 4 mm, center: [-4 mm, -58.5 mm]) + circle(d: 4 mm, center: [-47.3 mm, -41.1 mm]) }
   dreno = cut(dreno_plano, depth: 2.6 mm)
-  // Lanterna de pedra: frestas finas deixam o ar passar pela fonte.
-  sketch frestas_plano on xy(-13 mm) { outline = turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), -54 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), -48 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), -42 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), -36 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), -30 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), -24 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), -18 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), -12 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), 12 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), 18 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), 24 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), 30 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), 36 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), 42 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), 48 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), 72 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), 150 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), 156 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), 162 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), 168 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), 210 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), 216 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), 222 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), 228 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), 234 deg) }
-  frestas = cut(frestas_plano, depth: 22 mm)
-  // Copos dos pinos-guia, com fundo em rampa para imprimir sem suporte.
-  sketch copos_a on xy(-16.2 mm) { outline = repeat(circle(d: 21.6 mm), at: [[96 mm, 0 mm], [48 mm, 83.138 mm], [-96 mm, 0 mm]]) & seixo(-1 mm) }
-  copos = extrude(copos_a, 16 mm)
-  sketch rampa0a on xy(-37 mm) { outline = circle(d: 2 mm, center: [105.600 mm, 0.000 mm]) }
-  sketch rampa0b on xy(-16.1 mm) { outline = circle(d: 21.6 mm, center: [96.000 mm, 0.000 mm]) & seixo(-1 mm) }
-  rampa0 = loft([rampa0a, rampa0b])
-  sketch rampa1a on xy(-37 mm) { outline = circle(d: 2 mm, center: [52.800 mm, 91.452 mm]) }
-  sketch rampa1b on xy(-16.1 mm) { outline = circle(d: 21.6 mm, center: [48.000 mm, 83.138 mm]) & seixo(-1 mm) }
-  rampa1 = loft([rampa1a, rampa1b])
-  sketch rampa2a on xy(-37 mm) { outline = circle(d: 2 mm, center: [-105.600 mm, 0.000 mm]) }
-  sketch rampa2b on xy(-16.1 mm) { outline = circle(d: 21.6 mm, center: [-96.000 mm, 0.000 mm]) & seixo(-1 mm) }
-  rampa2 = loft([rampa2a, rampa2b])
+  // Frestas finas só atrás dos frascos: o ar passa e ninguém vê.
+  sketch frestas_plano on xy(-4.5 mm) { outline = turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), -40 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), -35 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), -30 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), -25 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), -20 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), 20 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), 25 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), 30 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), 35 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), 40 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), 80 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), 85 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), 90 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), 95 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), 100 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), 140 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), 145 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), 150 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), 155 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), 160 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), 200 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), 205 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), 210 deg) + turn(rect(9 mm, 2.4 mm, center: [107 mm, 0]), 215 deg) }
+  frestas = cut(frestas_plano, depth: 13 mm)
+  // Copos dos pinos-guia.
+  sketch copos_a on xy(-25.8 mm) { outline = repeat(circle(d: 20 mm), at: [[96 mm, 0 mm], [48 mm, 83.138 mm], [-96 mm, 0 mm]]) & seixo(-6.4 mm) }
+  copos = extrude(copos_a, 25.8 mm)
+  sketch copos_b on xy(-21.2 mm) { outline = repeat(circle(d: 20 mm), at: [[96 mm, 0 mm], [48 mm, 83.138 mm], [-96 mm, 0 mm]]) & seixo(-1 mm) }
+  copos_alto = extrude(copos_b, 21.2 mm)
   sketch copo_furo on xy(0.1 mm) { outline = repeat(circle(d: 12 mm), at: [[96 mm, 0 mm], [48 mm, 83.138 mm], [-96 mm, 0 mm]]) }
   copo = cut(copo_furo, depth: 14 mm)
   frame junta0 = place(origin: [108 mm, 0 mm, -8 mm], z: [1, 0, 0])
   junta_m3_0 = hole(junta0, at: [0, 0], d: 2.6 mm, countersink_d: 6.4 mm, depth: 7 mm)
   frame junta3 = place(origin: [-108 mm, 0 mm, -8 mm], z: [-1, 0, 0])
   junta_m3_3 = hole(junta3, at: [0, 0], d: 2.6 mm, countersink_d: 6.4 mm, depth: 7 mm)
-  // Vagas das folhas de baixo, iguais às da casca.
-  sketch vaga_plano on xy(0.1 mm) { outline = turn(spin(rect(20 mm, 60.8 mm, center: [103 mm, 0]), count: 5, step: 60 deg), -30 deg) }
-  vaga = cut(vaga_plano, depth: 4.5 mm)
-  // Dois pinos seguram a bandeja do copo e o pilar dela, sem parafuso.
-  sketch pilar_plano on xy(-43.800000000000004 mm) { outline = repeat(circle(d: 11 mm), at: [[-12 mm, -58 mm], [12 mm, -58 mm]]) }
-  pilar = extrude(pilar_plano, 35.3 mm)
-  sketch pino_plano on xy(-8.6 mm) { outline = repeat(circle(d: 7.4 mm), at: [[-12 mm, -58 mm], [12 mm, -58 mm]]) }
-  pino = extrude(pino_plano, 8 mm)
-  pino_ponta = chamfer(edges(pino.end), 0.6 mm)
-  sketch porta_plano on xy(0.1 mm) { outline = rect(41.6 mm, 14 mm, center: [0, -69 mm]) }
-  porta = cut(porta_plano, depth: 8.7 mm)
+  // Dois furos cegos por baixo recebem os pinos da bandeja do copo: sem parafuso.
+  sketch bossa_plano on xy(-25.8 mm) { outline = repeat(circle(d: 11 mm), at: [[8 mm, -56.6 mm], [26 mm, -56.6 mm]]) }
+  bossa = extrude(bossa_plano, 8 mm)
+  furo_bandeja = hole(corpo.bottom, at: [[8 mm, 56.6 mm], [26 mm, 56.6 mm]], d: 7.9 mm, depth: 9 mm)
+  // Passagem do cabo da leitora para o andar de cima, escondida atrás do bambu.
+  sketch fresta_plano on xy(0.1 mm) { outline = rect(16 mm, 8 mm, center: [0, -67 mm]) }
+  fresta = cut(fresta_plano, depth: 4 mm)
   frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame print_bed = place(piso.bottom, at: [0, 0])
+  frame print_bed = place(corpo.bottom, at: [0, 0])
 }

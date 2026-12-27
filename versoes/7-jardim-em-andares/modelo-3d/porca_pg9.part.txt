@@ -1,0 +1,10 @@
+partdown 3
+part "Porca do prensa-cabo" {
+  material "Nylon" (density: 1140 kg/m3)
+  color "#2b2e33"
+  bought
+  designation "Porca de nylon PG9, vem com o prensa-cabo"
+  sketch porca_plano on xz { outline = polygon([[12.471 mm, 0.000 mm], [6.235 mm, 10.800 mm], [-6.235 mm, 10.800 mm], [-12.471 mm, 0.000 mm], [-6.235 mm, -10.800 mm], [6.235 mm, -10.800 mm]]) - circle(d: 15.4 mm) }
+  porca = extrude(porca_plano, 4.5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -13,8 +13,7 @@
     "pedra.part",
     "bomba_tampa.part",
     "rolete.part",
-    "rodape.part",
-    "painel.part"
+    "rodape.part"
    ],
    "note": "Cerca de {parts.mass as mass} para os dois andares mostrados, sem perdas. Compre 20% a mais.",
    "inputs": [
@@ -54,8 +53,7 @@
     "bico.part",
     "broto.part",
     "ponteira.part",
-    "etiqueta.part",
-    "pilar.part"
+    "etiqueta.part"
    ],
    "note": "Cerca de {parts.mass as mass} para os dois andares mostrados, sem perdas. Compre 20% a mais.",
    "inputs": [
@@ -65,9 +63,10 @@
   {
    "name": "Filamento {material} amarelo",
    "parts": [
-    "tampa_rede.part"
+    "tampa_rede.part",
+    "telhado.part"
    ],
-   "note": "Só a tampa da rede, cerca de {parts.mass as mass}. A cor avisa. Se achar um filamento que não propaga chama, use-o aqui e no painel.",
+   "note": "Só as duas tampas da rede, cerca de {parts.mass as mass}. A cor avisa. Se achar um filamento que não propaga chama, use-o aqui.",
    "inputs": [
     "material = PETG"
    ]
@@ -88,17 +87,22 @@
   {
    "name": "Placa perfurada 7 × 9 cm",
    "count": 2,
-   "note": "Uma inteira para a placa principal. Da outra saem as placas dos andares (40 × 34 mm), as leitoras (45 × 16 mm) e as dos soquetes de espera (30 × 10 mm)."
+   "note": "Uma, cortada em 60 × 80 mm, para a placa principal. Da outra saem as placas dos andares (40 × 34 mm), as leitoras (45 × 16 mm) e as dos soquetes de espera (30 × 10 mm)."
   },
   {
-   "name": "Cabo de força de computador, com terra",
+   "name": "Cabo de força com ficha e terra, H05VV-F 3 × 0,75 mm², pontas soltas",
    "count": 1,
-   "note": "O comum, C13. Serve o de um monitor velho."
+   "note": "1,5 m. A ficha da sua tomada, com pino terra. O cabo tem 6 a 8 mm de grossura."
   },
   {
-   "name": "Fusível retardado 2 A, 5 × 20 mm",
-   "count": 2,
-   "note": "Um na tomada e um de reserva."
+   "name": "Prensa-cabo de nylon PG9, com porca",
+   "count": 1,
+   "note": "Para cabo de 4 a 8 mm. Furo de 15,6 mm."
+  },
+  {
+   "name": "Terminal garfo isolado M3, para fio de 0,75 mm²",
+   "count": 6,
+   "note": "Três para a rede, dois para os 12 V e um de reserva."
   },
   {
    "name": "Porta-fusível de placa 5 × 20 mm, com fusível de 4 A",
@@ -218,11 +222,11 @@
   },
   {
    "title": "Separe o que é de cada andar",
-   "note": "Cinco módulos, montados um de cada vez na bancada: rodapé, bombas, torre, andar e topo.\nUma vez: rodapé com fonte e placa principal, motor da torre, pinhão, bucha, pilar, bandeja, bico, ponteira, broto, lago e fim de linha.\nPor andar: base, casca, mesa, torre, pescoço, motor da bomba, placa do andar, sensor, dois ímãs, 1 a 10 bombas e uma folha com poste para cada dois frascos.\nPor andar de cima, mais: eixo com garra e quatro pinos-guia."
+   "note": "Cinco módulos, montados um de cada vez na bancada: rodapé, bombas, torre, andar e topo.\nUma vez: rodapé com fonte e placa principal, telhado e tampa da fonte, motor da torre, pinhão, bucha, bandeja, gomo longo, bico, ponteira, broto, lago e fim de linha.\nPor andar: base, casca, mesa, torre, pescoço, motor da bomba, placa do andar, sensor, dois ímãs, 1 a 10 bombas e uma folha com poste para cada dois frascos.\nPor andar de cima, mais: eixo com garra e quatro pinos-guia."
   },
   {
-   "title": "Meça motores, fonte e tomada",
-   "note": "O modelo supõe corpo de {nema17.corpo_c as length} e eixo de {nema17.eixo_c as length}.\nO corpo pode ter até 43 mm.\nEixo diferente: ajuste a lâmina e o pinhão antes de imprimir.\nMeça também a fonte e o recorte da tomada: o rodapé, a tampa da rede e o painel seguem essas medidas."
+   "title": "Meça os motores e a fonte",
+   "note": "O modelo supõe corpo de {nema17.corpo_c as length} e eixo de {nema17.eixo_c as length}.\nO corpo pode ter até 43 mm.\nEixo diferente: ajuste a lâmina e o pinhão antes de imprimir.\nMeça também a fonte: o rodapé, o telhado e a tampa da rede seguem essas medidas."
   },
   {
    "title": "Confira a mesa da impressora",
@@ -230,7 +234,7 @@
   },
   {
    "title": "Vire cada peça para imprimir",
-   "note": "Casca, torre, tampa da bomba, leitor, etiqueta, pino-guia e fim de linha, pilar e tampa da rede: topo na mesa.\nBico: deitado de lado. As outras peças novas: base na mesa.\nSó pedem suporte: os rebaixos rasos no topo da casca, a boca do gomo e o bico."
+   "note": "Casca, torre, tampa da bomba, leitor, etiqueta, pino-guia e fim de linha, telhado da fonte e tampa da rede: topo na mesa.\nBico: deitado de lado. As outras peças novas: base na mesa.\nSó pedem suporte: os rebaixos rasos no topo da casca, a boca do gomo e o bico."
   },
   {
    "title": "Imprima uma bomba e uma junta",
@@ -248,7 +252,7 @@
  "steps": [
   {
    "title": "Solde a placa principal",
-   "note": "Toda a solda fica na bancada. Dentro da máquina, só plugues.\nUse a placa 7 × 9 cm inteira: soquetes para o ESP32 e o driver, borne dos 12 V e seis plugues com nome.\nANDARES: 16 vias. FRASCOS: 10 vias. TORRE: 4. SENSOR: 3. ZERO e CASCA: 2.\nTORRE: driver com STEP 19 e DIR 18. Os 12 V passam pelo fusível de 4 A e vão ao VMOT e ao conversor. Os 5 V do conversor passam por um jumper até o VIN: tire o jumper quando usar USB e 12 V juntos.\nSENSOR: 3V3, GND e GPIO 36. ZERO: GPIO 33 e GND. CASCA: GPIO 27 e LAÇO.\nEN com 4,7 kΩ para 3V3. Una todos os GND.",
+   "note": "Toda a solda fica na bancada. Dentro da máquina, só plugues.\nO conversor vai embaixo do ESP32: acerte os 5,0 V antes de encaixar o ESP32.\nCorte a placa 7 × 9 cm em 60 × 80 mm: soquetes para o ESP32 e o driver, borne dos 12 V e seis plugues com nome.\nANDARES: 16 vias. FRASCOS: 10 vias. TORRE: 4. SENSOR: 3. ZERO e CASCA: 2.\nTORRE: driver com STEP 19 e DIR 18. Os 12 V passam pelo fusível de 4 A e vão ao VMOT e ao conversor. Os 5 V do conversor passam por um jumper até o VIN: tire o jumper quando usar USB e 12 V juntos.\nSENSOR: 3V3, GND e GPIO 36. ZERO: GPIO 33 e GND. CASCA: GPIO 27 e LAÇO.\nEN com 4,7 kΩ para 3V3. Una todos os GND.",
    "moves": [
     {
      "on": "placa",
@@ -318,8 +322,8 @@
    ]
   },
   {
-   "title": "Deslize a placa no rodapé",
-   "note": "Cole os seis pés embaixo.\nDeite a placa no meio e empurre para o lado da janela do USB. Ela entra sob os trilhos e passa pelo ressalto.\nNão leva parafuso. Para tirar, levante a borda e puxe.",
+   "title": "Cole os pés e ponha a leitora",
+   "note": "Cole os seis pés embaixo do rodapé.\nOpcional, para as etiquetas: a leitora corre deitada nos dois trilhos do lado direito, com os plugues para cima.\nCada folha tem um cabo de três fios. Ele entra pelo rasgo da parede e segue no piso até a leitora. Os das duas folhas da esquerda passam no sulco sob a placa, então deite-os agora.\nLigue na ordem das bombas: os canais 0 a 9 são as bombas 1 a 10.",
    "moves": [
     {
      "on": "rodape",
@@ -366,76 +370,96 @@
      "up": "+z"
     },
     {
-     "add": "placa",
+     "add": "leitora[0]",
      "on": "rodape",
      "from": "+z",
      "slide": [
-      "25.1 mm",
-      "14.5 mm",
+      "16.9 mm",
+      "9.75 mm",
       0
-     ],
+     ]
+    },
+    {
+     "add": "fios_a",
+     "on": "leitora[0]",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Encaixe a placa no rodapé",
+   "note": "Incline a placa, enfie a borda de fora sob as duas abas e deite: ela cai atrás de dois ressaltos.\nNão leva parafuso. A tomada USB do ESP32 fica de frente para a janela.\nPara tirar, levante a borda de dentro.",
+   "moves": [
+    {
+     "add": "placa",
+     "on": "rodape",
+     "from": "+z",
      "by": "snap"
     }
    ]
   },
   {
-   "title": "Estale a fonte no lugar",
-   "note": "Meça antes a sua fonte: o desenho supõe {fonte.largura as length} de largura, {fonte.comprimento as length} de comprimento e {fonte.altura as length} de altura. Outra medida: mude no rodapé e na tampa.\nO lado dos parafusos olha para a tomada. Desça reto e aperte a parte de trás até os dois ganchos estalarem.",
+   "title": "Passe o cabo e prenda pela capa",
+   "note": "NADA ligado na parede. Se nunca mexeu com 230 V, peça a um eletricista.\nPonha o prensa-cabo no furo de trás e aperte a porca por dentro. Passe o cabo e deixe 1 cm de capa para dentro.\nAperte a porca de fora até a capa não escorregar: puxe com força. Quem segura o cabo é a capa, nunca os fios.",
+   "moves": [
+    {
+     "add": "prensa",
+     "on": "rodape",
+     "from": [
+      -0.5,
+      0.866,
+      0
+     ]
+    },
+    {
+     "add": "porca_pg",
+     "on": "rodape",
+     "from": "+z",
+     "slide": [
+      "4.6 mm",
+      "-8 mm",
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ponha a fonte no berço",
+   "note": "Meça antes a sua fonte: o desenho supõe {fonte.largura as length} de largura, {fonte.comprimento as length} de comprimento e {fonte.altura as length} de altura. Outra medida: mude no rodapé, no telhado e na tampa.\nOs parafusos olham para trás, para o furo do cabo. Ela só pousa: quem segura é o telhado.",
    "moves": [
     {
      "add": "fonte",
      "on": "rodape",
-     "from": "+z",
-     "by": "snap"
+     "from": "+z"
     }
    ]
   },
   {
-   "title": "Monte o painel da tomada",
-   "note": "A tomada e a tecla entram por fora e estalam. A tomada fica deitada, com o fusível virado para a tecla.\nPonha um fusível retardado de 2 A.\nSe a sua tomada tiver outra medida, mude e imprima só este painel.",
+   "title": "Ligue a rede e os 12 V na fonte",
+   "note": "Garfos bem prensados em todos os fios. Marrom no L, azul no N, verde e amarelo no ⏚. O fio terra fica 2 cm mais longo que os outros: num puxão, ele é o último a soltar.\nVermelho no +V, preto no -V. Do outro lado, no borne azul da placa, virado para a fonte.\nPuxe cada fio: nenhum pode sair. Confira se a chavinha 115/230, quando existe, está em 230.\nMeça com tudo fora da tomada: menos de 1 Ω entre o pino terra da ficha e a carcaça da fonte.",
    "moves": [
     {
-     "add": "tomada",
-     "on": "painel",
-     "from": [
-      -0.5,
-      0.866,
-      0
-     ],
-     "by": "snap"
-    },
-    {
-     "add": "interruptor",
-     "on": "painel",
-     "from": [
-      -0.5,
-      0.866,
-      0
-     ],
-     "by": "snap"
-    }
-   ]
-  },
-  {
-   "title": "Ligue a rede, com a tomada solta",
-   "note": "NADA ligado na parede. Se nunca mexeu com 230 V, peça a um eletricista.\nDesça o painel nas ranhuras. Fase, marrom: tomada, tecla, borne L. Neutro, azul: tomada, borne N. Terra, verde e amarelo: tomada, borne ⏚.\nNa tomada e na tecla, terminais fêmea isolados. Na fonte, garfos bem apertados.\nPuxe cada fio: nenhum pode sair. Junte os três com uma abraçadeira perto do borne.",
-   "moves": [
-    {
-     "add": "painel",
-     "on": "rodape",
+     "add": "fios_rede",
+     "on": "fonte",
      "from": "+z"
     },
     {
-     "add": "fios_rede",
+     "add": "fios_12v",
      "on": "fonte",
      "from": "+z"
     }
    ]
   },
   {
-   "title": "Feche a caixa da rede",
-   "note": "A lâmina da tampa desce entre o terra e o -V: a rede fica de um lado, os 12 V do outro.\nTrês M3 × 10. Só abra de novo com o cabo fora da tomada.",
+   "title": "Cubra a fonte e feche a rede",
+   "note": "Entre com a traseira do telhado sob as duas garras e abaixe a frente. A lâmina de dentro desce entre o terra e o -V.\nA tampa amarela fecha os 230 V e aperta o telhado: três M3 × 10.\nSó abra de novo com o cabo fora da tomada.",
    "moves": [
+    {
+     "add": "telhado",
+     "on": "rodape",
+     "from": "+z",
+     "by": "snap"
+    },
     {
      "add": "tampa_rede",
      "on": "rodape",
@@ -465,55 +489,21 @@
    ]
   },
   {
-   "title": "Ligue os 12 V e teste sozinho",
-   "note": "Vermelho no +V, preto no -V. Do outro lado, no borne azul da placa.\nTire o ESP32 e os drivers dos soquetes. Ligue na parede e meça: 12 V no borne. Acerte o conversor em 5,0 V.\nMeça também o terra: menos de 1 Ω entre o pino do meio da tomada e a carcaça da fonte, com tudo desligado.\nTire da parede e encaixe os módulos.",
-   "moves": [
-    {
-     "add": "fios_12v",
-     "on": "fonte",
-     "from": "+z"
-    }
+   "title": "Teste a fonte sozinha",
+   "note": "Tire o ESP32 e os drivers dos soquetes. Com a tampa fechada, ligue na parede e meça 12 V no borne azul e 5,0 V na saída do conversor.\nDeixe ligada meia hora. O telhado pode ficar morno; se não der para manter a mão, pare e procure a causa.\nTire da parede e encaixe os módulos.",
+   "show": [
+    "placa",
+    "telhado"
    ]
   },
   {
-   "title": "Encaixe o laguinho e o bambu",
-   "note": "O pilar e a bandeja entram nos mesmos dois pinos do rodapé, sem parafuso. Cole três pés no pilar.\nEncaixe o gomo na bandeja e o bico no gomo, até os botões estalarem.\nO andar de cima prende tudo quando desce.",
+   "title": "Encaixe a bandeja e o bambu",
+   "note": "Deixe a bandeja na mesa, levante a frente do rodapé e desça: os dois pinos dela entram por baixo, sem parafuso.\nO primeiro gomo é o mais longo, 166 mm. Encaixe-o na bandeja e o bico nele, até os botões estalarem.",
    "moves": [
     {
-     "on": "pilar",
-     "up": "-z"
-    },
-    {
-     "add": "pe[6]",
-     "on": "pilar",
-     "from": "-z",
-     "glue": true
-    },
-    {
-     "add": "pe[7]",
-     "on": "pilar",
-     "from": "-z",
-     "glue": true
-    },
-    {
-     "add": "pe[8]",
-     "on": "pilar",
-     "from": "-z",
-     "glue": true
-    },
-    {
-     "on": "rodape",
-     "up": "+z"
-    },
-    {
-     "add": "pilar",
-     "on": "rodape",
-     "from": "+z"
-    },
-    {
      "add": "bandeja",
-     "on": "pilar",
-     "from": "+z"
+     "on": "rodape",
+     "from": "-z"
     },
     {
      "add": "gomo",
@@ -857,7 +847,7 @@
   },
   {
    "title": "Prepare a base de baixo",
-   "note": "Rosqueie três pinos-guia por baixo, com a mão ou uma moeda. O quarto furo, atrás, fica vazio: ali embaixo está a tomada.\nCole a chave da casca no apoio da frente, alavanca para cima.\nDesça o sensor infravermelho em pé, com as lâmpadas em cima e viradas para o centro. Só encaixa.",
+   "note": "Rosqueie três pinos-guia por baixo, com a mão ou uma moeda. O quarto furo, atrás e à esquerda, fica vazio: ali embaixo passa a rede.\nCole a chave da casca no apoio da frente, alavanca para cima.\nDesça o sensor infravermelho em pé, com as lâmpadas em cima e viradas para o centro. Só encaixa.",
    "moves": [
     {
      "on": "base[0]",
@@ -902,19 +892,9 @@
    ]
   },
   {
-   "title": "Ponha os cabos e a leitora no poço",
-   "note": "Os cabos SENSOR, ZERO, CASCA e FRASCOS descem juntos pela passagem da base. O maior plugue passa inteiro.\nOpcional: cada folha tem um cabo de três fios. Deite-o no sulco do piso, suba pela calha e só então clique o plugue de 3 vias. Ele vai no pente da leitora, na ordem das bombas.\nA leitora desce nos dois rasgos. Os canais 0 a 9 são as bombas 1 a 10.",
+   "title": "Ponha os cabos no poço",
+   "note": "Os cabos SENSOR, ZERO e CASCA descem pela abertura ao lado da janela grande, junto com os dois da torre. O maior plugue passa inteiro.",
    "moves": [
-    {
-     "add": "fios_a",
-     "on": "base[0]",
-     "from": "+z"
-    },
-    {
-     "add": "leitora[0]",
-     "on": "base[0]",
-     "from": "+z"
-    },
     {
      "add": "cabos_poco",
      "on": "base[0]",
@@ -1025,7 +1005,7 @@
   },
   {
    "title": "Feche o poço com a mesa",
-   "note": "Alinhe antes todas as fendas e a lâmina, de lado para o centro.\nDesça a mesa com a chave de zero para a frente: a lâmina entra na fenda da bomba de baixo.\nAperte três M3 × 16, girando a torre para alcançá-los.",
+   "note": "Alinhe antes todas as fendas e a lâmina, de lado para o centro.\nDesça a mesa com a chave de zero para a frente: a lâmina entra na fenda da bomba de baixo.\nAperte três M3 × 16, girando a torre para alcançá-los.\nPonha a torre no meio da volta e prenda os cinco cabos com uma abraçadeira no furo ao lado da abertura. Assim eles torcem só dentro do pescoço oco, e nunca raspam no telhado.",
    "moves": [
     {
      "add": "mesa[0]",
@@ -1097,7 +1077,7 @@
   },
   {
    "title": "Plugue e desça o andar no rodapé",
-   "note": "Fora da tomada. Apoie o andar em pé ao lado do rodapé, com os cabos para o lado da placa.\nLigue os seis plugues pelo nome: ANDARES, TORRE, FRASCOS, SENSOR, ZERO e CASCA. Nenhum entra ao contrário.\nEnrole a sobra sobre a placa, longe do centro: ali os cabos torcem 270°.\nDesça o andar com os pinos nos copos e aperte dois M3 × 8 por fora.",
+   "note": "Fora da tomada. Apoie o andar em pé ao lado do rodapé, com os cabos para o lado da placa.\nLigue os cinco plugues pelo nome: ANDARES, TORRE, SENSOR, ZERO e CASCA. O FRASCOS vem da leitora e já fica ligado. Nenhum entra ao contrário.\nDesça o andar: o telhado da fonte entra na janela da base, e os pinos, nos copos. Deite a sobra dos cabos sobre a placa.\nAperte dois M3 × 8 por fora.",
    "moves": [
     {
      "add": "cabos_rodape",
@@ -1151,36 +1131,11 @@
   },
   {
    "title": "Encaixe as folhas de baixo",
-   "note": "Encha cada folha com 5 mm de água por uma hora. Se pingar, imprima com mais paredes.\nPonha um poste curto embaixo de cada folha e empurre a lingueta para o vão entre a base e o rodapé.\nO cabo de força passa por baixo das folhas, atrás.",
+   "note": "Encha cada folha com 5 mm de água por uma hora. Se pingar, imprima com mais paredes.\nElas ficam na mesa. Empurre a lingueta para baixo do rodapé e deite os fios da etiqueta no canal.\nO cabo de força sai atrás, no vão entre dois frascos.",
    "moves": [
     {
-     "add": "poste_c[0]",
-     "on": "folha[0]",
-     "from": "-z"
-    },
-    {
-     "add": "poste_c[1]",
-     "on": "folha[1]",
-     "from": "-z"
-    },
-    {
-     "add": "poste_c[2]",
-     "on": "folha[2]",
-     "from": "-z"
-    },
-    {
-     "add": "poste_c[3]",
-     "on": "folha[3]",
-     "from": "-z"
-    },
-    {
-     "add": "poste_c[4]",
-     "on": "folha[4]",
-     "from": "-z"
-    },
-    {
      "add": "folha[0]",
-     "on": "base[0]",
+     "on": "rodape",
      "from": [
       0.866,
       -0.5,
@@ -1189,7 +1144,7 @@
     },
     {
      "add": "folha[1]",
-     "on": "base[0]",
+     "on": "rodape",
      "from": [
       0.866,
       0.5,
@@ -1198,7 +1153,7 @@
     },
     {
      "add": "folha[2]",
-     "on": "base[0]",
+     "on": "rodape",
      "from": [
       0.0,
       1.0,
@@ -1207,7 +1162,7 @@
     },
     {
      "add": "folha[3]",
-     "on": "base[0]",
+     "on": "rodape",
      "from": [
       -0.866,
       0.5,
@@ -1216,7 +1171,7 @@
     },
     {
      "add": "folha[4]",
-     "on": "base[0]",
+     "on": "rodape",
      "from": [
       -0.866,
       -0.5,
@@ -1343,7 +1298,7 @@
   },
   {
    "title": "Ponha postes e folhas de cima",
-   "note": "Os postes entram no olho das folhas de baixo.\nDeite a lingueta de cada folha no rebaixo do topo da casca.\nUm poste por folha: sem ele a folha não deve levar frascos.",
+   "note": "Os postes do primeiro andar são os longos, de 170 mm. Entram no olho das folhas de baixo.\nDeite a lingueta de cada folha no rebaixo do topo da casca.\nUm poste por folha: sem ele a folha não deve levar frascos.",
    "moves": [
     {
      "add": "poste[0]",
@@ -1540,7 +1495,7 @@
   },
   {
    "title": "Monte a base de cima",
-   "note": "Rosqueie quatro pinos-guia por baixo.\nDepois a leitora, os fios das folhas e as bombas, como no andar de baixo. Os tubos SAI saem todos pela porta da frente.",
+   "note": "Rosqueie quatro pinos-guia por baixo.\nA leitora deste andar fica em pé no berço do poço. Deite os fios das folhas nos sulcos do piso e suba pelas calhas até ela. Depois, as bombas. Os tubos SAI saem todos pela porta da frente.",
    "moves": [
     {
      "on": "base[1]",
@@ -1724,7 +1679,7 @@
   },
   {
    "title": "Plugue e empilhe o andar",
-   "note": "Fora da tomada. Um segura o andar, o outro liga a fita no soquete que espera no alto do pescoço de baixo. Só entra de um jeito.\nDeite o par de plugues no copo do pescoço. Com etiquetas, ligue também o cabo de 10 vias, por dentro do bambu.\nDesça com os quatro pinos nos copos: ele para 6 mm acima. Pelo furo do topo, gire a garra até ela cair no lugar. Só há uma posição.\nAperte dois M3 × 8 por fora. Só levante a máquina pelo rodapé, sem frascos.",
+   "note": "Fora da tomada. Um segura o andar, o outro liga a fita no soquete que espera no alto do pescoço de baixo. Só entra de um jeito.\nDeite o par de plugues no copo do pescoço. Com etiquetas, ligue também o cabo de 10 vias: ele sai da leitora pelo corte na frente do rodapé e sobe por dentro do bambu.\nDesça com os quatro pinos nos copos: ele para 6 mm acima. Pelo furo do topo, gire a garra até ela cair no lugar. Só há uma posição.\nAperte dois M3 × 8 por fora. Só levante a máquina pelo rodapé, sem frascos.",
    "moves": [
     {
      "add": "conector",
@@ -1762,7 +1717,7 @@
   },
   {
    "title": "Passe os tubos do andar novo",
-   "note": "O feixe entra no bambu pela abertura de trás e desce até a ponteira. Cada tubo vai no furo da sua essência.\nFeche com o broto. Para um terceiro andar, troque o broto por outro gomo.",
+   "note": "O feixe entra no bambu pela abertura de trás e desce até a ponteira. Cada tubo vai no furo da sua essência.\nFeche com o broto. Para um terceiro andar, troque o broto por um gomo de 138 mm. Os postes dele têm 142,3 mm.",
    "moves": [
     {
      "add": "mang_b1",
@@ -2353,7 +2308,7 @@
   },
   {
    "title": "Ligue e grave o programa",
-   "note": "Antes da primeira vez, peça a um eletricista para conferir a caixa da rede.\nUse uma tomada com terra e protegida pelo diferencial do quadro.\nO USB entra pela janela do lado: grave com o cabo de força fora da parede. USB e 12 V juntos, só sem o jumper dos 5 V.\nTire da parede antes de abrir a casca, o rodapé ou mexer num plugue. Se vazar, tire da parede primeiro e só depois seque.",
+   "note": "Antes da primeira vez, peça a um eletricista para conferir a caixa da rede.\nUse uma tomada com terra e protegida pelo diferencial do quadro.\nO USB entra pela janela atrás de um frasco da esquerda: tire o frasco e grave com o cabo de força fora da parede. USB e 12 V juntos, só sem o jumper dos 5 V.\nTire da parede antes de abrir a casca, o rodapé ou mexer num plugue. Se vazar, tire da parede primeiro e só depois seque.",
    "show": [
     "rodape"
    ]

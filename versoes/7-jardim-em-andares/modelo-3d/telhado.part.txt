@@ -1,0 +1,40 @@
+partdown 3
+part "Telhado da fonte" {
+  material "PETG"
+  color "#e8b84a"
+  made by print(walls: 4, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Fecha a fonte por cima: um pingo que venha da torre cai no telhado e não nos 230 V. Também a segura no berço.
+  param fonte_l = 58 mm in 50..58 mm "Largura da fonte"
+  param fonte_c = 85 mm in 78..85 mm "Comprimento da fonte"
+  param fonte_a = 33 mm in 28..33 mm "Altura da fonte"
+  let teto = -23.6 mm + fonte_a + 1.4 mm
+  let meia = fonte_l / 2 + 0.4 mm
+  let fim = 42.9 mm - fonte_c - 0.8 mm
+  let caixa = formula(d, is: rect(2 * meia + 2 * d, 43.6 mm - fim + 2 * d, center: [0, (43.6 mm + fim) / 2]))
+  sketch topo_plano on xy(teto) { outline = caixa(1.3 mm) & circle(r: 54.2 mm) }
+  topo = extrude(topo_plano, 1.6 mm)
+  borda = chamfer(edges(topo.top, topo.sides), 0.6 mm)
+  sketch saia_plano on xy(-4.2 mm) { outline = (caixa(1.3 mm) & circle(r: 54.2 mm)) - caixa(0 mm) }
+  saia = extrude(saia_plano, teto + 4.4 mm)
+  // Abas em cunha, sem suporte na impressão: a tampa da rede aperta a frente e empurra a traseira para as garras.
+  sketch cunha_plano on yz(1.8 mm) { outline = polygon([[43.7 mm, -4.2 mm], [48.9 mm, -4.2 mm], [44.8 mm, -0.1 mm], [43.7 mm, -0.1 mm]]) }
+  cunha = extrude(cunha_plano, 26.4 mm)
+  sketch cunha_b on yz(-1.55 mm) { outline = polygon([[43.7 mm, -4.2 mm], [48.6 mm, -4.2 mm], [44.8 mm, -0.4 mm], [43.7 mm, -0.4 mm]]) }
+  cunha_meio = extrude(cunha_b, 1.6 mm)
+  sketch lingua_a on yz(-9 mm) { outline = polygon([[fim - 0.1 mm, -4.2 mm], [fim - 3.9 mm, -4.2 mm], [fim - 1.2 mm, -1.5 mm], [fim - 0.1 mm, -1.5 mm]]) }
+  lingua1 = extrude(lingua_a, 10 mm)
+  sketch lingua_b on yz(17 mm) { outline = polygon([[fim - 0.1 mm, -4.2 mm], [fim - 3.9 mm, -4.2 mm], [fim - 1.2 mm, -1.5 mm], [fim - 0.1 mm, -1.5 mm]]) }
+  lingua2 = extrude(lingua_b, 10 mm)
+  // Lâmina que desce entre o terra e o -V: a rede não alcança os 12 V.
+  sketch lamina_plano on xy(-6.9 mm) { outline = rect(1.6 mm, 12.6 mm, center: [-0.75 mm, 36.8 mm]) }
+  lamina = extrude(lamina_plano, teto + 7.1 mm)
+  // Dois frisos encostam na fonte e deixam um vão de ar em cima dela.
+  sketch frisos_plano on xy(teto - 1.2 mm) { outline = repeat(rect(50 mm, 1.6 mm), at: [[0, 16 mm], [0, -28 mm]]) }
+  frisos = extrude(frisos_plano, 1.4 mm)
+  sketch letras_plano on topo.top { outline = text("230 V", height: 13 mm, font: bold, at: [0, 6 mm], align: center) + text("TIRE DA TOMADA", height: 4.6 mm, font: bold, at: [0, -5 mm], align: center) }
+  letras = cut(letras_plano, depth: 0.6 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(topo.top, at: [0, 0])
+}

@@ -5,24 +5,20 @@ part "Tampa da rede elétrica" {
   made by print(walls: 4, infill: 60)
   or made by print(process: "SLS"), material "PA12"
 
-  // Só sai com chave: fecha a caixa de 230 V e segura a frente da fonte.
+  // Só sai com chave: fecha a caixa de 230 V e prende o telhado da fonte.
   param fonte_l = 58 mm in 50..58 mm "Largura da fonte"
-  param divisa = 42.2 mm in 38..46 mm "Divisa entre o terra e o -V no borne"
-  let lado = 13.6 mm + fonte_l + 0.8 mm
+  let lado = fonte_l / 2 + 3.6 mm
   let seixo = formula(d, is: offset(round(circle(r: 108 mm) - circle(r: 63 mm, center: [0, -131 mm]), 5 mm), d))
-  sketch plano on xy { outline = (polygon([[-42.4 mm, 52 mm], [divisa - 0.8 mm, 52 mm], [divisa - 0.8 mm, 33 mm], [lado + 2 mm, 33 mm], [lado + 2 mm, 97.8 mm], [-42.4 mm, 97.8 mm]]) + rect(85 mm, 3 mm, center: [-1.7 mm, 51.7 mm]) + rect(3 mm, 37.3 mm, center: [-42.7 mm, 68.85 mm])) & turn(seixo(-2.8 mm), -30 deg) - circle(r: 11.4 mm, center: [83.14 mm, 48 mm]) }
-  corpo = extrude(plano, 2.2 mm)
-  // Beiral: um pingo escorre por fora da parede, sem entrar pela junta.
-  sketch pinga_plano on xy(0.1 mm) { outline = rect(85 mm, 1.4 mm, center: [-1.7 mm, 50.9 mm]) + rect(1.4 mm, 37.3 mm, center: [-43.5 mm, 68.85 mm]) }
-  pingadeira = extrude(pinga_plano, 3 mm, down: true)
-  // Nervura que encosta no painel da tomada por dentro.
-  sketch nervura_plano on xy(0.1 mm) { outline = rect(74 mm, 1.8 mm, center: [0 mm, 92.4 mm]) }
-  nervura = extrude(nervura_plano, 2.6 mm, down: true)
-  // Lâmina que desce entre o terra e o -V: a rede não alcança os 12 V.
-  sketch lamina_plano on xy(0.1 mm) { outline = rect(1.6 mm, 11.6 mm, center: [divisa, 39.6 mm]) }
-  lamina = extrude(lamina_plano, 16.5 mm, down: true)
-  furos = hole(corpo.top, at: [[-36.6 mm, 57.4 mm], [lado - 3.4 mm, 62 mm], [44 mm, 84 mm]], d: 3.4 mm, countersink_d: 6.4 mm)
-  sketch letras_plano on corpo.top { outline = text("230 V", height: 11 mm, font: bold, at: [2 mm, 74 mm], align: center) + text("TIRE DA TOMADA", height: 4.6 mm, font: bold, at: [2 mm, 65 mm], align: center) }
+  sketch plano on xy { outline = (polygon([[-17 mm, 48.4 mm], [-2 mm, 48.4 mm], [-2 mm, 45.1 mm], [lado - 0.6 mm, 45.1 mm], [lado - 0.6 mm, 95.8 mm], [-17 mm, 95.8 mm]])) & turn(seixo(-3 mm), -30 deg) }
+  corpo = extrude(plano, 1.9 mm)
+  // Nervura por dentro: a tampa não escorrega e a luz não passa pela junta.
+  sketch nervura_plano on xy(0.1 mm) { outline = rect(1.6 mm, 24 mm, center: [-13.2 mm, 74 mm]) + rect(1.6 mm, 20 mm, center: [lado - 4 mm, 70 mm]) }
+  nervura = extrude(nervura_plano, 2 mm, down: true)
+  // Borda de trás em cunha: aperta o telhado.
+  sketch cunha_plano on yz(lado) { outline = polygon([[44 mm, -0.1 mm], [47.5 mm, -0.1 mm], [45.4 mm, 2 mm], [44 mm, 2 mm]]) }
+  cunha = cut(cunha_plano, depth: lado + 2 mm)
+  furos = hole(corpo.top, at: [[-9.5 mm, 55.5 mm], [26.4 mm, 53.5 mm], [25.4 mm, 88 mm]], d: 3.4 mm, countersink_d: 6.4 mm)
+  sketch letras_plano on corpo.top { outline = text("230 V", height: 9 mm, font: bold, at: [8 mm, 74 mm], align: center) + text("TIRE DA", height: 4.6 mm, font: bold, at: [8 mm, 66.4 mm], align: center) + text("TOMADA", height: 4.6 mm, font: bold, at: [8 mm, 59.8 mm], align: center) }
   letras = cut(letras_plano, depth: 0.6 mm)
   frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(corpo.top, at: [0, 0])

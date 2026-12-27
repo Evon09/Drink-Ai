@@ -27,9 +27,9 @@ The blade always ends lined up with the slot. That is why the dose moves in half
 | ESP32 DevKit board, with a **WROOM** module | 1 | 6 |
 | DRV8825 driver | 2 | 5 |
 | Metal 12 V 5 A switching supply, with 5 screw terminals, 85 × 58 × 33 mm | 1 | 9 |
-| C14 inlet with a 2 A fuse, rocker switch, earthed power cord, 0.75 mm² wire and insulated terminals | 1 | 7.5 |
+| Earthed power cord with a plug and bare ends, 3 × 0.75 mm², PG9 cable gland and insulated fork terminals | 1 | 4 |
 | 12 V to 5 V converter, 1 A or more | 1 | 2 |
-| 7 × 9 cm perfboard: one whole and one to cut | 2 | 2 |
+| 7 × 9 cm perfboard: one for the main board, cut to 60 × 80 mm, and one for the others | 2 | 2 |
 | 16-way flat cable, 3 plugs and 4 box headers, JST-XH kit, female header strips, terminal and fuse holder with 4 A | | 9.6 |
 | A3144 hall sensor, two 5 × 2 mm magnets, 3 KW12-3 microswitches, resistors and two 100 µF, 35 V capacitors | | 3 |
 | HW-201 infrared module, with three wires | 1 | 1 |
@@ -37,9 +37,9 @@ The blade always ends lined up with the slot. That is why the dose moves in half
 | Food-grade silicone tube, 2 mm inside and 4 mm outside | 10 m | 9 |
 | 250 ml PET bottle, food grade, up to 62 mm in diameter | 10 | 10 |
 | M3 screws | 27 | 2 |
-| 18 and 26 AWG wire, 9 rubber feet, white grease, glue, heat-shrink and black electrical tape | | 10 |
-| PETG filament, about 2 kg plus waste | 2.3 kg | 41 |
-| **Total** | | **146** |
+| 18 and 26 AWG wire, 6 rubber feet, white grease, glue, heat-shrink and black electrical tape | | 10 |
+| PETG filament, about 1.9 kg plus waste | 2.1 kg | 38 |
+| **Total** | | **138** |
 
 The prices are estimates and have not been checked shop by shop. You can start with 2 or 3 pumps and add the rest later.
 
@@ -92,9 +92,9 @@ The model draws all of the first floor and pumps 1, 2, 9 and 10 of the second. T
 | | One floor | Two floors |
 |---|---|---|
 | Width × depth | 34 × 35 cm | 34 × 35 cm |
-| Height, with the stones | about 24 cm | about 38 cm |
+| Height, with the stones | about 22 cm | about 36 cm |
 | Flavors | 10 | 20 |
-| Filament | about 2 kg | about 3.3 kg, with 14 pumps |
+| Filament | about 1.9 kg | about 3.1 kg, with 14 pumps |
 
 **Limit: three floors.** With three, stand it against a wall and tie the top to it, because it becomes easy to tip over. The cable, the supply and the 32 nozzle holes also stop at three.
 
@@ -117,7 +117,7 @@ The model draws all of the first floor and pumps 1, 2, 9 and 10 of the second. T
 | Lid loop | 27 | shell switch, floor cables, top switch and EN |
 
 - **EN:** joins every driver, with 4.7 kΩ to 3V3. Each DRV8825 already pulls this pin down a little, so a larger resistor leaves the signal at the limit with three floors.
-- **Supply:** it sits inside the plinth, under everything. The model assumes 85 × 58 × 33 mm. Measure yours: the plinth and the cover change with it.
+- **Supply:** it sits inside the plinth, under everything. The model assumes 85 × 58 × 33 mm. Measure yours: the plinth, the roof and the cover change with it.
 - **5 V:** it goes through a jumper to the ESP32 VIN. Take the jumper off to use USB with the 12 V on.
 - **4 A fuse:** at the 12 V input of the main board. In a short, it should open before the thin wires heat up.
 - **Drivers:** they are all the same, one DRV8825 with a capacitor per motor. The tower one sits on the main board, and each floor has its own on the floor board, next to the motor. All are socketed: they come out without a soldering iron.
@@ -130,11 +130,11 @@ The model draws all of the first floor and pumps 1, 2, 9 and 10 of the second. T
 
 ### The 230 V side
 
-1. **Live, brown:** inlet with a 2 A fuse, switch, L terminal of the supply.
-2. **Neutral, blue:** inlet, N terminal.
-3. **Earth, green and yellow:** straight from the inlet to the earth terminal.
+1. **Live, brown:** from the power cord to the L terminal of the supply.
+2. **Neutral, blue:** from the cord to the N terminal.
+3. **Earth, green and yellow:** from the cord to the earth terminal.
 
-All of it sits in a closed box inside the plinth, under a yellow cover with three screws. A wall separates that box from the board, and a blade on the cover drops between the 230 V and the 12 V terminals. The cover has a drip edge, and the floor has holes to drain any drops.
+The cord is fixed and enters through a cable gland, which grips its jacket. There is no switch: **to turn it off, unplug it.** The supply sits under the tower, in the dry well, away from the pumps. A yellow roof covers the whole supply, and a cover with three screws closes the mains terminals and holds the roof down. A blade on the roof drops between the 230 V and the 12 V, and the floor has holes to drain any drops. These supplies usually have a fuse inside: ask the electrician to check yours.
 
 ![The plinth, open and closed](img/rodape.png)
 
@@ -170,8 +170,8 @@ The sensor does **not prevent** lost steps: it finds and corrects them. It only 
 ![Tubes and wires in place, without the shell](img/tubos.png)
 
 - **Wires:** the 16-way flat cable goes up the hollow center of the tower, so it turns with the tower and does not wind up. On each floor it leaves through the window in the neck to the floor board, next to the motor, and comes back to climb to the next one.
-- **In the plinth:** leave the spare cable loose under the center. That is the only place where it twists, by 270° at most.
-- **Tag wires:** they leave each reader through a channel in the pad, run in a groove in the base floor and climb snap-in raceways to the reader board, in the well.
+- **In the plinth:** a cable tie on the base holds the cables next to the opening. They twist only inside the hollow neck of the tower, by 270° at most.
+- **Tag wires:** they leave each reader through a channel in the pad. On the first floor they run in grooves in the plinth floor to the reader board, which lies there. On the others they run in the base floor and climb raceways to the reader board, in the well.
 - **Hoses:** each one is a single piece from bottle to spout. It comes down from the bottle in a rail outside the shell, enters the pump, goes around the rotor and leaves underneath. There are no joints or fittings. The pump cover locks the hose at the way in and the way out, so the rollers cannot drag it. Then it lies in one lane of the floor combs, half on each side, and goes up inside the bamboo to the spout. None passes near the tower.
 - **Bends:** the tightest ones have a radius of about 5.5 mm, where the hose enters the pump and at the top of the rail. If yours kinks there, leave a little more slack.
 
@@ -180,12 +180,12 @@ The sensor does **not prevent** lost steps: it finds and corrects them. It only 
 ## Watch out
 
 - **Unplug it** before opening it, before touching any plug, and before adding or removing a floor.
-- **There is 230 V in the plinth.** Open the yellow cover only with the cord out of the wall. Turning the switch off is not enough: it cuts a single wire, and the other one may be live. The earth wire is mandatory, because the supply has a metal case. PETG is not made to hold back fire: if you find a filament that does not spread flame, use it for the cover and the panel.
+- **There is 230 V in the plinth.** Open the yellow cover and roof only with the cord out of the wall. A power strip with a switch helps day to day, but is not enough for opening it. The earth wire is mandatory, because the supply has a metal case. PETG is not made to hold back fire: if you find a filament that does not spread flame, use it for the roof and the cover.
 - **The lid loop is a help, not a guarantee.** It does not notice a middle shell that was unscrewed and lifted together with everything above it.
-- **Do not lift the machine by the bottle pads.** In the simulation, a pad fell below the margin we want when pulled with 53 N. Lift it by the plinth, without the bottles.
+- **Do not lift the machine by the bottle pads.** In the simulation, a pad fell below the margin we want when pulled with 53 N. Take the bottles and the cup off, lift it by the plinth with both hands and have someone carry the tray along: it only rests there, and the tubes run through it.
 - **Food:** only the tube and the bottle touch the flavor. Use food-grade ones and wash them at every change.
 - **Get a second opinion:** show the circuit to someone who knows electronics, and the 230 V part to an electrician, before you power it.
 
 ## What is still assumed
 
-The model assumes a motor with a 40 mm body and a 22 mm shaft, and a 60 × 130 mm bottle. Measure yours before printing. The 85 × 58 × 33 mm supply and the 31.5 × 27.5 mm inlet cutout are also common sizes, not measurements of yours. The 0.25 ml per turn is also a calculation: [test 3](../codigo) shows the real value. The HW-201 rails assume a 32 × 14 mm board, up to 15 mm wide and 2 mm thick, with the 5 mm lamps side by side at one end. Check yours before printing the base.
+The model assumes a motor with a 40 mm body and a 22 mm shaft, and a 60 × 130 mm bottle. Measure yours before printing. The 85 × 58 × 33 mm supply is also a common size, not a measurement of yours. The 0.25 ml per turn is also a calculation: [test 3](../codigo) shows the real value. The HW-201 rails assume a 32 × 14 mm board, up to 15 mm wide and 2 mm thick, with the 5 mm lamps side by side at one end. Check yours before printing the base.

@@ -13,10 +13,10 @@ The shopping list, with the quantities for your machine, is on the [Materials](h
 
 | Module | What it holds | How it joins the rest |
 |---|---|---|
-| Plinth | Supply, inlet and main board | Sits under everything |
+| Plinth | Supply, power cord and main board | Sits under everything |
 | Pumps | Ten alike, they click shut | Rail and pin, no screws |
 | Tower | Motors and floor board | Two screws |
-| Floor | Base, pumps, tower and shell | Six plugs and two screws |
+| Floor | Base, pumps, tower and shell | Five plugs and two screws |
 | Top | Pond, stones and switch | One plug and two screws |
 
 All the soldering happens on the bench. Inside the machine there are only plugs.
@@ -24,7 +24,7 @@ All the soldering happens on the bench. Inside the machine there are only plugs.
 ## Before you print everything
 
 1. **Choose how many floors.** The lower one works by itself, with the pond on top. Start with it.
-2. **Measure the supply and the inlet.** The plinth, the mains cover and the panel follow these sizes: an 85 × 58 × 33 mm supply and a 31.5 × 27.5 mm cutout. Are yours different? Change them before printing.
+2. **Measure the supply.** The plinth, the roof and the mains cover assume 85 × 58 × 33 mm. Is yours different? Change it before printing.
 3. **Measure the motors and the bottles.** The motor body can be up to 43 mm. The model assumes a 22 mm shaft: with another length, the blade and the pinion must change. The bottle can be up to 62 mm in diameter and 128 mm tall with its cap, or 123 mm if it carries a tag.
 4. **Check the bed.** The plinth, the base and the shell are 216 mm and fit a 220 × 220 mm bed, but without a brim. Print only the first layer of the base and see that it stays on the bed.
 5. **Print one pump and one joint.** A complete pump, a guide pin, a neck and a shaft with claw. If the pump draws water and the claw drops in without force, print the rest.
@@ -35,7 +35,7 @@ The settings of each part are in [3d](../3d).
 
 Solder everything first, following the [diagram](parts-and-wiring.md#wiring).
 
-1. **Main board.** Use the 7 × 9 cm perfboard whole. Solder sockets for the ESP32 and the driver, the 12 V terminal, the 4 A fuse holder, the 5 V converter and six named plugs: ANDARES (floors), FRASCOS (bottles), TORRE (tower), SENSOR, ZERO (home) and CASCA (shell).
+1. **Main board.** Cut the 7 × 9 cm perfboard to 60 × 80 mm. Solder sockets for the ESP32 and the driver, the 12 V terminal, the 4 A fuse holder, the 5 V converter, under the ESP32, and six named plugs: ANDARES (floors), FRASCOS (bottles), TORRE (tower), SENSOR, ZERO (home) and CASCA (shell).
 2. **5 V jumper.** Put one between the converter output and the ESP32 VIN. Take it off whenever you use USB with the 12 V on.
 3. **Floor boards.** They are all the same, 40 × 34 mm, with a socketed DRV8825, a 100 µF capacitor between VMOT and GND, and four plugs: ENTRA (in), SAI (out), motor and sensor.
 4. **Check with the multimeter.** 12 V and GND must not beep together on any board.
@@ -49,19 +49,20 @@ Solder everything first, following the [diagram](parts-and-wiring.md#wiring).
 > [!CAUTION]
 > Nothing goes into the wall until the mains cover is screwed on. The green and yellow earth wire is mandatory: your supply has a metal case.
 
-1. Stick the six feet underneath. Lay the main board in the middle of the plinth and push it toward the USB window. It goes under the rails and over a bump, with no screws.
-2. Lower the supply with its terminals facing the inlet and press the back down until both hooks click.
-3. Push the inlet and the switch into the panel from outside. Fit a 2 A slow-blow fuse.
-4. Slide the panel down its grooves and connect three 0.75 mm² wires:
-   - **Live, brown:** inlet, switch and L terminal.
-   - **Neutral, blue:** inlet and N terminal.
-   - **Earth, green and yellow:** straight from the inlet to the earth terminal.
-5. Use insulated push-on terminals on the inlet and the switch, and forks on the supply. Pull each wire: none may come out. Tie the three together with a cable tie near the terminal.
-6. Close the yellow cover with three M3 × 10. Its blade keeps the mains apart from the 12 V.
-7. Connect red to +V and black to −V, and both to the blue terminal on the board.
-8. With everything out of the wall, measure the earth: under 1 Ω between the middle pin of the inlet and the supply case.
-9. Take the ESP32 and the drivers out of their sockets. Plug into an earthed socket protected by a residual-current device. Measure 12 V at the terminal and set the converter to 5.0 V. Unplug it and fit the modules.
-10. Stick three feet on the pond pillar. Put the pillar and the tray on the two pins at the front of the plinth, with no screws. Fit the bamboo segment on the tray and the spout on the segment, until the buttons click. Use the segment even with a single floor: without it a cup does not fit.
+1. Stick the six feet underneath. If you want the tags, slide the reader board flat into the two rails on the right side and connect the wires of the pads to it, in pump order. They come through slots in the wall and grooves in the floor, some of them under the main board: that is why they go in first.
+2. Tilt the main board, push its outer edge under the two tabs and lay it down. It drops behind two bumps, with no screws, with the USB facing the window.
+3. Put the PG9 cable gland in the hole at the back, with its nut inside. Pass the power cord and leave 1 cm of its jacket inside. Tighten until the jacket does not slip, even when you pull hard. The jacket holds the cord, never the wires.
+4. Set the supply in its cradle, with its screws facing the cord. It only rests there: the roof holds it.
+5. Crimp an insulated fork on each wire and connect it to the supply:
+   - **Live, brown:** L terminal.
+   - **Neutral, blue:** N terminal.
+   - **Earth, green and yellow:** earth terminal. Leave this one 2 cm longer: if the cord is pulled, it is the last to come off.
+6. Connect red to +V and black to −V, and both to the blue terminal on the board. Pull each wire: none may come out. If the supply has a small 115/230 switch, set it to 230.
+7. With everything out of the wall, measure the earth: under 1 Ω between the earth pin of the plug and the supply case.
+8. Put the back of the yellow roof under the two claws and lower the front. The blade inside it keeps the mains apart from the 12 V. Close the mains cover with three M3 × 10: it also holds the roof down.
+9. Take the ESP32 and the drivers out of their sockets. Plug into an earthed socket protected by a residual-current device. Measure 12 V at the terminal and set the converter to 5.0 V.
+10. Leave the supply on for half an hour. The roof may get warm. If you cannot keep your hand on it, unplug it and look for the cause. Then unplug it and fit the modules.
+11. Leave the cup tray on the table, lift the front of the plinth and lower it: the two pins on the tray go in from below. Fit the 166 mm bamboo segment, the longest one, on the tray and the spout on the segment, until the buttons click.
 
 ![The plinth, open and closed](img/rodape.png)
 
@@ -103,19 +104,19 @@ Make the others the same way and label each SAI tube with its floor and flavor. 
 
 ## The lower floor
 
-1. Screw three guide pins under the base, by hand or with a coin. The fourth hole, at the back, stays empty: the inlet is right below it.
+1. Screw three guide pins under the base, by hand or with a coin. The fourth hole, at the back left, stays empty: the mains run right below it.
 2. Glue the shell switch on the front support, lever up. Lower the HW-201 upright into the two rails at the front of the well, lamps at the top and facing the center.
-3. Drop the SENSOR, ZERO, CASCA and FRASCOS cables through the opening in the base. The largest plug passes whole.
+3. Drop the SENSOR, ZERO and CASCA cables through the opening next to the large window, together with the two from the tower. The largest plug passes whole.
 4. **Test before the pumps go in.** Put the table on the base, with the home switch at the front and three M3 × 16. Stand the floor next to the plinth and connect the plugs. Use USB with the 5 V jumper off. Run **[tests 5, 6 and 10](../codigo)**, unplug it from the wall and take the table off again.
-5. If you want the tags, lay their wires now in the floor groove and in the raceways of the well. Click a 3-way plug onto each cable, slide the reader board into its two slots and connect the plugs to its comb, in pump order.
-6. Lower the pumps with the slot lined up **sideways to the center**. Lay each SAI tube in a lane of the floor combs, up to the front door, half on each side. Each pump drops onto a rail at the edge and a pin in the floor, with no screws.
-7. Line up the blade and all the slots sideways to the center. Lower the table with the home switch at the front and tighten three M3 × 16, turning the tower to reach them.
-8. Turn the tower by hand: the blade passes through all ten slots without scraping.
+5. Lower the pumps with the slot lined up **sideways to the center**. Lay each SAI tube in a lane of the floor combs, up to the front door, half on each side. Each pump drops onto a rail at the edge and a pin in the floor, with no screws.
+6. Line up the blade and all the slots sideways to the center. Lower the table with the home switch at the front and tighten three M3 × 16, turning the tower to reach them.
+7. Turn the tower by hand: the blade passes through all ten slots without scraping.
+8. Leave the tower halfway through its turn and tie the five cables with a cable tie through the hole next to the opening. That way they twist only inside the hollow neck, and do not rub on the supply roof.
 9. Lower the shell straight down, with its hollow facing the front and the ENTRA tubes coming out of the arches. Press each one into its rail with a finger. Two countersunk M3 × 8, one on each side, near the lower edge.
-10. **Unplug it from the wall.** With the floor standing next to the plinth, connect the six plugs by name. None fits backward. Lay the spare cable over the board, away from the center, because the cables twist by 270° there. A loose wire in front of the lamps fools the sensor.
-11. Lower the floor with its three pins into the cups of the plinth and tighten two M3 × 8 from outside, one on each side.
+10. **Unplug it from the wall.** With the floor standing next to the plinth, connect the five plugs by name: ANDARES, TORRE, SENSOR, ZERO and CASCA. None fits backward. FRASCOS comes from the reader and is already connected. Lay the spare cable over the board. A loose wire in front of the lamps fools the sensor.
+11. Lower the floor with its three pins into the cups of the plinth: the supply roof goes into the window of the base. Tighten two M3 × 8 from outside, one on each side.
 12. Tape the tube ends together, pass the bundle through the spout and put each tube in a hole of the nozzle, sticking out 3 mm. It only pushes on, with no glue.
-13. Fill each bottle pad with 5 mm of water for an hour. If it leaks, print it with more walls. Then put a short post under it and push its tongue into the gap between the base and the plinth.
+13. Fill each bottle pad with 5 mm of water for an hour. If it leaks, print it with more walls. The lower ones sit on the table: push the tongue under the plinth. The power cord leaves at the back, between two bottles.
 
 ## Another floor
 
@@ -123,16 +124,16 @@ The body is the same as the lower one, with three differences: the tower only ta
 
 1. Screw the four guide pins under the base.
 2. Pass the flat cable through the shaft with claw while its lower plug is still off, then press the plug on. It is the only one you press in place.
-3. Put a post in the eye of each lower bottle pad. The upper pads rest on them and on top of the lower shell.
+3. Put a post in the eye of each lower bottle pad: 170 mm on the first floor, because it starts at the table, and 142 mm on the others. The upper pads rest on them and on top of the lower shell.
 4. **Unplug it from the wall.** Take the pond off and pull out the top switch plug. Get help: one person holds the new floor while the other plugs its cable into that same socket.
 5. Lower it with the four pins in their cups. It stops 6 mm above. Through the hole at the top, turn the claw by hand until it drops in. There is only one position. If it jams, do not force it: the blade is out of line.
 6. Tighten two countersunk M3 × 8 from outside, one on each side, just below the joint. They go into the groove of the pins and hold the floor.
-7. Pass the tubes of the new floor through the opening at the back of the bamboo, to the nozzle. With tags, also connect the 10-way cable, inside the bamboo.
+7. Pass the tubes of the new floor through the opening at the back of the bamboo, to the nozzle. With tags, also connect the 10-way cable: it leaves the reader through the notch at the front of the plinth and goes up inside the bamboo. The reader of this floor stands upright, in the cradle of the well.
 8. In [ajustes.h](../codigo/libraries/DrinkAi/src/ajustes.h), change `ANDARES` (floors). **[Test 8](../codigo)**.
 
 ## The top
 
-1. Push the shoot onto the top of the bamboo.
+1. Push the shoot onto the top of the bamboo. With three floors, a 138 mm segment goes in first.
 2. Solder two 12 cm wires to the microswitch, at C and NO, with a 2-way plug. It goes on the LOOP and EN pins of the socket left free at the last neck. The holder pushes into two holes, with no screws. Without the pond, the motors should stay off.
 3. Screw five guide pins under the pond by hand: four at the edge and one in the center, which presses the switch. Glue the stones.
 4. Close it with two M3 × 8 from outside, as between floors.

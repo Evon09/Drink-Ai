@@ -3,18 +3,13 @@ part "Cabos fixos do poço" {
   material "Copper" (density: 3000 kg/m3)
   color "#2b2e33"
   bought
-  designation "Cabos do sensor, das duas chaves e da leitora, 30 cm, com plugues"
-  // Descem juntos por uma passagem só, até a placa principal.
-  ir = tube(along: [[0.00 mm, -39.50 mm, 9.70 mm], [0.00 mm, -33.50 mm, 9.70 mm], [-22.00 mm, -24.00 mm, 12.00 mm], [-37.40 mm, -10.00 mm, 12.00 mm], [-37.40 mm, -2.60 mm, 10.00 mm], [-37.40 mm, -2.60 mm, -3.00 mm]], d: 2 mm, bend: 3 mm)
+  designation "Cabos do sensor e das duas chaves, 30 cm, com plugues"
+  // Descem juntos pela abertura ao lado da fonte, até a placa principal.
+  ir = tube(along: [[-34.90 mm, -20.15 mm, 9.70 mm], [-29.96 mm, -17.30 mm, 9.70 mm], [-34.12 mm, -9.31 mm, 9.70 mm], [-36.32 mm, -5.50 mm, 7.00 mm], [-36.32 mm, -5.50 mm, -3.00 mm]], d: 2 mm, bend: 2 mm)
   color ir.sides "#7b4fc4"
-  zero_c = tube(along: [[-13.90 mm, -49.70 mm, 54.00 mm], [-13.90 mm, -49.70 mm, 16.00 mm], [-36.00 mm, -24.00 mm, 14.00 mm], [-33.60 mm, -6.00 mm, 14.00 mm], [-33.60 mm, -2.60 mm, 10.00 mm], [-33.60 mm, -2.60 mm, -3.00 mm]], d: 1.8 mm, bend: 3 mm)
+  zero_c = tube(along: [[-13.90 mm, -49.70 mm, 54.00 mm], [-13.90 mm, -49.70 mm, 20.00 mm], [-23.04 mm, -34.09 mm, 15.40 mm], [-33.04 mm, -16.77 mm, 12.80 mm], [-35.70 mm, -6.76 mm, 8.40 mm], [-37.90 mm, -2.95 mm, 5.00 mm], [-37.90 mm, -2.95 mm, -3.00 mm]], d: 1.8 mm, bend: 2 mm)
   color zero_c.sides "#d9a400"
-  casca = tube(along: [[13.90 mm, -49.70 mm, 54.00 mm], [13.90 mm, -49.70 mm, 38.00 mm], [14.00 mm, -35.00 mm, 21.00 mm], [-10.00 mm, -30.00 mm, 19.00 mm], [-32.00 mm, -16.00 mm, 17.00 mm], [-40.60 mm, -2.60 mm, 13.00 mm], [-40.60 mm, -2.60 mm, -3.00 mm]], d: 1.8 mm, bend: 3 mm)
+  casca = tube(along: [[13.90 mm, -49.70 mm, 54.00 mm], [13.90 mm, -49.70 mm, 30.00 mm], [11.38 mm, -47.70 mm, 20.00 mm], [-15.58 mm, -39.02 mm, 18.60 mm], [-29.31 mm, -19.23 mm, 15.00 mm], [-34.12 mm, -9.31 mm, 11.40 mm], [-39.32 mm, -0.30 mm, 8.00 mm], [-39.32 mm, -0.30 mm, -3.00 mm]], d: 1.8 mm, bend: 2 mm)
   color casca.sides "#2e9e4f"
-  frascos = tube(along: [[-2.80 mm, 18.60 mm, 10.20 mm], [-2.80 mm, 13.60 mm, 10.20 mm], [-10.00 mm, 12.00 mm, 11.00 mm], [-26.00 mm, 6.00 mm, 12.00 mm], [-36.00 mm, 1.60 mm, 12.00 mm], [-36.00 mm, 1.60 mm, -3.00 mm]], d: 3 mm, bend: 2.4 mm)
-  color frascos.sides "#9aa3ad"
-  sketch plugue_l on xz(-22.9 mm) { outline = rect(17.4 mm, 6.2 mm, center: [-2.8 mm, 10.2 mm]) }
-  plugue_leitora = extrude(plugue_l, 5 mm)
-  color plugue_leitora "#23262b"
   frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

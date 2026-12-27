@@ -7,11 +7,11 @@ const CORTE = [[80, 80, 90, 95, 95, 100, 95, 90, 85, 80], [65, 65, 75, 80, 80, 8
 const COR = ['#c98a00', '#3aa655', '#f08a24', '#7b4fc4', '#e3476b', '#2f9fd0', '#d9c21c', '#8a4b2a', '#5cc9a7', '#b0002c'];
 // Gramas de filamento por peça, com o preenchimento de cada uma. [cor, gramas, quantas]
 const PECAS = [
-  ['branco', 215, 'F'], ['branco', 318, 'F'], ['branco', 91, 'F'], ['branco', 205, 1], ['branco', 5, 1], ['branco', 7, 1], ['branco', 3, 1], ['branco', 2, 1], ['branco', 2, 1], ['branco', 6, 'P'], ['branco', 0.4, 'P*4'],
+  ['branco', 203, 'F'], ['branco', 318, 'F'], ['branco', 91, 'F'], ['branco', 156, 1], ['branco', 7, 1], ['branco', 3, 1], ['branco', 2, 1], ['branco', 2, 1], ['branco', 6, 'P'], ['branco', 0.4, 'P*4'],
   ['agua', 54, 'F'], ['agua', 53, 'F'], ['agua', 21, 1], ['agua', 48, 'cima'], ['agua', 7, 1], ['agua', 2, 1], ['agua', 8, 'F'], ['agua', 5, 'P'], ['agua', 6, 'P'], ['agua', 3, 'P'],
   ['translucido', 2, 8], ['translucido', 2, 'cima*4'], ['translucido', 113, 1], ['translucido', 52, 1], ['translucido', 20, 'P'], ['translucido', 5, 'E'],
-  ['verde', 54, 'gomos'], ['verde', 41, 1], ['verde', 7, 1], ['verde', 5, 1], ['verde', 45, 'folhas'], ['verde', 22, 'postes'], ['verde', 8, 'curtos'], ['verde', 44, 1], ['verde', 7, 'E'],
-  ['amarelo', 17, 1]];
+  ['verde', 63, 1], ['verde', 54, 'gomos'], ['verde', 41, 1], ['verde', 7, 1], ['verde', 5, 1], ['verde', 45, 'folhas'], ['verde', 27, 'longos'], ['verde', 22, 'medios'], ['verde', 7, 'E'],
+  ['amarelo', 20, 1], ['amarelo', 6, 1]];
 const TINTA = { branco: ['#f6f9fa', 'Branco', 'White'], agua: ['#2fb4cc', 'Azul-água', 'Aqua'], translucido: ['#a5e6f2', 'Azul translúcido', 'Clear blue'], verde: ['#8cc56a', 'Verde', 'Green'], amarelo: ['#e8b84a', 'Amarelo', 'Yellow'] };
 
 let est = { a: 1, b: [0, 1, 2].map(() => Array(10).fill(true)), e: false, tem: {} };
@@ -21,7 +21,7 @@ const guarda = () => { try { localStorage.setItem('drinkai.materiais', JSON.stri
 function conta() {
   const F = est.a, usa = est.b.slice(0, F), P = usa.flat().filter(Boolean).length, cm = usa.map((v, a) => v.reduce((s, x, i) => s + (x ? CORTE[a][i] : 0), 0));
   const pares = usa.map(v => [0, 2, 4, 6, 8].filter(i => v[i] || v[i + 1]).length), folhas = pares.reduce((a, b) => a + b, 0), postes = folhas - pares[0], E = est.e;
-  const q = { F, P, folhas, postes, curtos: pares[0], E: E ? P : 0, cima: F - 1, gomos: Math.max(1, F - 1), base: 1 };
+  const q = { F, P, folhas, postes, longos: F > 1 ? pares[1] : 0, medios: F > 2 ? pares[2] : 0, E: E ? P : 0, cima: F - 1, gomos: Math.max(0, F - 2), base: 1 };
   const g = {}; for (const [c, gr, k] of PECAS) g[c] = (g[c] ?? 0) + gr * (typeof k === 'number' ? k : k.split('*').reduce((s, x) => s * (q[x] ?? +x), 1));
   const m = cm.reduce((a, b) => a + b, 0) / 100;
   return { ...q, tag: E, cm, m, compra: P ? Math.ceil(m + 0.3) : 0, g, kg: Object.values(g).reduce((a, b) => a + b, 0) / 1000 };
@@ -34,17 +34,16 @@ function lista(c) {
   p(0, 'nema', t('Motor NEMA17', 'NEMA17 motor'), t('Um gira a torre, e cada andar tem o seu', 'One turns the tower, plus one per floor'), 1 + c.F, un, 12);
   p(0, 'drv', 'Driver DRV8825', t('Um por motor', 'One per motor'), 1 + c.F, un, 2.5);
   p(0, 'fonte', t('Fonte chaveada metálica 12 V 5 A', 'Metal 12 V 5 A switching supply'), t('Com 5 parafusos, 85 × 58 × 33 mm. Uma serve até três andares', 'With 5 screw terminals, 85 × 58 × 33 mm. One is enough for three floors'), 1, un, 9);
-  p(0, 'c14', t('Tomada de painel C14 com porta-fusível', 'C14 panel inlet with fuse holder'), t('Recorte de 31,5 × 27,5 mm. Fusível retardado de 2 A', '31.5 × 27.5 mm cutout. 2 A slow-blow fuse'), 1, un, 2.5);
-  p(0, 'tecla', t('Tecla liga-desliga KCD1', 'KCD1 rocker switch'), t('250 V, recorte de 19 × 13 mm', '250 V, 19 × 13 mm cutout'), 1, un, 0.5);
-  p(0, 'forca', t('Cabo de força de computador, com terra', 'Computer power cord, with earth'), t('Serve o de um monitor velho', 'One from an old monitor will do'), 1, un, 3);
-  p(0, 'f075', t('Fio de 0,75 mm² e terminais isolados', '0.75 mm² wire and insulated terminals'), t('Marrom, azul e verde-amarelo, para a rede', 'Brown, blue and green-yellow, for the mains'), 1, t('kit', 'kit'), 1.5);
+  p(0, 'forca', t('Cabo de força com ficha e terra, pontas soltas', 'Power cord with an earthed plug, bare ends'), t('H05VV-F 3 × 0,75 mm², 1,5 m, com 6 a 8 mm de grossura', 'H05VV-F 3 × 0.75 mm², 1.5 m, 6 to 8 mm thick'), 1, un, 3);
+  p(0, 'pg9', t('Prensa-cabo de nylon PG9, com porca', 'PG9 nylon cable gland, with nut'), t('Prende o cabo de força pela capa', 'Grips the power cord by its jacket'), 1, un, 0.5);
+  p(0, 'garfo', t('Terminal garfo isolado M3, para 0,75 mm²', 'Insulated M3 fork terminal, for 0.75 mm²'), t('Três na rede, dois nos 12 V', 'Three on the mains, two on the 12 V'), 5, un, 0.1);
   p(0, 'buck', t('Conversor 12 V para 5 V', '12 V to 5 V converter'), t('1 A ou mais', '1 A or more'), 1, un, 2);
   p(0, 'hall', t('Sensor hall A3144', 'A3144 hall sensor'), t('Vê se a lâmina está alinhada', 'Sees if the blade is lined up'), c.F, un, 0.5);
   p(0, 'ima', t('Ímã de 5 × 2 mm', '5 × 2 mm magnet'), t('Dois em cada lâmina', 'Two on each blade'), 2 * c.F, un, 0.25);
   p(0, 'ir', t('Módulo infravermelho HW-201', 'HW-201 infrared module'), t('Confere a posição da torre. Já vem com os resistores', 'Checks where the tower is. Comes with its resistors'), 1, un, 1);
   p(0, 'chave', t('Microchave KW12-3', 'KW12-3 microswitch'), t('Zero da torre, casca e tampa de cima', 'Tower zero, shell and top cover'), 3, un, 0.5);
   p(0, 'cap', t('Capacitor de 100 µF, 35 V', '100 µF, 35 V capacitor'), t('Um por driver', 'One per driver'), 1 + c.F, un, 0.25);
-  p(0, 'perf', t('Placa perfurada 7 × 9 cm', '7 × 9 cm perfboard'), t('Uma inteira para a placa principal. Do resto saem as placas dos andares, de 40 × 34 mm', 'One whole for the main board. The rest makes the 40 × 34 mm floor boards'), c.F > 2 ? 3 : 2, un, 1);
+  p(0, 'perf', t('Placa perfurada 7 × 9 cm', '7 × 9 cm perfboard'), t('Uma para a principal, cortada em 60 × 80 mm. Do resto saem as placas dos andares, de 40 × 34 mm', 'One for the main board, cut to 60 × 80 mm. The rest makes the 40 × 34 mm floor boards'), c.F > 2 ? 3 : 2, un, 1);
   p(0, 'fita16', t('Cabo chato de 16 vias', '16-way flat cable'), t('Liga a placa principal aos andares', 'Joins the main board to the floors'), Math.ceil(0.7 * c.F + 0.1), 'm', 1.2);
   p(0, 'idc', t('Plugue IDC fêmea de 16 vias', '16-way IDC socket plug'), t('Três por andar, prensados no cabo', 'Three per floor, pressed onto the cable'), 3 * c.F, un, 0.3);
   p(0, 'idcs', t('Soquete de caixa de 16 vias', '16-way box header'), t('Um na placa principal e três por andar', 'One on the main board and three per floor'), 1 + 3 * c.F, un, 0.3);
@@ -63,7 +62,7 @@ function lista(c) {
   p(2, 'c16', t('Cabeça cilíndrica × 16', 'Socket head × 16'), t('Mesa da torre', 'Tower table'), 3 * c.F, un, 0.07);
   p(2, 's5', t('Sem cabeça × 5', 'Grub × 5'), t('Trava a lâmina no eixo do motor', 'Locks the blade on the motor shaft'), c.F, un, 0.07);
   p(3, 'petg', t('Filamento PETG', 'PETG filament'), t('Já com 10% de perdas. As cores estão mais abaixo', 'With 10% waste. See the colors below'), Math.ceil(c.kg * 11) / 10, 'kg', 18);
-  p(3, 'pe', t('Pé adesivo de borracha, 12 × 4 mm', 'Stick-on rubber foot, 12 × 4 mm'), t('Embaixo do rodapé e do pilar', 'Under the plinth and the pillar'), 9, un, 0.15);
+  p(3, 'pe', t('Pé adesivo de borracha, 12 × 4 mm', 'Stick-on rubber foot, 12 × 4 mm'), t('Embaixo do rodapé', 'Under the plinth'), 6, un, 0.15);
   p(3, 'cola', t('Graxa branca, cola quente, cola instantânea, termorretrátil e fita isolante preta', 'White grease, hot glue, super glue, heat-shrink and black electrical tape'), t('Um pouco de cada', 'A little of each'), 1, t('kit', 'kit'), 6);
   if (c.tag) {
     p(4, 'fita10', t('Cabo chato, plugues e soquetes de 10 vias', '10-way flat cable, plugs and headers'), t('Da placa principal às leitoras', 'From the main board to the readers'), 1, t('kit', 'kit'), 3);
