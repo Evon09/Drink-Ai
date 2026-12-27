@@ -35,16 +35,21 @@ Make the others the same way and label each SAI tube with its floor and flavor. 
 4. Fit both motors on the tower from above, wires toward the center: eight countersunk M3 × 8, flush with the face.
 5. Push the blade fully onto the shaft of the outer motor and lock it with the grub screw. On the other motor, press the pinion until it is 4.7 mm from the face.
 6. Screw the neck to the tower with four countersunk M3 × 10: two near the center and two on the arm. The neck doubles the thickness of the motor arm. Solder the motor, the sensor and the 100 µF capacitor to the driver. **[Test 4](../codigo)**.
-7. Glue the home switch in the front recess of the table, with the lever up and its tip toward pump 1, and pass its wires through the hole next to it. Solder four 25 cm wires to the infrared sensor, insulate its legs and press it from above into the window in the table until it sits flush.
-8. Put a little grease on the track and the bearing surface. Lower the tower with its arm away from the front, turning it until the teeth mesh. Raise the bushing from under the table and tighten two M3 × 8, one on each side of the neck. The tower should turn with one finger and stop at the end stop on both sides of the front, without touching the shell.
-9. Pass the harness through the bushing, without plugs: 4 wires for the tower motor and 12 for the bus. Leave a loose loop in the well, because the wires twist by 270°.
+7. Glue the home switch in the front recess of the table, with the lever up and its tip toward pump 1, and pass its wires through the hole next to it.
+8. Prepare the infrared sensor before assembly, because its trimpot is hidden afterwards:
+   - Cut 9 cm of black electrical tape to 11 mm wide and wrap it around the hub of the bushing wheel, inside the teeth.
+   - Straighten the two lamps of the HW-201 until they stand upright on the board, side by side.
+   - Solder three 15 cm wires: VCC, GND and OUT. For tuning, connect only VCC to 3V3 and GND.
+   - Hold the module 10 mm from the wheel. Its light must turn on at a tooth and off at a gap. Leave the trimpot midway between the point where the tooth goes dark and the point where the gap lights up.
+9. Put a little grease on the track and the bearing surface. Lower the tower with its arm away from the front, turning it until the teeth mesh. Raise the bushing from under the table, wheel down, and tighten two M3 × 8, one on each side of the neck. The tower should turn with one finger and stop at the end stop on both sides of the front, without touching the shell.
+10. Pass the harness through the bushing, without plugs: 4 wires for the tower motor and 12 for the bus. Leave a loose loop in the well, because the wires twist by 270°, and tie it to the board pin, below the toothed wheel. A loose wire in front of the lamps fools the sensor.
 
 ## The base
 
 1. Fix the cup tray from below with two countersunk M3 × 10, and glue the six feet.
 2. Fit the bamboo segment on the tray and the spout on the segment, until the buttons click into the holes. Use the segment even with a single floor: without it a cup does not fit.
 3. Put the board on the two pins in the well, tighten two M3 × 8 in the other corners and pass the 12 V lead through the hole in the floor.
-4. Glue the shell switch on the front support, lever up.
+4. Glue the shell switch on the front support, lever up. Lower the HW-201 upright into the two rails at the front of the well, lamps at the top and facing the center. It only slides in, with no screws.
 5. Connect the wires as in the [diagram](parts-and-wiring.md#wiring). **[Test 5](../codigo)**.
 6. Put the table on the base, still without the pumps, with the home switch at the front and three M3 × 16. Run **[test 6](../codigo)** and **test 10**, which teaches the tower sensor. Unplug it and take the table off again.
 7. If you want the tags, lay their wires now in the floor groove and in the raceways of the well, and slide the reader board into its two slots.

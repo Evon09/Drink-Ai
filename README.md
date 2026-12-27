@@ -69,7 +69,7 @@ Tap through the [prototype](https://evon09.github.io/Drink-Ai/docs/app.html?lang
 | Tower sensor | Bottle tag | Channels |
 |---|---|---|
 | ![The tower from below, with the sensor](docs/img/coroa.png) | ![Bottle, tag, reader and pad taken apart](docs/img/etiqueta.png) | ![Tubes and wires on the base floor](docs/img/canaletas.png) |
-| Twelve teeth, one per stop. The sensor counts them and finds the middle of each one. | The bottle touches two copper rings to the reader. | Each tube has its own lane, and the tag wires have a groove. |
+| Six teeth and six gaps. The signal flips just before each stop, and the tower corrects itself. | The bottle touches two copper rings to the reader. | Each tube has its own lane, and the tag wires have a groove. |
 
 ## In a VR headset
 

@@ -1,5 +1,7 @@
-// Teste 10: sensor infravermelho da torre. Ele lê os doze dentes embaixo da torre, um em cada parada.
-// Ligue um TCRT5000: LED por 220 Ω em 3V3, receptor no GPIO 36 com 10 kΩ para 3V3, as outras duas pernas no GND.
+// Teste 10: sensor infravermelho da torre. Ele lê a roda de seis dentes da bucha, embaixo da mesa.
+// Ligue o módulo HW-201: VCC em 3V3 (nunca em 5 V), GND no GND e OUT no GPIO 36. Não vai resistor.
+// Antes de montar: aponte o módulo para a roda, a 10 mm. A luz dele tem de acender no dente e apagar no vão.
+// Deixe o trimpot no meio entre o ponto em que o dente apaga e o ponto em que o vão acende.
 // Faça com a torre na base e SEM as bombas. Aperte m para medir: o teste diz o que escrever em ajustes.h.
 #include <DrinkAi.h>
 using namespace drinkai;
@@ -7,37 +9,35 @@ using namespace drinkai;
 void mede() {
   Serial.println("Alinhando e zerando...");
   if (!alinhaTodas() || !zera()) { diz(false, ""); return; }
-  // No meio de cada parada está o dente; no meio do caminho, o vão.
-  int dente[BOMBAS], vao[BOMBAS - 1];
   andaTorre(TORRE_ZERO);
-  for (int b = 0; b < BOMBAS; b++) {
-    delay(80); dente[b] = irLe();
-    if (b == BOMBAS - 1) break;
-    andaTorre(VAGA / 2); delay(80); vao[b] = irLe();
-    andaTorre(VAGA / 2);
-  }
+  delay(100);
+  const bool comeco = irDente(false);          // na bomba 1 tem de haver um dente na frente
+  long onde[20];
+  const long trocas = andaLendo(CURSO + 80, 20, false, onde, 20);   // passa um pouco da bomba 10, sem chegar no batente
   if (!conferiu()) { diz(false, ""); return; }
-  int dMin = 9999, dMax = 0, vMin = 9999, vMax = 0; long dS = 0, vS = 0;
-  for (int v : dente) { dMin = min(dMin, v); dMax = max(dMax, v); dS += v; }
-  for (int v : vao) { vMin = min(vMin, v); vMax = max(vMax, v); vS += v; }
-  Serial.printf("Dentes: %d a %d mV. Vaos: %d a %d mV.\n", dMin, dMax, vMin, vMax);
-  const int folga = max(vMin - dMax, dMin - vMax);
-  if (folga < 300) { Serial.println("Diferenca pequena demais. Deixe o sensor mais perto dos dentes, ou pinte de preto o fundo dos vaos."); return; }
-  // Segunda parte: com a torre recém-zerada, onde fica o meio de cada dente? Só dá certo depois de escrever os dois limites.
-#if TORRE_SENSOR
-  if (!zera()) { diz(false, ""); return; }
-  long soma = 0;
-  for (int b = 1; b < BOMBAS - 1; b++) {
-    const long alvo = TORRE_ZERO + b * VAGA; long meio = 0;
-    andaTorre(alvo - TORRE_FOLGA - torrePos); andaTorre(alvo - torrePos);
-    if (!achaDente(meio)) { diz(false, ""); return; }
-    Serial.printf("bomba %d: %ld\n", b + 1, meio - alvo); soma += meio - alvo;
+  Serial.printf("Trocas de sinal: %ld. O certo sao %d.\n", trocas, BOMBAS - 1);
+  if (trocas == 0) {
+    Serial.println(comeco ? "Ele ve dente o tempo todo: gire o trimpot para ver mais perto, e confira a fita preta no miolo da roda."
+                          : "Ele ve vao o tempo todo: gire o trimpot para ver mais longe, e confira se as lampadas apontam para a roda.");
+    return;
   }
-  Serial.printf("Os numeros acima tem de ser parecidos. Escreva #define IR_DESVIO %ld\n", soma / (BOMBAS - 2));
-  conferiu();
-  return;
-#endif
-  Serial.printf("Escreva em ajustes.h:\n#define TORRE_SENSOR 1\n#define IR_DENTE %ld\n#define IR_VAO %ld\nGrave de novo e aperte m outra vez para achar o IR_DESVIO.\n", dS / BOMBAS, vS / (BOMBAS - 1));
+  if (trocas != BOMBAS - 1) { Serial.println("Contagem errada. Mexa um pouco no trimpot, afaste os fios das lampadas e aperte m de novo."); return; }
+  if (!comeco) {
+    Serial.printf("O sinal deste modulo e ao contrario. Troque para #define IR_DENTE %s, grave e aperte m de novo.\n", IR_DENTE == LOW ? "HIGH" : "LOW");
+    return;
+  }
+  long soma[2] = {0, 0}, menor[2] = {9999, 9999}, maior[2] = {-9999, -9999}; int quantas[2] = {0, 0};
+  for (int b = 2; b <= BOMBAS; b++) {
+    const long antes = TORRE_ZERO + (b - 1) * VAGA - onde[b - 2]; const int k = paradaNoDente(b);
+    Serial.printf("bomba %d: troca para %s %ld micropassos antes\n", b, k ? "dente" : "vao", antes);
+    soma[k] += antes; quantas[k]++; menor[k] = min(menor[k], antes); maior[k] = max(maior[k], antes);
+  }
+  if (min(menor[0], menor[1]) < 60 || max(maior[0], maior[1]) > 760) {
+    Serial.println("A troca esta longe do lugar. Vao pequeno: alcance demais. Dente pequeno: alcance de menos. Ajuste o trimpot e aperte m de novo.");
+    return;
+  }
+  if (max(maior[0] - menor[0], maior[1] - menor[1]) > 120) { Serial.println("As trocas variam demais. Veja se a torre roda sem prender e se a roda esta limpa."); return; }
+  Serial.printf("Escreva em ajustes.h e grave de novo:\n#define TORRE_SENSOR 1\n#define IR_ANTES_DENTE %ld\n#define IR_ANTES_VAO %ld\n", soma[1] / quantas[1], soma[0] / quantas[0]);
 }
 
 void setup() {
@@ -49,7 +49,7 @@ void setup() {
 
 void loop() {
   static uint32_t antes = 0;
-  if (millis() - antes > 1000) { antes = millis(); Serial.printf("sensor: %d mV\n", irLe()); }
+  if (millis() - antes > 1000) { antes = millis(); Serial.println(irDente(false) ? "sensor: dente" : "sensor: vao"); }
   if (!Serial.available()) return;
   const String s = linha();
   if (s == "m") { mede(); return; }

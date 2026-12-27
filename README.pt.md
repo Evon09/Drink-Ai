@@ -69,7 +69,7 @@ Toque no [protótipo](https://evon09.github.io/Drink-Ai/docs/app.html?lang=pt) p
 | Sensor da torre | Etiqueta do frasco | Canaletas |
 |---|---|---|
 | ![A torre vista por baixo, com o sensor](docs/img/coroa.png) | ![Frasco, etiqueta, leitor e folha separados](docs/img/etiqueta.png) | ![Tubos e fios no piso da base](docs/img/canaletas.png) |
-| Doze dentes, um por parada. O sensor conta e acha o meio de cada um. | O frasco encosta dois anéis de cobre no leitor. | Cada tubo tem a sua raia, e os fios das etiquetas têm um sulco. |
+| Seis dentes e seis vãos. O sinal troca pouco antes de cada parada, e a torre se corrige. | O frasco encosta dois anéis de cobre no leitor. | Cada tubo tem a sua raia, e os fios das etiquetas têm um sulco. |
 
 ## No óculos VR
 

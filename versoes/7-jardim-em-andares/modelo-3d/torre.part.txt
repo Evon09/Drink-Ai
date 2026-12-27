@@ -13,9 +13,6 @@ part "Torre giratória" {
   // Cubo comprido no mancal, para não bambear.
   sketch cubo_plano on xy { outline = circle(d: 37 mm) }
   cubo = extrude(cubo_plano, 8 mm, down: true)
-  // Coroa de doze dentes em volta do cubo: o sensor infravermelho da mesa conta um a cada 30 graus.
-  sketch dentes_plano on xy { outline = spin(circle(r: 23.4 mm) & circle(r: 17 mm, center: [0, 0]) + ((circle(r: 23.4 mm) - circle(r: 17 mm)) & polygon([[0, 0], [30 mm, -4.22 mm], [30 mm, 4.22 mm]])), count: 12, step: 30 deg) }
-  dentes = extrude(dentes_plano, 6.2 mm, down: true)
   // Moldura por baixo do braço: vira uma caixa de 11 mm de altura em volta do motor da bomba.
   sketch moldura_plano on xy { outline = (polygon([[14 mm, -25 mm], [64 mm, -25 mm], [74 mm, -23.7 mm], [82 mm, -23 mm], [90 mm, -21.8 mm], [99 mm, -21.3 mm], [103.3 mm, -17 mm], [103.3 mm, 17 mm], [99 mm, 21.3 mm], [90 mm, 21.8 mm], [82 mm, 23 mm], [74 mm, 23.7 mm], [64 mm, 25 mm], [14 mm, 25 mm]]) - polygon([[10 mm, -21.4 mm], [63 mm, -21.4 mm], [74 mm, -20.9 mm], [82 mm, -20.4 mm], [90 mm, -19.6 mm], [98 mm, -19 mm], [100.7 mm, -16.4 mm], [100.7 mm, 16.4 mm], [98 mm, 19 mm], [90 mm, 19.6 mm], [82 mm, 20.4 mm], [74 mm, 20.9 mm], [63 mm, 21.4 mm], [10 mm, 21.4 mm]]) + rect(2.6 mm, 44 mm, center: [61.3 mm, 0]) - circle(r: 50.6 mm) + repeat(rect(12 mm, 2.6 mm), at: [[56.8 mm, 9.5 mm], [56.8 mm, -9.5 mm]]) + repeat(circle(d: 7.8 mm), at: [[11.650 mm, 20.178 mm], [11.650 mm, -20.178 mm]]) + repeat(circle(d: 9 mm), at: [[53.000 mm, 21.600 mm], [53.000 mm, -21.600 mm]]) + turn(rect(10 mm, 5 mm, center: [18 mm, 0]), 60 deg) + turn(rect(10 mm, 5 mm, center: [18 mm, 0]), -60 deg)) & circle(r: 103.6 mm) }
   moldura = extrude(moldura_plano, 7 mm, down: true)

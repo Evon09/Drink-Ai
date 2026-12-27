@@ -27,12 +27,6 @@ part "Mesa da torre" {
   // Passagem dos fios das duas chaves para dentro do poço seco.
   fios = hole(disco.top.near([0, 55 mm, 53.8 mm]), at: [[-13.9 mm, -49.7 mm], [13.9 mm, -49.7 mm]], d: 3.5 mm)
   parafusos = hole(disco.top.near([0, 55 mm, 53.8 mm]), at: [[0, 53.5 mm], [-26.750 mm, -46.332 mm], [26.750 mm, -46.332 mm]], d: 3.4 mm, counterbore_d: 6 mm, counterbore_depth: 8 mm)
-  // Janela do sensor infravermelho: entra por cima, com os fios descendo para o poço seco.
-  sketch olho_plano on xy(53.8 mm) { outline = turn(rect(6 mm, 10.4 mm, center: [21.0 mm, 0]), -75 deg) }
-  olho = cut(olho_plano, depth: 6.5 mm)
-  sketch olho_fios on xy(48 mm) { outline = turn(rect(3.6 mm, 8 mm, center: [21.0 mm, 0]), -75 deg) }
-  olho_passa = cut(olho_fios, depth: 8 mm)
-  frame olho_ir = place(origin: [5.4352 mm, -20.2844 mm, 47.3 mm], z: [0, 0, 1], x: [0.965926, 0.258819, 0])
   frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame eixo = place(origin: [0, 0, 62.8 mm], z: [0, 0, 1], x: [0.707107, -0.707107, 0])
   frame print_bed = place(disco.bottom, at: [0, 0])

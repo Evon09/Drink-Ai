@@ -29,12 +29,12 @@ The blade always ends lined up with the slot. That is why the dose moves in half
 | 12 V 5 A supply, 5.5 × 2.1 mm plug, and a female jack lead | 1 | 12 |
 | 12 V to 5 V converter, 1 A or more | 1 | 2 |
 | A3144 hall sensor, two 5 × 2 mm magnets, 3 KW12-3 microswitches, resistors and two 100 µF, 35 V capacitors | | 3 |
-| TCRT5000 infrared sensor, with 220 Ω and 10 kΩ resistors | 1 | 1 |
+| HW-201 infrared module, with three wires | 1 | 1 |
 | 608 bearing | 10 | 5 |
 | Food-grade silicone tube, 2 mm inside and 4 mm outside | 10 m | 9 |
 | 250 ml PET bottle, food grade, up to 62 mm in diameter | 10 | 10 |
 | M3 screws | 26 | 2 |
-| 22 and 26 AWG wire, 6 rubber feet, white grease, glue and heat-shrink | | 10 |
+| 22 and 26 AWG wire, 6 rubber feet, white grease, glue, heat-shrink and black electrical tape | | 10 |
 | PETG filament, about 1.7 kg plus waste | 1.9 kg | 34 |
 | **Total** | | **123** |
 
@@ -106,7 +106,7 @@ The model draws all of the first floor and pumps 1, 2, 9 and 10 of the second. T
 | Pump STEP, floors 1, 2 and 3 | 26, 17, 16 | each floor driver |
 | Pump DIR | 25 | every floor driver |
 | Hall sensor, floors 1, 2 and 3 | 32, 35, 23 | each with 10 kΩ to 3V3 |
-| Tower infrared sensor | 36 | TCRT5000 receiver, with 10 kΩ to 3V3 |
+| Tower infrared sensor | 36 | OUT of the HW-201 module, directly |
 | Tags: S0, S1, S2, S3 | 13, 14, 21, 22 | every floor reader |
 | Tags: SIG | 34 | every floor reader, with a single 10 kΩ to 3V3 |
 | Tags: EN, floors 1, 2 and 3 | 4, 5, 15 | that floor's reader, with 10 kΩ to 3V3 |
@@ -115,7 +115,7 @@ The model draws all of the first floor and pumps 1, 2, 9 and 10 of the second. T
 
 - **EN:** joins every driver, with 4.7 kΩ to 3V3. Each DRV8825 already pulls this pin down a little, so a larger resistor leaves the signal at the limit with three floors.
 - **Drivers:** RST, SLP and M2 at a high level give 1/16 steps. Use 3V3 for the tower driver and 5 V for the floor ones.
-- **Tower sensor:** its LED gets 220 Ω to 3V3. The other two legs go to GND.
+- **Tower sensor:** VCC to 3V3, **never 5 V**, and GND. It needs no resistor: the module has its own.
 - **Tag reader:** power it from 3V3, never 5 V, because its reading goes straight to the ESP32.
 - **Current:** set the trimpot to 0.50 V, about 1.0 A per motor. More than that heats the motor and can soften the PETG.
 
@@ -127,13 +127,13 @@ The tags use a separate flat cable with 9 wires, down the inside of the bamboo: 
 
 ### How the tower notices lost steps
 
-Under the tower there is a ring of twelve teeth, one every 30°. The infrared sensor sits in the table below it, and sees a tooth at every stop and a gap halfway between stops.
+The bushing under the tower carries a wheel with six teeth and six gaps, 30° each. The HW-201 module stands in the well, facing it: its light turns on at a tooth and off at a gap. An edge passes 8° before every stop, so the signal flips just before each pump.
 
-1. The tower counts teeth as it turns. If one is missing, it goes back to the home switch and tries again.
-2. On arrival, it finds both edges of the tooth and stops in the middle.
-3. Only then does the pump turn. If it fails twice, the machine stops and says so.
+1. The tower counts the flips as it turns. If one is missing, it goes back to the home switch and tries again.
+2. Near the pump it slows down and looks for the last flip. That tells it where the tower really is.
+3. It moves the last 8° and checks the signal. Only then does the pump turn. If it fails twice, the machine stops and says so.
 
-The sensor does **not prevent** lost steps: it finds and corrects them. One is enough, because the towers of all floors turn together. If everything fails, an end stop on the table holds the tower before it touches the shell. The pumps already had the hall sensor for this.
+The sensor does **not prevent** lost steps: it finds and corrects them. It only misses the last 8°, which the tower covers slowly. One is enough, because the towers of all floors turn together. If everything fails, an end stop on the table holds the tower before it touches the shell. The pumps already had the hall sensor for this.
 
 ### Where the wires and tubes run
 
@@ -157,4 +157,4 @@ The sensor does **not prevent** lost steps: it finds and corrects them. One is e
 
 ## What is still assumed
 
-The model assumes a motor with a 40 mm body and a 22 mm shaft, and a 60 × 130 mm bottle. Measure yours before printing. The 0.25 ml per turn is also a calculation: [test 3](../codigo) shows the real value. The infrared sensor is assumed to be a bare TCRT5000, without a board: another model may not fit the window in the table.
+The model assumes a motor with a 40 mm body and a 22 mm shaft, and a 60 × 130 mm bottle. Measure yours before printing. The 0.25 ml per turn is also a calculation: [test 3](../codigo) shows the real value. The HW-201 rails assume a 32 × 14 mm board, up to 15 mm wide and 2 mm thick, with the 5 mm lamps side by side at one end. Check yours before printing the base.

@@ -7,8 +7,8 @@ const CORTE = [[80, 80, 90, 95, 95, 100, 95, 90, 85, 80], [65, 65, 75, 80, 80, 8
 const COR = ['#c98a00', '#3aa655', '#f08a24', '#7b4fc4', '#e3476b', '#2f9fd0', '#d9c21c', '#8a4b2a', '#5cc9a7', '#b0002c'];
 // Gramas de filamento por peça, com o preenchimento de cada uma. [cor, gramas, quantas]
 const PECAS = [
-  ['branco', 216, 'F'], ['branco', 318, 'F'], ['branco', 91, 'F'], ['branco', 7, 1], ['branco', 3, 1], ['branco', 2, 1], ['branco', 2, 1], ['branco', 6, 'P'], ['branco', 0.4, 'P*4'],
-  ['agua', 56, 'F'], ['agua', 53, 'F'], ['agua', 13, 1], ['agua', 48, 'cima'], ['agua', 8, 1], ['agua', 2, 1], ['agua', 8, 'F'], ['agua', 5, 'P'], ['agua', 6, 'P'], ['agua', 3, 'P'],
+  ['branco', 217, 'F'], ['branco', 318, 'F'], ['branco', 91, 'F'], ['branco', 7, 1], ['branco', 3, 1], ['branco', 2, 1], ['branco', 2, 1], ['branco', 6, 'P'], ['branco', 0.4, 'P*4'],
+  ['agua', 54, 'F'], ['agua', 53, 'F'], ['agua', 22, 1], ['agua', 48, 'cima'], ['agua', 8, 1], ['agua', 2, 1], ['agua', 8, 'F'], ['agua', 5, 'P'], ['agua', 6, 'P'], ['agua', 3, 'P'],
   ['translucido', 1.5, 5], ['translucido', 1.5, 'cima*4'], ['translucido', 113, 1], ['translucido', 53, 1], ['translucido', 19, 'P'], ['translucido', 5, 'E'],
   ['verde', 54, 'gomos'], ['verde', 41, 1], ['verde', 7, 1], ['verde', 5, 1], ['verde', 45, 'folhas'], ['verde', 22, 'postes'], ['verde', 7, 'E']];
 const TINTA = { branco: ['#f6f9fa', 'Branco', 'White'], agua: ['#2fb4cc', 'Azul-água', 'Aqua'], translucido: ['#a5e6f2', 'Azul translúcido', 'Clear blue'], verde: ['#8cc56a', 'Verde', 'Green'] };
@@ -36,12 +36,11 @@ function lista(c) {
   p(0, 'buck', t('Conversor 12 V para 5 V', '12 V to 5 V converter'), t('1 A ou mais', '1 A or more'), 1, un, 2);
   p(0, 'hall', t('Sensor hall A3144', 'A3144 hall sensor'), t('Vê se a lâmina está alinhada', 'Sees if the blade is lined up'), c.F, un, 0.5);
   p(0, 'ima', t('Ímã de 5 × 2 mm', '5 × 2 mm magnet'), t('Dois em cada lâmina', 'Two on each blade'), 2 * c.F, un, 0.25);
-  p(0, 'ir', t('Sensor infravermelho TCRT5000', 'TCRT5000 infrared sensor'), t('Confere a posição da torre', 'Checks where the tower is'), 1, un, 1);
+  p(0, 'ir', t('Módulo infravermelho HW-201', 'HW-201 infrared module'), t('Confere a posição da torre. Já vem com os resistores', 'Checks where the tower is. Comes with its resistors'), 1, un, 1);
   p(0, 'chave', t('Microchave KW12-3', 'KW12-3 microswitch'), t('Zero da torre, casca e tampa de cima', 'Tower zero, shell and top cover'), 3, un, 0.5);
   p(0, 'cap', t('Capacitor de 100 µF, 35 V', '100 µF, 35 V capacitor'), t('Um por driver', 'One per driver'), 1 + c.F, un, 0.25);
-  p(0, 'r10', t('Resistor de 10 kΩ', '10 kΩ resistor'), c.tag ? t('Sensores e leitoras', 'Sensors and tag readers') : t('Um por sensor', 'One per sensor'), 1 + c.F + (c.tag ? 1 + c.F : 0), un, 0.1);
+  p(0, 'r10', t('Resistor de 10 kΩ', '10 kΩ resistor'), c.tag ? t('Sensores hall e leitoras', 'Hall sensors and tag readers') : t('Um por sensor hall', 'One per hall sensor'), c.F + (c.tag ? 1 + c.F : 0), un, 0.1);
   p(0, 'r4', t('Resistor de 4,7 kΩ', '4.7 kΩ resistor'), t('Na linha EN', 'On the EN line'), 1, un, 0.1);
-  p(0, 'r2', t('Resistor de 220 Ω', '220 Ω resistor'), t('LED do sensor infravermelho', 'LED of the infrared sensor'), 1, un, 0.1);
   p(0, 'jst', t('Par de conectores JST-XH, 10 vias', '10-way JST-XH connector pair'), t('Liga um andar no outro', 'Joins one floor to the next'), c.F - 1, un, 1);
   p(0, 'f22', t('Fio 22 AWG', '22 AWG wire'), t('12 V e GND', '12 V and GND'), 2, 'm', 0.5);
   p(0, 'f26', t('Fio 26 AWG, em cores', '26 AWG wire, several colors'), t('Sinais', 'Signals'), 6 + 4 * (c.F - 1), 'm', 0.3);
@@ -55,7 +54,7 @@ function lista(c) {
   p(2, 's5', t('Sem cabeça × 5', 'Grub × 5'), t('Trava a lâmina no eixo do motor', 'Locks the blade on the motor shaft'), c.F, un, 0.07);
   p(3, 'petg', t('Filamento PETG', 'PETG filament'), t('Já com 10% de perdas. As cores estão mais abaixo', 'With 10% waste. See the colors below'), Math.ceil(c.kg * 11) / 10, 'kg', 18);
   p(3, 'pe', t('Pé adesivo de borracha, 12 × 4 mm', 'Stick-on rubber foot, 12 × 4 mm'), t('Embaixo da base', 'Under the base'), 6, un, 0.15);
-  p(3, 'cola', t('Graxa branca, cola quente, cola instantânea e termorretrátil', 'White grease, hot glue, super glue and heat-shrink'), t('Um pouco de cada', 'A little of each'), 1, t('kit', 'kit'), 6);
+  p(3, 'cola', t('Graxa branca, cola quente, cola instantânea, termorretrátil e fita isolante preta', 'White grease, hot glue, super glue, heat-shrink and black electrical tape'), t('Um pouco de cada', 'A little of each'), 1, t('kit', 'kit'), 6);
   if (c.tag) {
     p(4, 'mux', t('Plaquinha CD74HC4067', 'CD74HC4067 board'), t('Lê os frascos de um andar', 'Reads the bottles of one floor'), c.F, un, 2);
     p(4, 'cobre', t('Fita de cobre de 5 mm', '5 mm copper tape'), t('Rolo de 5 m, com cola que conduz', '5 m roll, with conductive glue'), 1, un, 3);

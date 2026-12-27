@@ -14,11 +14,11 @@
 #define TORRE_ZERO 64             // micropassos da chave de zero até a bomba 1. 64 é a conta do desenho: ache o seu com o teste 6
 #define TORRE_FOLGA 200           // passa um pouco e volta, para a folga dos dentes não contar
 
-// ---- Sensor infravermelho da torre (TCRT5000 no GPIO 36) ----
+// ---- Sensor infravermelho da torre (módulo HW-201, OUT no GPIO 36) ----
 #define TORRE_SENSOR 0            // 1 depois de passar no teste 10. Com 0 a torre conta só os passos
-#define IR_DENTE 800              // leitura em mV com o dente em cima. O teste 10 mostra
-#define IR_VAO 2400               // leitura em mV no vão entre dois dentes. O teste 10 mostra
-#define IR_DESVIO 0               // micropassos entre o meio do dente e a parada certa. O teste 10 mostra
+#define IR_DENTE LOW              // sinal com um dente na frente. LOW nos módulos mais comuns; o teste 10 confere
+#define IR_ANTES_DENTE 440        // micropassos entre a troca para dente e a parada (bombas ímpares). O teste 10 mede
+#define IR_ANTES_VAO 270          // micropassos entre a troca para vão e a parada (bombas pares). O teste 10 mede
 
 // ---- Bombas ----
 #define BOMBA_INVERTE 0           // 1 se a água sair pelo lado ENTRA

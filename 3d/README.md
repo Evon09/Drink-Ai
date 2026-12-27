@@ -69,9 +69,9 @@ The whole set makes the machine in the model: **two floors, with 10 pumps below 
 | [mesa06-branco-mesa-da-torre-e-mais](mesa06-branco-mesa-da-torre-e-mais.3mf) | white | Tower table, Pump cover × 4, Garden stone, Roller × 13 |
 | [mesa07-branco-tampa-da-bomba-e-mais](mesa07-branco-tampa-da-bomba-e-mais.3mf) | white | Pump cover × 7, Roller × 14 |
 | [mesa08-azul-agua-torre-giratoria-e-mais](mesa08-azul-agua-torre-giratoria-e-mais.3mf) | aqua | Turning tower × 2, Motor blade × 2 |
-| [mesa09-azul-agua-pescoco-da-torre-e-mais](mesa09-azul-agua-pescoco-da-torre-e-mais.3mf) | aqua | Tower neck × 2, Shaft with claw, Top switch holder, Rotor cover × 6, Slotted coupler |
-| [mesa10-azul-agua-tampa-do-rotor-e-mais](mesa10-azul-agua-tampa-do-rotor-e-mais.3mf) | aqua | Rotor cover × 8, Rotor × 14, Lower floor bushing, Slotted coupler × 3 |
-| [mesa11-azul-agua-acoplador-com-fenda-e-mais](mesa11-azul-agua-acoplador-com-fenda-e-mais.3mf) | aqua | Slotted coupler × 10, Tower pinion |
+| [mesa09-azul-agua-pescoco-da-torre-e-mais](mesa09-azul-agua-pescoco-da-torre-e-mais.3mf) | aqua | Tower neck × 2, Shaft with claw, Top switch holder, Lower floor bushing, Rotor cover × 5 |
+| [mesa10-azul-agua-tampa-do-rotor-e-mais](mesa10-azul-agua-tampa-do-rotor-e-mais.3mf) | aqua | Rotor cover × 9, Rotor × 14, Slotted coupler × 3 |
+| [mesa11-azul-agua-acoplador-com-fenda-e-mais](mesa11-azul-agua-acoplador-com-fenda-e-mais.3mf) | aqua | Slotted coupler × 11, Tower pinion |
 | [mesa12-translucido-lago-com-ondas](mesa12-translucido-lago-com-ondas.3mf) | translucent blue | Pond with ripples |
 | [mesa13-translucido-laguinho-do-copo-e-mais](mesa13-translucido-laguinho-do-copo-e-mais.3mf) | translucent blue | Cup pond, Bottle reader × 5, Pump body × 3, Guide pin × 2 |
 | [mesa14-translucido-leitor-do-frasco-e-mais](mesa14-translucido-leitor-do-frasco-e-mais.3mf) | translucent blue | Bottle reader × 9, Pump body × 5, Guide pin × 4 |

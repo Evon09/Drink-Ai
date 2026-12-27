@@ -29,12 +29,12 @@ A lâmina sempre termina alinhada com a fenda. Por isso a dose anda de meia em m
 | Fonte 12 V 5 A, plugue 5,5 × 2,1 mm, e rabicho com jack fêmea | 1 | 12 |
 | Conversor 12 V para 5 V, 1 A ou mais | 1 | 2 |
 | Sensor hall A3144, 2 ímãs de 5 × 2 mm, 3 microchaves KW12-3, resistores e 2 capacitores de 100 µF, 35 V | | 3 |
-| Sensor infravermelho TCRT5000, com resistores de 220 Ω e 10 kΩ | 1 | 1 |
+| Módulo infravermelho HW-201, com três fios | 1 | 1 |
 | Rolamento 608 | 10 | 5 |
 | Tubo de silicone alimentício, 2 mm por dentro e 4 mm por fora | 10 m | 9 |
 | Frasco PET de 250 ml, próprio para alimentos, até 62 mm de diâmetro | 10 | 10 |
 | Parafusos M3 | 26 | 2 |
-| Fios 22 e 26 AWG, 6 pés de borracha, graxa branca, cola e termorretrátil | | 10 |
+| Fios 22 e 26 AWG, 6 pés de borracha, graxa branca, cola, termorretrátil e fita isolante preta | | 10 |
 | Filamento PETG, cerca de 1,7 kg mais as perdas | 1,9 kg | 34 |
 | **Total** | | **123** |
 
@@ -106,7 +106,7 @@ O modelo desenha o primeiro andar inteiro e as bombas 1, 2, 9 e 10 do segundo. A
 | STEP das bombas, andares 1, 2 e 3 | 26, 17, 16 | driver de cada andar |
 | DIR das bombas | 25 | todos os drivers de andar |
 | Sensor hall, andares 1, 2 e 3 | 32, 35, 23 | cada um com 10 kΩ para 3V3 |
-| Sensor infravermelho da torre | 36 | receptor do TCRT5000, com 10 kΩ para 3V3 |
+| Sensor infravermelho da torre | 36 | OUT do módulo HW-201, direto |
 | Etiquetas: S0, S1, S2, S3 | 13, 14, 21, 22 | leitora de cada andar |
 | Etiquetas: SIG | 34 | leitora de cada andar, com um único 10 kΩ para 3V3 |
 | Etiquetas: EN, andares 1, 2 e 3 | 4, 5, 15 | leitora do andar, com 10 kΩ para 3V3 |
@@ -115,7 +115,7 @@ O modelo desenha o primeiro andar inteiro e as bombas 1, 2, 9 e 10 do segundo. A
 
 - **EN:** une todos os drivers, com 4,7 kΩ para 3V3. Cada DRV8825 já puxa esse pino um pouco para baixo, então um resistor maior deixa o sinal no limite com três andares.
 - **Drivers:** RST, SLP e M2 em nível alto dão 1/16 de passo. Use 3V3 no da torre e 5 V nos dos andares.
-- **Sensor da torre:** o LED leva 220 Ω até 3V3. As outras duas pernas vão ao GND.
+- **Sensor da torre:** VCC em 3V3, **nunca em 5 V**, e GND. Não leva resistor: o módulo já tem os dele.
 - **Leitora das etiquetas:** alimente em 3V3, nunca em 5 V, porque a leitura vai direto ao ESP32.
 - **Corrente:** ajuste o trimpot em 0,50 V, cerca de 1,0 A por motor. Mais que isso esquenta o motor e pode amolecer o PETG.
 
@@ -127,13 +127,13 @@ As etiquetas usam um cabo à parte, chato, de 9 fios, que desce por dentro do ba
 
 ### Como a torre percebe que perdeu passo
 
-Embaixo da torre há uma coroa de doze dentes, um a cada 30°. O sensor infravermelho fica na mesa, embaixo dela, e vê um dente em cada parada e um vão no meio do caminho.
+A bucha embaixo da torre tem uma roda de seis dentes e seis vãos, de 30° cada. O módulo HW-201 fica em pé no poço, olhando para ela: a luz dele acende no dente e apaga no vão. A borda passa 8° antes de cada parada, então o sinal troca pouco antes de cada bomba.
 
-1. A torre conta os dentes enquanto gira. Se faltar um, ela volta à chave de zero e tenta de novo.
-2. Ao chegar, acha as duas bordas do dente e para no meio.
-3. Só então a bomba gira. Se falhar duas vezes, a máquina para e avisa.
+1. A torre conta as trocas enquanto gira. Se faltar uma, ela volta à chave de zero e tenta de novo.
+2. Perto da bomba ela anda devagar e procura a última troca. É ela que diz onde a torre está de verdade.
+3. Anda os últimos 8° e confere o sinal. Só então a bomba gira. Se falhar duas vezes, a máquina para e avisa.
 
-O sensor **não evita** perder passo: ele descobre e corrige. Um só basta, porque as torres dos andares giram juntas. Se tudo falhar, um batente na mesa segura a torre antes de ela tocar a casca. As bombas já tinham o sensor hall para isso.
+O sensor **não evita** perder passo: ele descobre e corrige. Só não mede os últimos 8°, que a torre faz devagar. Um só basta, porque as torres dos andares giram juntas. Se tudo falhar, um batente na mesa segura a torre antes de ela tocar a casca. As bombas já tinham o sensor hall para isso.
 
 ### Por onde passam os fios e os tubos
 
@@ -157,4 +157,4 @@ O sensor **não evita** perder passo: ele descobre e corrige. Um só basta, porq
 
 ## O que ainda é suposição
 
-O modelo supõe motor com corpo de 40 mm e eixo de 22 mm, e frasco de 60 × 130 mm. Meça os seus antes de imprimir. A dose de 0,25 ml por volta também é conta: o [teste 3](../codigo/README.pt.md) mostra a de verdade. O sensor infravermelho é suposto como um TCRT5000 solto, sem plaquinha: outro modelo pode não caber na janela da mesa.
+O modelo supõe motor com corpo de 40 mm e eixo de 22 mm, e frasco de 60 × 130 mm. Meça os seus antes de imprimir. A dose de 0,25 ml por volta também é conta: o [teste 3](../codigo/README.pt.md) mostra a de verdade. O encaixe do HW-201 supõe uma placa de 32 × 14 mm, com até 15 mm de largura e 2 mm de espessura, e as lâmpadas de 5 mm lado a lado numa ponta. Confira a sua antes de imprimir a base.

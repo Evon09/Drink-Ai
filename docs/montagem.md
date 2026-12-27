@@ -35,16 +35,21 @@ Faça as outras do mesmo jeito e marque cada tubo SAI com o andar e a essência.
 4. Prenda os dois motores na torre por cima, com os fios para o centro: oito M3 × 8 escareados, rentes à face.
 5. Encaixe a lâmina no eixo do motor da ponta até o fundo e trave com o M3 sem cabeça. No outro motor, aperte o pinhão até ficar a 4,7 mm da face.
 6. Aparafuse o pescoço na torre com quatro M3 × 10 escareados: dois perto do centro e dois no braço. É ele que dobra a espessura do braço do motor. Solde no driver o motor, o sensor e o capacitor de 100 µF. **[Teste 4](../codigo/README.pt.md)**.
-7. Cole a chave de zero no rebaixo da frente da mesa, com a alavanca para cima e a ponta dela para o lado da bomba 1, e passe os fios pelo furo ao lado. Solde quatro fios de 25 cm no sensor infravermelho, isole as pernas e aperte-o por cima na janela da mesa, até ficar rente.
-8. Passe pouca graxa na pista e no mancal. Desça a torre com o braço longe da frente, girando até os dentes casarem. Suba a bucha por baixo da mesa e aperte dois M3 × 8, um de cada lado do pescoço. A torre deve girar com um dedo e parar no batente dos dois lados da frente, sem tocar a casca.
-9. Passe o chicote pela bucha, sem os plugues: 4 fios do motor da torre e 12 do barramento. Deixe um laço frouxo no poço, porque os fios torcem 270°.
+7. Cole a chave de zero no rebaixo da frente da mesa, com a alavanca para cima e a ponta dela para o lado da bomba 1, e passe os fios pelo furo ao lado.
+8. Prepare o sensor infravermelho antes de montar, porque depois o trimpot fica escondido:
+   - Corte 9 cm de fita isolante preta com 11 mm de largura e enrole no miolo da roda da bucha, por dentro dos dentes.
+   - Endireite as duas lâmpadas do HW-201, até ficarem em pé na placa, lado a lado.
+   - Solde três fios de 15 cm: VCC, GND e OUT. Para regular, ligue só o VCC em 3V3 e o GND.
+   - Segure o módulo a 10 mm da roda. A luz dele tem de acender no dente e apagar no vão. Deixe o trimpot no meio entre o ponto em que o dente apaga e o ponto em que o vão acende.
+9. Passe pouca graxa na pista e no mancal. Desça a torre com o braço longe da frente, girando até os dentes casarem. Suba a bucha por baixo da mesa, com a roda para baixo, e aperte dois M3 × 8, um de cada lado do pescoço. A torre deve girar com um dedo e parar no batente dos dois lados da frente, sem tocar a casca.
+10. Passe o chicote pela bucha, sem os plugues: 4 fios do motor da torre e 12 do barramento. Deixe um laço frouxo no poço, porque os fios torcem 270°, e prenda-o ao pino da placa, abaixo da roda de dentes. Fio solto na frente das lâmpadas engana o sensor.
 
 ## A base
 
 1. Prenda a bandeja do copo por baixo, com dois M3 × 10 escareados, e cole os seis pés.
 2. Encaixe o gomo na bandeja e o bico no gomo, até os botões estalarem nos furos. Com um andar só, use o gomo também: sem ele não cabe um copo.
 3. Encaixe a placa nos dois pinos do poço, aperte dois M3 × 8 nos outros cantos e passe o rabicho de 12 V pelo furo do fundo.
-4. Cole a chave da casca no apoio da frente, alavanca para cima.
+4. Cole a chave da casca no apoio da frente, alavanca para cima. Desça o HW-201 em pé nos dois trilhos da frente do poço, com as lâmpadas em cima e viradas para o centro. Ele só encaixa, sem parafuso.
 5. Ligue os fios como no [esquema](projeto.md#ligações). **[Teste 5](../codigo/README.pt.md)**.
 6. Ponha a mesa na base, ainda sem as bombas, com a chave de zero para a frente e três M3 × 16. Faça o **[teste 6](../codigo/README.pt.md)** e o **teste 10**, que ensina o sensor da torre. Tire da tomada e solte a mesa.
 7. Se quiser as etiquetas, deite agora os fios delas no sulco do piso e nas calhas do poço, e encaixe a leitora nos dois rasgos.

@@ -32,7 +32,7 @@ Abra o teste em **File > Sketchbook**, clique em **Upload** e abra o **Serial Mo
 | [07-um-andar](07-um-andar/07-um-andar.ino) | Um andar completo, com água | `3 5` dá 5 ml da bomba 3 | Dose errada: repita o teste 3. "Perdeu passo": bomba dura demais |
 | [08-dois-andares](08-dois-andares/08-dois-andares.ino) | O segundo andar, com `ANDARES` em 2 | Duas essências caem ao mesmo tempo | Só um gira: conector, STEP A e STEP B |
 | [09-maquina-completa](09-maquina-completa/09-maquina-completa.ino) | Tudo | Escolha a receita no monitor e beba | Volte ao teste da parte que falhou |
-| [10-sensor-torre](10-sensor-torre/10-sensor-torre.ino) | O sensor infravermelho, com a torre na base e **sem as bombas**. Faça logo depois do teste 6 | Ele diz os números para pôr em `ajustes.h`, e a torre acha o dente nas dez paradas | Dente e vão iguais: sensor longe da torre, ou pernas trocadas |
+| [10-sensor-torre](10-sensor-torre/10-sensor-torre.ino) | O sensor infravermelho, com a torre na base e **sem as bombas**. Faça logo depois do teste 6 | Ele diz os números para pôr em `ajustes.h`, e a torre acha o lugar nas dez paradas | Trocas a mais ou a menos: ajuste o trimpot do HW-201, ou tire os fios da frente dele |
 | [11-etiquetas](11-etiquetas/11-etiquetas.ino) | A leitora e um frasco com etiqueta (opcional) | O monitor diz o sabor ao pôr o frasco, e "sem frasco" ao tirar | Sempre "sem frasco": lingueta sem tocar o cobre. Defeito: curto ou molhado |
 
 Enquanto a chave do topo não existe, una o LAÇO e o EN com um fio nos testes 4 a 6. Tire esse fio quando montar o lago.
@@ -51,7 +51,7 @@ Tudo que muda de uma máquina para outra está em [ajustes.h](libraries/DrinkAi/
 
 ## O sensor da torre
 
-Ele vem desligado. Passe no teste 10, escreva os números que ele mostrar e mude `TORRE_SENSOR` para 1. A partir daí a torre conta os dentes, para no meio do dente e, se perder passo, volta ao zero e tenta de novo. Se falhar duas vezes, ela para e avisa.
+Ele vem desligado. Passe no teste 10, escreva os números que ele mostrar e mude `TORRE_SENSOR` para 1. A partir daí a torre conta as trocas do sinal, usa a última antes de cada bomba para se corrigir e, se perder a conta, volta ao zero e tenta de novo. Se falhar duas vezes, ela para e avisa.
 
 Numa simulação no computador, com passos perdidos de propósito, a torre sem sensor errou boa parte das paradas. Com o sensor ela chegou certo ou parou com aviso. Numa placa de verdade isso ainda não foi testado.
 

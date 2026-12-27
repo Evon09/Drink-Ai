@@ -69,9 +69,9 @@ O conjunto todo faz a máquina do modelo: **dois andares, com 10 bombas embaixo 
 | [mesa06-branco-mesa-da-torre-e-mais](mesa06-branco-mesa-da-torre-e-mais.3mf) | branco | Mesa da torre, Tampa da bomba × 4, Pedra do jardim, Rolete × 13 |
 | [mesa07-branco-tampa-da-bomba-e-mais](mesa07-branco-tampa-da-bomba-e-mais.3mf) | branco | Tampa da bomba × 7, Rolete × 14 |
 | [mesa08-azul-agua-torre-giratoria-e-mais](mesa08-azul-agua-torre-giratoria-e-mais.3mf) | azul-água | Torre giratória × 2, Lâmina do motor × 2 |
-| [mesa09-azul-agua-pescoco-da-torre-e-mais](mesa09-azul-agua-pescoco-da-torre-e-mais.3mf) | azul-água | Pescoço da torre × 2, Eixo com garra, Suporte da chave do topo, Tampa do rotor × 6, Acoplador com fenda |
-| [mesa10-azul-agua-tampa-do-rotor-e-mais](mesa10-azul-agua-tampa-do-rotor-e-mais.3mf) | azul-água | Tampa do rotor × 8, Rotor × 14, Bucha do andar de baixo, Acoplador com fenda × 3 |
-| [mesa11-azul-agua-acoplador-com-fenda-e-mais](mesa11-azul-agua-acoplador-com-fenda-e-mais.3mf) | azul-água | Acoplador com fenda × 10, Pinhão da torre |
+| [mesa09-azul-agua-pescoco-da-torre-e-mais](mesa09-azul-agua-pescoco-da-torre-e-mais.3mf) | azul-água | Pescoço da torre × 2, Eixo com garra, Suporte da chave do topo, Bucha do andar de baixo, Tampa do rotor × 5 |
+| [mesa10-azul-agua-tampa-do-rotor-e-mais](mesa10-azul-agua-tampa-do-rotor-e-mais.3mf) | azul-água | Tampa do rotor × 9, Rotor × 14, Acoplador com fenda × 3 |
+| [mesa11-azul-agua-acoplador-com-fenda-e-mais](mesa11-azul-agua-acoplador-com-fenda-e-mais.3mf) | azul-água | Acoplador com fenda × 11, Pinhão da torre |
 | [mesa12-translucido-lago-com-ondas](mesa12-translucido-lago-com-ondas.3mf) | azul translúcido | Lago com ondas |
 | [mesa13-translucido-laguinho-do-copo-e-mais](mesa13-translucido-laguinho-do-copo-e-mais.3mf) | azul translúcido | Laguinho do copo, Leitor do frasco × 5, Corpo da bomba × 3, Pino-guia × 2 |
 | [mesa14-translucido-leitor-do-frasco-e-mais](mesa14-translucido-leitor-do-frasco-e-mais.3mf) | azul translúcido | Leitor do frasco × 9, Corpo da bomba × 5, Pino-guia × 4 |

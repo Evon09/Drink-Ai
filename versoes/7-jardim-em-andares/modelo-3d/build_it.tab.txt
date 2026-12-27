@@ -89,18 +89,13 @@
   },
   {
    "name": "Resistor 10 kΩ",
-   "count": 6,
-   "note": "Um por sensor hall, um no sensor infravermelho, um na linha SIG e um no EN de cada plaquinha leitora."
+   "count": 5,
+   "note": "Um por sensor hall, um na linha SIG e um no EN de cada plaquinha leitora."
   },
   {
    "name": "Resistor 4,7 kΩ",
    "count": 1,
    "note": "No EN, para 3V3."
-  },
-  {
-   "name": "Resistor 220 Ω",
-   "count": 1,
-   "note": "Para o LED do sensor infravermelho."
   },
   {
    "name": "Kit de resistores 1/4 W, 1%",
@@ -128,6 +123,11 @@
   },
   {
    "name": "Etiquetas à prova d'água e fita crepe"
+  },
+  {
+   "name": "Fita isolante preta",
+   "count": 1,
+   "note": "10 cm no miolo da roda do sensor. Ela quase não devolve infravermelho. Tinta preta fosca também serve."
   }
  ],
  "tools": [
@@ -450,21 +450,16 @@
    ]
   },
   {
-   "title": "Encaixe o sensor infravermelho",
-   "note": "Solde quatro fios de 25 cm e isole cada perna.\nDesça os fios pela janela da mesa e aperte o sensor até ele parar, rente.\nLED: 220 Ω até 3V3. Receptor: 10 kΩ até 3V3 e GPIO 36. As outras duas pernas vão ao GND.\nSó a mesa de baixo leva sensor: todas as torres giram juntas.",
-   "moves": [
-    {
-     "add": "sensor_ir",
-     "on": "mesa[0]",
-     "from": "+z",
-     "by": "press",
-     "with": "hand"
-    }
+   "title": "Regule o sensor infravermelho",
+   "note": "Corte 9 cm de fita isolante preta com 11 mm de largura e enrole no miolo da roda da bucha, por dentro dos dentes.\nEndireite as duas lâmpadas do HW-201, até ficarem em pé na placa, lado a lado.\nSolde três fios de 15 cm: VCC em 3V3, GND e OUT no GPIO 36. Não vai resistor.\nSegure o módulo a 10 mm da roda: a luz dele tem de acender no dente e apagar no vão. Deixe o trimpot no meio dessa faixa.\nRegule agora: depois de montado, o trimpot fica escondido.",
+   "show": [
+    "sensor_ir",
+    "bucha"
    ]
   },
   {
    "title": "Encaixe a torre e a bucha",
-   "note": "Pouca graxa na pista e no mancal. Desça a torre com o braço longe da frente, girando até os dentes casarem.\nSuba a bucha por baixo da mesa e aperte dois M3 × 8, um de cada lado do pescoço.\nA torre deve girar com um dedo e parar no batente dos dois lados da frente, sem tocar a casca.",
+   "note": "Pouca graxa na pista e no mancal. Desça a torre com o braço longe da frente, girando até os dentes casarem.\nSuba a bucha por baixo da mesa, com a roda de dentes para baixo, e aperte dois M3 × 8, um de cada lado do pescoço.\nA torre deve girar com um dedo e parar no batente dos dois lados da frente, sem tocar a casca.",
    "moves": [
     {
      "add": "torre[0]",
@@ -502,7 +497,7 @@
   },
   {
    "title": "Passe os fios da torre",
-   "note": "O cabo sobe pelo centro oco da torre e sai pela janela até o driver. Tudo gira junto.\nDescem pela bucha, sem plugues: 4 fios do motor da torre e 12 do barramento.\nSão 12 V, GND, 5 V, LAÇO, EN, DIR, STEP 1 a 3 e HALL 1 a 3.\nDeixe um laço frouxo no poço: os fios torcem 270°.\nUse 22 AWG em 12 V e GND, 26 AWG no resto.",
+   "note": "O cabo sobe pelo centro oco da torre e sai pela janela até o driver. Tudo gira junto.\nDescem pela bucha, sem plugues: 4 fios do motor da torre e 12 do barramento.\nSão 12 V, GND, 5 V, LAÇO, EN, DIR, STEP 1 a 3 e HALL 1 a 3.\nDeixe um laço frouxo no poço: os fios torcem 270°.\nPrenda o laço ao pino da placa, abaixo da roda de dentes. Fio solto na frente das lâmpadas engana o sensor.\nUse 22 AWG em 12 V e GND, 26 AWG no resto.",
    "moves": [
     {
      "add": "chicote_a",
@@ -667,6 +662,17 @@
      "on": "base[0]",
      "from": "+z",
      "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Desça o sensor infravermelho",
+   "note": "A plaquinha entra de pé nos dois trilhos da frente do poço, com as lâmpadas em cima e viradas para o centro.\nDesça até ela parar. Não vai parafuso nem cola.\nDeixe os fios rentes ao fundo, longe das lâmpadas.\nSó o andar de baixo leva sensor: todas as torres giram juntas.",
+   "moves": [
+    {
+     "add": "sensor_ir",
+     "on": "base[0]",
+     "from": "+z"
     }
    ]
   },
@@ -2011,9 +2017,10 @@
   },
   {
    "title": "Ensine o sensor da torre",
-   "note": "Ele vê um dente a cada 30°. Gire uma volta devagar e guarde o claro e o escuro.\nA cada parada, ache as duas bordas do dente: o meio é a posição certa.\nSe o dente não vier onde devia, o motor perdeu passo. O programa volta, corrige e só então dosa.",
+   "note": "A roda tem seis dentes e seis vãos. O sinal troca 8° antes de cada parada: dente nas bombas ímpares, vão nas pares.\nO teste 10 anda devagar, mede as nove trocas e diz os números para o ajustes.h.\nChegue sempre girando para a frente. Se a troca não vier onde devia, o motor perdeu passo.\nO programa corrige ou zera de novo, e só então dosa.",
    "show": [
-    "sensor_ir"
+    "sensor_ir",
+    "bucha"
    ]
   },
   {
