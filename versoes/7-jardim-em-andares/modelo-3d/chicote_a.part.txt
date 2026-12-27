@@ -7,13 +7,13 @@ part "Chicote do primeiro andar" {
   // Tudo que gira viaja junto: o cabo grosso sobe pelo centro da torre.
   tronco = tube(along: [[0, 0, -42 mm], [0, 0, 49 mm]], d: 6.5 mm)
   ramo = tube(along: [[0, 0, 27 mm], [0, 0, 34 mm], [23 mm, 0, 34 mm], [29 mm, -5 mm, 24 mm], [36 mm, -12.5 mm, 21 mm], [36 mm, -12.5 mm, 12.7 mm]], d: 3.6 mm, bend: 3 mm)
-  motor0 = tube(along: [[60.8 mm, 11.2 mm, 38 mm], [53.5 mm, 11.2 mm, 38 mm], [53.5 mm, 13.7 mm, 26 mm], [53.5 mm, 13.7 mm, 12.7 mm]], d: 1.5 mm, bend: 2.5 mm)
+  motor0 = tube(along: [[60.8 mm, 11.2 mm, 38 mm], [53.5 mm, 11.2 mm, 38 mm], [53.5 mm, 15 mm, 26 mm], [53.5 mm, 15 mm, 12.7 mm]], d: 1.5 mm, bend: 2.5 mm)
   color motor0.sides "#c0392b"
-  motor1 = tube(along: [[60.8 mm, 12.9 mm, 38 mm], [51.7 mm, 12.9 mm, 38 mm], [51.7 mm, 13.7 mm, 26 mm], [51.7 mm, 13.7 mm, 12.7 mm]], d: 1.5 mm, bend: 2.5 mm)
+  motor1 = tube(along: [[60.8 mm, 12.9 mm, 38 mm], [51.7 mm, 12.9 mm, 38 mm], [51.7 mm, 15 mm, 26 mm], [51.7 mm, 15 mm, 12.7 mm]], d: 1.5 mm, bend: 2.5 mm)
   color motor1.sides "#2f6fd0"
-  motor2 = tube(along: [[60.8 mm, 14.6 mm, 38 mm], [49.9 mm, 14.6 mm, 38 mm], [49.9 mm, 13.7 mm, 26 mm], [49.9 mm, 13.7 mm, 12.7 mm]], d: 1.5 mm, bend: 2.5 mm)
+  motor2 = tube(along: [[60.8 mm, 14.6 mm, 38 mm], [49.9 mm, 14.6 mm, 38 mm], [49.9 mm, 15 mm, 26 mm], [49.9 mm, 15 mm, 12.7 mm]], d: 1.5 mm, bend: 2.5 mm)
   color motor2.sides "#2e9e4f"
-  motor3 = tube(along: [[60.8 mm, 16.3 mm, 38 mm], [48.1 mm, 16.3 mm, 38 mm], [48.1 mm, 13.7 mm, 26 mm], [48.1 mm, 13.7 mm, 12.7 mm]], d: 1.5 mm, bend: 2.5 mm)
+  motor3 = tube(along: [[60.8 mm, 16.3 mm, 38 mm], [48.1 mm, 16.3 mm, 38 mm], [48.1 mm, 15 mm, 26 mm], [48.1 mm, 15 mm, 12.7 mm]], d: 1.5 mm, bend: 2.5 mm)
   color motor3.sides "#e8e8e8"
   hall = tube(along: [[82 mm, 17 mm, 0.1 mm], [82 mm, 22.1 mm, 0.1 mm], [82 mm, 22.1 mm, 9.4 mm], [57 mm, 22.1 mm, 9.4 mm], [57 mm, 22.1 mm, 18 mm], [56 mm, 14.5 mm, 18 mm], [56 mm, 14.5 mm, 12.7 mm]], d: 1.8 mm, bend: 1.5 mm)
   color hall.sides "#d9a400"

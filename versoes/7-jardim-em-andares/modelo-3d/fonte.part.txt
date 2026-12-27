@@ -1,0 +1,26 @@
+partdown 3
+part "Fonte chaveada 12 V 5 A" {
+  material "ABS" (density: 1350 kg/m3)
+  color "#2b2e33"
+  bought
+  designation "Fonte de mesa 12 V 5 A (60 W), plugue 5,5 x 2,1 mm"
+  // Caixa típica de 110 x 50 x 32 mm. Meça a sua: ela fica solta na mesa, fora da máquina.
+  param comprimento = 110 mm in 90..135 mm "Comprimento da caixa"
+  param largura = 50 mm in 40..62 mm "Largura da caixa"
+  param altura = 32 mm in 26..38 mm "Altura da caixa"
+  sketch plano on xy { outline = rect(largura, comprimento, corner: 6 mm) }
+  corpo = extrude(plano, altura)
+  bordas = fillet(edges(corpo.top + corpo.bottom), 2 mm)
+  // Tomada para o cabo de força, na ponta de trás.
+  sketch tomada_plano on xy(altura / 2 + 9 mm) { outline = rect(24 mm, 16 mm, center: [0, comprimento / 2]) }
+  tomada = cut(tomada_plano, depth: 18 mm)
+  sketch pinos_plano on xy(altura / 2 - 1 mm) { outline = repeat(rect(2 mm, 7 mm), at: [[-6 mm, comprimento / 2 - 5 mm], [0, comprimento / 2 - 5 mm], [6 mm, comprimento / 2 - 5 mm]]) }
+  pinos = extrude(pinos_plano, 3 mm)
+  color pinos "#c3c8ce"
+  sketch letras_plano on xy(altura) { outline = turn(text("12 V  5 A", height: 11 mm, font: bold, at: [0, 0], align: center), -90 deg) }
+  letras = cut(letras_plano, depth: 0.6 mm)
+  sketch luz_plano on xy(altura - 0.4 mm) { outline = circle(d: 3 mm, center: [0, -comprimento / 2 + 9 mm]) }
+  luz = extrude(luz_plano, 0.8 mm)
+  color luz "#5fd38a"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

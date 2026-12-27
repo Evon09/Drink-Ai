@@ -9,7 +9,7 @@ const COR = ['#c98a00', '#3aa655', '#f08a24', '#7b4fc4', '#e3476b', '#2f9fd0', '
 const PECAS = [
   ['branco', 217, 'F'], ['branco', 318, 'F'], ['branco', 91, 'F'], ['branco', 7, 1], ['branco', 3, 1], ['branco', 2, 1], ['branco', 2, 1], ['branco', 6, 'P'], ['branco', 0.4, 'P*4'],
   ['agua', 54, 'F'], ['agua', 53, 'F'], ['agua', 22, 1], ['agua', 48, 'cima'], ['agua', 8, 1], ['agua', 2, 1], ['agua', 8, 'F'], ['agua', 5, 'P'], ['agua', 6, 'P'], ['agua', 3, 'P'],
-  ['translucido', 1.5, 5], ['translucido', 1.5, 'cima*4'], ['translucido', 113, 1], ['translucido', 53, 1], ['translucido', 19, 'P'], ['translucido', 5, 'E'],
+  ['translucido', 1.5, 5], ['translucido', 1.5, 'cima*4'], ['translucido', 113, 1], ['translucido', 53, 1], ['translucido', 20, 'P'], ['translucido', 5, 'E'],
   ['verde', 54, 'gomos'], ['verde', 41, 1], ['verde', 7, 1], ['verde', 5, 1], ['verde', 45, 'folhas'], ['verde', 22, 'postes'], ['verde', 7, 'E']];
 const TINTA = { branco: ['#f6f9fa', 'Branco', 'White'], agua: ['#2fb4cc', 'Azul-água', 'Aqua'], translucido: ['#a5e6f2', 'Azul translúcido', 'Clear blue'], verde: ['#8cc56a', 'Verde', 'Green'] };
 
@@ -39,6 +39,7 @@ function lista(c) {
   p(0, 'ir', t('Módulo infravermelho HW-201', 'HW-201 infrared module'), t('Confere a posição da torre. Já vem com os resistores', 'Checks where the tower is. Comes with its resistors'), 1, un, 1);
   p(0, 'chave', t('Microchave KW12-3', 'KW12-3 microswitch'), t('Zero da torre, casca e tampa de cima', 'Tower zero, shell and top cover'), 3, un, 0.5);
   p(0, 'cap', t('Capacitor de 100 µF, 35 V', '100 µF, 35 V capacitor'), t('Um por driver', 'One per driver'), 1 + c.F, un, 0.25);
+  p(0, 'perf', t('Placa perfurada 7 × 9 cm', '7 × 9 cm perfboard'), t('Corte 86 × 34 mm para o ESP32 e 24 × 34 mm para cada andar', 'Cut 86 × 34 mm for the ESP32 and 24 × 34 mm per floor'), 1, un, 1);
   p(0, 'r10', t('Resistor de 10 kΩ', '10 kΩ resistor'), c.tag ? t('Sensores hall e leitoras', 'Hall sensors and tag readers') : t('Um por sensor hall', 'One per hall sensor'), c.F + (c.tag ? 1 + c.F : 0), un, 0.1);
   p(0, 'r4', t('Resistor de 4,7 kΩ', '4.7 kΩ resistor'), t('Na linha EN', 'On the EN line'), 1, un, 0.1);
   p(0, 'jst', t('Par de conectores JST-XH, 10 vias', '10-way JST-XH connector pair'), t('Liga um andar no outro', 'Joins one floor to the next'), c.F - 1, un, 1);

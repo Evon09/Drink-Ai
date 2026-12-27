@@ -21,9 +21,15 @@ As configurações de cada peça estão em [3d](../3d/README.pt.md).
 1. Aperte o rolamento 608 no corpo da bomba, até o fundo. Ele deve girar livre.
 2. Passe o eixo do acoplador pelo rolamento, por trás da bomba. Alinhe as faces planas e aperte o rotor nele até as travas estalarem.
 3. Ponha uma gota de graxa em cada eixo do rotor e encaixe os quatro roletes. Eles devem girar soltos.
-4. Corte o tubo no tamanho da [tabela](projeto.md#quanto-tubo-comprar), sem emendas. Deixe 35 cm do lado ENTRA, no rasgo da borda. Gire o rotor com a mão e deite o tubo na pista. O outro lado sai pelo rasgo comprido da tampa, sem vinco.
-5. Ponha o segundo disco nas pontas dos eixos e aperte a tampa nos dois pinos. Não vai nenhum parafuso.
-6. Mergulhe a ponta ENTRA em água e gire no sentido da seta. A água tem de sair por SAI. Pare e levante a ponta SAI: a água não pode voltar. Se voltar ou não puxar, imprima roletes 0,2 mm maiores. Se ficar duro, 0,2 mm menores.
+4. Corte a mangueira no tamanho da [tabela](projeto.md#quanto-tubo-comprar). **É uma só, sem emenda:** vai do fundo do frasco, dá a volta na bomba e segue até o bico. Deixe 35 cm para fora em ENTRA, que é o lado do frasco. Gire o rotor com a mão e deite a mangueira na pista.
+5. Ponha o segundo disco nas pontas dos eixos. Passe a ponta livre da mangueira pelo rasgo SAI da tampa e puxe até a tampa encostar.
+6. Aperte a tampa nos dois pinos, sem parafuso. Ao fechar, ela trava a mangueira nos dois lados: um pé a morde em ENTRA e uma cunha do corpo a prende em SAI.
+7. Puxe a mangueira dos dois lados. Ela não pode escorregar. Se escorregar, aumente `aperto` em 0,2 mm no corpo da bomba. Se a água não passar, diminua.
+8. Mergulhe a ponta ENTRA em água e gire no sentido da seta. A água tem de sair por SAI. Pare e levante a ponta SAI: a água não pode voltar. Se voltar ou não puxar, imprima roletes 0,2 mm maiores. Se ficar duro, 0,2 mm menores.
+
+![A mangueira inteira na bomba, aberta e com a tampa](img/mangueira.png)
+
+*A bomba vista por baixo, sem a tampa e com ela.*
 
 Faça as outras do mesmo jeito e marque cada tubo SAI com o andar e a essência. **[Teste 3](../codigo/README.pt.md)** para medir os ml por volta.
 
@@ -31,10 +37,10 @@ Faça as outras do mesmo jeito e marque cada tubo SAI com o andar e a essência.
 
 1. Descubra o polo do ímã que aciona o sensor hall, com 5 V, **antes de colar**. Cole os dois ímãs com esse mesmo polo para fora, rentes ao disco da lâmina, e o sensor no rebaixo da torre, com a face marcada para o disco.
 2. Regule a corrente dos drivers fora da máquina, com 12 V e os motores desligados deles: 0,50 V no trimpot. **[Teste 2](../codigo/README.pt.md)**.
-3. Deslize o driver da bomba nos trilhos do pescoço. Ele não leva parafuso: depois de montado, o motor não o deixa sair.
+3. Solde um DRV8825 e um capacitor de 100 µF, entre VMOT e GND, numa plaquinha de 24 × 34 mm. É o mesmo módulo da placa principal. Deslize a plaquinha nos trilhos do pescoço. Ela não leva parafuso: depois de tudo montado, o motor não a deixa sair.
 4. Prenda os dois motores na torre por cima, com os fios para o centro: oito M3 × 8 escareados, rentes à face.
 5. Encaixe a lâmina no eixo do motor da ponta até o fundo e trave com o M3 sem cabeça. No outro motor, aperte o pinhão até ficar a 4,7 mm da face.
-6. Aparafuse o pescoço na torre com quatro M3 × 10 escareados: dois perto do centro e dois no braço. É ele que dobra a espessura do braço do motor. Solde no driver o motor, o sensor e o capacitor de 100 µF. **[Teste 4](../codigo/README.pt.md)**.
+6. Aparafuse o pescoço na torre com quatro M3 × 10 escareados: dois perto do centro e dois no braço. É ele que dobra a espessura do braço do motor. Solde na plaquinha o motor e o sensor. **[Teste 4](../codigo/README.pt.md)**.
 7. Cole a chave de zero no rebaixo da frente da mesa, com a alavanca para cima e a ponta dela para o lado da bomba 1, e passe os fios pelo furo ao lado.
 8. Prepare o sensor infravermelho antes de montar, porque depois o trimpot fica escondido:
    - Corte 9 cm de fita isolante preta com 11 mm de largura e enrole no miolo da roda da bucha, por dentro dos dentes.
@@ -48,7 +54,7 @@ Faça as outras do mesmo jeito e marque cada tubo SAI com o andar e a essência.
 
 1. Prenda a bandeja do copo por baixo, com dois M3 × 10 escareados, e cole os seis pés.
 2. Encaixe o gomo na bandeja e o bico no gomo, até os botões estalarem nos furos. Com um andar só, use o gomo também: sem ele não cabe um copo.
-3. Encaixe a placa nos dois pinos do poço, aperte dois M3 × 8 nos outros cantos e passe o rabicho de 12 V pelo furo do fundo.
+3. Na placa de 86 × 34 mm vão o ESP32, o conversor de 5 V, o DRV8825 da torre e o capacitor dele. Encaixe-a nos dois pinos do poço e aperte dois M3 × 8 nos outros cantos. Passe o rabicho de 12 V pelo furo do fundo, desvie do pé de borracha e deixe-o sair entre duas folhas, atrás. A fonte fica na mesa, fora da máquina.
 4. Cole a chave da casca no apoio da frente, alavanca para cima. Desça o HW-201 em pé nos dois trilhos da frente do poço, com as lâmpadas em cima e viradas para o centro. Ele só encaixa, sem parafuso.
 5. Ligue os fios como no [esquema](projeto.md#ligações). **[Teste 5](../codigo/README.pt.md)**.
 6. Ponha a mesa na base, ainda sem as bombas, com a chave de zero para a frente e três M3 × 16. Faça o **[teste 6](../codigo/README.pt.md)** e o **teste 10**, que ensina o sensor da torre. Tire da tomada e solte a mesa.

@@ -1,0 +1,12 @@
+partdown 3
+part "Capacitor 100 µF" {
+  material "Aluminum 6061" (density: 1700 kg/m3)
+  color "#24406b"
+  bought
+  designation "Eletrolítico 100 µF, 35 V"
+  sketch plano on xy { outline = circle(d: 6.3 mm) }
+  corpo = extrude(plano, 11 mm)
+  borda = chamfer(edges(corpo.top), 0.5 mm)
+  color corpo.top "#c3c8ce"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

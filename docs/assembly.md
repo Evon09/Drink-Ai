@@ -21,9 +21,15 @@ The settings of each part are in [3d](../3d).
 1. Press the 608 bearing into the pump body, all the way. It should spin freely.
 2. Pass the coupler shaft through the bearing, from behind the pump. Line up the flats and press the rotor onto it until the catches click.
 3. Put a drop of grease on each rotor axle and slide on the four rollers. They should spin freely.
-4. Cut the tube to the length in the [table](parts-and-wiring.md#how-much-tube-to-buy), with no joints. Leave 35 cm on the ENTRA (in) side, in the notch at the edge. Turn the rotor by hand and lay the tube in the track. The other end leaves through the long slot in the cover, with no kinks.
-5. Put the second disk on the tips of the axles and press the cover onto its two pins. It takes no screws.
-6. Dip the ENTRA end in water and turn in the direction of the arrow. Water must come out of SAI (out). Stop and lift the SAI end: the water must not run back. If it does, or if the pump does not draw, print rollers 0.2 mm larger. If it is stiff, 0.2 mm smaller.
+4. Cut the hose to the length in the [table](parts-and-wiring.md#how-much-tube-to-buy). **It is a single piece with no joints:** it runs from the bottom of the bottle, goes around the pump and carries on to the spout. Leave 35 cm outside at ENTRA (in), which is the bottle side. Turn the rotor by hand and lay the hose in the track.
+5. Put the second disk on the tips of the axles. Pass the free end of the hose through the SAI (out) slot in the cover and pull until the cover touches the body.
+6. Press the cover onto its two pins, with no screws. As it closes, it locks the hose on both sides: a foot bites it at ENTRA and a wedge on the body holds it at SAI.
+7. Pull the hose from both sides. It must not slip. If it does, raise `aperto` (grip) by 0.2 mm in the pump body. If water does not get through, lower it.
+8. Dip the ENTRA end in water and turn in the direction of the arrow. Water must come out of SAI (out). Stop and lift the SAI end: the water must not run back. If it does, or if the pump does not draw, print rollers 0.2 mm larger. If it is stiff, 0.2 mm smaller.
+
+![The whole hose in the pump, open and with its cover](img/mangueira.png)
+
+*The pump from below, without its cover and with it.*
 
 Make the others the same way and label each SAI tube with its floor and flavor. Run **[test 3](../codigo)** to measure the ml per turn.
 
@@ -31,10 +37,10 @@ Make the others the same way and label each SAI tube with its floor and flavor. 
 
 1. Find which pole of the magnet triggers the hall sensor, at 5 V, **before gluing**. Glue both magnets with that same pole facing out, flush with the blade disk, and the sensor in the tower recess, marked face toward the disk.
 2. Set the driver current outside the machine, at 12 V and with no motors connected: 0.50 V at the trimpot. **[Test 2](../codigo)**.
-3. Slide the pump driver into the rails on the neck. It takes no screws: once everything is in place, the motor keeps it from coming out.
+3. Solder one DRV8825 and a 100 µF capacitor, between VMOT and GND, onto a 24 × 34 mm board. It is the same module as on the main board. Slide the board into the rails on the neck. It takes no screws: once everything is in place, the motor keeps it from coming out.
 4. Fit both motors on the tower from above, wires toward the center: eight countersunk M3 × 8, flush with the face.
 5. Push the blade fully onto the shaft of the outer motor and lock it with the grub screw. On the other motor, press the pinion until it is 4.7 mm from the face.
-6. Screw the neck to the tower with four countersunk M3 × 10: two near the center and two on the arm. The neck doubles the thickness of the motor arm. Solder the motor, the sensor and the 100 µF capacitor to the driver. **[Test 4](../codigo)**.
+6. Screw the neck to the tower with four countersunk M3 × 10: two near the center and two on the arm. The neck doubles the thickness of the motor arm. Solder the motor and the sensor to that board. **[Test 4](../codigo)**.
 7. Glue the home switch in the front recess of the table, with the lever up and its tip toward pump 1, and pass its wires through the hole next to it.
 8. Prepare the infrared sensor before assembly, because its trimpot is hidden afterwards:
    - Cut 9 cm of black electrical tape to 11 mm wide and wrap it around the hub of the bushing wheel, inside the teeth.
@@ -48,7 +54,7 @@ Make the others the same way and label each SAI tube with its floor and flavor. 
 
 1. Fix the cup tray from below with two countersunk M3 × 10, and glue the six feet.
 2. Fit the bamboo segment on the tray and the spout on the segment, until the buttons click into the holes. Use the segment even with a single floor: without it a cup does not fit.
-3. Put the board on the two pins in the well, tighten two M3 × 8 in the other corners and pass the 12 V lead through the hole in the floor.
+3. The 86 × 34 mm board carries the ESP32, the 5 V converter, the tower DRV8825 and its capacitor. Put it on the two pins in the well and tighten two M3 × 8 in the other corners. Pass the 12 V lead through the hole in the floor, around the rubber foot, and out between two bottle pads at the back. The supply stays on the table, outside the machine.
 4. Glue the shell switch on the front support, lever up. Lower the HW-201 upright into the two rails at the front of the well, lamps at the top and facing the center. It only slides in, with no screws.
 5. Connect the wires as in the [diagram](parts-and-wiring.md#wiring). **[Test 5](../codigo)**.
 6. Put the table on the base, still without the pumps, with the home switch at the front and three M3 × 16. Run **[test 6](../codigo)** and **test 10**, which teaches the tower sensor. Unplug it and take the table off again.

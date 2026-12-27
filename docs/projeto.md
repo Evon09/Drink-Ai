@@ -28,6 +28,7 @@ A lâmina sempre termina alinhada com a fenda. Por isso a dose anda de meia em m
 | Driver DRV8825 | 2 | 5 |
 | Fonte 12 V 5 A, plugue 5,5 × 2,1 mm, e rabicho com jack fêmea | 1 | 12 |
 | Conversor 12 V para 5 V, 1 A ou mais | 1 | 2 |
+| Placa perfurada 7 × 9 cm, para cortar as duas plaquinhas | 1 | 1 |
 | Sensor hall A3144, 2 ímãs de 5 × 2 mm, 3 microchaves KW12-3, resistores e 2 capacitores de 100 µF, 35 V | | 3 |
 | Módulo infravermelho HW-201, com três fios | 1 | 1 |
 | Rolamento 608 | 10 | 5 |
@@ -36,7 +37,7 @@ A lâmina sempre termina alinhada com a fenda. Por isso a dose anda de meia em m
 | Parafusos M3 | 26 | 2 |
 | Fios 22 e 26 AWG, 6 pés de borracha, graxa branca, cola, termorretrátil e fita isolante preta | | 10 |
 | Filamento PETG, cerca de 1,7 kg mais as perdas | 1,9 kg | 34 |
-| **Total** | | **123** |
+| **Total** | | **124** |
 
 Os preços são estimativas, ninguém conferiu loja por loja. Dá para começar com 2 ou 3 bombas e completar depois.
 
@@ -69,7 +70,7 @@ Um andar usa 26 e cada andar a mais usa 18. As bombas não levam nenhum: fecham 
 
 ### Quanto tubo comprar
 
-O tubo é um pedaço só por essência, do fundo do frasco até o bico. As medidas saíram do modelo, e o corte já tem perto de 20% de sobra.
+A mangueira é um pedaço só por essência, sem emenda, do fundo do frasco até o bico. As medidas saíram do modelo, e o corte já tem perto de 20% de sobra.
 
 | Bomba | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -91,7 +92,7 @@ O modelo desenha o primeiro andar inteiro e as bombas 1, 2, 9 e 10 do segundo. A
 | Largura × fundo | 34 × 35 cm | 34 × 35 cm |
 | Altura, com as pedras | cerca de 19 cm | cerca de 33 cm |
 | Essências | 10 | 20 |
-| Filamento | cerca de 1,7 kg | cerca de 2,9 kg, com 14 bombas |
+| Filamento | cerca de 1,7 kg | cerca de 3 kg, com 14 bombas |
 
 **Limite: três andares.** Com três, encoste numa parede e prenda o topo nela, porque a máquina fica fácil de tombar. O conector, a fonte e os 32 furos da ponteira também param em três.
 
@@ -114,10 +115,14 @@ O modelo desenha o primeiro andar inteiro e as bombas 1, 2, 9 e 10 do segundo. A
 | Laço das tampas | 27 | chave da casca, conectores, chave do topo e EN |
 
 - **EN:** une todos os drivers, com 4,7 kΩ para 3V3. Cada DRV8825 já puxa esse pino um pouco para baixo, então um resistor maior deixa o sinal no limite com três andares.
-- **Drivers:** RST, SLP e M2 em nível alto dão 1/16 de passo. Use 3V3 no da torre e 5 V nos dos andares.
+- **Fonte:** fica na mesa, atrás da máquina, para a tomada nunca chegar perto da água. O plugue é de 5,5 × 2,1 mm. Confira na etiqueta dela se o positivo fica no centro. O modelo desenha uma caixa de 110 × 50 × 32 mm, mas serve qualquer tamanho.
+- **Drivers:** são todos iguais, um DRV8825 com capacitor por motor. O da torre fica na placa principal, e o de cada andar numa plaquinha ao lado do motor.
+- **Modo dos drivers:** RST, SLP e M2 em nível alto dão 1/16 de passo. Use 3V3 no da torre e 5 V nos dos andares.
 - **Sensor da torre:** VCC em 3V3, **nunca em 5 V**, e GND. Não leva resistor: o módulo já tem os dele.
 - **Leitora das etiquetas:** alimente em 3V3, nunca em 5 V, porque a leitura vai direto ao ESP32.
 - **Corrente:** ajuste o trimpot em 0,50 V, cerca de 1,0 A por motor. Mais que isso esquenta o motor e pode amolecer o PETG.
+
+![Os três drivers iguais, a placa principal e a fonte](img/eletronica.png)
 
 ### Conector entre andares
 
@@ -142,8 +147,8 @@ O sensor **não evita** perder passo: ele descobre e corrige. Só não mede os �
 - **Fios:** o cabo de 10 vias sobe pelo centro oco da torre, então gira junto com ela e não se enrola. Em cada andar, um ramo sai pela janela do pescoço até o driver, que fica ao lado do motor.
 - **No poço:** deixe um laço frouxo embaixo da bucha. É só ali que os fios torcem, no máximo 270°.
 - **Fios das etiquetas:** saem de cada leitor por uma canaleta na folha, correm num sulco no piso da base e sobem por calhas de encaixe até a leitora, no poço.
-- **Tubos:** cada um desce do frasco para a bomba preso num trilho por fora da casca. Depois deita numa raia dos pentes do piso, metade por cada lado, e sobe por dentro do bambu até o bico. Nenhum passa perto da torre.
-- **Curvas:** a mais fechada tem cerca de 6 mm de raio, na saída da bomba. Se o seu tubo dobrar ali, deixe um pouco mais de sobra.
+- **Mangueiras:** cada uma é um pedaço só, do frasco ao bico. Desce do frasco num trilho por fora da casca, entra na bomba, dá a volta no rotor e sai por baixo. Não há emenda nem conexão. A tampa da bomba trava a mangueira na entrada e na saída, para os roletes não a puxarem. Depois ela deita numa raia dos pentes do piso, metade por cada lado, e sobe por dentro do bambu até o bico. Nenhuma passa perto da torre.
+- **Curvas:** as mais fechadas têm cerca de 5,5 mm de raio, onde a mangueira entra na bomba e no alto do trilho. Se a sua dobrar ali, deixe um pouco mais de sobra.
 
 ![Tubos e fios no piso da base](img/canaletas.png)
 

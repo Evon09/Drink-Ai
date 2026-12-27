@@ -28,6 +28,7 @@ The blade always ends lined up with the slot. That is why the dose moves in half
 | DRV8825 driver | 2 | 5 |
 | 12 V 5 A supply, 5.5 × 2.1 mm plug, and a female jack lead | 1 | 12 |
 | 12 V to 5 V converter, 1 A or more | 1 | 2 |
+| 7 × 9 cm perfboard, to cut both small boards from | 1 | 1 |
 | A3144 hall sensor, two 5 × 2 mm magnets, 3 KW12-3 microswitches, resistors and two 100 µF, 35 V capacitors | | 3 |
 | HW-201 infrared module, with three wires | 1 | 1 |
 | 608 bearing | 10 | 5 |
@@ -36,7 +37,7 @@ The blade always ends lined up with the slot. That is why the dose moves in half
 | M3 screws | 26 | 2 |
 | 22 and 26 AWG wire, 6 rubber feet, white grease, glue, heat-shrink and black electrical tape | | 10 |
 | PETG filament, about 1.7 kg plus waste | 1.9 kg | 34 |
-| **Total** | | **123** |
+| **Total** | | **124** |
 
 The prices are estimates and have not been checked shop by shop. You can start with 2 or 3 pumps and add the rest later.
 
@@ -69,7 +70,7 @@ One floor takes 26 and each extra floor takes 18. The pumps take none: they clic
 
 ### How much tube to buy
 
-Each flavor uses a single piece of tube, from the bottom of the bottle to the spout. The lengths come from the model, and the cuts already include about 20% to spare.
+Each flavor uses a single piece of tube with no joints, from the bottom of the bottle to the spout. The lengths come from the model, and the cuts already include about 20% to spare.
 
 | Pump | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -91,7 +92,7 @@ The model draws all of the first floor and pumps 1, 2, 9 and 10 of the second. T
 | Width × depth | 34 × 35 cm | 34 × 35 cm |
 | Height, with the stones | about 19 cm | about 33 cm |
 | Flavors | 10 | 20 |
-| Filament | about 1.7 kg | about 2.9 kg, with 14 pumps |
+| Filament | about 1.7 kg | about 3 kg, with 14 pumps |
 
 **Limit: three floors.** With three, stand it against a wall and tie the top to it, because it becomes easy to tip over. The connector, the supply and the 32 nozzle holes also stop at three.
 
@@ -114,10 +115,14 @@ The model draws all of the first floor and pumps 1, 2, 9 and 10 of the second. T
 | Lid loop | 27 | shell switch, connectors, top switch and EN |
 
 - **EN:** joins every driver, with 4.7 kΩ to 3V3. Each DRV8825 already pulls this pin down a little, so a larger resistor leaves the signal at the limit with three floors.
-- **Drivers:** RST, SLP and M2 at a high level give 1/16 steps. Use 3V3 for the tower driver and 5 V for the floor ones.
+- **Supply:** it stays on the table behind the machine, so mains power never gets near the water. The plug is 5.5 × 2.1 mm. Check on its label that the center is positive. The model draws a 110 × 50 × 32 mm brick, but any size works.
+- **Drivers:** they are all the same, one DRV8825 with a capacitor per motor. The tower one sits on the main board, and each floor has its own on a small board next to the motor.
+- **Driver mode:** RST, SLP and M2 at a high level give 1/16 steps. Use 3V3 for the tower driver and 5 V for the floor ones.
 - **Tower sensor:** VCC to 3V3, **never 5 V**, and GND. It needs no resistor: the module has its own.
 - **Tag reader:** power it from 3V3, never 5 V, because its reading goes straight to the ESP32.
 - **Current:** set the trimpot to 0.50 V, about 1.0 A per motor. More than that heats the motor and can soften the PETG.
+
+![Three identical drivers, the main board and the supply](img/eletronica.png)
 
 ### Connector between floors
 
@@ -142,8 +147,8 @@ The sensor does **not prevent** lost steps: it finds and corrects them. It only 
 - **Wires:** the 10-way cable goes up the hollow center of the tower, so it turns with the tower and does not wind up. On each floor a branch leaves through the window in the neck to the driver, next to the motor.
 - **In the well:** leave a loose loop under the bushing. That is the only place where the wires twist, by 270° at most.
 - **Tag wires:** they leave each reader through a channel in the pad, run in a groove in the base floor and climb snap-in raceways to the reader board, in the well.
-- **Tubes:** each one comes down from the bottle to the pump in a rail outside the shell. Then it lies in one lane of the floor combs, half on each side, and goes up inside the bamboo to the spout. None passes near the tower.
-- **Bends:** the tightest one has a radius of about 6 mm, where the tube leaves the pump. If your tube kinks there, leave a little more slack.
+- **Hoses:** each one is a single piece from bottle to spout. It comes down from the bottle in a rail outside the shell, enters the pump, goes around the rotor and leaves underneath. There are no joints or fittings. The pump cover locks the hose at the way in and the way out, so the rollers cannot drag it. Then it lies in one lane of the floor combs, half on each side, and goes up inside the bamboo to the spout. None passes near the tower.
+- **Bends:** the tightest ones have a radius of about 5.5 mm, where the hose enters the pump and at the top of the rail. If yours kinks there, leave a little more slack.
 
 ![Tubes and wires on the base floor](img/canaletas.png)
 

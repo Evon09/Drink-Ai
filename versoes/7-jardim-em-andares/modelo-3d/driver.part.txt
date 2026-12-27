@@ -1,16 +1,12 @@
 partdown 3
-part "Driver da bomba, na torre" {
+part "Plaquinha do driver, na torre" {
   material "FR4" (density: 1850 kg/m3)
   color "#2f7d4f"
   bought
-  designation "DRV8825 com capacitor 100 µF, placa 24 x 34"
-
+  designation "Placa perfurada, cortada em 24 x 34 mm"
   sketch placa_plano on xy { outline = rect(24 mm, 34 mm, corner: 1 mm) - repeat(circle(d: 3.2 mm), at: grid(center: [0, 0], count: [2, 2], step: [18 mm, 28 mm])) }
   placa = extrude(placa_plano, 1.6 mm)
-  sketch drv_plano on placa.top { outline = rect(20 mm, 15 mm, center: [0, 3 mm]) }
-  drv = extrude(drv_plano, 9 mm)
-  sketch cap_plano on placa.top { outline = circle(d: 6.3 mm, center: [0, -10 mm]) }
-  cap = extrude(cap_plano, 11 mm)
-  color cap.sides "#2b2e33"
+  frame drv = place(origin: [0, 3 mm, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame cap = place(origin: [0, -11 mm, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

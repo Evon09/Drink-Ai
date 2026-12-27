@@ -83,6 +83,11 @@
    "count": 1
   },
   {
+   "name": "Placa perfurada 7 × 9 cm",
+   "count": 1,
+   "note": "Corte uma plaquinha de 86 × 34 mm para o ESP32 e uma de 24 × 34 mm por andar."
+  },
+  {
    "name": "Capacitor eletrolítico 100 µF, 35 V",
    "count": 3,
    "note": "Um por driver: um por andar e um da torre."
@@ -229,19 +234,19 @@
    ]
   },
   {
-   "title": "Corte e passe o tubo da bomba",
-   "note": "Um pedaço só, sem emenda, do frasco ao bico. Comprimentos já com 20% de sobra:\nAndar de baixo, bombas 1 a 10: 80, 80, 90, 95, 95, 100, 95, 90, 85 e 80 cm.\nAndar de cima, bombas 1, 2, 9 e 10: 65, 65, 70 e 65 cm.\nDeixe 35 cm do lado ENTRA e gire o rotor com a mão para deitar o tubo.",
+   "title": "Passe a mangueira pela bomba",
+   "note": "É uma mangueira só, sem emenda: do fundo do frasco, pela bomba, até o bico.\nCorte já com 20% de sobra. Andar de baixo, bombas 1 a 10: 80, 80, 90, 95, 95, 100, 95, 90, 85 e 80 cm.\nAndar de cima, bombas 1, 2, 9 e 10: 65, 65, 70 e 65 cm.\nDeixe 35 cm para fora em ENTRA, que é o lado do frasco. Deite o resto em volta do rotor, girando-o com a mão.",
    "moves": [
     {
-     "add": "bomba[0].tubo",
+     "add": "mang_a1",
      "on": "bomba[0].corpo",
      "from": "-z"
     }
    ]
   },
   {
-   "title": "Feche e teste a bomba",
-   "note": "Ponha o segundo disco nas pontas dos eixos e aperte a tampa nos dois pinos.\nMergulhe a ponta ENTRA em água e gire no sentido da seta: a água sai por SAI.\nPare e levante a ponta SAI: a água não pode voltar.\nSe voltar ou não puxar, imprima roletes 0,2 mm maiores. Se ficar duro, 0,2 mm menores.",
+   "title": "Feche a tampa: ela trava a mangueira",
+   "note": "Ponha o segundo disco. Passe a ponta livre pelo rasgo SAI da tampa e aperte a tampa nos dois pinos.\nAo fechar, um pé morde a mangueira em ENTRA e uma cunha a prende em SAI.\nPuxe os dois lados: ela não pode escorregar.\nMergulhe a ponta ENTRA em água e gire no sentido da seta: a água sai por SAI e não volta.\nSe escorregar, aumente o aperto em 0,2 mm. Se a água não passar, diminua.",
    "moves": [
     {
      "add": "bomba[0].disco",
@@ -372,9 +377,23 @@
    ]
   },
   {
-   "title": "Deslize o driver no pescoço de baixo",
-   "note": "Regule antes a corrente, fora da máquina: 0,50 V no trimpot, cerca de 1,0 A.\nLigue RST, SLP e M2 em 5 V (1/16 de passo) e 100 µF entre VMOT e GND.\nA plaquinha corre nos trilhos, sem parafuso. Depois o motor não a deixa sair.",
+   "title": "Monte o driver e deslize no pescoço de baixo",
+   "note": "É o mesmo DRV8825 da placa principal, soldado numa plaquinha com um capacitor de 100 µF entre VMOT e GND.\nRegule antes a corrente, fora da máquina: 0,50 V no trimpot, cerca de 1,0 A.\nLigue RST, SLP e M2 em 5 V (1/16 de passo).\nA plaquinha corre nos trilhos, sem parafuso. Depois o motor não a deixa sair.",
    "moves": [
+    {
+     "on": "driver[0]",
+     "up": "+z"
+    },
+    {
+     "add": "drv[0]",
+     "on": "driver[0]",
+     "from": "+z"
+    },
+    {
+     "add": "cap[0]",
+     "on": "driver[0]",
+     "from": "+z"
+    },
     {
      "on": "pescoco[0]",
      "up": "+z"
@@ -629,7 +648,47 @@
      "from": "+z"
     },
     {
-     "add": "feixe_a",
+     "add": "mang_a2",
+     "on": "base[0]",
+     "from": "+z"
+    },
+    {
+     "add": "mang_a3",
+     "on": "base[0]",
+     "from": "+z"
+    },
+    {
+     "add": "mang_a4",
+     "on": "base[0]",
+     "from": "+z"
+    },
+    {
+     "add": "mang_a5",
+     "on": "base[0]",
+     "from": "+z"
+    },
+    {
+     "add": "mang_a6",
+     "on": "base[0]",
+     "from": "+z"
+    },
+    {
+     "add": "mang_a7",
+     "on": "base[0]",
+     "from": "+z"
+    },
+    {
+     "add": "mang_a8",
+     "on": "base[0]",
+     "from": "+z"
+    },
+    {
+     "add": "mang_a9",
+     "on": "base[0]",
+     "from": "+z"
+    },
+    {
+     "add": "mang_a10",
      "on": "base[0]",
      "from": "+z"
     }
@@ -637,8 +696,32 @@
   },
   {
    "title": "Fixe a placa no poço seco",
-   "note": "Encaixe a placa nos dois pinos e aperte dois M3 × 8 nos outros cantos.\nPasse o rabicho de 12 V pelo furo do fundo e prenda-o por dentro com uma abraçadeira.",
+   "note": "Solde na placa o ESP32, o conversor de 5 V, o terceiro DRV8825 e o capacitor dele. O DRV8825 é igual aos das torres.\nEncaixe a placa nos dois pinos e aperte dois M3 × 8 nos outros cantos.\nPasse o rabicho de 12 V pelo furo do fundo, desvie do pé de borracha e prenda-o por dentro com uma abraçadeira.",
    "moves": [
+    {
+     "on": "placa",
+     "up": "+z"
+    },
+    {
+     "add": "esp",
+     "on": "placa",
+     "from": "+z"
+    },
+    {
+     "add": "conversor",
+     "on": "placa",
+     "from": "+z"
+    },
+    {
+     "add": "drv[2]",
+     "on": "placa",
+     "from": "+z"
+    },
+    {
+     "add": "cap[2]",
+     "on": "placa",
+     "from": "+z"
+    },
     {
      "add": "placa",
      "on": "base[0]",
@@ -650,6 +733,11 @@
      "from": "+z",
      "by": "screw",
      "with": "hex_key"
+    },
+    {
+     "add": "rabicho",
+     "on": "placa",
+     "from": "+z"
     }
    ]
   },
@@ -1099,9 +1187,23 @@
    ]
   },
   {
-   "title": "Deslize o driver no pescoço de cima",
-   "note": "Regule antes a corrente, fora da máquina: 0,50 V no trimpot, cerca de 1,0 A.\nLigue RST, SLP e M2 em 5 V (1/16 de passo) e 100 µF entre VMOT e GND.\nA plaquinha corre nos trilhos, sem parafuso. Depois o motor não a deixa sair.",
+   "title": "Monte o driver e deslize no pescoço de cima",
+   "note": "É o mesmo DRV8825 da placa principal, soldado numa plaquinha com um capacitor de 100 µF entre VMOT e GND.\nRegule antes a corrente, fora da máquina: 0,50 V no trimpot, cerca de 1,0 A.\nLigue RST, SLP e M2 em 5 V (1/16 de passo).\nA plaquinha corre nos trilhos, sem parafuso. Depois o motor não a deixa sair.",
    "moves": [
+    {
+     "on": "driver[1]",
+     "up": "+z"
+    },
+    {
+     "add": "drv[1]",
+     "on": "driver[1]",
+     "from": "+z"
+    },
+    {
+     "add": "cap[1]",
+     "on": "driver[1]",
+     "from": "+z"
+    },
     {
      "on": "pescoco[1]",
      "up": "+z"
@@ -1424,7 +1526,22 @@
    "note": "O feixe entra no bambu pela abertura de trás e desce até a ponteira.\nEncaixe cada tubo no furo da sua essência.",
    "moves": [
     {
-     "add": "feixe_b",
+     "add": "mang_b1",
+     "on": "bico",
+     "from": "-z"
+    },
+    {
+     "add": "mang_b2",
+     "on": "bico",
+     "from": "-z"
+    },
+    {
+     "add": "mang_b9",
+     "on": "bico",
+     "from": "-z"
+    },
+    {
+     "add": "mang_b10",
      "on": "bico",
      "from": "-z"
     }
@@ -2009,6 +2126,30 @@
    ]
   },
   {
+   "title": "Ligue a fonte de 12 V",
+   "note": "A fonte fica na mesa, atrás da máquina: a tomada nunca chega perto da água.\nPlugue de 5,5 × 2,1 mm com o positivo no centro. Confira com o multímetro antes: 12 V no jack.\nO desenho supõe uma caixa de 110 × 50 × 32 mm, mas serve qualquer tamanho.\nTire o plugue antes de abrir a casca ou mexer nos fios.",
+   "moves": [
+    {
+     "add": "fonte_cabo",
+     "on": "rabicho",
+     "from": [
+      0.866,
+      0.5,
+      0
+     ]
+    },
+    {
+     "add": "fonte",
+     "on": "fonte_cabo",
+     "from": [
+      -0.5,
+      0.866,
+      0
+     ]
+    }
+   ]
+  },
+  {
    "title": "Acerte os movimentos no programa",
    "note": "Entre bombas vizinhas, a torre anda 30°: 1600 micropassos. Meia volta da bomba também são 1600.\nChegue sempre pelo mesmo lado, para a folga das garras não contar.\nPasse um pouco e volte, para a lâmina ficar solta na fenda.\nO curso é de 270° e nunca cruza a frente.",
    "show": [
@@ -2039,12 +2180,26 @@
   }
  ],
  "flexible": [
-  "feixe_a",
-  "feixe_b",
+  "mang_a1",
+  "mang_a2",
+  "mang_a3",
+  "mang_a4",
+  "mang_a5",
+  "mang_a6",
+  "mang_a7",
+  "mang_a8",
+  "mang_a9",
+  "mang_a10",
+  "mang_b1",
+  "mang_b2",
+  "mang_b9",
+  "mang_b10",
   "chicote_a",
   "chicote_b",
   "fios_a",
   "fios_b",
-  "contatos"
+  "contatos",
+  "rabicho",
+  "fonte_cabo"
  ]
 }

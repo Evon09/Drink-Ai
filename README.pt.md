@@ -47,7 +47,7 @@ Tire a tampa, desça o andar novo, ligue um conector, passe os tubos e devolva a
 - **Impressa em PETG** numa Ender 3, uma cor por peça
 - **Um laço de segurança** que deve parar os motores quando a tampa abre
 
-Um andar com 10 bombas sai por **cerca de 123 €**, com o filamento. Os preços são estimativas. Dá para começar com duas ou três bombas: a página [Materiais](https://evon09.github.io/Drink-Ai/docs/materiais.html?lang=pt) refaz a conta para o seu tamanho.
+Um andar com 10 bombas sai por **cerca de 124 €**, com o filamento. Os preços são estimativas. Dá para começar com duas ou três bombas: a página [Materiais](https://evon09.github.io/Drink-Ai/docs/materiais.html?lang=pt) refaz a conta para o seu tamanho.
 
 | Dois andares | Um andar só | Costas |
 |---|---|---|

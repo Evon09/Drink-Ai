@@ -7,18 +7,30 @@ part "Corpo da bomba" {
 
   param pista_r = 18.9 mm in 18.6..19.2 mm "Raio da pista do tubo"
   param tubo_d = 4 mm in 4..5 mm "Diâmetro externo do tubo"
+  param aperto = 0.8 mm in 0.4..1.4 mm "Quanto as duas travas apertam o tubo"
   let alto = 25.8 mm
   let fundo = 9.2 mm
   let cunha = formula(is: round(polygon([[-(61 mm * tan(15 deg) - 0.2 mm), -21 mm], [61 mm * tan(15 deg) - 0.2 mm, -21 mm], [103 mm * tan(15 deg) - 0.2 mm, 21 mm], [-(103 mm * tan(15 deg) - 0.2 mm), 21 mm]]) & circle(r: 102.5 mm, center: [0, -82 mm]), 3 mm))
   // Gomo de 30 graus: as bombas se encostam em roda, como pétalas.
   sketch caixa_plano on xy { outline = cunha() }
   caixa = extrude(caixa_plano, alto)
-  // Pista em U: o tubo abraça o rotor.
-  sketch cavidade_plano on xy(alto) { outline = circle(r: pista_r) + rect(2 * pista_r, 18.3 mm, center: [0, 9.15 mm]) }
+  // Pista em U: o tubo abraça o rotor. Duas paredes baixas guiam as pontas do tubo.
+  sketch cavidade_plano on xy(alto) { outline = circle(r: pista_r) + rect(2 * pista_r, 18.3 mm, center: [0, 9.15 mm]) - repeat(rect(2.2 mm, 6 mm), at: [[13.7 mm, 15.9 mm], [-13.7 mm, 15.9 mm]]) }
   cavidade = cut(cavidade_plano, depth: alto - fundo)
-  // Entrada: rasgo mais estreito que o tubo prende a ponta.
-  sketch rasgo_plano on xy(alto) { outline = rect(tubo_d - 0.4 mm, 12 mm, center: [pista_r - tubo_d / 2, 21 mm]) }
+  // Entrada: o tubo passa livre pela parede e segue para o frasco, sem emenda.
+  sketch rasgo_plano on xy(alto) { outline = rect(tubo_d + 0.2 mm, 12 mm, center: [pista_r - tubo_d / 2, 21 mm]) }
   rasgo = cut(rasgo_plano, depth: 9.5 mm + tubo_d / 2)
+  // Trava da entrada: o tubo deita em dois dentes e o pé da tampa o morde no meio deles.
+  sketch cama_plano on xy(fundo - 0.2 mm) { outline = rect(4.4 mm, 7 mm, center: [pista_r - tubo_d / 2, 15 mm]) }
+  cama = extrude(cama_plano, alto - 9.5 mm - tubo_d / 2 - fundo + 0.2 mm)
+  sketch dentes_plano on xy(alto - 9.6 mm - tubo_d / 2) { outline = repeat(rect(4.4 mm, 1.2 mm), at: [[pista_r - tubo_d / 2, 13.2 mm], [pista_r - tubo_d / 2, 16.8 mm]]) }
+  dentes = extrude(dentes_plano, 0.1 mm + 0.6 * aperto)
+  // Berço da saída: apoia a curva por fora, para o tubo descer sem dobrar.
+  sketch berco_plano on yz(-19 mm) { outline = polygon([[18.60 mm, 9.00 mm], [10.71 mm, 9.00 mm], [10.71 mm, 19.34 mm], [11.30 mm, 20.47 mm], [11.75 mm, 21.66 mm], [12.04 mm, 22.89 mm], [12.19 mm, 24.34 mm], [12.16 mm, 25.60 mm], [18.60 mm, 25.60 mm]]) }
+  berco = extrude(berco_plano, 4.3 mm)
+  // Trava da saída: esta cunha entra no rasgo da tampa e aperta o tubo contra a borda dele.
+  sketch cunha_plano on yz(-18.65 mm) { outline = polygon([[12.18 mm, 24 mm], [12.14 mm, 25.8 mm], [11.99 mm, 26.8 mm], [11.87 mm - aperto / 2, 27.3 mm], [11.70 mm - aperto / 2, 27.9 mm], [11.44 mm, 28.6 mm], [11.77 mm, 29.2 mm], [15.2 mm, 29.2 mm], [15.6 mm, 28.6 mm], [15.6 mm, 24 mm]]) }
+  cunha_saida = extrude(cunha_plano, 3.5 mm)
   // Assento do rolamento 608, colocado por dentro.
   sketch assento_plano on xy(fundo + 0.5 mm) { outline = circle(d: 22.15 mm) }
   assento = cut(assento_plano, depth: 7.5 mm)
