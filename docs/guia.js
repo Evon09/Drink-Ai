@@ -7,11 +7,26 @@ const estado = { dois: false, tag: false, passo: PASSOS[0].id, feitos: [], ok: {
 try { Object.assign(estado, JSON.parse(localStorage.getItem('drinkai.circuito') ?? '{}')); } catch { /* sem armazenamento */ }
 const guarda = () => { try { localStorage.setItem('drinkai.circuito', JSON.stringify(estado)); } catch { /* sem armazenamento */ } };
 const TESTES = { encaixa: '01-esp', jtorre: '02-motor', jandares: '04-lamina', jresto: '06-torre', topo: '05-chaves', cima: '08-dois-andares', confere: '09-maquina-completa', pfrascos: '11-etiquetas' };
-const painel = $('painel'), pe = $('pe'), trilho = $('trilho'), ficha = $('ficha'), botoes = $('botoes');
-let palco = null, aba = 'passos', peca = null, preso = null, baixo = false, lista = false;
+const painel = $('painel'), pe = $('pe'), trilho = $('trilho'), ficha = $('ficha'), botoes = $('botoes'), tocador = $('tocador');
+let palco = null, aba = 'passos', peca = null, vez = null, baixo = false, comPecas = false, lista = false;
 
 const abertos = () => PASSOS.filter(p => !p.op || p.op.split(' ').every(k => estado[k]));
-const linhas = p => (typeof p.fio === 'function' ? p.fio(estado) : p.fio ?? []).filter(f => !f[5] || estado[f[5]]);
+/* ligações soldadas: quem são os dois pinos e em que furo da placa cada um está. Tudo vem do modelo. */
+const dados = () => palco ?? window.drinkaiLigacoes;
+const LUGAR = { 'p.borne': ['Borne', 'Terminal'], 'p.fus': ['Fusível', 'Fuse'], 'p.buck': ['Conversor', 'Converter'], 'p.jump': ['Jumper', 'Jumper'], 'p.esp': ['ESP32', 'ESP32'], 'p.drv': ['Driver', 'Driver'], 'p.cap': ['Capacitor', 'Capacitor'], 'd.drv': ['Driver', 'Driver'], 'd.cap': ['Capacitor', 'Capacitor'], 'd.motor': ['MOTOR', 'MOTOR'], 'd.hall': ['SENSOR', 'SENSOR'], 'l.m': ['Módulo', 'Module'], 'l.e': ['Entrada', 'Input'], 'l.s': ['Saída', 'Output'], 'l.p': ['Pente', 'Comb'], fonte: ['Fonte', 'Supply'] };
+const PINO = { 'p.fus.a': ['entra', 'in'], 'p.fus.b': ['sai', 'out'], 'p.buck.in': 'IN+', 'p.buck.ing': 'IN−', 'p.buck.out': 'OUT+', 'p.buck.outg': 'OUT−', 'p.jump.a': ['pino 1', 'pin 1'], 'p.jump.b': ['pino 2', 'pin 2'], 'p.cap.+': ['perna +', '+ leg'], 'p.cap.-': ['perna − (listra)', '− leg (stripe)'], 'p.borne.-': '−', 'fonte.-': '−V', 'fonte.+': '+V', 'fonte.T': ['terra', 'earth'], 'p.esp.36': 'VP', 'p.esp.39': 'VN', 'p.esp.16': 'RX2', 'p.esp.17': 'TX2', 'p.esp.GNDd': 'GND' };
+const lugar = k => { const g = k.replace(/\.[^.]+$/, ''); return L(LUGAR[g] ?? g.split('.')[1].toUpperCase()); };
+function pino(k) {
+  const n = k.split('.').pop(), q = PINO[k] ?? PINO[k.replace(/^d\.cap/, 'p.cap')]; if (q) return L(q);
+  if (/^(p|d)\.drv\.GND2?$/.test(k)) return n === 'GND2' ? T('GND do lado do FLT', 'GND next to FLT') : T('GND do lado do VMOT', 'GND next to VMOT');
+  if (/^p\.esp\.\d+$/.test(k)) return 'D' + n; if (/^l\.p\./.test(k)) return `${T('pino', 'pin')} ${dados().furo[k][0]} (${n[0] === 'G' ? 'GND' : n})`;
+  return /^\d+$/.test(n) ? `${T('pino', 'pin')} ${n}` : n;
+}
+const nomePino = k => `${lugar(k)}, ${pino(k)}`, furoDe = k => { const f = dados()?.furo[k]?.[0]; return /^[A-Z]\d+$/.test(f) ? f : ''; };
+const REDE = { 'LAÇO': 'LOOP', 'Bobina A': 'Coil A', 'Bobina B': 'Coil B', Zero: 'Home switch' };
+const TIPO = x => x === 'g' ? T('fio grosso', 'thick wire') : x === 'p' ? T('ponte de solda, são vizinhos', 'solder bridge, side by side') : x === 'c' ? T('a própria perna do capacitor', 'the capacitor leg itself') : x ? T('resistor de ', '') + (l ? x.replace(',', '.') + ' resistor' : x) : T('fio fino', 'thin wire');
+const soldadas = p => (p.liga ?? []).map(x => [x].flat()).filter(([, op]) => !op || estado[op]).map(([id]) => { const a = dados()?.lig[id]; return a && Object.assign([id, '', [a[2], REDE[a[2]] ?? a[2]], [nomePino(a[0]), nomePino(a[0])], [nomePino(a[1]), nomePino(a[1])]], { pinos: a.slice(0, 2), tipo: TIPO(a[3]) }); }).filter(Boolean);
+const linhas = p => p.liga ? soldadas(p) : (typeof p.fio === 'function' ? p.fio(estado) : p.fio ?? []).filter(f => !f[5] || estado[f[5]]);
 const rot = r => (r ?? []).map(o => ({ ...o, t: L(o.t) }));
 const casa = (padrao, id) => palco?.fios(padrao).includes(id);
 
@@ -52,24 +67,26 @@ function passouPeca(id, e, vidro) {
 /* ---- palco */
 function cenaDe(p) {
   const c = { ...p.cena(estado) }; c.r = rot(c.r);
-  if (baixo && p.solda) { const some = ['placa', 'driver[0]']; c.v = [...(c.v ?? []), ...c.s.filter(x => some.includes(x))]; c.s = c.s.filter(x => !some.includes(x)); c.vidro = .3; }
+  if (p.mapa) { if (!comPecas) c.s = [{ p: 'placa', d: 'driver[0]', l: 'bl' }[p.mapa] + '.pcb']; c.mapa = p.mapa; c.f = linhas(p).map(f => f[0]); }
   return c;
 }
 function desenha(op) {
   if (!palco) return;
-  fechaFicha(); preso = null;
+  fechaFicha(); vez = null; poeTocador();
   if (aba !== 'passos' && baixo) { baixo = false; palco.porBaixo(false); }
-  if (aba === 'passos') { const p = passo(); if (baixo && !p.solda) { baixo = false; palco.porBaixo(false); } palco.mostra(cenaDe(p), op); palco.legenda(L(p.t)); }
+  if (aba === 'passos') { const p = passo(); if (baixo && (!p.solda || p.mapa === 'l')) { baixo = false; palco.porBaixo(false); } palco.mostra(cenaDe(p), op); palco.legenda(L(p.t)); }
   else if (aba === 'pecas') { const q = PECAS.find(x => x.id === peca); if (q) palco.mostra({ ...q, n: null, vidro: .13, velhos: .9, r: rot(q.r) }, op); else palco.mostra(cenaDe(PASSOS[0]), op); palco.legenda(q ? L(q.n) : T('O circuito inteiro', 'The whole circuit')); }
   poeBotoes();
 }
 function poeBotoes() {
   const p = aba === 'passos' && passo();
   botoes.replaceChildren(...[
-    p && h('button', { type: 'button', onclick: () => desenha({ camera: false }) }, T('Repetir', 'Replay')),
-    p?.solda && h('button', { type: 'button', 'aria-pressed': String(baixo), onclick: () => { baixo = !baixo; palco.porBaixo(baixo); palco.mostra(cenaDe(p), { camera: false }); poeBotoes(); } }, T('Lado da solda', 'Solder side')),
-    h('button', { type: 'button', onclick: () => palco.centra() }, T('Centralizar', 'Recenter'))].filter(Boolean));
+    p && !p.solda && h('button', { type: 'button', onclick: () => desenha({ camera: false }) }, T('Repetir', 'Replay')),
+    p?.solda && p.mapa !== 'l' && h('button', { type: 'button', 'aria-pressed': String(baixo), onclick: () => { baixo = !baixo; palco.porBaixo(baixo); refaz(p, true); } }, T('Lado da solda', 'Solder side')),
+    p?.solda && h('button', { type: 'button', 'aria-pressed': String(comPecas), onclick: () => { comPecas = !comPecas; refaz(p, false); } }, T('Peças', 'Parts')),
+    h('button', { type: 'button', onclick: () => { if (palco.alturaMapa()) palco.todaPlaca(); else palco.centra(); } }, T('Centralizar', 'Recenter'))].filter(Boolean));
 }
+const refaz = (p, camera) => { const i = vez; palco.mostra(cenaDe(p), { camera }); poeBotoes(); if (i != null) mostraFio(i); };
 function fechaFicha() { ficha.hidden = true; ficha.replaceChildren(); palco?.mira(null); }
 function abreFicha(...f) { ficha.replaceChildren(h('button', { type: 'button', class: 'x', 'aria-label': T('Fechar', 'Close'), onclick: () => { fechaFicha(); solta(); } }, '×'), ...f.filter(Boolean)); ficha.hidden = false; }
 function tocouPeca(id) {
@@ -81,19 +98,46 @@ function tocouPeca(id) {
 }
 function tocouFio(id) {
   if (aba === 'sim') return;
-  const aqui = aba === 'passos' ? linhas(passo()).find(f => casa(f[0], id)) : null, f = aqui ?? PASSOS.flatMap(p => p.id === 'inteiro' ? [] : linhas(p)).find(f => casa(f[0], id));
-  if (aqui) prende(aqui[0]); else { solta(); palco.destaca([id]); }
-  if (f) abreFicha(h('h3', {}, h('i', { style: `background:${palco.corDe(id)}` }), L(f[2])), h('p', {}, `${L(f[3])} → ${L(f[4])}`), palco.resistorDe(id) && h('p', {}, T('Aqui vai um resistor de ', 'This one is a resistor: ') + palco.resistorDe(id)));
+  const aqui = aba === 'passos' ? linhas(passo()).findIndex(f => casa(f[0], id)) : -1; if (aqui >= 0) { fechaFicha(); return mostraFio(aqui); }
+  const f = PASSOS.flatMap(p => p.id === 'inteiro' ? [] : linhas(p)).find(f => casa(f[0], id)); solta(); palco.destaca([id]);
+  if (f) abreFicha(h('h3', {}, h('i', { style: `background:${palco.corDe(id)}` }), L(f[2])), h('p', {}, ...caminho(f)), palco.resistorDe(id) && h('p', {}, T('Aqui vai um resistor de ', 'This one is a resistor: ') + palco.resistorDe(id)));
 }
-/* fio escolhido na tabela */
-function prende(q) { preso = JSON.stringify(q); palco?.destaca(q); marca(); }
-function solta() { preso = null; palco?.destaca(null); palco?.mira(null); marca(); }
-const marca = () => painel.querySelectorAll('.fios button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.q === preso)));
-const tabela = fs => fs.length && h('div', { class: 'fios' }, fs.map(f => {
-  const cores = [...new Set([f[0]].flat().map(q => palco?.corDe(palco.fios(q)[0])).filter(Boolean))], q = JSON.stringify(f[0]);
-  return h('button', { type: 'button', 'data-q': q, 'aria-pressed': 'false', onclick: () => { fechaFicha(); if (preso === q) solta(); else prende(f[0]); },
-    onpointerenter: e => { if (e.pointerType === 'mouse') palco?.destaca(f[0]); }, onpointerleave: e => { if (e.pointerType === 'mouse') palco?.destaca(preso ? JSON.parse(preso) : null); } },
-    h('i', { style: `background:${cores[0] ?? 'var(--line)'}` }), h('span', {}, h('b', {}, L(f[2])), /^\d/.test(f[1]) && h('em', {}, T('via ', 'wire ') + f[1].replace(' a ', T(' a ', ' to ')).replace(' e ', T(' e ', ' and '))), h('small', {}, `${L(f[3])} → ${L(f[4])}`)));
+
+/* ---- um fio por vez: de que pino sai, em que pino chega e em que furo da placa */
+const aoContrario = id => CONTRA.some(q => casa(q, id));
+/* pinos onde os fios de uma linha encostam, juntos por plugue: [{ k: pino, t: texto }] para cada ponta */
+function pontas(f) {
+  if (f.pinos) return f.pinos.map(k => ({ k, t: nomePino(k), furo: furoDe(k) }));
+  const ids = palco?.fios(f[0]) ?? [], lados = [[], []]; for (const id of ids) { const v = aoContrario(id); palco.pinosDe(id).forEach((k, i) => { if (k) lados[+(i ? !v : v)].push(k); }); }
+  return lados.map(ks => { const gs = [...new Set(ks.map(k => k.replace(/\.[^.]+$/, '')))]; if (gs.length !== 1 || !/^(p|d|l)$/.test(gs[0].split('.')[0]) || gs[0] === 'p.borne') return ks.length === 1 ? { k: ks[0], t: nomePino(ks[0]) } : null;
+    const ns = [...new Set(ks.map(k => k.split('.').pop()))].sort((a, b) => a - b), seguidos = ns.length > 2 && ns.every((n, i) => !i || n - ns[i - 1] === 1); return { k: ks[0], t: ns.length === 1 ? nomePino(ks[0]) : `${lugar(ks[0])}, ${T('pinos', 'pins')} ${seguidos ? `${ns[0]} ${T('a', 'to')} ${ns.at(-1)}` : ns.join(', ')}` }; });
+}
+const furado = (t, f) => h('span', { class: 'pt' }, t, f && h('kbd', {}, f)), caminho = f => [furado(L(f[3]), f.pinos && furoDe(f.pinos[0])), ' → ', furado(L(f[4]), f.pinos && furoDe(f.pinos[1]))];
+function mostraFio(i) {
+  const p = passo(), fs = linhas(p), f = fs[i]; if (!f || !palco) return; const ids = palco.fios(f[0]), ps = pontas(f); vez = i; palco.destaca(ids);
+  const cor = palco.corDe(ids[0]), lado = baixo ? -1 : 1, onde = f.pinos?.map(k => palco.furo[k]); let de = [0, 1];
+  if (onde) { const dx = onde[0][1] - onde[1][1], dy = onde[0][2] - onde[1][2], n = Math.hypot(dx, dy) || 1; de = [dx / n, dy / n]; }
+  const aparece = k => { if (f.pinos) return true; const j = palco.janela(ids[0]), c = +(aoContrario(ids[0]) ? !k : k); return c ? j[1] > .98 : j[0] < .02; };
+  palco.rotulos(ps.map((q, k) => q && aparece(k) && ({ p: q.k, t: q.t, t2: q.furo ? `${T('furo', 'hole')} ${q.furo}` : '', cor, dx: onde ? (k ? -1 : 1) * de[0] * 96 : k ? 50 : -50, dy: onde ? (k ? 1 : -1) * de[1] * 52 * lado || -44 : -44 })).filter(Boolean));
+  palco.mirar(f.pinos ?? []); poeTocador(); marca();
+  if (p.mapa && $('palco').clientHeight / palco.alturaMapa() < 6) palco.foca(ids, null, 1.5, 11);
+}
+function todosFios() { solta(); const p = passo(); palco.rotulos(rot(p.cena(estado).r)); if (p.mapa) palco.todaPlaca(); }
+function poeTocador() {
+  const fs = aba === 'passos' && palco ? linhas(passo()) : []; tocador.hidden = fs.length < 2; if (tocador.hidden) return;
+  if (vez == null) return tocador.replaceChildren(h('button', { type: 'button', class: 'v', onclick: () => mostraFio(0) }, T('Ver fio por fio', 'Go wire by wire')));
+  const f = fs[vez], seta = (n, nome, d) => h('button', { type: 'button', class: 'seta', 'aria-label': nome, disabled: !fs[vez + n], onclick: () => { mostraFio(vez + n); tocador.querySelectorAll('.seta')[d].focus(); } }, h('i', { class: n > 0 ? 'd' : '' }));
+  tocador.replaceChildren(seta(-1, T('Fio anterior', 'Previous wire'), 0),
+    h('div', { 'aria-live': 'polite' }, h('b', {}, h('i', { style: `background:${palco.corDe(palco.fios(f[0])[0])}` }), `${vez + 1} ${T('de', 'of')} ${fs.length}: ${L(f[2])}`, f.tipo && h('span', {}, `, ${f.tipo}`)), h('p', {}, ...caminho(f))),
+    seta(1, T('Próximo fio', 'Next wire'), 1), h('button', { type: 'button', class: 'todos', onclick: todosFios }, T('Todos', 'All')));
+}
+function solta() { const tinha = vez != null; vez = null; palco?.destaca(null); palco?.mira(null); palco?.mirar([]); marca(); if (tinha) { palco?.rotulos(rot(passo().cena(estado).r)); poeTocador(); } }
+const marca = () => painel.querySelectorAll('.fios button').forEach((b, i) => { b.setAttribute('aria-pressed', String(i === vez)); if (i === vez && matchMedia('(min-width:901px)').matches) b.scrollIntoView({ block: 'nearest' }); });
+const tabela = fs => fs.length && h('div', { class: 'fios' }, fs.map((f, i) => {
+  const cores = [...new Set([f[0]].flat().map(q => palco?.corDe(palco.fios(q)[0])).filter(Boolean))];
+  return h('button', { type: 'button', 'aria-pressed': 'false', onclick: () => { fechaFicha(); if (vez === i) todosFios(); else mostraFio(i); },
+    onpointerenter: e => { if (e.pointerType === 'mouse') palco?.destaca(f[0]); }, onpointerleave: e => { if (e.pointerType === 'mouse') palco?.destaca(vez == null ? null : linhas(passo())[vez][0]); } },
+    h('i', { style: `background:${cores[0] ?? 'var(--line)'}` }), h('span', {}, h('b', {}, L(f[2])), f.tipo ? h('em', {}, f.tipo) : /^\d/.test(f[1]) && h('em', {}, T('via ', 'wire ') + f[1].replace(' a ', T(' a ', ' to ')).replace(' e ', T(' e ', ' and '))), h('small', {}, ...caminho(f))));
 }));
 
 /* ---- passo a passo */
@@ -112,7 +156,7 @@ function telaPasso() {
     p.faz ? h('ol', {}, p.faz.map(x => h('li', {}, comFotos(L(x), usadas)))) : '',
     tira(p.ver),
     tabela(linhas(p)) || '',
-    p.solda ? h('p', { class: 'dica' }, T('“Lado da solda” vira a placa como ela fica na sua mão, com tudo espelhado.', '“Solder side” flips the board the way it sits in your hand, with everything mirrored.')) : '',
+    p.solda ? h('p', { class: 'dica' }, T('A letra é a coluna e o número é a linha, na régua em volta da placa.', 'The letter is the column and the number is the row, on the ruler around the board.') + (p.mapa === 'l' ? T(' Aqui você olha a placa pelo lado dos soquetes pretos.', ' Here you look at the board from the side with the black sockets.') : T(' “Lado da solda” vira a placa de baixo para cima: as letras ficam na mesma ordem e a linha 1 passa para baixo.', ' “Solder side” flips the board bottom to top: the letters keep their order and row 1 moves to the bottom.')) + (p.mapa === 'p' ? T(' No ESP32, D19 é o mesmo que GPIO 19.', ' On the ESP32, D19 is the same as GPIO 19.') : '')) : '',
     p.dica ? h('p', { class: 'dica' }, L(p.dica)) : '',
     p.ok ? h('fieldset', {}, h('legend', {}, T('Confira antes de seguir', 'Check before moving on')), p.ok.map((x, k) => h('label', {}, h('input', { type: 'checkbox', checked: !!oks[k], onchange: e => { oks[k] = e.target.checked; guarda(); } }), h('span', {}, L(x))))) : '',
     TESTES[p.id] ? h('p', { class: 'dica' }, T('Código para testar esta parte: ', 'Code to test this part: '), h('a', { href: `https://github.com/Evon09/Drink-Ai/tree/main/codigo/${TESTES[p.id]}` }, TESTES[p.id])) : '');
@@ -189,7 +233,7 @@ async function serve() {
 }
 function para() { sim.vez++; sim.tarefa = null; const b = $('servir'); if (b) b.textContent = T('Servir', 'Pour'); }
 function cenaSim(op) {
-  if (!palco) return; fechaFicha(); preso = null; baixo = false; palco.porBaixo(false);
+  if (!palco) return; fechaFicha(); vez = null; poeTocador(); baixo = false; palco.porBaixo(false);
   palco.mostra({ s: ['placa', 'conversor', 'cap[2]', 'esp', 'drv[2]', 'jumper', 'telhado', 'tampa_rede', 'driver[0]', 'drv[0]', 'cap[0]', 'motor_b[0]', 'motor_t', 'eixo_b[0]', 'eixo_t', 'pinhao', 'lamina[0]', 'hall[0]', 'imas[0]', 'imas[1]', 'rotor.*', 'sensor_ir', 'chave_z', 'chave_c', 'plugue_entra[0]', 'plugue_sai[0]', 'plugue_motor[0]', 'plugue_hall[0]', 'espera_0', 'fim_linha_1', 'chave_f_1', 'p_andares', 'p_torre', 'p_sensor', 'p_zero', 'p_casca', 'bucha'], v: ['rodape', 'base[0]', 'mesa[0]', 'torre[0]', 'pescoco[0]', 'casca[0]', 'gomo', 'bico', `bomba[${sim.n - 1}]`, `frascos[${sim.n - 1}]`, `tampas_f[${sim.n - 1}]`, `folha[${sim.n - 1 >> 1}]`], vidro: .1,
     a: ['andares.*', 'torre.*', 'sensor.*', 'zero.*', 'casca.*', 'motor0.*', 'hall0.*', 'sai0.*', 'topo0.*', `mang.${sim.n}`, 'doze.*'], velhos: .3, foco: ['rodape', 'casca[0]', 'espera_0'], d: [-.5, -1, .75], folga: .98, r: [] }, op);
   poeTorre(sim.graus); palco.vaga(sim.n - 1); palco.legenda(T('A máquina servindo uma bebida', 'The machine pouring a drink')); poeBotoes();
@@ -238,6 +282,6 @@ window.guiaPasso = id => { const p = PASSOS.find(x => x.id === id); if (p.op) fo
 doEndereco();
 const aviso = $('aviso'); aviso.textContent = T('Carregando o modelo 3D', 'Loading the 3D model');
 if (!window.palco3d) aviso.textContent = T('O modelo 3D não carregou. Os passos continuam aqui ao lado.', 'The 3D model did not load. The steps are still here.');
-else window.palco3d($('palco'), { aoPeca: tocouPeca, aoFio: tocouFio, aoPassar: passouPeca, livre: botoes }).then(p => { palco = p; aviso.remove(); p.cadaQuadro(passaTempo); window.guia3d = p; if (aba !== 'esquema') { tela(); if (aba === 'sim') cenaSim(); else desenha({ rapido: true }); } })
-  .catch(() => { aviso.textContent = T('Este navegador não conseguiu mostrar o 3D. Os passos e as listas de fios funcionam mesmo assim.', 'This browser could not show the 3D view. The steps and wire lists still work.'); botoes.replaceChildren(); });
+else window.palco3d($('palco'), { aoPeca: tocouPeca, aoFio: tocouFio, aoPassar: passouPeca, livre: botoes, pe: () => tocador.hidden ? 0 : tocador.offsetHeight + 14 }).then(p => { palco = p; aviso.remove(); p.cadaQuadro(passaTempo); window.guia3d = p; if (aba !== 'esquema') { tela(); if (aba === 'sim') cenaSim(); else desenha({ rapido: true }); } })
+  .catch(() => { aviso.textContent = T('Este navegador não conseguiu mostrar o 3D. Os passos e as listas de fios funcionam mesmo assim.', 'This browser could not show the 3D view. The steps and wire lists still work.'); botoes.replaceChildren(); tocador.hidden = true; if (aba === 'passos') tela(); });
 })();

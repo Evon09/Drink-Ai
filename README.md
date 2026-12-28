@@ -79,11 +79,12 @@ Open the [3D model](https://evon09.github.io/Drink-Ai/docs/modelo.html?lang=en) 
 
 ## The circuit
 
-<p align="center"><a href="https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=en"><img src="docs/img/guia-3d.gif" width="560" alt="Wires growing between the boards, plugs dropping into place and a pump pouring. Click to open the guide"></a></p>
+<p align="center"><a href="https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=en"><img src="docs/img/guia-3d.gif" width="560" alt="One wire at a time lights up on the board, with the pin and hole at each end. Click to open the guide"></a></p>
 
 The [3D guide](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=en) shows the build part by part and cable by cable, from the bare perfboard to the last check:
 
-- **Step by step:** 37 steps, plus 10 if you want the second floor and the bottle tags. It starts with cutting the boards, soldering the sockets and crimping the plugs
+- **Step by step:** 38 steps, plus 12 if you want the second floor and the bottle tags. It starts with cutting the boards, soldering the sockets and crimping the plugs
+- **Wire by wire:** the board becomes a map, with letters for columns and numbers for rows. Every wire shows the pin and the hole it leaves from and the ones it reaches, on both sides of the board
 - **Parts:** what each one is, what it is for and what happens if it goes wrong
 - **Real photos:** hover over a part, or tap it, to see what it looks like in real life
 - **See it work:** pick a pump and follow the signals until the drink pours

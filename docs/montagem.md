@@ -35,7 +35,7 @@ As configurações de cada peça estão em [3d](../3d/README.pt.md).
 
 Em 3D: [veja as placas e os cabos sendo montados no guia](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=pt#passo-corta).
 
-Solde tudo antes, seguindo o [esquema](projeto.md#ligações).
+Solde tudo antes. O [guia](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=pt#passo-s12) mostra cada fio com o pino e o furo das duas pontas. O [esquema](projeto.md#ligações) mostra tudo numa página.
 
 1. **Placa principal.** Corte a placa perfurada de 7 × 9 cm em 60 × 80 mm. Solde soquetes para o ESP32 e o driver, o borne dos 12 V, o porta-fusível de 4 A, o conversor de 5 V, embaixo do ESP32, e seis plugues com nome: ANDARES, FRASCOS, TORRE, SENSOR, ZERO e CASCA.
 2. **Jumper dos 5 V.** Ponha um entre a saída do conversor e o VIN do ESP32. Tire-o sempre que usar o USB com os 12 V ligados.

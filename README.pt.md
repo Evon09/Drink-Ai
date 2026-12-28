@@ -79,11 +79,12 @@ Abra o [Modelo 3D](https://evon09.github.io/Drink-Ai/docs/modelo.html?lang=pt) n
 
 ## O circuito
 
-<p align="center"><a href="https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=pt"><img src="docs/img/guia-3d.pt.gif" width="560" alt="Fios crescem entre as placas, plugues descem no lugar e uma bomba serve a dose. Clique para abrir o guia"></a></p>
+<p align="center"><a href="https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=pt"><img src="docs/img/guia-3d.pt.gif" width="560" alt="Um fio de cada vez acende na placa, com o pino e o furo de cada ponta. Clique para abrir o guia"></a></p>
 
 O [guia 3D](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=pt) mostra a montagem peça por peça e cabo por cabo, da placa perfurada vazia até a última conferida:
 
-- **Passo a passo:** 37 passos, mais 10 se você quiser o segundo andar e as etiquetas dos frascos. Começa em como cortar as placas, soldar os soquetes e prensar os plugues
+- **Passo a passo:** 38 passos, mais 12 se você quiser o segundo andar e as etiquetas dos frascos. Começa em como cortar as placas, soldar os soquetes e prensar os plugues
+- **Fio por fio:** a placa vira um mapa, com letras nas colunas e números nas linhas. Cada fio mostra o pino e o furo de onde sai e aonde chega, dos dois lados da placa
 - **Peças:** o que é cada uma, para que serve e o que acontece se der errado
 - **Fotos reais:** passe o mouse numa peça, ou toque nela, para ver como ela é de verdade
 - **Ver funcionando:** escolha uma bomba e acompanhe os sinais até a dose sair

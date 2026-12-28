@@ -35,7 +35,7 @@ The settings of each part are in [3d](../3d).
 
 In 3D: [see the boards and cables being built in the guide](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=en#passo-corta).
 
-Solder everything first, following the [diagram](parts-and-wiring.md#wiring).
+Solder everything first. The [guide](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=en#passo-s12) shows every wire with the pin and hole at both ends. The [diagram](parts-and-wiring.md#wiring) shows it all on one page.
 
 1. **Main board.** Cut the 7 × 9 cm perfboard to 60 × 80 mm. Solder sockets for the ESP32 and the driver, the 12 V terminal, the 4 A fuse holder, the 5 V converter, under the ESP32, and six named plugs: ANDARES (floors), FRASCOS (bottles), TORRE (tower), SENSOR, ZERO (home) and CASCA (shell).
 2. **5 V jumper.** Put one between the converter output and the ESP32 VIN. Take it off whenever you use USB with the 12 V on.
