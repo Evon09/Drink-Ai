@@ -19,29 +19,30 @@ The blade always ends lined up with the slot. That is why the dose moves in half
 
 ## Parts for one floor with 10 pumps
 
-**For another size:** the [Materials](https://evon09.github.io/Drink-Ai/docs/materiais.html?lang=en) page redoes the list for the floors and pumps you pick.
+**For another size:** the [Materials](https://evon09.github.io/Drink-Ai/docs/materiais.html?lang=en) page redoes the list for the floors and pumps you pick, and downloads it as a spreadsheet, with links to the shops.
 
 | Part | Qty | Approx. € |
 |---|---|---|
 | NEMA17 motor (the design uses the JOY-IT NEMA17-04, 1.68 A) | 2 | 24 |
-| ESP32 DevKit board, with a **WROOM** module | 1 | 6 |
-| DRV8825 driver | 2 | 5 |
+| ESP32 board with a **WROOM** module, the **30-pin** one: two rows of 15, 25.4 mm apart | 1 | 10.9 |
+| DRV8825 driver | 2 | 7.8 |
 | Metal 12 V 5 A switching supply, with 5 screw terminals, 85 × 58 × 33 mm | 1 | 9 |
-| Earthed power cord with a plug and bare ends, 3 × 0.75 mm², PG9 cable gland and insulated fork terminals | 1 | 4 |
-| 12 V to 5 V converter, 1 A or more | 1 | 2 |
-| 7 × 9 cm perfboard: one for the main board, cut to 60 × 80 mm, and one for the others | 2 | 2 |
-| 16-way flat cable, 3 plugs and 4 box headers, JST-XH kit, female header strips, terminal and fuse holder with 4 A | | 9.6 |
-| A3144 hall sensor, two 5 × 2 mm magnets, 3 KW12-3 microswitches, resistors and two 100 µF, 35 V capacitors | | 3 |
-| HW-201 infrared module, with three wires | 1 | 1 |
-| 608 bearing | 10 | 5 |
+| Earthed power cord with a plug, 3 × 0.75 mm², PG9 cable gland with nut and red fork terminals | 1 | 6.1 |
+| Mini 12 V to 5 V converter, 22 × 17 mm | 1 | 1.4 |
+| 9 × 15 cm perfboard: it gives the 60 × 80 mm main board and the floor boards | 1 | 1.6 |
+| 16-way flat cable, 3 plugs and 4 box headers, JST-XH plugs and female header strips | | 14.2 |
+| Terminal, fuse holder, 2.5 A slow fuse, jumper pins and cap | | 6.3 |
+| A1120 or A3144 hall sensor, two 5 × 2 mm magnets, 3 KW12-3 microswitches, resistors and two 100 µF, 35 V capacitors | | 12.2 |
+| HW-201 infrared module, with three wires | 1 | 1.5 |
+| 608 bearing | 10 | 6.9 |
 | Food-grade silicone tube, 2 mm inside and 4 mm outside | 10 m | 9 |
 | 250 ml PET bottle, food grade, up to 62 mm in diameter | 10 | 10 |
-| M3 screws | 27 | 2 |
-| 18 and 26 AWG wire, 6 rubber feet, white grease, glue, heat-shrink and black electrical tape | | 10 |
-| PETG filament, about 1.9 kg plus waste | 2.1 kg | 38 |
-| **Total** | | **138** |
+| M3 screws | 27 | 2.9 |
+| 0.5 mm² and 26 AWG wire, cable ties, 6 stick-on feet, white grease, glue, heat-shrink and black electrical tape | | 14.3 |
+| PETG filament, one 1 kg spool of each color. It uses 2.1 kg, waste included | 4 spools | 64 |
+| **Total, before shipping** | | **202** |
 
-The prices are estimates and have not been checked shop by shop. You can start with 2 or 3 pumps and add the rest later.
+Prices are from December 28, 2026, with VAT and in whole packs. Most were seen at Mauser and Botnroll, two shops in Portugal. The supply, magnets, flat cable, wire, tube, bottles and some of the screws are estimates. With a single filament color the total drops to about €186. You can start with 2 or 3 pumps and add the rest later.
 
 **Each extra floor:** 1 NEMA17, 1 DRV8825 with its capacitor, 1 hall sensor, 2 magnets, one 40 × 34 mm board with its plugs, 60 cm of flat cable, and what its pumps need (bearing, tube and bottle).
 
@@ -52,7 +53,7 @@ Each bottle carries a resistor of a different value underneath. When you place t
 | Part | Qty | Approx. € |
 |---|---|---|
 | CD74HC4067 board, 16 channels | 1 per floor | 2 |
-| 5 mm copper tape, with conductive glue | 1 roll | 3 |
+| 10 mm copper tape, cut in half | 1 roll | 4.7 |
 | 1% resistors, one value per flavor | 1 kit | 4 |
 | Thin wire, 28 AWG | 5 m | 2 |
 | 10-way flat cable, with plugs and headers | 1 kit | 3 |
@@ -119,7 +120,7 @@ The model draws all of the first floor and pumps 1, 2, 9 and 10 of the second. T
 - **EN:** joins every driver, with 4.7 kΩ to 3V3. Each DRV8825 already pulls this pin down a little, so a larger resistor leaves the signal at the limit with three floors.
 - **Supply:** it sits inside the plinth, under everything. The model assumes 85 × 58 × 33 mm. Measure yours: the plinth, the roof and the cover change with it.
 - **5 V:** it goes through a jumper to the ESP32 VIN. Take the jumper off to use USB with the 12 V on.
-- **4 A fuse:** at the 12 V input of the main board. In a short, it should open before the thin wires heat up.
+- **2.5 A slow (T) fuse:** at the 12 V input of the main board. In a short, it should open before the thin wires heat up. Do not use a stronger one: the supply gives 5 A and may not blow a 4 A fuse.
 - **Drivers:** they are all the same, one DRV8825 with a capacitor per motor. The tower one sits on the main board, and each floor has its own on the floor board, next to the motor. All are socketed: they come out without a soldering iron.
 - **Driver mode:** RST, SLP and M2 at a high level give 1/16 steps. Use 3V3 for the tower driver and 5 V for the floor ones.
 - **Tower sensor:** VCC to 3V3, **never 5 V**, and GND. It needs no resistor: the module has its own.

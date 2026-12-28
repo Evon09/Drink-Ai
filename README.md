@@ -49,7 +49,7 @@ Take off the lid, lower the new floor, plug in one connector, pass the tubes and
 - **Printed in PETG** on an Ender 3, one color per part
 - **A safety loop** that is meant to stop the motors when the lid opens
 
-One floor with 10 pumps costs **about €138**, filament included. The prices are estimates. You can start with two or three pumps: the [Materials](https://evon09.github.io/Drink-Ai/docs/materiais.html?lang=en) page redoes the sums for your size.
+One floor with 10 pumps costs **about €202** if you buy everything, in whole packs and before shipping. Filament is nearly a third of that, because it takes four spools, one per color. Prices are from December 28, 2026, and some are estimates. You can start with two or three pumps: the [Materials](https://evon09.github.io/Drink-Ai/docs/materiais.html?lang=en) page redoes the sums for your size and downloads the shopping list as a spreadsheet, with links to the shops.
 
 | Two floors | A single floor | Back |
 |---|---|---|

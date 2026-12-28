@@ -19,29 +19,30 @@ A lâmina sempre termina alinhada com a fenda. Por isso a dose anda de meia em m
 
 ## Peças de um andar com 10 bombas
 
-**Para outro tamanho de máquina:** a página [Materiais](https://evon09.github.io/Drink-Ai/docs/materiais.html?lang=pt) refaz a lista com os andares e as bombas que você escolher.
+**Para outro tamanho de máquina:** a página [Materiais](https://evon09.github.io/Drink-Ai/docs/materiais.html?lang=pt) refaz a lista com os andares e as bombas que você escolher, e baixa tudo em planilha, com os links das lojas.
 
 | Peça | Qtd | € aprox. |
 |---|---|---|
 | Motor NEMA17 (o do projeto é o JOY-IT NEMA17-04, 1,68 A) | 2 | 24 |
-| Placa ESP32 DevKit, com módulo **WROOM** | 1 | 6 |
-| Driver DRV8825 | 2 | 5 |
+| Placa ESP32 com módulo **WROOM**, a de **30 pinos**: duas fileiras de 15, a 25,4 mm uma da outra | 1 | 10,9 |
+| Driver DRV8825 | 2 | 7,8 |
 | Fonte chaveada metálica 12 V 5 A, com borne de 5 parafusos, 85 × 58 × 33 mm | 1 | 9 |
-| Cabo de força com ficha, terra e pontas soltas, 3 × 0,75 mm², prensa-cabo PG9 e terminais garfo isolados | 1 | 4 |
-| Conversor 12 V para 5 V, 1 A ou mais | 1 | 2 |
-| Placa perfurada 7 × 9 cm: uma para a principal, em 60 × 80 mm, e uma para as outras | 2 | 2 |
-| Cabo chato de 16 vias, 3 plugues e 4 soquetes IDC, kit JST-XH, barras de pinos fêmea, borne e porta-fusível com 4 A | | 9,6 |
-| Sensor hall A3144, 2 ímãs de 5 × 2 mm, 3 microchaves KW12-3, resistores e 2 capacitores de 100 µF, 35 V | | 3 |
-| Módulo infravermelho HW-201, com três fios | 1 | 1 |
-| Rolamento 608 | 10 | 5 |
+| Cabo de força com ficha e terra, 3 × 0,75 mm², prensa-cabo PG9 com porca e terminais garfo vermelhos | 1 | 6,1 |
+| Mini conversor de 12 V para 5 V, 22 × 17 mm | 1 | 1,4 |
+| Placa perfurada de 9 × 15 cm: dela saem a principal, de 60 × 80 mm, e as dos andares | 1 | 1,6 |
+| Cabo chato de 16 vias, 3 plugues e 4 soquetes IDC, plugues JST-XH e barras de pinos fêmea | | 14,2 |
+| Borne, porta-fusível, fusível de 2,5 A retardado, pinos e capinha do jumper | | 6,3 |
+| Sensor hall A1120 ou A3144, 2 ímãs de 5 × 2 mm, 3 microchaves KW12-3, resistores e 2 capacitores de 100 µF, 35 V | | 12,2 |
+| Módulo infravermelho HW-201, com três fios | 1 | 1,5 |
+| Rolamento 608 | 10 | 6,9 |
 | Tubo de silicone alimentício, 2 mm por dentro e 4 mm por fora | 10 m | 9 |
 | Frasco PET de 250 ml, próprio para alimentos, até 62 mm de diâmetro | 10 | 10 |
-| Parafusos M3 | 27 | 2 |
-| Fios 18 e 26 AWG, 6 pés de borracha, graxa branca, cola, termorretrátil e fita isolante preta | | 10 |
-| Filamento PETG, cerca de 1,9 kg mais as perdas | 2,1 kg | 38 |
-| **Total** | | **138** |
+| Parafusos M3 | 27 | 2,9 |
+| Fios de 0,5 mm² e 26 AWG, abraçadeiras, 6 pés adesivos, graxa branca, cola, termorretrátil e fita isolante preta | | 14,3 |
+| Filamento PETG, um rolo de 1 kg de cada cor. Vão 2,1 kg, já com as perdas | 4 rolos | 64 |
+| **Total, sem o frete** | | **202** |
 
-Os preços são estimativas, ninguém conferiu loja por loja. Dá para começar com 2 ou 3 bombas e completar depois.
+Os preços são de 28/12/2026, com IVA e em pacotes fechados. A maior parte foi vista na Mauser e na Botnroll. Fonte, ímãs, cabo chato, fios, tubo, frascos e parte dos parafusos são estimativas. Numa cor só de filamento, o total cai para uns 186 €. Dá para começar com 2 ou 3 bombas e completar depois.
 
 **Cada andar a mais:** 1 NEMA17, 1 DRV8825 com capacitor, 1 sensor hall, 2 ímãs, 1 placa de 40 × 34 mm com os seus plugues, 60 cm de cabo chato e o que as bombas pedem (rolamento, tubo e frasco).
 
@@ -52,7 +53,7 @@ Cada frasco leva embaixo um resistor de valor diferente. Ao encaixar o frasco, a
 | Peça | Qtd | € aprox. |
 |---|---|---|
 | Plaquinha CD74HC4067, 16 canais | 1 por andar | 2 |
-| Fita de cobre de 5 mm, com cola que conduz | 1 rolo | 3 |
+| Fita de cobre de 10 mm, cortada ao meio | 1 rolo | 4,7 |
 | Resistores de 1%, um valor por sabor | 1 kit | 4 |
 | Fio fino, 28 AWG | 5 m | 2 |
 | Cabo chato de 10 vias, com plugues e soquetes | 1 kit | 3 |
@@ -119,7 +120,7 @@ O modelo desenha o primeiro andar inteiro e as bombas 1, 2, 9 e 10 do segundo. A
 - **EN:** une todos os drivers, com 4,7 kΩ para 3V3. Cada DRV8825 já puxa esse pino um pouco para baixo, então um resistor maior deixa o sinal no limite com três andares.
 - **Fonte:** fica dentro do rodapé, embaixo de tudo. O modelo supõe 85 × 58 × 33 mm. Meça a sua: o rodapé, o telhado e a tampa mudam com ela.
 - **5 V:** passam por um jumper até o VIN do ESP32. Tire o jumper para usar o USB com os 12 V ligados.
-- **Fusível de 4 A:** na entrada dos 12 V da placa principal. Num curto, ele deve abrir antes de os fios finos esquentarem.
+- **Fusível de 2,5 A, retardado (T):** na entrada dos 12 V da placa principal. Num curto, ele deve abrir antes de os fios finos esquentarem. Não use um mais forte: a fonte é de 5 A e pode não queimar um de 4 A.
 - **Drivers:** são todos iguais, um DRV8825 com capacitor por motor. O da torre fica na placa principal, e o de cada andar na placa do andar, ao lado do motor. Todos em soquete: saem sem ferro de solda.
 - **Modo dos drivers:** RST, SLP e M2 em nível alto dão 1/16 de passo. Use 3V3 no da torre e 5 V nos dos andares.
 - **Sensor da torre:** VCC em 3V3, **nunca em 5 V**, e GND. Não leva resistor: o módulo já tem os dele.

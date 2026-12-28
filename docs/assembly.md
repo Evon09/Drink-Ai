@@ -37,7 +37,7 @@ In 3D: [see the boards and cables being built in the guide](https://evon09.githu
 
 Solder everything first. The [guide](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=en#passo-s12) shows every wire with the pin and hole at both ends. The [diagram](parts-and-wiring.md#wiring) shows it all on one page.
 
-1. **Main board.** Cut the 7 × 9 cm perfboard to 60 × 80 mm. Solder sockets for the ESP32 and the driver, the 12 V terminal, the 4 A fuse holder, the 5 V converter, under the ESP32, and six named plugs: ANDARES (floors), FRASCOS (bottles), TORRE (tower), SENSOR, ZERO (home) and CASCA (shell).
+1. **Main board.** Cut 60 × 80 mm from the perfboard. Solder sockets for the ESP32 and the driver, the 12 V terminal, the fuse holder with its 2.5 A fuse, the 5 V converter, under the ESP32, and six named plugs: ANDARES (floors), FRASCOS (bottles), TORRE (tower), SENSOR, ZERO (home) and CASCA (shell).
 2. **5 V jumper.** Put one between the converter output and the ESP32 VIN. Take it off whenever you use USB with the 12 V on.
 3. **Floor boards.** They are all the same, 40 × 34 mm, with a socketed DRV8825, a 100 µF capacitor between VMOT and GND, and four plugs: ENTRA (in), SAI (out), motor and sensor.
 4. **Check with the multimeter.** 12 V and GND must not beep together on any board.

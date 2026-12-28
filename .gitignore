@@ -25,3 +25,6 @@ secrets.h
 
 # modelo inteiro num arquivo só, grande demais
 maquina-montada.stl
+
+# sua lista de compras, com o que você já tem
+/minhas-compras/

@@ -40,6 +40,8 @@ svg{display:block;width:100%;height:auto}svg text{font-family:inherit;text-ancho
 table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid var(--line)}
 thead th{font-size:14px;color:var(--soft)}th.g{font-size:19px;font-weight:800;padding:26px 8px 8px}
 td b{font-weight:700;display:block}td span{color:var(--soft);font-size:15px}
+td .av{display:block;color:light-dark(#8a4a00,#ffc27a)}.lj{display:block;margin-top:2px}.lj em{font-style:normal}.lj a{color:light-dark(#0b6480,#7fd4ea);font-weight:700;display:inline-block;padding:3px 0}
+#baixa{background:#b5dc3a;border-color:#b5dc3a;color:#22380a}.baixa{margin:14px 0 10px}
 .q{white-space:nowrap;font-weight:800}.e,th.e{text-align:right;white-space:nowrap}
 td:first-child,thead th:first-child{width:52px}input[type=checkbox]{width:24px;height:24px;accent-color:#6f9210;margin:0;cursor:pointer}
 td label{display:grid;place-items:center;min-height:44px;min-width:44px;margin:-8px 0}
@@ -50,7 +52,12 @@ tfoot td{font-weight:800;font-size:19px;border:0;padding-top:16px}
 .dois{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
 ul{margin:0;padding-left:20px}li{margin:6px 0}
 @media(max-width:860px){.topo,.dois{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){dl{grid-template-columns:repeat(2,minmax(0,1fr))}th,td{padding-inline:4px}td:first-child,thead th:first-child{width:46px}}
+@media(max-width:560px){dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+table,tbody,tfoot{display:block}thead{display:none}
+#lista tr,tfoot tr{display:grid;grid-template-columns:48px minmax(0,1fr) auto;grid-template-rows:auto 1fr;column-gap:4px;border-bottom:1px solid var(--line);padding:10px 0}tfoot tr{border:0}
+#lista td,tfoot td{border:0;padding:0}th.g{grid-column:1/-1;border:0;padding:16px 0 0}
+#lista td:first-child,#lista td:nth-child(2){grid-row:1/3}.q,.e{grid-column:3;text-align:right;padding-left:8px!important}#lista .e::before{content:'€ '}
+#lista td:nth-child(4){grid-row:2}tfoot td:first-child{grid-column:1/3;width:auto}tfoot td:nth-child(2){display:none}}
 @media print{header .bt,.nao{display:none}}
 </style>
 </head>
@@ -71,9 +78,12 @@ ul{margin:0;padding-left:20px}li{margin:6px 0}
 <div><p>Compre silicone próprio para alimentos, com 2 mm por dentro e 4 mm por fora. Na hora de montar, deixe 35 cm entre o frasco e a bomba.</p>
 <p class="s">As medidas saíram do modelo 3D. Ele desenha o andar 1 inteiro e as bombas 1, 2, 9 e 10 do andar 2. As outras são por comparação.</p></div></div></section>
 <section><h2>Lista de compras</h2>
-<p>Marque o que você já tem, e ele sai do total. Os preços são estimativas, ninguém conferiu loja por loja.</p>
-<div class="bt nao"><button id="etq" aria-pressed="false">Com etiquetas nos frascos</button><button id="copia">Copiar a lista</button><span id="ok" role="status"></span></div>
-<table><thead><tr><th>Tenho</th><th>Material</th><th>Quantidade</th><th class="e">€ aprox.</th></tr></thead><tbody id="lista"></tbody><tfoot><tr><td colspan="2">Falta comprar</td><td></td><td class="e" id="total"></td></tr></tfoot></table>
+<p>Marque o que você já tem, e ele sai do total. Os preços são de 28 de dezembro de 2026, com IVA e em pacotes fechados. O frete é à parte.</p>
+<div class="bt nao"><button id="etq" aria-pressed="false">Com etiquetas nos frascos</button><button id="uma" aria-pressed="false">Filamento de uma cor só</button></div>
+<div class="bt nao baixa"><button id="baixa">Baixar a planilha</button><button id="copia">Copiar a lista</button><span id="ok" role="status"></span></div>
+<p class="s nao">A planilha leva o tamanho e as marcas que você escolheu aqui, com o total de cada loja. Mude um número nela e as contas se refazem.</p>
+<table><thead><tr><th>Tenho</th><th>Material</th><th>Quantidade</th><th class="e">€</th></tr></thead><tbody id="lista"></tbody><tfoot><tr><td colspan="2">Falta comprar</td><td></td><td class="e" id="total"></td></tr></tfoot></table>
+<p class="s">As lojas são de Portugal. Mauser: frete de 3,49 €, grátis a partir de 50 €. Botnroll: 4,50 €, grátis a partir de 50 €. Onde diz preço estimado, ninguém conferiu: procure antes de contar com ele.</p>
 </section>
 <section><h2>Filamento por cor</h2>
 <p>PETG, em gramas já impressos. Conte mais 10% para as perdas.</p>
@@ -83,8 +93,10 @@ ul{margin:0;padding-left:20px}li{margin:6px 0}
 <p>Cada sabor que você junta a um andar pede:</p><ul id="mais"></ul></div>
 <div><h2>Meça antes de comprar</h2>
 <ul><li>Motor: corpo de até 43 mm e eixo de 22 mm.</li><li>Frasco: até 62 mm de diâmetro e 128 mm de altura com a tampa. Com etiqueta, até 123 mm.</li><li>Copo: até 85 mm de diâmetro e 160 mm de altura.</li><li>Fonte: 85 × 58 × 33 mm. Se a sua for outra, mude o rodapé, o telhado e a tampa antes de imprimir.</li><li>Impressora: mesa de 220 × 220 mm.</li></ul>
-<p class="s" style="margin-top:14px">Ferramentas: ferro de solda, multímetro, alicate de crimpar JST, chaves Allen de 1,5, 2 e 2,5 mm, paquímetro e balança de cozinha.</p></div></div></section>
+<p class="s" style="margin-top:14px">Ferramentas: ferro de solda, multímetro, alicate de crimpar JST, chave Phillips PH1, chaves Allen de 1,5, 2 e 2,5 mm, paquímetro e balança de cozinha.</p></div></div></section>
 </main>
+<script src="compras.js"></script>
+<script src="planilha.js"></script>
 <script src="materiais.js"></script>
 </body>
 </html>
