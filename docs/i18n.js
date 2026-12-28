@@ -120,7 +120,10 @@ const PARES = [
 ['Separar as peças', 'Pull the parts apart'],
 ['Arraste para girar, use a roda ou dois dedos para chegar perto.', 'Drag to rotate, use the wheel or two fingers to zoom.'],
 ['Arquivos para imprimir desta versão', 'Print files for this version'],
-['Clique numa peça para ver o nome', 'Click a part to see its name'],
+['Clique numa peça para ver o nome e baixar o STL', 'Click a part to see its name and download the STL'],
+['Baixar STL', 'Download STL'],
+['Esta peça não é impressa.', 'This part is not printed.'],
+['Escolha a parte que quebrou para baixar o STL dela.', 'Pick the part that broke to download its STL.'],
 ['Esconder', 'Hide'],
 ['Mostrar tudo', 'Show all'],
 

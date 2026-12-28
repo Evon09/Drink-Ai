@@ -33,7 +33,7 @@ As configurações de cada peça estão em [3d](../3d/README.pt.md).
 
 ## As placas
 
-Em 3D: [veja estes cabos no guia](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=pt#passo-soquetes).
+Em 3D: [veja as placas e os cabos sendo montados no guia](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=pt#passo-corta).
 
 Solde tudo antes, seguindo o [esquema](projeto.md#ligações).
 
@@ -146,7 +146,7 @@ O corpo é igual ao de baixo, com três diferenças: a torre leva só o motor da
 Em 3D: [veja estes cabos no guia](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=pt#passo-topo).
 
 1. Encaixe o broto no alto do bambu. Com três andares, vai antes um gomo de 138 mm.
-2. Solde dois fios de 12 cm na microchave, em C e NO, com um plugue de 2 vias. Ele entra nos pinos LAÇO e EN do soquete que ficou livre no último pescoço. O suporte encaixa em dois furos, sem parafuso. Sem o lago, os motores devem ficar desligados.
+2. Solde dois fios de 12 cm na microchave, em C e NO. Na outra ponta de cada fio, prense um contato solto do kit JST e cubra com termorretrátil. Eles entram nos pinos 8 (LAÇO) e 9 (EN) do soquete que ficou livre no último pescoço. Esses pinos ficam em diagonal, por isso um plugue de 2 vias não serve. O suporte encaixa em dois furos, sem parafuso. Sem o lago, os motores devem ficar desligados.
 3. Rosqueie cinco pinos-guia embaixo do lago, com a mão: quatro na borda e um no centro, que aperta a chave. Cole as pedras.
 4. Feche com dois M3 × 8 por fora, como entre os andares.
 5. Fure cada tampa de frasco: 4 mm para o tubo e 1,5 mm para o ar. Etiquete, encha e enfie o tubo até o fundo.

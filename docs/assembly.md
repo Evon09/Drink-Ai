@@ -33,7 +33,7 @@ The settings of each part are in [3d](../3d).
 
 ## The boards
 
-In 3D: [see these cables in the guide](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=en#passo-soquetes).
+In 3D: [see the boards and cables being built in the guide](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=en#passo-corta).
 
 Solder everything first, following the [diagram](parts-and-wiring.md#wiring).
 
@@ -146,7 +146,7 @@ The body is the same as the lower one, with three differences: the tower only ta
 In 3D: [see these cables in the guide](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=en#passo-topo).
 
 1. Push the shoot onto the top of the bamboo. With three floors, a 138 mm segment goes in first.
-2. Solder two 12 cm wires to the microswitch, at C and NO, with a 2-way plug. It goes on the LOOP and EN pins of the socket left free at the last neck. The holder pushes into two holes, with no screws. Without the pond, the motors should stay off.
+2. Solder two 12 cm wires to the microswitch, at C and NO. On the other end of each wire, crimp a loose contact from the JST kit and cover it with heat-shrink tubing. They go on pins 8 (LOOP) and 9 (EN) of the socket left free at the last neck. Those pins sit diagonally, so a 2-way plug does not fit. The holder pushes into two holes, with no screws. Without the pond, the motors should stay off.
 3. Screw five guide pins under the pond by hand: four at the edge and one in the center, which presses the switch. Glue the stones.
 4. Close it with two M3 × 8 from outside, as between floors.
 5. Drill each bottle cap: 4 mm for the tube and 1.5 mm for air. Label, fill, and push the tube to the bottom.

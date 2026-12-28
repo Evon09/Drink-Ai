@@ -50,6 +50,20 @@ totalEmissiveRadiance += mix(diffuse, vec3(1.0, 1.0, .82), mix(.1, .62, smoothst
   m.customProgramCacheKey = () => 'fio'; m.userData.u = u; return m;
 }
 
+/* Placa perfurada: os furos e as ilhas de cobre são pintados pela conta da grade de 2,54 mm.
+   q = [0 plano xy ou 1 plano xz, desvio x, desvio y, primeira coluna, última, primeira linha, última] */
+function furos(mat, [xz, ox, oy, a, b, c, d]) {
+  const n = x => x.toFixed(3);
+  mat.onBeforeCompile = p => {
+    p.vertexShader = p.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vO; varying vec3 vNo;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvO = position; vNo = normal;');
+    p.fragmentShader = p.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vO; varying vec3 vNo;').replace('#include <color_fragment>', `#include <color_fragment>
+{ vec2 q = (${xz ? 'vO.xz' : 'vO.xy'} + vec2(${n(ox)}, ${n(oy)})) / 2.54, k = floor(q + .5); float r = length(q - k) * 2.54, w = length(fwidth(q)) * 1.3;
+float dentro = step(.6, abs(${xz ? 'vNo.y' : 'vNo.z'})) * step(${n(a - .1)}, k.x) * step(k.x, ${n(b + .1)}) * step(${n(c - .1)}, k.y) * step(k.y, ${n(d + .1)});
+diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.72, .46, .2), dentro * (1. - smoothstep(.95 - w, .95 + w, r))); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.012, .02, .016), dentro * (1. - smoothstep(.5 - w, .5 + w, r))); }`);
+  };
+  mat.customProgramCacheKey = () => 'furos' + [xz, ox, oy, a, b, c, d];
+}
+
 window.palco3d = async function (el, op = {}) {
   const m = await carrega(), r = new T.WebGLRenderer({ antialias: true, alpha: true }), fino = matchMedia('(pointer: coarse)').matches;
   r.setPixelRatio(Math.min(devicePixelRatio, fino ? 1.75 : 2)); r.toneMapping = T.NeutralToneMapping;
@@ -63,10 +77,11 @@ window.palco3d = async function (el, op = {}) {
   const torre = new T.Group(), gira = new T.Group(), bomba = new T.Group(); cena.add(torre, bomba); torre.add(gira);
   const ms = m.malhas.map(x => window.ver3dMalha(x, m.k)), P = new Map(), F = new Map();
   for (const b of m.pecas) {
-    const g = new T.Group(), M = new T.Matrix4().fromArray(b.m), cx = new T.Box3(), dela = new T.Box3(), c = { id: b.id, g, op: 0, alvo: 0, brilho: 0, mats: [], linhas: [], torre: b.g === 'torre' };
+    const g = new T.Group(), M = new T.Matrix4().fromArray(b.m), cx = new T.Box3(), dela = new T.Box3(), c = { id: b.id, g, op: 0, alvo: 0, brilho: 0, mira: 0, mats: [], linhas: [], torre: b.g === 'torre' };
     for (const [i, cor] of b.f) {
       const a = new T.Mesh(ms[i].cheia, new T.MeshStandardMaterial({ color: cor, roughness: .5, metalness: 0, side: T.DoubleSide, transparent: true })), l = new T.LineSegments(ms[i].riscos, new T.LineBasicMaterial({ color: 0x0b2a33, transparent: true }));
       a.userData.c = c; for (const o of [a, l]) { o.matrixAutoUpdate = false; o.matrix.copy(M); g.add(o); }
+      if (b.furos) furos(a.material, b.furos);
       c.mats.push(a.material); c.linhas.push(l.material); ms[i].cheia.computeBoundingBox(); dela.union(ms[i].cheia.boundingBox);
     }
     /* os oito cantos seguem o giro da peça, para a câmera chegar mais perto */
@@ -88,7 +103,8 @@ window.palco3d = async function (el, op = {}) {
     bomba.rotation.z = a + giroL; const w = a + giroL, C = Math.cos(w), S = Math.sin(w); bomba.position.set(x - (C * eixoB.x - S * eixoB.y), y - (S * eixoB.x + C * eixoB.y), 0);
   }
 
-  const escolhe = (pad, mapa) => { const o = []; for (const q of [pad].flat()) { if (mapa.has(q)) { o.push(q); continue; } const re = new RegExp('^' + q.replace(/[.[\]()+?^$|\\]/g, '\\$&').replace(/\*/g, '.*') + '$'); for (const k of mapa.keys()) if (re.test(k)) o.push(k); } return o; };
+  /* junta: um nome só para as peças que formam uma placa, como 'placa' ou 'driver[0]' */
+  const J = m.junta ?? {}, escolhe = (pad, mapa) => { const o = []; for (const q of [pad].flat()) { if (mapa.has(q)) { o.push(q); continue; } if (mapa === P && J[q]) { o.push(...J[q]); continue; } const re = new RegExp('^' + q.replace(/[.[\]()+?^$|\\]/g, '\\$&').replace(/\*/g, '.*') + '$'); for (const k of mapa.keys()) if (re.test(k)) o.push(k); if (mapa === P) for (const k in J) if (re.test(k)) o.push(...J[k]); } return [...new Set(o)]; };
   const pecas = q => escolhe(q ?? [], P), fios = q => escolhe(q ?? [], F);
 
   /* ---- animações: cada uma começa em t0 e dura d segundos */
@@ -125,20 +141,21 @@ window.palco3d = async function (el, op = {}) {
   }
 
   /* Uma cena:
-     s peças inteiras, v peças de vidro, n {peça: [dx,dy,dz]} chegam voando, pl plugues que descem depois dos fios,
+     s peças inteiras, v peças de vidro, n {peça: [dx,dy,dz]} chegam voando, uma a cada `ritmo` segundos (e só aparecem na vez delas), pl plugues que descem depois dos fios,
      f {fio: [de,até]} ou lista: fios novos, a {fio: [de,até]} ou lista: fios já postos, vem 'fim' cresce ao contrário,
      volta: fios em que o sinal vai para o ESP32, foco, d direção da câmera, folga, r rótulos */
   const janelas = q => Array.isArray(q) || typeof q === 'string' ? Object.fromEntries(fios(q).map(i => [i, [0, 1]])) : Object.fromEntries(Object.entries(q ?? {}).flatMap(([k, w]) => fios(k).map(i => [i, w])));
   function mostra(c, { rapido = false, camera = true } = {}) {
     trilhas = []; so = null; atual = atual ? c : (rapido = true, c);
-    const S = new Set(pecas(c.s)), V = new Set(pecas(c.v)), N = Object.fromEntries(Object.entries(c.n ?? {}).flatMap(([k, d]) => pecas(k).map(i => [i, d]))), PL = pecas(c.pl), fn = janelas(c.f), fa = janelas(c.a), volta = new Set(fios(c.volta));
+    const S = new Set(pecas(c.s)), V = new Set(pecas(c.v)), ordem = Object.entries(c.n ?? {}).map(([k, d]) => [pecas(k), d]), N = new Set(ordem.flatMap(o => o[0])), AB = Object.fromEntries(Object.entries(c.abre ?? {}).flatMap(([k, d]) => pecas(k).map(i => [i, d]))), PL = pecas(c.pl), fn = janelas(c.f), fa = janelas(c.a), volta = new Set(fios(c.volta));
     for (const p of P.values()) {
-      const ab = c.abre?.[p.id]; p.fora = ab ? new T.Vector3(...ab) : null;
-      p.alvo = S.has(p.id) || PL.includes(p.id) ? 1 : V.has(p.id) ? c.vidro ?? .15 : p.id in N ? 1 : 0; p.brilho = 0; p.g.position.set(...(ab ?? [0, 0, 0]));
+      const ab = AB[p.id]; p.fora = ab ? new T.Vector3(...ab) : null;
+      p.alvo = S.has(p.id) || PL.includes(p.id) ? 1 : V.has(p.id) ? c.vidro ?? .15 : N.has(p.id) ? 1 : 0; p.brilho = 0; p.g.position.set(...(ab ?? [0, 0, 0]));
       if (rapido) p.op = p.alvo;
     }
-    const ordem = Object.keys(N); ordem.forEach((id, i) => { const p = P.get(id), d = new T.Vector3(...N[id]); anima(.35 + Math.min(i, 8) * .1, .85, x => { const e = 1 - suave(x); p.g.position.copy(d).multiplyScalar(e); if (p.fora) p.g.position.addScaledVector(p.fora, 1 - e); p.brilho = Math.sin(Math.PI * x) * .8; }); });
-    const t0 = ordem.length ? 1.05 : .55, novos = Object.keys(fn), junto = Math.min(.09, .7 / (novos.length || 1));
+    const vez = i => .35 + (c.ritmo ? i * c.ritmo : Math.min(i, 8) * .1);
+    ordem.forEach(([ids, de], i) => { const d = new T.Vector3(...de); for (const id of ids) { const p = P.get(id); anima(vez(i), .85, x => { if (c.ritmo) p.alvo = x ? 1 : 0; const e = 1 - suave(x); p.g.position.copy(d).multiplyScalar(e); if (p.fora) p.g.position.addScaledVector(p.fora, 1 - e); p.brilho = Math.sin(Math.PI * x) * .8; }); if (rapido) p.op = p.alvo; } });
+    const t0 = ordem.length ? Math.max(1.05, c.ritmo ? vez(ordem.length - 1) + .8 : 0) : .55, novos = Object.keys(fn), junto = Math.min(.09, .7 / (novos.length || 1));
     for (const f of F.values()) {
       const j = fn[f.id] ?? fa[f.id]; f.alvo = f.id in fn ? 1 : f.id in fa ? c.velhos ?? .5 : 0; f.fl = f.id in fn || c.vivo && f.id in fa ? 1 : 0; f.u.sent.value = volta.has(f.id) ? -1 : 1; f.u.gordo.value = 0;
       if (rapido || f.id in fn) f.op = f.alvo;
@@ -150,7 +167,7 @@ window.palco3d = async function (el, op = {}) {
     }
     PL.forEach((id, i) => { const p = P.get(id), h = c.alto ?? 13; anima((novos.length ? t0 + 1.15 : .5) + i * .25, .55, x => { p.g.position.z = h * (1 - suave(x)); p.brilho = Math.sin(Math.PI * x); }); });
     rotulos(c.r ?? []);
-    if (camera) enquadra(caixa(c.foco ?? [...(c.s ?? []), ...ordem], { ...fa, ...fn }), c.d ?? [-.5, -.9, .8], c.folga, rapido);
+    if (camera) enquadra(caixa(c.foco ?? [...(c.s ?? []), ...N], { ...fa, ...fn }), c.d ?? [-.5, -.9, .8], c.folga, rapido);
     acorda();
   }
   /* destaca um fio só, ou volta ao normal */
@@ -163,7 +180,7 @@ window.palco3d = async function (el, op = {}) {
     if (m.pts[q]) return new T.Vector3(...m.pts[q]);
     if (F.has(q)) { const f = F.get(q); return f.P[f.P.length >> 1].clone(); }
     const [id, onde] = q.split('@'), f = F.get(id); if (f) return f.P[Math.round((f.P.length - 1) * +onde)].clone();
-    const p = P.get(id); if (!p) return null; const c = p.cx.getCenter(new T.Vector3()); if (onde !== 'meio') c.z = p.cx.max.z; return c;
+    const cx = new T.Box3(); for (const i of pecas(id)) cx.union(P.get(i).cx); if (cx.isEmpty()) return null; const c = cx.getCenter(new T.Vector3()); if (onde !== 'meio') c.z = cx.max.z; return c;
   }
   function rotulos(L) {
     cxR.querySelectorAll('div').forEach(e => e.remove()); svg.replaceChildren();
@@ -208,7 +225,7 @@ window.palco3d = async function (el, op = {}) {
     aoQuadro?.(dt); const q = calmo ? 1 : 1 - Math.exp(-dt * 9);
     for (const p of P.values()) {
       const quer = p.alvo * (so && p.alvo < 1 ? .7 : 1); p.op += (quer - p.op) * q; if (Math.abs(quer - p.op) < .004) p.op = quer; p.g.visible = p.op > .004; if (!p.g.visible) continue;
-      const cheio = p.op > .985; for (const a of p.mats) { a.opacity = cheio ? 1 : p.op; a.depthWrite = p.op > .6; if (a.transparent === cheio) { a.transparent = !cheio; a.needsUpdate = true; } a.emissive.setRGB(.2, .6, .1); a.emissiveIntensity = p.brilho * .5; }
+      const cheio = p.op > .985; for (const a of p.mats) { a.opacity = cheio ? 1 : p.op; a.depthWrite = p.op > .6; if (a.transparent === cheio) { a.transparent = !cheio; a.needsUpdate = true; } a.emissive.setRGB(.2, .6, .1); a.emissiveIntensity = Math.max(p.brilho * .5, p.mira * .34); }
       for (const a of p.linhas) a.opacity = cheio ? .3 : Math.min(.3, .1 + p.op * .6) * Math.min(1, p.op * 9);
     }
     for (const f of F.values()) {
@@ -225,15 +242,24 @@ window.palco3d = async function (el, op = {}) {
 
   /* ---- toque: arrastar gira, tocar escolhe a peça ou o fio */
   const raio = new T.Raycaster(); let ini = null;
-  tela.addEventListener('pointerdown', e => { ini = [e.clientX, e.clientY]; voo = null; rodopio = 0; });
-  tela.addEventListener('wheel', () => { voo = null; }, { passive: true });
-  tela.addEventListener('pointerup', e => {
-    if (!ini || Math.hypot(e.clientX - ini[0], e.clientY - ini[1]) > 6) return;
+  function embaixo(e) {
     const b = tela.getBoundingClientRect(); raio.setFromCamera(new T.Vector2((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2), cam);
     const fa = raio.intersectObjects([...F.values()].filter(f => f.op > .3 && !f.torre || f.op > .3 && !comum.giro.value).map(f => f.a), false).find(h => { const f = [...F.values()].find(x => x.a === h.object), i = Math.floor(h.face.a / (h.object.geometry.attributes.s.count / f.P.length)); h.f = f; return f.comp[i] >= f.u.ini.value && f.comp[i] <= f.u.fim.value; });
-    const alvo = raio.intersectObjects([...P.values()].filter(p => p.op > .6).flatMap(p => p.g.children.filter(o => o.isMesh)), false)[0];
-    if (fa && (!alvo || fa.distance < alvo.distance + 1.5)) op.aoFio?.(fa.f.id); else op.aoPeca?.(alvo ? alvo.object.userData.c.id : null);
+    const acha = f => raio.intersectObjects([...P.values()].filter(f).flatMap(p => p.g.children.filter(o => o.isMesh)), false)[0], alvo = acha(p => p.op > .6);
+    if (fa && (!alvo || fa.distance < alvo.distance + 1.5)) return { fio: fa.f.id };
+    const a = alvo ?? acha(p => p.op > .05); return { peca: a ? a.object.userData.c.id : null, vidro: !alvo };   // sem peça inteira ali, vale a de vidro
+  }
+  tela.addEventListener('pointerdown', e => { ini = [e.clientX, e.clientY]; voo = null; rodopio = 0; op.aoPassar?.(null); });
+  tela.addEventListener('wheel', () => { voo = null; op.aoPassar?.(null); }, { passive: true });
+  tela.addEventListener('pointerup', e => {
+    const parado = ini && Math.hypot(e.clientX - ini[0], e.clientY - ini[1]) <= 6; ini = null; if (!parado) return;
+    const a = embaixo(e); if (a.fio) op.aoFio?.(a.fio); else op.aoPeca?.(a.peca);
   });
+  /* mouse parado sobre uma peça: avisa a página, que mostra o nome e a foto */
+  let onde = null, marcado = 0;
+  const olha = () => { marcado = 0; if (!onde || ini || voo) return; const a = embaixo(onde); tela.style.cursor = a.peca || a.fio ? 'pointer' : ''; op.aoPassar?.(a.fio ? null : a.peca, onde, a.vidro); };
+  tela.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || e.buttons) return; onde = { clientX: e.clientX, clientY: e.clientY }; marcado ||= setTimeout(olha, 70); });
+  tela.addEventListener('pointerleave', () => { onde = null; op.aoPassar?.(null); });
   tela.addEventListener('keydown', e => {
     const s = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
     if (e.key === '+' || e.key === '-') { cam.position.sub(mov.target).multiplyScalar(e.key === '+' ? .9 : 1.1).add(mov.target); return; }
@@ -252,6 +278,7 @@ window.palco3d = async function (el, op = {}) {
     /* para a simulação */
     giro(g) { if (g !== undefined) comum.giro.value = g; return comum.giro.value; }, lamina(g) { if (g !== undefined) giroL = g; return giroL; }, vaga(v) { vaga = v; },
     acende(q, volta = []) { const A = new Set(fios(q)), B = new Set(fios(volta)); for (const f of F.values()) { const on = A.has(f.id) || B.has(f.id); f.fl = on ? 1 : 0; f.alvo = f.alvo ? (on ? 1 : .22) : 0; f.u.sent.value = B.has(f.id) ? -1 : 1; } },
+    mira(q) { const S = new Set(q ? pecas(q) : []); for (const p of P.values()) p.mira = S.has(p.id) ? 1 : 0; acorda(); },
     brilha(q, v = 1) { for (const p of P.values()) p.brilho = 0; for (const i of pecas(q)) P.get(i).brilho = v; }, cadaQuadro(f) { aoQuadro = f; acorda(); }, calmo
   };
 };

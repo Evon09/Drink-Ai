@@ -6,7 +6,7 @@ One ESP32, one motor that turns the tower and one pump motor per floor. Each fla
 
 It has not been built or tested yet.
 
-**3D circuit guide:** [connect the cables step by step](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=en), see [what each part is for](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=en#pecas) or click any wire in the [schematic](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=en#esquema).
+**3D circuit guide:** [connect the cables step by step](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=en), see [what each part is for](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=en#pecas), with real photos, or click any wire in the [schematic](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=en#esquema).
 
 ## How it works
 

@@ -4,6 +4,8 @@
 
 Feitos para uma Ender-3 ou parecida, com mesa de 220 × 220 mm, em **PETG**. As mesas prontas têm uma cor só cada. Já estão com paredes e preenchimento por peça, mas nem todo fatiador lê isso: confira com a tabela.
 
+Quebrou uma peça? Clique nela no [modelo 3D](https://evon09.github.io/Drink-Ai/docs/modelo.html?lang=pt) e baixe só o arquivo dela. As medidas de impressão aparecem junto.
+
 > [!WARNING]
 > Nada disto foi impresso ainda. Comece pela [bomba de teste](uma-bomba-de-teste.3mf), monte e veja se ela puxa água. Rodapé, base e casca têm 216 mm: cabem na mesa, mas **sem aba (brim)**.
 

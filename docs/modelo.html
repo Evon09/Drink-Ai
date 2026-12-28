@@ -22,8 +22,9 @@ main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 320px;min-height:0}
 #palco{position:relative;background:var(--studio);min-height:0;overflow:hidden}
 #palco canvas{display:block;cursor:grab;position:absolute;inset:0}#palco canvas:active{cursor:grabbing}#palco canvas:focus-visible{outline:3px solid var(--ink);outline-offset:-4px}
 #palco img{width:100%;height:100%;object-fit:contain}
-#nome{position:absolute;left:16px;right:16px;bottom:16px;display:flex;justify-content:center;pointer-events:none}
-#nome div{pointer-events:auto;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:var(--bg);border-radius:18px;padding:8px 10px 8px 18px;font-weight:700}
+#nome{z-index:2;position:absolute;left:16px;right:16px;bottom:16px;display:flex;justify-content:center;pointer-events:none}
+#nome div{pointer-events:auto;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:var(--bg);border-radius:18px;padding:8px 10px 8px 18px;font-weight:700;max-width:720px;max-height:46vh;overflow:auto}
+#nome a{display:inline-flex;align-items:center;min-height:44px;padding:4px 16px;border-radius:22px;background:#b5dc3a;color:#22380a;text-decoration:none}#nome a:hover{text-decoration:underline}#nome small{flex-basis:100%;font-size:14px;font-weight:500;color:var(--soft)}
 #nome div.s{font-weight:500;color:var(--soft);padding:8px 18px}
 aside{padding:20px;overflow:auto;display:flex;flex-direction:column;gap:20px}
 h1{font-size:28px;line-height:1.1;font-weight:800;margin:0}
@@ -55,6 +56,7 @@ aside a{color:inherit;font-weight:700}
 <p><a id="arq">Arquivos para imprimir desta versão</a></p>
 </aside>
 </main>
+<script src="imprimir.js"></script>
 <script src="lib/three.min.js"></script>
 <script src="ver3d.js"></script>
 <script src="vr3d.js"></script>
@@ -67,9 +69,15 @@ let cena = null;
 function mostraNome(p) {
   nome.replaceChildren(); const d = nome.appendChild(document.createElement('div'));
   const bt = (t, f) => { const b = d.appendChild(document.createElement('button')); b.textContent = t; b.onclick = f; };
-  if (p) { d.append(p.nome); bt('Esconder', () => cena.esconde()); }
+  if (p) {
+    const fs = imprime(p.id, +$('v').value), titulo = d.appendChild(document.createElement('span')); titulo.textContent = p.nome;
+    /* cada peça impressa baixa sozinha; a bomba traz uma por parte */
+    for (const f of fs) { const a = d.appendChild(document.createElement('a')); a.href = f.url; a.download = f.arq + '.stl'; a.textContent = fs.length > 1 && f.nome ? f.nome : 'Baixar STL'; if (f.como) a.title = f.como; }
+    bt('Esconder', () => cena.esconde());
+    const nota = d.appendChild(document.createElement('small')); nota.textContent = !fs.length ? 'Esta peça não é impressa.' : fs.length > 1 ? 'Escolha a parte que quebrou para baixar o STL dela.' : fs[0].arq === 'bomba-com-base' ? fs[0].nome : fs[0].como; if (!nota.textContent) nota.remove();
+  }
   else if (cena?.escondidas()) { d.append('Peças escondidas: ' + cena.escondidas()); bt('Mostrar tudo', () => cena.mostra()); }
-  else { d.className = 's'; d.textContent = 'Clique numa peça para ver o nome'; }
+  else { d.className = 's'; d.textContent = 'Clique numa peça para ver o nome e baixar o STL'; }
 }
 async function abre() {
   const v = +$('v').value, pasta = V[v - 1][0];

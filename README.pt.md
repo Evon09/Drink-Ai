@@ -81,10 +81,11 @@ Abra o [Modelo 3D](https://evon09.github.io/Drink-Ai/docs/modelo.html?lang=pt) n
 
 <p align="center"><a href="https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=pt"><img src="docs/img/guia-3d.pt.gif" width="560" alt="Fios crescem entre as placas, plugues descem no lugar e uma bomba serve a dose. Clique para abrir o guia"></a></p>
 
-O [guia 3D](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=pt) mostra a montagem cabo por cabo, da placa vazia até a última conferida:
+O [guia 3D](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=pt) mostra a montagem peça por peça e cabo por cabo, da placa perfurada vazia até a última conferida:
 
-- **Passo a passo:** 29 passos, mais 8 se você quiser o segundo andar e as etiquetas dos frascos
+- **Passo a passo:** 37 passos, mais 10 se você quiser o segundo andar e as etiquetas dos frascos. Começa em como cortar as placas, soldar os soquetes e prensar os plugues
 - **Peças:** o que é cada uma, para que serve e o que acontece se der errado
+- **Fotos reais:** passe o mouse numa peça, ou toque nela, para ver como ela é de verdade
 - **Ver funcionando:** escolha uma bomba e acompanhe os sinais até a dose sair
 - **Esquema:** todos os fios numa página, também aqui embaixo
 
@@ -106,6 +107,7 @@ Antes de ligar qualquer coisa:
 | Montar passo a passo | [Montagem](docs/montagem.md) |
 | Testar cada parte ao ligar | [Códigos de teste](codigo/README.pt.md) para o Arduino IDE |
 | Imprimir | [3d](3d/README.pt.md): mesas prontas em `.3mf` e peças soltas em [3d/stl](3d/stl) |
+| Reimprimir uma peça que quebrou | [Modelo 3D](https://evon09.github.io/Drink-Ai/docs/modelo.html?lang=pt): clique na peça e baixe só o arquivo dela |
 | Experimentar as telas | [Aplicativo](https://evon09.github.io/Drink-Ai/docs/app.html?lang=pt) |
 | Ligar os cabos passo a passo | [Guia 3D do circuito](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=pt) |
 | Ver os outros desenhos | [Galeria](https://evon09.github.io/Drink-Ai/versoes/?lang=pt), ou a pasta [versoes](versoes/README.pt.md) |
@@ -149,3 +151,5 @@ As sete versões estão guardadas em [versoes](versoes/README.pt.md), com os arq
 [MIT](LICENSE). Você pode usar, mudar e compartilhar o código, os arquivos 3D e o circuito, desde que mantenha o aviso de autoria.
 
 Projeto pessoal, feito com a ajuda do Claude. O visualizador 3D usa o [three.js](https://threejs.org), de licença MIT.
+
+As fotos dos componentes não estão na MIT. Cada uma tem o seu autor e a sua licença livre, listados em [docs/fotos.js](docs/fotos.js) e mostrados junto da foto no guia.

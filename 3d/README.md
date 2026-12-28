@@ -4,6 +4,8 @@
 
 Made for an Ender-3 or similar, with a 220 × 220 mm bed, in **PETG**. Each ready-made plate uses a single color. They already carry walls and infill per part, but not every slicer reads that: check them against the table.
 
+Broke a part? Click it in the [3D model](https://evon09.github.io/Drink-Ai/docs/modelo.html?lang=en) and download just that file. The print settings show up with it.
+
 > [!WARNING]
 > None of this has been printed yet. Start with the [test pump](uma-bomba-de-teste.3mf), build it and see if it draws water. The plinth, the base and the shell are 216 mm: they fit the bed, but **without a brim**.
 

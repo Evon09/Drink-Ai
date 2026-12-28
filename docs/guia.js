@@ -1,5 +1,5 @@
 /* Guia 3D do circuito: passo a passo, peças e máquina funcionando.
-   Os textos estão em circuito-passos.js e circuito-pecas.js; o desenho, em circuito3d.js. */
+   Os textos estão em circuito-passos.js e circuito-pecas.js; o desenho, em circuito3d.js; as fotos, em fotos.js; os arquivos de impressão, em imprimir.js. */
 (() => {
 const l = window.lingua === 'en' ? 1 : 0, L = a => Array.isArray(a) ? a[l] : a, $ = i => document.getElementById(i), T = (pt, en) => l ? en : pt;
 const h = (tag, at, ...f) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(at ?? {})) if (k.startsWith('on')) e[k] = v; else if (v === true) e.setAttribute(k, ''); else if (v !== false && v != null) e.setAttribute(k, v); e.append(...f.flat(9).filter(x => x != null && x !== false)); return e; };
@@ -14,6 +14,40 @@ const abertos = () => PASSOS.filter(p => !p.op || p.op.split(' ').every(k => est
 const linhas = p => (typeof p.fio === 'function' ? p.fio(estado) : p.fio ?? []).filter(f => !f[5] || estado[f[5]]);
 const rot = r => (r ?? []).map(o => ({ ...o, t: L(o.t) }));
 const casa = (padrao, id) => palco?.fios(padrao).includes(id);
+
+/* ---- fotos reais: na tira do passo, nas palavras do texto e ao passar o mouse no desenho */
+const FOTO_DE = Object.entries(FOTOS).flatMap(([k, f]) => (f.m ?? []).map(q => [new RegExp('^' + q.replace(/[.[\]]/g, '\\$&').replace(/\*/g, '[^.]*') + '$'), k])), fotoDe = id => FOTO_DE.find(([re]) => re.test(id))?.[1];
+const TERMOS = Object.entries(FOTOS).filter(([, f]) => f.t).map(([k, f]) => [k, new RegExp(`(?<![\\p{L}])(?:${f.t[l]})(?![\\p{L}])`, 'iu')]);
+const espia = h('div', { id: 'espia', 'aria-hidden': 'true', hidden: true }); document.body.append(espia);
+const imagem = (k, classe) => h('img', { src: `img/pecas/${k}.webp`, alt: L(FOTOS[k].n), class: classe, loading: 'lazy', decoding: 'async' });
+/* janelinha ao lado do mouse; some sozinha quando o mouse sai */
+function mostraEspia(x, y, ...f) {
+  espia.replaceChildren(...f.filter(Boolean)); espia.hidden = false; const w = espia.offsetWidth, a = espia.offsetHeight;
+  espia.style.transform = `translate(${x + 22 + w > innerWidth ? Math.max(8, x - w - 18) : x + 22}px,${Math.max(8, Math.min(innerHeight - a - 8, y - a / 2))}px)`;
+}
+const somEspia = () => { espia.hidden = true; };
+const espiaFoto = (k, x, y) => mostraEspia(x, y, imagem(k), h('b', {}, L(FOTOS[k].n)), h('span', {}, L(FOTOS[k].e)));
+const credito = k => { const f = FOTOS[k], fora = { target: '_blank', rel: 'noopener' }, lic = f.u ? f.l : T('domínio público', 'public domain'); return h('small', { class: 'cred' }, T('Foto: ', 'Photo: '), h('a', { href: f.f, ...fora }, f.a), ', ', f.u ? h('a', { href: f.u, ...fora }, lic) : lic, f.corte ? T(', recortada', ', cropped') : ''); };
+const figura = k => h('figure', {}, imagem(k), h('figcaption', {}, h('b', {}, L(FOTOS[k].n)), h('span', {}, L(FOTOS[k].e)), FOTOS[k].dif && h('span', { class: 'dif' }, L(FOTOS[k].dif)), credito(k)));
+function abreFoto(k) { somEspia(); solta(); abreFicha(figura(k)); palco?.mira(FOTOS[k].m); }
+const comMouse = k => ({ onclick: () => abreFoto(k), onpointerenter: e => { if (e.pointerType === 'mouse') { espiaFoto(k, e.clientX, e.clientY); palco?.mira(FOTOS[k].m); } }, onpointerleave: () => { somEspia(); if (ficha.hidden) palco?.mira(null); } });
+const tira = ks => ks?.length ? h('div', { class: 'fotos' }, ks.map(k => h('button', { type: 'button', ...comMouse(k) }, imagem(k), L(FOTOS[k].n)))) : '';
+/* a primeira vez que o nome de uma peça aparece no passo, ele abre a foto */
+function comFotos(texto, usadas) {
+  const achados = []; for (const [k, re] of TERMOS) { if (usadas.has(k)) continue; const m = re.exec(texto); if (m && !achados.some(a => m.index < a.i + a.w.length && a.i < m.index + m[0].length)) { achados.push({ i: m.index, w: m[0], k }); usadas.add(k); } }
+  const o = []; let i = 0; for (const a of achados.sort((a, b) => a.i - b.i)) { const fim = a.i + a.w.length, ponto = /^[.,:;)]/.exec(texto.slice(fim))?.[0] ?? ''; o.push(texto.slice(i, a.i), h('span', { class: 'junto' }, h('button', { type: 'button', class: 'ft', ...comMouse(a.k) }, a.w), ponto)); i = fim + ponto.length; } return [...o, texto.slice(i)];
+}
+/* arquivos para imprimir de novo uma peça que quebrou */
+const baixar = id => { const fs = imprime(id); return fs.length ? h('div', { class: 'baixa' }, fs.map(f => h('a', { href: f.url, download: f.arq + '.stl' }, h('b', {}, T('Baixar STL: ', 'Download STL: ') + f.nome), h('small', {}, f.como)))) : ''; };
+/* mouse sobre o desenho */
+function passouPeca(id, e, vidro) {
+  if (!id || aba === 'sim') { somEspia(); if (ficha.hidden) palco?.mira(null); return; }
+  const k = fotoDe(id), arq = imprime(id); if (vidro && !arq.length) return somEspia();
+  if (ficha.hidden) palco.mira([id]);
+  if (k) return espiaFoto(k, e.clientX, e.clientY);
+  const c = PECAS.find(x => x.id === PECA_DE.find(([re]) => re.test(id))?.[1]), o = OUTRAS.find(([re]) => re.test(id)), nome = arq.length === 1 ? arq[0].nome : L(o?.[1] ?? c?.n ?? ''); if (!nome) return somEspia();
+  mostraEspia(e.clientX, e.clientY, h('b', {}, nome), h('span', {}, arq.length ? T('Peça impressa. Clique para baixar.', 'Printed part. Click to download.') : T('Clique para saber mais.', 'Click to learn more.')));
+}
 
 /* ---- palco */
 function cenaDe(p) {
@@ -36,13 +70,14 @@ function poeBotoes() {
     p?.solda && h('button', { type: 'button', 'aria-pressed': String(baixo), onclick: () => { baixo = !baixo; palco.porBaixo(baixo); palco.mostra(cenaDe(p), { camera: false }); poeBotoes(); } }, T('Lado da solda', 'Solder side')),
     h('button', { type: 'button', onclick: () => palco.centra() }, T('Centralizar', 'Recenter'))].filter(Boolean));
 }
-function fechaFicha() { ficha.hidden = true; ficha.replaceChildren(); }
+function fechaFicha() { ficha.hidden = true; ficha.replaceChildren(); palco?.mira(null); }
 function abreFicha(...f) { ficha.replaceChildren(h('button', { type: 'button', class: 'x', 'aria-label': T('Fechar', 'Close'), onclick: () => { fechaFicha(); solta(); } }, '×'), ...f.filter(Boolean)); ficha.hidden = false; }
 function tocouPeca(id) {
   if (aba === 'sim') return; solta(); if (!id) return fechaFicha();
-  const k = PECA_DE.find(([re]) => re.test(id))?.[1], q = PECAS.find(x => x.id === k);
-  if (q) { if (aba === 'pecas') return abre('pecas', q.id); abreFicha(h('h3', {}, L(q.n)), h('p', {}, L(q.p)), h('button', { type: 'button', class: 'txt', onclick: () => abre('pecas', q.id) }, T('Saber mais', 'Learn more'))); return; }
-  const o = OUTRAS.find(([re]) => re.test(id)); if (o) abreFicha(h('h3', {}, L(o[1])), h('p', {}, L(o[2]))); else fechaFicha();
+  const k = PECA_DE.find(([re]) => re.test(id))?.[1], q = PECAS.find(x => x.id === k), foto = fotoDe(id), arq = baixar(id), o = OUTRAS.find(([re]) => re.test(id));
+  if (q && aba === 'pecas' && q.id !== peca && !arq) return abre('pecas', q.id);
+  const nome = arq && imprime(id).length === 1 ? imprime(id)[0].nome : q ? L(q.n) : o ? L(o[1]) : ''; if (!nome) return fechaFicha();
+  abreFicha(foto ? figura(foto) : h('h3', {}, nome), !foto && (o || q) && h('p', {}, L(o?.[2] ?? q.p)), arq, q && q.id !== peca && h('button', { type: 'button', class: 'txt', onclick: () => abre('pecas', q.id) }, T('Para que serve: ', 'What it is for: ') + L(q.n))); palco.mira([id]);
 }
 function tocouFio(id) {
   if (aba === 'sim') return;
@@ -52,7 +87,7 @@ function tocouFio(id) {
 }
 /* fio escolhido na tabela */
 function prende(q) { preso = JSON.stringify(q); palco?.destaca(q); marca(); }
-function solta() { preso = null; palco?.destaca(null); marca(); }
+function solta() { preso = null; palco?.destaca(null); palco?.mira(null); marca(); }
 const marca = () => painel.querySelectorAll('.fios button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.q === preso)));
 const tabela = fs => fs.length && h('div', { class: 'fios' }, fs.map(f => {
   const cores = [...new Set([f[0]].flat().map(q => palco?.corDe(palco.fios(q)[0])).filter(Boolean))], q = JSON.stringify(f[0]);
@@ -69,12 +104,13 @@ function anda(n) {
   guarda(); if (p) vai(p.id, true); else if (n > 0) abre('sim', null, true);
 }
 function telaPasso() {
-  const v = abertos(), p = passo(), i = v.indexOf(p), cap = CAPITULOS.find(c => c.id === p.cap), oks = estado.ok[p.id] ??= [];
+  const v = abertos(), p = passo(), i = v.indexOf(p), cap = CAPITULOS.find(c => c.id === p.cap), oks = estado.ok[p.id] ??= [], usadas = new Set(); somEspia();
   painel.replaceChildren(
     h('p', { class: 'onde' }, `${T('Passo', 'Step')} ${i + 1} ${T('de', 'of')} ${v.length}, ${L(cap.t).toLowerCase().replace('esp', 'ESP')}`, p.op && h('span', { class: 'selo' }, T('Opcional', 'Optional')), p.perigo && h('span', { class: 'selo r' }, '230 V')),
     h('h2', { tabindex: -1 }, L(p.t)), h('p', { class: 'por' }, L(p.por)),
     ...(p.cuidado ? [h('p', { class: 'cuidado' }, h('b', {}, T('Cuidado. ', 'Careful. ')), L(p.cuidado))] : []),
-    p.faz ? h('ol', {}, p.faz.map(x => h('li', {}, L(x)))) : '',
+    p.faz ? h('ol', {}, p.faz.map(x => h('li', {}, comFotos(L(x), usadas)))) : '',
+    tira(p.ver),
     tabela(linhas(p)) || '',
     p.solda ? h('p', { class: 'dica' }, T('“Lado da solda” vira a placa como ela fica na sua mão, com tudo espelhado.', '“Solder side” flips the board the way it sits in your hand, with everything mirrored.')) : '',
     p.dica ? h('p', { class: 'dica' }, L(p.dica)) : '',
@@ -98,12 +134,12 @@ function poeTrilho() {
 function telaPecas() {
   const q = PECAS.find(x => x.id === peca);
   if (!q) {
-    painel.replaceChildren(h('h2', { tabindex: -1 }, T('Para que serve cada peça', 'What each part is for')), h('p', { class: 'por' }, T('Escolha na lista ou toque na peça no desenho.', 'Pick from the list or tap the part in the drawing.')), ...GRUPOS.map((g, i) => h('section', { class: 'cap' }, h('h3', {}, L(g)), h('div', { class: 'pecas' }, PECAS.filter(x => x.g === i).map(x => h('button', { type: 'button', onclick: () => abre('pecas', x.id, true) }, L(x.n)))))));
+    painel.replaceChildren(h('h2', { tabindex: -1 }, T('Para que serve cada peça', 'What each part is for')), h('p', { class: 'por' }, T('Escolha na lista ou toque na peça no desenho.', 'Pick from the list or tap the part in the drawing.')), ...GRUPOS.map((g, i) => h('section', { class: 'cap' }, h('h3', {}, L(g)), h('div', { class: 'pecas' }, PECAS.filter(x => x.g === i).map(x => h('button', { type: 'button', onclick: () => abre('pecas', x.id, true) }, L(x.n)))))), h('p', { class: 'dica' }, T('Quebrou uma peça impressa? Toque nela no desenho, ou no ', 'Broke a printed part? Tap it in the drawing, or in the '), h('a', { href: 'modelo.html' + (l ? '?lang=en' : '') }, T('modelo 3D da máquina', '3D model of the machine')), T(', e baixe só o arquivo dela.', ', and download just that file.')));
     pe.replaceChildren(); return;
   }
   const p = PASSOS.find(x => x.id === q.passo), i = PECAS.indexOf(q);
   painel.replaceChildren(h('p', { class: 'onde' }, h('button', { type: 'button', class: 'txt', onclick: () => abre('pecas', null, true) }, T('Todas as peças', 'All parts')), q.op && h('span', { class: 'selo' }, T('Opcional', 'Optional'))),
-    h('h2', { tabindex: -1 }, L(q.n)), h('p', { class: 'por' }, L(q.e)),
+    h('h2', { tabindex: -1 }, L(q.n)), h('p', { class: 'por' }, L(q.e)), ...(q.ver ?? []).map(figura), q.stl ? h('div', {}, q.stl.map(baixar)) : '',
     h('dl', {}, h('dt', {}, T('Para que serve', 'What it is for')), h('dd', {}, L(q.p)), h('dt', {}, T('Se der errado', 'If it goes wrong')), h('dd', {}, L(q.x)), h('dt', {}, T('Quantas', 'How many')), h('dd', {}, L(q.q))),
     q.nota ? h('p', { class: 'dica' }, L(q.nota)) : '',
     h('button', { type: 'button', onclick: () => { if (p.op) for (const k of p.op.split(' ')) estado[k] = true; vai(p.id, true); } }, T('Ver o passo: ', 'See the step: ') + L(p.t)));
@@ -154,7 +190,7 @@ async function serve() {
 function para() { sim.vez++; sim.tarefa = null; const b = $('servir'); if (b) b.textContent = T('Servir', 'Pour'); }
 function cenaSim(op) {
   if (!palco) return; fechaFicha(); preso = null; baixo = false; palco.porBaixo(false);
-  palco.mostra({ s: ['placa', 'conversor', 'cap[2]', 'esp', 'drv[2]', 'telhado', 'tampa_rede', 'driver[0]', 'drv[0]', 'cap[0]', 'motor_b[0]', 'motor_t', 'eixo_b[0]', 'eixo_t', 'pinhao', 'lamina[0]', 'hall[0]', 'imas[0]', 'imas[1]', 'rotor.*', 'sensor_ir', 'chave_z', 'chave_c', 'plugue_entra[0]', 'plugue_sai[0]', 'plugue_motor[0]', 'plugue_hall[0]', 'espera_0', 'fim_linha_1', 'chave_f_1', 'p_andares', 'p_torre', 'p_sensor', 'p_zero', 'p_casca', 'bucha'], v: ['rodape', 'base[0]', 'mesa[0]', 'torre[0]', 'pescoco[0]', 'casca[0]', 'gomo', 'bico', `bomba[${sim.n - 1}]`, `frascos[${sim.n - 1}]`, `tampas_f[${sim.n - 1}]`, `folha[${sim.n - 1 >> 1}]`], vidro: .1,
+  palco.mostra({ s: ['placa', 'conversor', 'cap[2]', 'esp', 'drv[2]', 'jumper', 'telhado', 'tampa_rede', 'driver[0]', 'drv[0]', 'cap[0]', 'motor_b[0]', 'motor_t', 'eixo_b[0]', 'eixo_t', 'pinhao', 'lamina[0]', 'hall[0]', 'imas[0]', 'imas[1]', 'rotor.*', 'sensor_ir', 'chave_z', 'chave_c', 'plugue_entra[0]', 'plugue_sai[0]', 'plugue_motor[0]', 'plugue_hall[0]', 'espera_0', 'fim_linha_1', 'chave_f_1', 'p_andares', 'p_torre', 'p_sensor', 'p_zero', 'p_casca', 'bucha'], v: ['rodape', 'base[0]', 'mesa[0]', 'torre[0]', 'pescoco[0]', 'casca[0]', 'gomo', 'bico', `bomba[${sim.n - 1}]`, `frascos[${sim.n - 1}]`, `tampas_f[${sim.n - 1}]`, `folha[${sim.n - 1 >> 1}]`], vidro: .1,
     a: ['andares.*', 'torre.*', 'sensor.*', 'zero.*', 'casca.*', 'motor0.*', 'hall0.*', 'sai0.*', 'topo0.*', `mang.${sim.n}`, 'doze.*'], velhos: .3, foco: ['rodape', 'casca[0]', 'espera_0'], d: [-.5, -1, .75], folga: .98, r: [] }, op);
   poeTorre(sim.graus); palco.vaga(sim.n - 1); palco.legenda(T('A máquina servindo uma bebida', 'The machine pouring a drink')); poeBotoes();
 }
@@ -193,7 +229,7 @@ function doEndereco() {
 }
 addEventListener('hashchange', doEndereco);
 addEventListener('keydown', e => {
-  if (e.key === 'Escape') { fechaFicha(); solta(); return; }
+  if (e.key === 'Escape') { somEspia(); fechaFicha(); solta(); return; }
   if (e.ctrlKey || e.altKey || e.metaKey || aba !== 'passos' || /^(INPUT|SELECT|TEXTAREA|CANVAS)$/.test(e.target.tagName)) return;
   if (e.key === 'ArrowRight') anda(1); else if (e.key === 'ArrowLeft' && passo() !== PASSOS[0]) anda(-1);
 });
@@ -202,6 +238,6 @@ window.guiaPasso = id => { const p = PASSOS.find(x => x.id === id); if (p.op) fo
 doEndereco();
 const aviso = $('aviso'); aviso.textContent = T('Carregando o modelo 3D', 'Loading the 3D model');
 if (!window.palco3d) aviso.textContent = T('O modelo 3D não carregou. Os passos continuam aqui ao lado.', 'The 3D model did not load. The steps are still here.');
-else window.palco3d($('palco'), { aoPeca: tocouPeca, aoFio: tocouFio, livre: botoes }).then(p => { palco = p; aviso.remove(); p.cadaQuadro(passaTempo); window.guia3d = p; if (aba !== 'esquema') { tela(); if (aba === 'sim') cenaSim(); else desenha({ rapido: true }); } })
+else window.palco3d($('palco'), { aoPeca: tocouPeca, aoFio: tocouFio, aoPassar: passouPeca, livre: botoes }).then(p => { palco = p; aviso.remove(); p.cadaQuadro(passaTempo); window.guia3d = p; if (aba !== 'esquema') { tela(); if (aba === 'sim') cenaSim(); else desenha({ rapido: true }); } })
   .catch(() => { aviso.textContent = T('Este navegador não conseguiu mostrar o 3D. Os passos e as listas de fios funcionam mesmo assim.', 'This browser could not show the 3D view. The steps and wire lists still work.'); botoes.replaceChildren(); });
 })();

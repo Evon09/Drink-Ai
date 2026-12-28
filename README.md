@@ -81,10 +81,11 @@ Open the [3D model](https://evon09.github.io/Drink-Ai/docs/modelo.html?lang=en) 
 
 <p align="center"><a href="https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=en"><img src="docs/img/guia-3d.gif" width="560" alt="Wires growing between the boards, plugs dropping into place and a pump pouring. Click to open the guide"></a></p>
 
-The [3D guide](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=en) shows the wiring cable by cable, from the empty board to the last check:
+The [3D guide](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=en) shows the build part by part and cable by cable, from the bare perfboard to the last check:
 
-- **Step by step:** 29 steps, plus 8 if you want the second floor and the bottle tags
+- **Step by step:** 37 steps, plus 10 if you want the second floor and the bottle tags. It starts with cutting the boards, soldering the sockets and crimping the plugs
 - **Parts:** what each one is, what it is for and what happens if it goes wrong
+- **Real photos:** hover over a part, or tap it, to see what it looks like in real life
 - **See it work:** pick a pump and follow the signals until the drink pours
 - **Schematic:** every wire on one page, also below
 
@@ -106,6 +107,7 @@ Before you connect anything:
 | Build it step by step | [Assembly](docs/assembly.md) |
 | Test each part as I connect it | [Test sketches](codigo) for the Arduino IDE |
 | Print it | [3d](3d): ready-made `.3mf` plates and single parts in [3d/stl](3d/stl) |
+| Reprint a part that broke | [3D model](https://evon09.github.io/Drink-Ai/docs/modelo.html?lang=en): click the part and download just its file |
 | Try the screens | [App](https://evon09.github.io/Drink-Ai/docs/app.html?lang=en) |
 | Connect the cables step by step | [3D circuit guide](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=en) |
 | See the other designs | [Gallery](https://evon09.github.io/Drink-Ai/versoes/?lang=en), or the [versoes](versoes) folder |
@@ -149,3 +151,5 @@ All seven versions are kept in [versoes](versoes), with their print files.
 [MIT](LICENSE). You can use, change and share the code, the 3D files and the circuit, as long as you keep the copyright notice.
 
 A personal project, made with help from Claude. The 3D viewer uses [three.js](https://threejs.org), under the MIT license.
+
+The component photos are not covered by the MIT license. Each one has its own author and free license, listed in [docs/fotos.js](docs/fotos.js) and shown next to the photo in the guide.
