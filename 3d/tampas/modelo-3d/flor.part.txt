@@ -1,0 +1,31 @@
+partdown 3
+part "Flor de lótus" {
+  material "PETG"
+  color "#f6f9fa"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  sketch planta on xy { outline = circle(r: 50 mm) }
+  corpo = extrude(planta, 13 mm)
+  // Três rodas de pétalas, cada uma mais alta e girada meia pétala; nada fica em balanço.
+  let a1 = formula(is: zigzag(atan2(y, x) + 0 deg, 36 deg))
+  let u1 = formula(is: sqrt(x * x + y * y) * cos(a1()) / 49 mm)
+  let e1 = formula(is: 29.9 mm * sqrt(u1()) * (1 - u1()) - sqrt(x * x + y * y) * sin(a1()))
+  let p1 = formula(is: min(0.6 mm + 1.6 mm * u1() + 0.2 * e1(), 6 * e1()))
+  let a2 = formula(is: zigzag(atan2(y, x) + 20 deg, 40 deg))
+  let u2 = formula(is: sqrt(x * x + y * y) * cos(a2()) / 37 mm)
+  let e2 = formula(is: 24.7 mm * sqrt(u2()) * (1 - u2()) - sqrt(x * x + y * y) * sin(a2()))
+  let p2 = formula(is: min(3.4 mm + 1.8 mm * u2() + 0.22 * e2(), 6 * e2()))
+  let a3 = formula(is: zigzag(atan2(y, x) + 11.25 deg, 45 deg))
+  let u3 = formula(is: sqrt(x * x + y * y) * cos(a3()) / 25 mm)
+  let e3 = formula(is: 19.76 mm * sqrt(u3()) * (1 - u3()) - sqrt(x * x + y * y) * sin(a3()))
+  let p3 = formula(is: min(6.4 mm + 1.8 mm * u3() + 0.24 * e3(), 6 * e3()))
+  petalas = cut(where: [z > p1(), z > p2(), z > p3()], detail: 0.4 mm)
+  // Furo do miolo, com degrau onde a cabeça dele aperta.
+  sketch furo_plano on xy { outline = circle(d: 10.6 mm) }
+  furo = cut(furo_plano)
+  sketch degrau_plano on xy(30 mm) { outline = circle(d: 16.8 mm) }
+  degrau = cut(degrau_plano, depth: 26 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

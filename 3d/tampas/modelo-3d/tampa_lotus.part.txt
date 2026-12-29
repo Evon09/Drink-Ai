@@ -1,0 +1,25 @@
+partdown 3
+part "Tampa Lótus" {
+  material "PETG"
+  color "#8cc56a"
+  made by print(walls: 3, infill: 12)
+  or made by print(process: "SLS"), material "PA12"
+
+  use base = part("tampa_base.part", esp: 7 mm)
+  use macho = part("macho.part")
+  // Contorno, furos e roscas vêm da base comum a todas as tampas.
+  corpo = import(base)
+  // O recorte da tampa vira o recorte da folha de vitória-régia; as nervuras saem dele.
+  sketch nervuras_plano on xy(7 mm) {
+    veias = stroke([[58.00 mm, -30.95 mm], [65.25 mm, -27.57 mm]], width: 1.6 mm) + stroke([[65.25 mm, -27.57 mm], [91.92 mm, -21.23 mm]], width: 1.3 mm) + stroke([[65.25 mm, -27.57 mm], [93.42 mm, -7.91 mm]], width: 1.3 mm) + stroke([[34.67 mm, -30.91 mm], [51.14 mm, -18.04 mm]], width: 1.6 mm) + stroke([[51.14 mm, -18.04 mm], [93.61 mm, 7.06 mm]], width: 1.3 mm) + stroke([[51.14 mm, -18.04 mm], [91.79 mm, 22.36 mm]], width: 1.3 mm) + stroke([[22.03 mm, -30.80 mm], [45.69 mm, -1.58 mm]], width: 1.6 mm) + stroke([[45.69 mm, -1.58 mm], [86.65 mm, 37.56 mm]], width: 1.3 mm) + stroke([[45.69 mm, -1.58 mm], [78.97 mm, 51.49 mm]], width: 1.3 mm) + stroke([[13.59 mm, -30.14 mm], [34.48 mm, 12.69 mm]], width: 1.6 mm) + stroke([[34.48 mm, 12.69 mm], [68.30 mm, 64.21 mm]], width: 1.3 mm) + stroke([[34.48 mm, 12.69 mm], [56.19 mm, 75.67 mm]], width: 1.3 mm) + stroke([[2.70 mm, -46.31 mm], [18.56 mm, 22.39 mm]], width: 1.6 mm) + stroke([[18.56 mm, 22.39 mm], [41.29 mm, 84.12 mm]], width: 1.3 mm) + stroke([[18.56 mm, 22.39 mm], [25.70 mm, 90.80 mm]], width: 1.3 mm) + stroke([[0.00 mm, -46.00 mm], [0.00 mm, 25.60 mm]], width: 1.6 mm) + stroke([[0.00 mm, 25.60 mm], [8.48 mm, 93.76 mm]], width: 1.3 mm) + stroke([[0.00 mm, 25.60 mm], [-8.48 mm, 93.76 mm]], width: 1.3 mm) + stroke([[-2.70 mm, -46.31 mm], [-18.56 mm, 22.39 mm]], width: 1.6 mm) + stroke([[-18.56 mm, 22.39 mm], [-25.70 mm, 90.80 mm]], width: 1.3 mm) + stroke([[-18.56 mm, 22.39 mm], [-41.29 mm, 84.12 mm]], width: 1.3 mm) + stroke([[-5.26 mm, -47.21 mm], [-34.48 mm, 12.69 mm]], width: 1.6 mm) + stroke([[-34.48 mm, 12.69 mm], [-56.19 mm, 75.67 mm]], width: 1.3 mm) + stroke([[-34.48 mm, 12.69 mm], [-68.30 mm, 64.21 mm]], width: 1.3 mm) + stroke([[-7.55 mm, -48.67 mm], [-45.69 mm, -1.58 mm]], width: 1.6 mm) + stroke([[-45.69 mm, -1.58 mm], [-78.97 mm, 51.49 mm]], width: 1.3 mm) + stroke([[-45.69 mm, -1.58 mm], [-86.65 mm, 37.56 mm]], width: 1.3 mm) + stroke([[-9.46 mm, -50.61 mm], [-51.14 mm, -18.04 mm]], width: 1.6 mm) + stroke([[-51.14 mm, -18.04 mm], [-91.79 mm, 22.36 mm]], width: 1.3 mm) + stroke([[-51.14 mm, -18.04 mm], [-93.61 mm, 7.06 mm]], width: 1.3 mm) + stroke([[-10.88 mm, -52.93 mm], [-51.34 mm, -34.06 mm]], width: 1.6 mm) + stroke([[-51.34 mm, -34.06 mm], [-93.42 mm, -7.91 mm]], width: 1.3 mm) + stroke([[-51.34 mm, -34.06 mm], [-91.92 mm, -21.23 mm]], width: 1.3 mm) + stroke([[-11.74 mm, -55.51 mm], [-46.80 mm, -48.05 mm]], width: 1.6 mm) + stroke([[-46.80 mm, -48.05 mm], [-87.82 mm, -34.14 mm]], width: 1.3 mm)
+    outline = veias - rect(62 mm, 16 mm, center: [40 mm, -42 mm], corner: 6 mm)
+  }
+  nervuras = cut(nervuras_plano, depth: 1 mm)
+  sketch nome_plano on xy(7 mm) { outline = text("DrinkAi", height: 8 mm, font: bold, at: [40 mm, -46 mm], align: center) }
+  nome = cut(nome_plano, depth: 0.8 mm)
+  // Uma cor só: a flor e o miolo são peças à parte. O miolo rosqueia aqui; o furo não atravessa a tampa.
+  furo_miolo = cut(import: macho, origin: place(origin: [30 mm, 30 mm, 7 mm], z: [0, 0, -1], x: [1, 0, 0]))
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame flor = place(origin: [-30 mm, 30 mm, 7 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,323 @@
+{
+ "title": "Build it",
+ "about": "Uma cor por peça: o que vai em cada mesa e como cada tampa se monta",
+ "show": "build",
+ "format": "4.161",
+ "buy": [
+  {
+   "name": "Filamento {material} branco",
+   "parts": [
+    "tampa_dunas.part",
+    "carpa_branca.part",
+    "flor.part",
+    "trelica.part",
+    "nuvem.part",
+    "prego.part"
+   ],
+   "note": "Cerca de {parts.mass as mass} para as oito tampas, sem contar perdas.\nDunas, carpa branca, flor, treliça, nuvens e os oito parafusos-prego.",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "Filamento {material} azul-claro",
+   "parts": [
+    "tampa_bolhas.part",
+    "tampa_carpas.part",
+    "tampa_kumiko.part"
+   ],
+   "note": "Cerca de {parts.mass as mass} para as oito tampas, sem contar perdas.\nTampas Bolhas, Carpas e Kumiko. Translúcido fica com cara de água.",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "Filamento {material} azul-água",
+   "parts": [
+    "tampa_ondas.part",
+    "tampa_nuvens.part"
+   ],
+   "note": "Cerca de {parts.mass as mass} para as oito tampas, sem contar perdas.\nTampas Ondas e Nuvens.",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "Filamento {material} verde",
+   "parts": [
+    "tampa_colinas.part",
+    "tampa_lotus.part"
+   ],
+   "note": "Cerca de {parts.mass as mass} para as oito tampas, sem contar perdas.\nTampas Colinas e Lótus.",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "Filamento {material} amarelo",
+   "parts": [
+    "carpa_amarela.part",
+    "miolo.part"
+   ],
+   "note": "Cerca de {parts.mass as mass} para as oito tampas, sem contar perdas.\nCarpa amarela e miolo da lótus.",
+   "inputs": [
+    "material = PETG"
+   ]
+  }
+ ],
+ "tools": [
+  "Impressora 3D com mesa de 220 × 220 mm",
+  "Moeda",
+  "Chave Allen de 2 mm"
+ ],
+ "bought": {
+  "casca.part": true,
+  "base.part": true,
+  "mesa_torre.part": true,
+  "torre.part": true,
+  "pescoco.part": true,
+  "fim_linha.part": true,
+  "chave.part": true,
+  "pino_guia.part": true,
+  "bico.part": true,
+  "broto.part": true,
+  "folha.part": true,
+  "leitor.part": true,
+  "etiqueta.part": true,
+  "frasco.part": true,
+  "tampa_frasco.part": true,
+  "parafuso_chato.part": true,
+  "faixa_a.part": true,
+  "faixa_b.part": true
+ },
+ "inputs": [
+  "9 mm <= prego.d <= 9.6 mm",
+  "9 mm <= miolo.d <= 9.6 mm",
+  "macho.d = 10.2 mm",
+  "macho.fundura = 5.4 mm"
+ ],
+ "before": [
+  {
+   "title": "Escolha a tampa",
+   "note": "Imprima só as peças dela; as oito servem no mesmo andar.\nUma peça e uma cor: Dunas, Bolhas, Ondas e Colinas.\nCarpas: tampa azul-claro, uma carpa branca, uma amarela e 2 parafusos-prego. {carpas.mass + carpa_branca.mass + carpa_amarela.mass as mass} mais os parafusos.\nLótus: tampa verde, flor branca e miolo amarelo. {lotus.mass + flor.mass + miolo.mass as mass}.\nKumiko: tampa azul-claro, treliça branca e 3 parafusos-prego. {kumiko.mass + trelica.mass as mass} mais os parafusos.\nNuvens: tampa azul-água, nuvens brancas e 3 parafusos-prego. {nuvens.mass + nuvens_brancas.mass as mass} mais os parafusos."
+  },
+  {
+   "title": "Teste a rosca antes",
+   "note": "Imprima um parafuso-prego e a carpa branca: menos de 10 g.\nO parafuso deve entrar na carpa com os dedos, sem forçar, umas três voltas.\nPrendeu: baixe “Grossura da rosca” em 0,2 mm e imprima só o parafuso de novo. Ficou bambo: suba 0,2 mm.\nUse a mesma medida no miolo da lótus."
+  },
+  {
+   "title": "Imprima uma cor por mesa",
+   "note": "As oito tampas dão 12 mesas. Troque o rolo entre uma mesa e outra, nunca no meio.\nBranco, 4 mesas: Dunas; treliça com parafusos-prego; nuvens; flor com a carpa branca.\nAzul-claro, 3: Bolhas; Carpas; Kumiko.\nAzul-água, 2: Ondas; Nuvens.\nVerde, 2: Colinas; Lótus.\nAmarelo, 1: carpa amarela com o miolo da lótus.\nTudo já sai deitado do jeito certo e sem suporte: não gire as peças.\nTreliça: mesa limpa e primeira camada devagar, porque as linhas são finas."
+  }
+ ],
+ "steps": [
+  {
+   "title": "Quatro já saem prontas",
+   "note": "Dunas, Bolhas, Ondas e Colinas não têm mais nada para montar: vá direto para os pinos-guia.\nAs faixas com os nomes são só da vitrine na tela.",
+   "moves": [
+    {
+     "add": [
+      "bolhas",
+      "ondas",
+      "colinas",
+      "faixa_a",
+      "faixa_b"
+     ],
+     "on": "dunas",
+     "from": "+z",
+     "up": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Carpas: encaixe nos pinos",
+   "note": "Tampa com o desenho para cima.\nCada carpa tem um furo que entra no pino da tampa e a deixa na posição.\nBranca atrás, amarela na frente.",
+   "moves": [
+    {
+     "add": "carpa_branca",
+     "on": "carpas",
+     "from": "+z",
+     "up": "+z"
+    },
+    {
+     "add": "carpa_amarela",
+     "on": "carpas",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Carpas: aperte por baixo",
+   "note": "Segure as carpas e vire a tampa.\nPonha um parafuso-prego em cada furo e gire com uma moeda.\nPare quando encostar. A cabeça tem de ficar um pouco para dentro da tampa.",
+   "moves": [
+    {
+     "add": [
+      "pregos[0]",
+      "pregos[1]"
+     ],
+     "on": "carpas",
+     "from": "-z",
+     "up": "-z",
+     "by": "screw",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Lótus: ponha a flor",
+   "note": "Tampa com as nervuras para cima.\nPonha a flor com o furo dela em cima do furo da tampa. Qualquer lado serve.",
+   "moves": [
+    {
+     "add": "lotus",
+     "on": "dunas",
+     "from": "+z",
+     "up": "+z"
+    },
+    {
+     "add": "flor",
+     "on": "lotus",
+     "from": "+z",
+     "up": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Lótus: rosqueie o miolo",
+   "note": "Com os dedos, até a flor parar de girar. Não force.",
+   "moves": [
+    {
+     "add": "miolo",
+     "on": "flor",
+     "from": "+z",
+     "by": "screw",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Kumiko: deite a treliça",
+   "note": "O recorte e o nome DrinkAi ficam para a frente.\nAs três tachas sextavadas caem em cima dos três furos.",
+   "moves": [
+    {
+     "add": "kumiko",
+     "on": "dunas",
+     "from": "+z",
+     "up": "+z"
+    },
+    {
+     "add": "trelica",
+     "on": "kumiko",
+     "from": "+z",
+     "up": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Kumiko: aperte por baixo",
+   "note": "Segure a treliça e vire a tampa.\nTrês parafusos-prego, com uma moeda. Comece os três antes de apertar o primeiro.",
+   "moves": [
+    {
+     "add": [
+      "pregos[2]",
+      "pregos[3]",
+      "pregos[4]"
+     ],
+     "on": "kumiko",
+     "from": "-z",
+     "up": "-z",
+     "by": "screw",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Nuvens: deite as nuvens",
+   "note": "As cinco nuvens são uma peça só. A maior fica atrás, à esquerda.\nTrês delas têm rosca embaixo e caem em cima dos três furos.",
+   "moves": [
+    {
+     "add": "nuvens",
+     "on": "dunas",
+     "from": "+z",
+     "up": "+z"
+    },
+    {
+     "add": "nuvens_brancas",
+     "on": "nuvens",
+     "from": "+z",
+     "up": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Nuvens: aperte por baixo",
+   "note": "Segure as nuvens pela maior e vire a tampa.\nTrês parafusos-prego, com uma moeda. Comece os três antes de apertar o primeiro.",
+   "moves": [
+    {
+     "add": [
+      "pregos[5]",
+      "pregos[6]",
+      "pregos[7]"
+     ],
+     "on": "nuvens",
+     "from": "-z",
+     "up": "-z",
+     "by": "screw",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Passe os cinco pinos-guia",
+   "note": "São os da tampa que está hoje na máquina. Tire os dois M3 dos lados, levante a tampa e solte os pinos.\nRosqueie os cinco por baixo da tampa nova.",
+   "moves": [
+    {
+     "add": "pino_guia",
+     "on": "carpas",
+     "from": "-z",
+     "up": "-z",
+     "by": "screw",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Ponha a tampa na máquina",
+   "note": "Os quatro pinos de fora entram nos copos da casca; o do centro aperta a chave de segurança.\nPonha de volta os dois M3, um de cada lado.\nServe igual para as oito tampas.",
+   "moves": [
+    {
+     "add": "andar",
+     "on": "dunas",
+     "from": "+z",
+     "up": "+z"
+    },
+    {
+     "add": "carpas",
+     "on": "andar.casca",
+     "from": "+z",
+     "up": "+z"
+    },
+    {
+     "add": "m_junta[0]",
+     "on": "andar.casca",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "m_junta[1]",
+     "on": "andar.casca",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Para lavar",
+   "note": "Tire a tampa e lave com água morna e detergente. Não vai à lava-louças: o PETG entorta.\nOs enfeites ficam presos. De vez em quando solte-os, porque a água pode ficar parada embaixo.\nSeque bem antes de pôr de volta.\nMiolo e parafusos soltos são pequenos: longe de crianças pequenas.",
+   "show": [
+    "carpas"
+   ]
+  }
+ ]
+}

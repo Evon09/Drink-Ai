@@ -1,5 +1,5 @@
 /* Que arquivo STL imprime cada peça do modelo 3D, por versão, e os ajustes de impressão da versão atual (iguais aos de 3d/README). */
-const PASTAS = ["","1-fuso-e-carrinho","2-casca-branca","3-jardim-zen","4-riacho","5-pedras-independentes","6-jardim-com-fuso","7-jardim-em-andares"];
+const PASTAS = ["","1-fuso-e-carrinho","2-casca-branca","3-jardim-zen","4-riacho","5-pedras-independentes","6-jardim-com-fuso","7-jardim-em-andares","8-baixo-custo"];
 /* peça do modelo -> arquivos; [] vale para qualquer número */
 const STL_DE = {
   1: {"base_motor":["base-motor-fuso"],"trilho[]":["trilho"],"fim_fuso":["fim-fuso"],"carrinho":["carrinho"],"eng_carrinho":["engrenagem-carrinho"],"base_bomba[]":["bomba-com-base"],"bomba[]":["bomba-com-base"],"b0.6":["bomba-com-base"],"b0.7":["bomba-com-base"],"b0.8":["bomba-com-base"],"b0.9":["bomba-com-base"]},
@@ -9,6 +9,7 @@ const STL_DE = {
   5: {"mae":["mae"],"mae_tampa":["mae-tampa"],"bandeja":["bandeja"],"bambu":["bambu"],"ponteira":["ponteira"],"enfeite_a":["pedra"],"enfeite_b":["pedra-2"],"enfeite_c":["pedra-3"],"pedra[].base":["pedra-base"],"pedra[].corpo":["pedra-bomba"],"pedra[].pires":["pires"],"pedra[].rotor":["rotor"],"pedra[].disco":["rotor-tampa"],"pedra[].roletes[]":["rolete"],"pedra[]":["pedra-base","pedra-bomba","pires","rotor","rotor-tampa","rolete"],"elo[]":["elo"]},
   6: {"base":["base"],"mesa":["mesa"],"pinhao":["pinhao-eixo"],"roda_motor":["roda-fuso-motor"],"roda_fuso":["roda-fuso"],"anel_fuso":["anel-fuso"],"garfo":["garfo"],"sol":["sol"],"eixo_pe":["eixo-pe"],"eixo_trecho":["eixo-trecho"],"eixo_topo":["eixo-topo"],"andar[]":["andar"],"casca_meio":["casca-meio"],"casca":["casca"],"lago":["lago"],"bambu_fuso":["bambu-fuso"],"bandeja":["bandeja"],"bambu":["bambu"],"ponteira":["ponteira"],"folha[]":["folha"],"folha_alta[]":["folha"],"poste_b[]":["poste"],"poste[]":["poste-2"],"bomba[].corpo":["bomba-corpo"],"bomba[].roda":["engrenagem-bomba"],"bomba[].rotor":["rotor"],"bomba[].disco":["rotor-tampa"],"bomba[].roletes[]":["rolete"],"bomba[].tampa":["bomba-tampa"],"bomba[]":["bomba-corpo","engrenagem-bomba","rotor","rotor-tampa","rolete","bomba-tampa"],"bomba_alta[]":["bomba-corpo","engrenagem-bomba","rotor","rotor-tampa","rolete","bomba-tampa"],"pedra_a":["pedra"],"pedra_b":["pedra-2"],"pedra_c":["pedra-3"],"pedra_d":["pedra-4"]},
   7: {"base[]":["base"],"casca[]":["casca"],"mesa[]":["mesa-torre"],"torre[]":["torre"],"pescoco[]":["pescoco"],"bucha":["bucha"],"eixo_garra":["eixo-garra"],"pino_guia[]":["pino-guia"],"fim_linha":["fim-linha"],"pinhao":["pinhao"],"lamina[]":["lamina"],"lago":["lago"],"bandeja":["bandeja"],"gomo":["gomo"],"bico":["bico"],"broto":["broto"],"ponteira":["ponteira"],"folha[]":["folha"],"poste[]":["poste"],"leitor[]":["leitor"],"etiqueta[]":["etiqueta"],"rodape":["rodape"],"tampa_rede":["tampa-rede"],"telhado":["telhado"],"bomba[].corpo":["bomba-corpo"],"bomba[].acoplador":["acoplador"],"bomba[].rotor":["rotor"],"bomba[].disco":["rotor-tampa"],"bomba[].roletes[]":["rolete"],"bomba[].tampa":["bomba-tampa"],"bomba[]":["bomba-corpo","acoplador","rotor","rotor-tampa","rolete","bomba-tampa"],"pedra_a":["pedra"],"pedra_b":["pedra-2"],"pedra_c":["pedra-3"],"pedra_d":["pedra-4"]},
+  8: {"base":["base"],"coluna":["coluna"],"prato":["prato"],"tampa":["tampa"],"braco":["braco"],"sol":["sol"],"lua":["lua"],"cobertura":["cobertura"],"rotores[]":["rotor"],"roletes[]":["rolete"],"aros[]":["aro"]},
 };
 /* arquivo: [nome, cor, paredes, preenchimento, suporte], cada um em português e inglês */
 const IMPRESSAO = {
@@ -49,12 +50,18 @@ const IMPRESSAO = {
   "rolete": [["Rolete","Roller"],["branco","white"],["4","4"],["100%, camada de 0,12 mm","100%, 0.12 mm layers"],["",""]],
   "bomba-tampa": [["Tampa da bomba","Pump cover"],["branco","white"],["3","3"],["30%","30%"],["",""]],
 };
+/* a de baixo custo sai toda de um rolo só, sem suporte: [paredes, preenchimento] */
+const IMPRESSAO8 = { base: [3, '20%'], coluna: [3, '15%'], prato: [3, '12%'], tampa: [3, '25%'], braco: [4, '60%'], sol: [4, '30%'], lua: [3, '30%'], cobertura: [3, '100%'], rotor: [4, '50%'], rolete: [4, '100%, 0,12 mm'], aro: [3, '20%'] };
+/* tampas trocáveis da versão 7, em 3d/tampas: [paredes, preenchimento]; todas sem suporte */
+const IMPRESSAO_TAMPAS = { 'carpa-branca': [3, '15%'], 'carpa-amarela': [3, '15%'], flor: [3, '15%'], 'nuvens-brancas': [3, '15%'], trelica: [3, '20%'], miolo: [4, '100%'], 'parafuso-prego': [4, '100%'] };
 const NOME_STL = {"bomba-com-base":["Bomba com a base, num arquivo só","Pump with its base, in a single file"],"engrenagem-bomba":["Engrenagem da bomba","Pump gear"],"pedra-base":["Pedra, parte de baixo","Stone, lower half"],"pedra-bomba":["Pedra, parte da bomba","Stone, pump half"],"pires":["Pires de musgo","Moss saucer"]};
 
 /* arquivos de uma peça: [{ arq, nome, url, como }]; lista vazia quando a peça é comprada */
 function imprime(id, v = 7) {
-  const l = window.lingua === 'en' ? 1 : 0, m = STL_DE[v] ?? {}; id = id.replace(/^rotor\./, 'bomba[0].').replace('fim_linha_1', 'fim_linha'); const fs = m[id.replace(/\[[-\d,]+\]/g, '[]')] ?? m[id] ?? [];
-  return fs.map(arq => { const q = IMPRESSAO[arq], a = v === 7 && q; return { arq, nome: q?.[0][l] ?? NOME_STL[arq]?.[l], url: `${BASE_STL}versoes/${PASTAS[v]}/3d/stl/${arq}.stl`,
-    como: a ? ['PETG', a[1][l], a[2][l] + (l ? ' walls' : ' paredes'), (l ? 'infill ' : 'preenchimento ') + a[3][l], a[4][l] && (l ? 'needs support' : 'com suporte')].filter(Boolean).join(', ') : '' }; });
+  const l = window.lingua === 'en' ? 1 : 0, como = (p, q, sup) => ['PETG', p + (l ? ' walls' : ' paredes'), l ? 'infill ' + q.replace('0,12 mm', '0.12 mm layers') : 'preenchimento ' + q.replace('0,12 mm', 'camada de 0,12 mm'), sup && (l ? 'needs support' : 'com suporte')].filter(Boolean).join(', ');
+  if (id.startsWith('tampa.')) { const arq = id.slice(6).replace(/\[.*/, ''), [p, q] = IMPRESSAO_TAMPAS[arq] ?? [3, '12%']; return [{ arq, url: `${BASE_STL}3d/tampas/stl/${arq}.stl`, como: como(p, q) }]; }
+  const m = STL_DE[v] ?? {}; id = id.replace(/^rotor\./, 'bomba[0].').replace('fim_linha_1', 'fim_linha'); const fs = m[id.replace(/\[[-\d,]+\]/g, '[]')] ?? m[id] ?? [];
+  return fs.map(arq => { const q = v === 8 ? null : IMPRESSAO[arq]; return { arq, nome: q?.[0][l] ?? NOME_STL[arq]?.[l], url: `${BASE_STL}versoes/${PASTAS[v]}/3d/stl/${arq}.stl`,
+    como: v === 8 ? como(...IMPRESSAO8[arq]) : v === 7 && q ? ['PETG', q[1][l], q[2][l] + (l ? ' walls' : ' paredes'), (l ? 'infill ' : 'preenchimento ') + q[3][l], q[4][l] && (l ? 'needs support' : 'com suporte')].filter(Boolean).join(', ') : '' }; });
 }
 const BASE_STL = document.currentScript.src.replace(/docs\/[^/]*$/, '');

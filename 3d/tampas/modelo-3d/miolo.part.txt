@@ -1,0 +1,22 @@
+partdown 3
+part "Miolo da lótus" {
+  material "PETG"
+  color "#e8b84a"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  param d = 9.4 mm in 9..9.6 mm "Grossura da rosca"
+  // O miolo é o parafuso da flor: a cabeça aperta o degrau dela e a rosca entra na tampa, com os dedos.
+  sketch cabeca_plano on xy(4 mm) { outline = circle(d: 16 mm) - spin(circle(d: 2.4 mm, center: [8.5 mm, 0]), count: 12) }
+  cabeca = extrude(cabeca_plano, 9 mm)
+  borda = chamfer(edges(cabeca.end), 0.6 mm)
+  sketch haste_plano on xy(-4.8 mm) { outline = circle(d: d) }
+  haste = extrude(haste_plano, 8.9 mm)
+  ponta = chamfer(edges(haste.start), 0.8 mm)
+  rosca = thread(haste.sides, pitch: 1.5 mm, length: 5 mm, from: haste.start)
+  sketch sementes_plano on cabeca.end { outline = repeat(circle(d: 2.2 mm), at: ring(center: [0, 0], d: 9.4 mm, count: 6)) + circle(d: 2.2 mm) }
+  sementes = cut(sementes_plano, depth: 0.8 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Cabeça para baixo na mesa: a rosca sobe em pé, sem suporte.
+  frame print_bed = place(origin: [0, 0, 13 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -9,6 +9,8 @@ Broke a part? Click it in the [3D model](https://evon09.github.io/Drink-Ai/docs/
 > [!WARNING]
 > None of this has been printed yet. Start with the [test pump](uma-bomba-de-teste.3mf), build it and see if it draws water. The plinth, the base and the shell are 216 mm: they fit the bed, but **without a brim**.
 
+**Another lid?** In [tampas](tampas) there are eight designs that go in place of the pond with stones.
+
 ## Machine parts
 
 | File | Part | Color | One floor | Each extra floor | Walls | Infill | Supports |

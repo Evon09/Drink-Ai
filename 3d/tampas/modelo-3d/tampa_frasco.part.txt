@@ -1,0 +1,14 @@
+partdown 3
+part "Tampa do frasco" {
+  material "PET" (density: 950 kg/m3)
+  color "#f6f9fa"
+  bought
+  designation ""
+  sketch fora_plano on xy { outline = circle(d: 28 mm) }
+  corpo = extrude(fora_plano, 14 mm)
+  sketch dentro_plano on corpo.bottom { outline = circle(d: 24.6 mm) }
+  dentro = cut(dentro_plano, depth: 12 mm)
+  tubo = hole(corpo.top, at: [0, 0], d: 4 mm)
+  ar = hole(corpo.top, at: [7 mm, 0], d: 1.5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

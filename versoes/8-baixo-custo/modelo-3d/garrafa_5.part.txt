@@ -1,0 +1,20 @@
+partdown 3
+part "Garrafa de uva" {
+  material "PET" (density: 1380 kg/m3)
+  color "#e3f4f6"
+  bought
+  designation "Garrafa PET de 0,5 L reaproveitada, com um furo de 4 mm e um de 1 mm na tampinha"
+  // rough: garrafa comum de 66 x 210 mm; a faixa colorida mostra a essência até o nível máximo, na altura da linha da coluna.
+  sketch perfil on xz {
+    meio = polygon([[0, 0.2 mm], [30 mm, 0.2 mm], [33 mm, 3 mm], [33 mm, 145 mm], [32.95 mm, 150 mm], [27 mm, 172 mm], [14 mm, 189 mm], [13 mm, 193 mm], [13 mm, 199 mm], [12 mm, 199 mm], [12 mm, 193 mm], [13 mm, 188.5 mm], [26 mm, 171.5 mm], [32 mm, 149.8 mm], [32 mm, 3.4 mm], [29.6 mm, 1.2 mm], [0, 1.2 mm]])
+  }
+  corpo = revolve(perfil, axis: y)
+  color corpo.side(edge[1]) + corpo.side(edge[2]) "#b28ae0"
+  // Tampinha dela mesma, furada.
+  sketch tampinha_plano on xy(198.5 mm) { outline = circle(r: 15 mm) }
+  tampinha = extrude(tampinha_plano, 11.5 mm)
+  color tampinha "#ffffff"
+  furo_tubo = hole(tampinha.top, at: [0, 0], d: 4.5 mm)
+  respiro = hole(tampinha.top, at: [8 mm, 0], d: 1 mm)
+  frame fundo = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

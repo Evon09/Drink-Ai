@@ -32,9 +32,14 @@ label,.t{font-weight:700;display:block}
 select,button{font:inherit;font-weight:700;color:inherit;background:var(--bg);border:2px solid var(--ink);border-radius:22px;min-height:44px;padding:6px 16px;cursor:pointer}
 select{width:100%;margin-top:6px}
 .b{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-button[aria-pressed=true]{background:#b5dc3a;border-color:#b5dc3a;color:#22380a}button[hidden]{display:none}
+button[aria-pressed=true]{background:#b5dc3a;border-color:#b5dc3a;color:#22380a}[hidden]{display:none!important}
 input[type=range]{width:100%;height:36px;accent-color:#7fae14;margin:0}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.pal{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.pal button{display:flex;flex-direction:column;align-items:stretch;gap:6px;border-radius:16px;padding:8px 10px;font-size:15px;line-height:1.2;text-align:left}
+.pal i{display:flex;height:18px;border-radius:9px;overflow:hidden;border:1px solid var(--line)}.pal i b{flex:1}.pal i.muda{background:linear-gradient(90deg,#e3476b,#f2a35e,#e3d23c,#5cc37a,#3f8fcb,#8a5fc4)}
+#minhas{display:grid;gap:6px;margin-top:10px}#minhas label{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:500;min-height:44px}
+input[type=color]{width:64px;height:40px;padding:3px;border:2px solid var(--ink);border-radius:12px;background:var(--bg);cursor:pointer}
 p{margin:0}.b+.n{margin-top:8px}.n{color:var(--soft);font-size:15px}
 aside a{color:inherit;font-weight:700}
 @media(max-width:820px){html,body{height:auto}main{grid-template-columns:minmax(0,1fr)}#palco{height:62vh;min-height:340px}}
@@ -50,7 +55,9 @@ aside a{color:inherit;font-weight:700}
 <div id="oculos"><span class="t">No óculos VR</span><div class="b"><button id="vr" hidden>Entrar em VR</button><button id="sala" hidden>Pôr na minha sala</button></div><p class="n" id="vrtxt">Abra esta página no navegador do óculos para ver a máquina em tamanho real e desmontar com as mãos.</p></div>
 <div><span class="t">Ver de</span><div class="b" id="vistas"></div></div>
 <div id="pilha" hidden><span class="t">Andares</span><div class="b"><button id="um">Só um andar</button><button id="dois">Pôr o segundo andar</button></div><p class="n">Veja a tampa subir, o andar novo descer e os tubos entrarem.</p></div>
+<label id="ltampa" hidden>Tampa<select id="tampa"></select></label>
 <div><span class="t">Mostrar</span><div class="b"><button id="frascos" aria-pressed="true">Frascos</button><button id="parafusos" aria-pressed="true">Parafusos</button><button id="tubos" aria-pressed="true">Tubos e fios</button><button id="dentro" aria-pressed="false">Por dentro</button></div></div>
+<div role="group" aria-labelledby="tcor"><span class="t" id="tcor">Cores</span><div class="pal" id="pal"></div><div id="minhas" hidden></div><p class="n" id="rolos" style="margin-top:8px"></p></div>
 <label>Separar as peças<input type="range" id="separar" min="0" max="1" step="0.01" value="0"></label>
 <p class="n">Arraste para girar, use a roda ou dois dedos para chegar perto.</p>
 <p><a id="arq">Arquivos para imprimir desta versão</a></p>
@@ -58,14 +65,19 @@ aside a{color:inherit;font-weight:700}
 </main>
 <script src="imprimir.js"></script>
 <script src="lib/three.min.js"></script>
+<script src="cores.js"></script>
 <script src="ver3d.js"></script>
 <script src="vr3d.js"></script>
 <script>
-const V = [['1-fuso-e-carrinho', 'Fuso e carrinho'], ['2-casca-branca', 'Casca branca'], ['3-jardim-zen', 'Jardim zen'], ['4-riacho', 'Riacho'], ['5-pedras-independentes', 'Pedras independentes'], ['6-jardim-com-fuso', 'Jardim com fuso'], ['7-jardim-em-andares', 'Jardim em andares']];
+const V = [['1-fuso-e-carrinho', 'Fuso e carrinho'], ['2-casca-branca', 'Casca branca'], ['3-jardim-zen', 'Jardim zen'], ['4-riacho', 'Riacho'], ['5-pedras-independentes', 'Pedras independentes'], ['6-jardim-com-fuso', 'Jardim com fuso'], ['7-jardim-em-andares', 'Jardim em andares'], ['8-baixo-custo', 'Baixo custo']], ATUAL = 7;
 const $ = i => document.getElementById(i), palco = $('palco'), nome = $('nome');
-$('v').innerHTML = V.map((x, i) => `<option value="${i + 1}">${i + 1}. ${x[1]}${i === V.length - 1 ? ' (atual)' : ''}</option>`).reverse().join('');
-const q = +new URLSearchParams(location.search).get('v'); $('v').value = V[q - 1] ? q : V.length;
-let cena = null;
+$('v').innerHTML = V.map((x, i) => `<option value="${i + 1}">${i + 1}. ${x[1]}${i === ATUAL - 1 ? ' (atual)' : ''}</option>`).reverse().join('');
+const q = +new URLSearchParams(location.search).get('v'); $('v').value = V[q - 1] ? q : ATUAL;
+const TAMPAS = [['', 'Lago com pedras'], ['dunas', 'Dunas'], ['bolhas', 'Bolhas'], ['carpas', 'Carpas'], ['lotus', 'Lótus'], ['ondas', 'Ondas'], ['colinas', 'Colinas'], ['kumiko', 'Kumiko'], ['nuvens', 'Nuvens']];
+$('tampa').innerHTML = TAMPAS.map(([i, n]) => `<option value="${i}">${n}</option>`).join('');
+{ const t = new URLSearchParams(location.search).get('tampa'); if (TAMPAS.some(x => x[0] === t)) $('tampa').value = t; }
+let cena = null, minha = cores.qual() === 'minha';
+const PADRAO = ['#f6f9fa', '#2fb4cc', '#7fd6e8', '#8cc56a', '#e8b84a'];
 function mostraNome(p) {
   nome.replaceChildren(); const d = nome.appendChild(document.createElement('div'));
   const bt = (t, f) => { const b = d.appendChild(document.createElement('button')); b.textContent = t; b.onclick = f; };
@@ -82,12 +94,34 @@ function mostraNome(p) {
 async function abre() {
   const v = +$('v').value, pasta = V[v - 1][0];
   $('arq').href = `https://github.com/Evon09/Drink-Ai/tree/main/versoes/${pasta}/3d`;
-  try { cena ??= ver3d(palco, { aoEscolher: mostraNome }); const tem = await cena.abre(v); if (!tem) return; $('frascos').hidden = !tem.frascos; $('parafusos').hidden = !tem.parafusos; $('tubos').hidden = !tem.tubos; $('pilha').hidden = !tem.andares; if (tem.andares && new URLSearchParams(location.search).has('andares')) monta(2); }
+  try { cena ??= ver3d(palco, { aoEscolher: mostraNome }); const tem = await cena.abre(v); if (!tem) return; $('frascos').hidden = !tem.frascos; $('parafusos').hidden = !tem.parafusos; $('tubos').hidden = !tem.tubos; $('pilha').hidden = !tem.andares; $('ltampa').hidden = !tem.tampas; if (tem.tampas && $('tampa').value) await cena.tampa($('tampa').value); paleta(); if (tem.andares && new URLSearchParams(location.search).has('andares')) monta(2); }
   catch (e) { console.error(e); palco.innerHTML = `<img src="../versoes/${pasta}/foto.png" alt="Foto da versão ${v}">`; cena = null; }
 }
 $('v').onchange = () => { const u = new URL(location.href); u.searchParams.set('v', $('v').value); history.replaceState(null, '', u.search); abre(); };
+$('tampa').onchange = async () => { const t = $('tampa').value, u = new URL(location.href); if (t) u.searchParams.set('tampa', t); else u.searchParams.delete('tampa'); history.replaceState(null, '', u.search || u.pathname); if (await cena?.tampa(t)) { cena.vista(t ? [-0.45, -0.8, 1.1] : [-0.62, -1, 0.5]); paleta(); } };
 for (const [t, d] of [['Frente', [-0.62, -1, 0.5]], ['Costas', [0.5, 1, 0.4]], ['Cima', [0, -0.35, 1]], ['Baixo', [0, -0.35, -1]]]) { const b = $('vistas').appendChild(document.createElement('button')); b.textContent = t; b.onclick = () => cena?.vista(d); }
 for (const i of ['frascos', 'parafusos', 'tubos', 'dentro']) $(i).onclick = () => { const s = $(i).getAttribute('aria-pressed') !== 'true'; $(i).setAttribute('aria-pressed', s); cena?.muda({ [i]: s }); };
+/* Cores: paletas prontas, ou uma cor para cada grupo de peças */
+for (const [id, n, c] of [...cores.PALETAS, ['minha', 'Escolher as minhas']]) {
+  const b = $('pal').appendChild(document.createElement('button')), i = b.appendChild(document.createElement('i')); b.dataset.id = id; b.append(n);
+  if (id === 'minha') i.className = 'muda'; else for (const x of c ?? PADRAO) i.appendChild(document.createElement('b')).style.background = x;
+  b.onclick = () => { cores.escolhe(id === 'minha' ? cores.tons() ?? PADRAO : id); minha = id === 'minha'; troca(); };
+}
+for (const [i, [, n]] of cores.PAPEIS.entries()) {
+  const l = $('minhas').appendChild(document.createElement('label')), c = document.createElement('input'); l.append(n, c); c.type = 'color';
+  c.oninput = () => { const t = [...(cores.tons() ?? PADRAO)]; t[i] = c.value; cores.escolhe(t); minha = true; troca(); };
+}
+function troca() { cena?.pinta(); paleta(); }
+function paleta() {
+  /* o endereço leva as cores: dá para mandar o link a alguém */
+  const u = new URL(location.href); if (cores.qual() === 'original') u.searchParams.delete('cores'); else u.searchParams.set('cores', cores.texto()); history.replaceState(null, '', u.search || u.pathname);
+  const tem = cena?.papeis() ?? new Set(), t = cores.tons(), sou = minha ? 'minha' : cores.qual();
+  for (const b of $('pal').children) b.setAttribute('aria-pressed', b.dataset.id === sou);
+  $('minhas').hidden = sou !== 'minha';
+  [...$('minhas').children].forEach((l, i) => { l.hidden = !tem.has(cores.PAPEIS[i][0]); l.lastChild.value = (t ?? PADRAO)[i]; });
+  const n = t ? new Set(cores.PAPEIS.flatMap(([p], i) => tem.has(p) ? t[i] : [])).size : +$('v').value === 8 ? 1 : tem.size;
+  $('rolos').textContent = n === 1 ? 'Uma cor só: um rolo de filamento.' : `São ${n} cores, um rolo de cada. Cada peça sai inteira numa cor, sem trocar o filamento no meio.`;
+}
 /* Andares: volta para um só na hora, ou mostra o segundo chegando */
 function monta(n) { $('separar').value = 0; if (innerWidth <= 820) palco.scrollIntoView({ block: 'start' }); if (n === 2) { cena?.muda({ andares: 0 }); return cena?.empilha(1); } cena?.muda({ separar: 0, andares: 0 }); }
 $('um').onclick = () => monta(1); $('dois').onclick = () => monta(2);

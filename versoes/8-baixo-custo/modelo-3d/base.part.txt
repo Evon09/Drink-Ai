@@ -1,0 +1,33 @@
+partdown 3
+part "Base com jardim de areia" {
+  material "PETG"
+  color "#bfe9ec"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+
+  param espessura = 2.4 mm in 2..4 mm "Espessura da base"
+  // Dois discos que se fundem: um sob a coluna, outro sob o copo.
+  sketch chapa_plano on xy { outline = round(circle(r: 82 mm) + circle(r: 48 mm, center: [0, -71.0 mm]), 12 mm) }
+  chapa = extrude(chapa_plano, espessura)
+  // Ondas de areia: seguram as gotas e deixam o copo no centro.
+  sketch ondas_plano on xy(espessura - 0.2 mm) { outline = (circle(r: 42 mm, center: [0, -71.0 mm]) - circle(r: 40.2 mm, center: [0, -71.0 mm])) + (circle(r: 36 mm, center: [0, -71.0 mm]) - circle(r: 34.2 mm, center: [0, -71.0 mm])) + (circle(r: 30 mm, center: [0, -71.0 mm]) - circle(r: 28.2 mm, center: [0, -71.0 mm])) + (circle(r: 24 mm, center: [0, -71.0 mm]) - circle(r: 22.2 mm, center: [0, -71.0 mm])) + (circle(r: 18 mm, center: [0, -71.0 mm]) - circle(r: 16.2 mm, center: [0, -71.0 mm])) }
+  ondas = extrude(ondas_plano, 1.2 mm)
+  // Muro baixo que encosta por dentro na parede da gruta e centra a coluna.
+  sketch guia_plano on xy(espessura - 0.2 mm) { outline = (circle(r: 49 mm, center: [0, -71.0 mm]) - circle(r: 47.5 mm, center: [0, -71.0 mm])) & circle(r: 66 mm) }
+  guia = extrude(guia_plano, 5.2 mm)
+  // Dois trilhos em pé: a placa eletrônica desce entre eles, sem parafuso.
+  sketch trilhos_plano on xy(espessura - 0.2 mm) { outline = rect(6 mm, 8 mm, center: [-39 mm, 48 mm], corner: 1 mm) + rect(6 mm, 8 mm, center: [39 mm, 48 mm], corner: 1 mm) + rect(74 mm, 5 mm, center: [0, 48 mm]) }
+  trilhos = extrude(trilhos_plano, 30.2 mm)
+  sketch vao_plano on xy(espessura + 30 mm) { outline = rect(69 mm, 12 mm, center: [0, 48 mm]) }
+  vao = cut(vao_plano, depth: 26.4 mm)
+  sketch ranhura_plano on xy(espessura + 30 mm) { outline = rect(75.6 mm, 2 mm, center: [0, 48 mm]) }
+  ranhura = cut(ranhura_plano, depth: 26.4 mm)
+  // Um furo por aro de garrafa.
+  sketch furos_aro_plano on xy(espessura + 1 mm) { outline = slot(from: [27.398 mm, 73.139 mm], to: [19.772 mm, 75.558 mm], width: 4.5 mm) + slot(from: [-19.772 mm, 75.558 mm], to: [-27.398 mm, 73.139 mm], width: 4.5 mm) + slot(from: [64.548 mm, 43.973 mm], to: [59.711 mm, 50.345 mm], width: 4.5 mm) + slot(from: [-59.711 mm, 50.345 mm], to: [-64.548 mm, 43.973 mm], width: 4.5 mm) + slot(from: [78.092 mm, -1.275 mm], to: [77.813 mm, 6.720 mm], width: 4.5 mm) + slot(from: [-77.813 mm, 6.720 mm], to: [-78.092 mm, -1.275 mm], width: 4.5 mm) + slot(from: [63.077 mm, -46.057 mm], to: [67.458 mm, -39.363 mm], width: 4.5 mm) + slot(from: [-67.458 mm, -39.363 mm], to: [-63.077 mm, -46.057 mm], width: 4.5 mm) }
+  furos_aro = cut(furos_aro_plano)
+  parafusos = hole(chapa.bottom, at: [[59.252 mm, -30.190 mm, 0.000 mm], [0.000 mm, 66.500 mm, 0.000 mm], [-59.252 mm, -30.190 mm, 0.000 mm]], d: 3.4 mm, countersink_d: 6.4 mm)
+  borda = chamfer(edges(chapa.top, chapa.sides), 0.8 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame placa = place(origin: [0, 48.8 mm, 32.0 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(chapa.bottom, at: [0, 0])
+}

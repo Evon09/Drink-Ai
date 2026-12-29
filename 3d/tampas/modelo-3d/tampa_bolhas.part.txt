@@ -1,0 +1,42 @@
+partdown 3
+part "Tampa Bolhas" {
+  material "PETG"
+  color "#7fd6e8"
+  made by print(walls: 3, infill: 12)
+  or made by print(process: "SLS"), material "PA12"
+
+  use base = part("tampa_base.part", esp: 7 mm)
+  // Contorno, furos e roscas vêm da base comum a todas as tampas.
+  corpo = import(base)
+  // Gotas de água com gás: calotas de seis tamanhos, todas de base plana, sem suporte.
+  sketch gota0_perfil on xz(-30.00 mm) { meio = path([-46.00 mm, 6 mm], line([-21.00 mm, 6 mm]), line([-21.00 mm, 7 mm]), arc([-46.00 mm, 21.50 mm], center: [-46.00 mm, -7.3017 mm], way: ccw)) }
+  gota0 = revolve(gota0_perfil, axis: y, at: -46.00 mm)
+  sketch gota1_perfil on xz(-62.00 mm) { meio = path([4.00 mm, 6 mm], line([21.00 mm, 6 mm]), line([21.00 mm, 7 mm]), arc([4.00 mm, 17.50 mm], center: [4.00 mm, -1.5119 mm], way: ccw)) }
+  gota1 = revolve(gota1_perfil, axis: y, at: 4.00 mm)
+  mais_gota1 = repeat(gota1, at: [[4.00 mm, 62.00 mm, 0], [-68.00 mm, -26.00 mm, 0]])
+  sketch gota2_perfil on xz(-8.00 mm) { meio = path([-2.00 mm, 6 mm], line([9.50 mm, 6 mm]), line([9.50 mm, 7 mm]), arc([-2.00 mm, 14.60 mm], center: [-2.00 mm, 2.0993 mm], way: ccw)) }
+  gota2 = revolve(gota2_perfil, axis: y, at: -2.00 mm)
+  mais_gota2 = repeat(gota2, at: [[-2.00 mm, 8.00 mm, 0], [-26.00 mm, -20.00 mm, 0], [40.00 mm, 40.00 mm, 0], [-26.00 mm, 81.00 mm, 0], [68.00 mm, 2.00 mm, 0]])
+  sketch gota3_perfil on xz(-35.25 mm) { meio = path([3.82 mm, 6 mm], line([11.32 mm, 6 mm]), line([11.32 mm, 7 mm]), arc([3.82 mm, 12.20 mm], center: [3.82 mm, 4.1913 mm], way: ccw)) }
+  gota3 = revolve(gota3_perfil, axis: y, at: 3.82 mm)
+  mais_gota3 = repeat(gota3, at: [[3.82 mm, 35.25 mm, 0], [68.04 mm, 47.41 mm, 0], [-36.94 mm, -38.66 mm, 0], [54.54 mm, -20.79 mm, 0], [-81.98 mm, 24.89 mm, 0], [-25.66 mm, 1.58 mm, 0], [76.44 mm, 28.64 mm, 0], [-48.60 mm, 68.27 mm, 0], [24.99 mm, -11.18 mm, 0]])
+  sketch gota4_perfil on xz(38.56 mm) { meio = path([-3.81 mm, 6 mm], line([0.79 mm, 6 mm]), line([0.79 mm, 7 mm]), arc([-3.81 mm, 10.30 mm], center: [-3.81 mm, 5.4439 mm], way: ccw)) }
+  gota4 = revolve(gota4_perfil, axis: y, at: -3.81 mm)
+  mais_gota4 = repeat(gota4, at: [[-3.81 mm, -38.56 mm, 0], [39.67 mm, 9.51 mm, 0], [22.90 mm, 85.68 mm, 0], [-59.49 mm, -49.47 mm, 0], [-60.30 mm, -2.44 mm, 0], [16.62 mm, -23.03 mm, 0], [-72.76 mm, 9.36 mm, 0], [25.15 mm, 8.90 mm, 0], [-45.53 mm, -17.77 mm, 0], [-21.30 mm, 62.55 mm, 0], [88.85 mm, 3.47 mm, 0], [44.39 mm, 67.30 mm, 0], [71.16 mm, -17.27 mm, 0], [-83.45 mm, -0.64 mm, 0], [61.83 mm, -68.47 mm, 0], [-33.00 mm, 61.82 mm, 0], [-71.90 mm, -53.24 mm, 0], [-4.69 mm, -22.90 mm, 0], [37.41 mm, -22.03 mm, 0], [-48.10 mm, -62.54 mm, 0]])
+  sketch gota5_perfil on xz(57.32 mm) { meio = path([57.99 mm, 6 mm], line([60.79 mm, 6 mm]), line([60.79 mm, 7 mm]), arc([57.99 mm, 9.10 mm], center: [57.99 mm, 6.1833 mm], way: ccw)) }
+  gota5 = revolve(gota5_perfil, axis: y, at: 57.99 mm)
+  mais_gota5 = repeat(gota5, at: [[57.99 mm, -57.32 mm, 0], [36.48 mm, 84.05 mm, 0], [-62.20 mm, -67.30 mm, 0], [47.87 mm, -7.05 mm, 0], [38.96 mm, 58.11 mm, 0], [44.53 mm, -67.30 mm, 0], [31.95 mm, 22.52 mm, 0], [6.62 mm, -9.87 mm, 0], [-48.67 mm, -7.72 mm, 0], [-51.00 mm, -72.30 mm, 0], [-68.68 mm, 55.84 mm, 0], [4.67 mm, 88.71 mm, 0], [-11.43 mm, 40.22 mm, 0], [55.59 mm, 15.54 mm, 0], [56.86 mm, 32.50 mm, 0], [18.34 mm, 33.96 mm, 0], [-82.71 mm, 41.73 mm, 0], [-15.13 mm, -33.55 mm, 0], [-26.72 mm, -58.87 mm, 0], [41.85 mm, 22.47 mm, 0], [76.18 mm, -29.34 mm, 0], [8.83 mm, 22.14 mm, 0], [47.41 mm, 81.83 mm, 0], [83.00 mm, -6.09 mm, 0], [-15.91 mm, -53.69 mm, 0], [-24.90 mm, -49.82 mm, 0], [82.85 mm, -18.43 mm, 0], [91.10 mm, 25.59 mm, 0], [-7.65 mm, 94.04 mm, 0], [-48.71 mm, -44.01 mm, 0], [-71.84 mm, -63.01 mm, 0], [-19.86 mm, 45.98 mm, 0], [-71.65 mm, 48.42 mm, 0], [63.50 mm, 28.27 mm, 0]])
+  // Brilho: um risco em arco nas gotas maiores, como reflexo na água.
+  brilho00 = cut(along: spline([[-50.522 mm, 46.875 mm, 15.597 mm], [-54.735 mm, 45.129 mm, 15.597 mm], [-58.353 mm, 42.353 mm, 15.597 mm], [-61.129 mm, 38.735 mm, 15.597 mm], [-62.875 mm, 34.522 mm, 15.597 mm]]), d: 2.6 mm)
+  brilho10 = cut(along: spline([[0.883 mm, 73.634 mm, 13.198 mm], [-2.022 mm, 72.431 mm, 13.198 mm], [-4.517 mm, 70.517 mm, 13.198 mm], [-6.431 mm, 68.022 mm, 13.198 mm], [-7.634 mm, 65.117 mm, 13.198 mm]]), d: 2.2 mm)
+  brilho11 = cut(along: spline([[-71.117 mm, -14.366 mm, 13.198 mm], [-74.022 mm, -15.569 mm, 13.198 mm], [-76.517 mm, -17.483 mm, 13.198 mm], [-78.431 mm, -19.978 mm, 13.198 mm], [-79.634 mm, -22.883 mm, 13.198 mm]]), d: 2.2 mm)
+  brilho20 = cut(along: spline([[-4.143 mm, 15.999 mm, 11.463 mm], [-6.141 mm, 15.172 mm, 11.463 mm], [-7.856 mm, 13.856 mm, 11.463 mm], [-9.172 mm, 12.141 mm, 11.463 mm], [-9.999 mm, 10.143 mm, 11.463 mm]]), d: 1.7 mm)
+  brilho21 = cut(along: spline([[-28.143 mm, -12.001 mm, 11.463 mm], [-30.141 mm, -12.828 mm, 11.463 mm], [-31.856 mm, -14.144 mm, 11.463 mm], [-33.172 mm, -15.859 mm, 11.463 mm], [-33.999 mm, -17.857 mm, 11.463 mm]]), d: 1.7 mm)
+  brilho22 = cut(along: spline([[37.857 mm, 47.999 mm, 11.463 mm], [35.859 mm, 47.172 mm, 11.463 mm], [34.144 mm, 45.856 mm, 11.463 mm], [32.828 mm, 44.141 mm, 11.463 mm], [32.001 mm, 42.143 mm, 11.463 mm]]), d: 1.7 mm)
+  brilho23 = cut(along: spline([[-28.143 mm, 88.999 mm, 11.463 mm], [-30.141 mm, 88.172 mm, 11.463 mm], [-31.856 mm, 86.856 mm, 11.463 mm], [-33.172 mm, 85.141 mm, 11.463 mm], [-33.999 mm, 83.143 mm, 11.463 mm]]), d: 1.7 mm)
+  brilho24 = cut(along: spline([[65.857 mm, 9.999 mm, 11.463 mm], [63.859 mm, 9.172 mm, 11.463 mm], [62.144 mm, 7.856 mm, 11.463 mm], [60.828 mm, 6.141 mm, 11.463 mm], [60.001 mm, 4.143 mm, 11.463 mm]]), d: 1.7 mm)
+  sketch nome_plano on xy(7 mm) { outline = text("DrinkAi", height: 8 mm, font: bold, at: [40 mm, -46 mm], align: center) }
+  nome = cut(nome_plano, depth: 0.8 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

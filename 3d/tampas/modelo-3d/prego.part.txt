@@ -1,0 +1,19 @@
+partdown 3
+part "Parafuso-prego" {
+  material "PETG"
+  color "#f6f9fa"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  param d = 9.4 mm in 9..9.6 mm "Grossura da rosca"
+  // Entra por baixo da tampa e puxa o enfeite contra ela; a cabeça fica 0,4 mm para dentro e não toca no andar.
+  sketch perfil on xz { meio = polygon([[0, 0.4 mm], [8.0 mm, 0.4 mm], [8.2 mm, 0.6 mm], [d / 2, 8.8 mm - d / 2], [d / 2, 11.8 mm], [0, 11.8 mm]]) }
+  corpo = revolve(perfil, axis: y)
+  ponta = chamfer(edges(corpo.top), 0.8 mm)
+  rosca = thread(corpo.near([d / 2, 0, 8 mm]), pitch: 1.5 mm, length: 6.6 mm, from: corpo.top)
+  // Fenda para girar com uma moeda.
+  sketch fenda_plano on corpo.bottom { outline = rect(20 mm, 2.2 mm) }
+  fenda = cut(fenda_plano, depth: 1.6 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0.4 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,25 @@
+partdown 3
+part "Base comum das tampas" {
+  material "PETG"
+  color "#7fd6e8"
+  made by print(walls: 3, infill: 15)
+
+  param esp = 7 mm in 7..24 mm "Espessura antes do desenho"
+  let seixo = formula(d, is: offset(round(circle(r: 108 mm) - circle(r: 63 mm, center: [0, -131 mm]), 5 mm), d))
+  // why: contorno e lugar dos furos iguais aos do lago de hoje; é por aqui que toda tampa serve no mesmo andar.
+  sketch planta on xy { outline = seixo(-4.5 mm) }
+  corpo = extrude(planta, esp)
+  borda = chamfer(edges(corpo.top, corpo.sides), 1.6 mm)
+  // Cinco pinos-guia: quatro entram nos copos da casca e o do centro aperta a chave do topo.
+  // why: furo de 7,6 mm e rosca funda; com 7,3 mm, como no lago, a rosca do pino pega 0,1 mm de cada lado.
+  furos_guia = hole(corpo.bottom, at: [[96.000 mm, -0.000 mm], [48.000 mm, -83.138 mm], [-48.000 mm, -83.138 mm], [-96.000 mm, -0.000 mm], [0.000 mm, 0.000 mm]], d: 7.6 mm, depth: 5.2 mm)
+  rosca_guia0 = thread(furos_guia[0].wall, pitch: 1.5 mm, length: 5.2 mm, depth: 0.95 mm, from: corpo.bottom)
+  rosca_guia1 = thread(furos_guia[1].wall, pitch: 1.5 mm, length: 5.2 mm, depth: 0.95 mm, from: corpo.bottom)
+  rosca_guia2 = thread(furos_guia[2].wall, pitch: 1.5 mm, length: 5.2 mm, depth: 0.95 mm, from: corpo.bottom)
+  rosca_guia3 = thread(furos_guia[3].wall, pitch: 1.5 mm, length: 5.2 mm, depth: 0.95 mm, from: corpo.bottom)
+  rosca_guia4 = thread(furos_guia[4].wall, pitch: 1.5 mm, length: 5.2 mm, depth: 0.95 mm, from: corpo.bottom)
+  // why: o pino tem um colo liso acima da rosca; sem esta folga ele trava uma volta antes de encostar.
+  sketch folga_plano on corpo.bottom { outline = repeat(circle(d: 9.2 mm), at: [[96.000 mm, -0.000 mm], [48.000 mm, -83.138 mm], [-48.000 mm, -83.138 mm], [-96.000 mm, -0.000 mm], [0.000 mm, 0.000 mm]]) }
+  folga = cut(folga_plano, depth: 1.2 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,1734 @@
+{
+ "title": "Build it",
+ "about": "Imprimir, comprar, soldar uma placa e montar com dez parafusos",
+ "show": "build",
+ "format": "4.161",
+ "buy": [
+  {
+   "name": "Filamento {material}, uma cor só",
+   "parts": [
+    "base.part",
+    "coluna.part",
+    "prato.part",
+    "tampa.part",
+    "braco.part",
+    "sol.part",
+    "lua.part",
+    "rotor.part",
+    "rolete.part",
+    "aro.part",
+    "cobertura.part"
+   ],
+   "note": "Cerca de {parts.mass as mass}, sem contar perdas. Um rolo de 1 kg sobra.",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "Fonte de tomada 12 V, 2 A, plugue 5,5 × 2,1 mm",
+   "count": 1,
+   "note": "Fechada, com marca CE (no Brasil, selo do Inmetro) e positivo no centro.\nFica fora da máquina: a rede elétrica não entra nela."
+  },
+  {
+   "name": "Placa perfurada de fibra de vidro (FR4), 7 × 9 cm, furos a cada 2,54 mm",
+   "count": 1,
+   "note": "É dela que sai a placa única da lista."
+  },
+  {
+   "name": "Barra de pinos fêmea, 16 furos, 2,54 mm",
+   "count": 2,
+   "note": "Soquetes do ESP32. Corte um furo de cada: ficam 15 + 15."
+  },
+  {
+   "name": "Barra de pinos fêmea, 8 furos, 2,54 mm",
+   "count": 2,
+   "note": "Soquetes do driver."
+  },
+  {
+   "name": "Barra de pinos macho, 40 vias, 2,54 mm",
+   "count": 1,
+   "note": "4 pinos para o motor, 2 para a chave e 2 para o jumper."
+  },
+  {
+   "name": "Jumper de 2,54 mm",
+   "count": 1,
+   "note": "Liga e desliga os 5 V do ESP32."
+  },
+  {
+   "name": "Borne de parafuso, 2 vias, passo 5 mm",
+   "count": 1
+  },
+  {
+   "name": "Fio flexível 0,5 mm², vermelho e preto",
+   "note": "50 cm de cada cor, para os 12 V, os 5 V e o GND."
+  },
+  {
+   "name": "Fio fino para sinais, 26 AWG",
+   "note": "1,5 m: trilhas da placa e os dois fios da chave."
+  },
+  {
+   "name": "Cabinho com plugue fêmea de 2 vias, 2,54 mm",
+   "count": 1,
+   "note": "Para a chave: corte a outra ponta e emende.\nSe o cabo do motor não vier com plugue de 2,54 mm, compre também um de 4 vias."
+  },
+  {
+   "name": "Solda para eletrônica, sem chumbo",
+   "note": "Se a sua tiver chumbo, lave as mãos antes de mexer nas mangueiras."
+  },
+  {
+   "name": "Fita isolante",
+   "note": "Um rolo cobre todas as emendas de fio."
+  },
+  {
+   "name": "Vaselina branca, de farmácia",
+   "note": "Um tico em cada pino de rolete e da lua.\nNão passe nas mangueiras: ela incha o silicone."
+  },
+  {
+   "name": "Fita-crepe",
+   "note": "Para numerar as mangueiras de 1 a 8 e escrever o sabor em cada garrafa."
+  },
+  {
+   "name": "Essências ou xaropes para bebida",
+   "note": "Só os vendidos como alimento e que aguentam fora da geladeira depois de abertos.\nNão use essência de perfume ou de difusor, suco nem leite."
+  }
+ ],
+ "tools": [
+  "Impressora 3D com mesa de 220 × 220 mm",
+  "Chave Allen de 2 mm",
+  "Chave de fenda pequena",
+  "Ferro de solda",
+  "Multímetro",
+  "Alicate de corte",
+  "Arco de serra com lâmina fina",
+  "Furadeira com brocas de 1 e 4 mm",
+  "Grampo de bancada",
+  "Lixa fina",
+  "Óculos e máscara contra pó",
+  "Tesoura",
+  "Paquímetro",
+  "Balança de cozinha"
+ ],
+ "inputs": [
+  "60 mm <= aro.garrafa_d <= 68 mm",
+  "9 mm <= rolete.d <= 9.8 mm",
+  "18.6 mm <= prato.pista_r <= 19.2 mm",
+  "prato.tubo_d = 4 mm",
+  "0.3 mm <= prato.trava <= 1 mm",
+  "3.6 mm <= coluna.aperto_tubo <= 4.2 mm",
+  "5 mm <= sol.furo_d <= 5.3 mm",
+  "5.6 mm <= lua.pino_d <= 6.3 mm",
+  "34 mm <= nema17.corpo_c <= 48 mm",
+  "120 mm <= coluna.nivel <= 150 mm",
+  "229 mm <= cobertura.topo <= 236 mm",
+  "1 mm <= cobertura.parede <= 1.4 mm"
+ ],
+ "before": [
+  {
+   "title": "Veja quanto vai gastar",
+   "note": "Comprando tudo: perto de € 76, com um rolo inteiro de filamento.\nSe já tem motor e driver: perto de € 60. Se também tem uma fonte de 12 V e 2 A com o mesmo plugue: perto de € 47.\nPreços de dezembro de 2026, sem frete, solda e fita-crepe. O filamento usado custa perto de € 10 do rolo."
+  },
+  {
+   "title": "Meça as garrafas e o copo",
+   "note": "As oito garrafas devem ser iguais, de água ou refrigerante de 0,5 L.\nO aro serve em {aro.garrafa_d as length} de diâmetro. Se a sua for outra, mude “Diâmetro da garrafa” antes de imprimir.\nO copo pode ter até 14 cm de altura e 8 cm de largura."
+  },
+  {
+   "title": "Imprima primeiro uma bomba",
+   "note": "Comece pelo prato, um rotor e quatro roletes.\nMonte com 30 cm de mangueira, como nos passos da bomba, e segure o rotor no lugar com a mão.\nSopre numa ponta: não pode passar ar, com o rotor em qualquer posição.\nPassou ar: imprima roletes 0,2 mm maiores. Ficou duro de girar: 0,2 mm menores.\nSó depois imprima o resto."
+  },
+  {
+   "title": "Confira a posição de cada impressão",
+   "note": "Tudo cabe na mesa de 220 × 220 mm. A maior é a base, com 20 cm.\nOs arquivos já saem deitados do jeito certo: não gire as peças.\nAntes de cada uma, veja na prévia do fatiador se ela encosta inteira na mesa.\nRoletes: em pé, camada de 0,12 mm, 100% cheios e com aba (brim) de 5 mm, porque são finos."
+  },
+  {
+   "title": "Corte a placa perfurada",
+   "note": "De 70 × 90 mm para 52 × 75 mm.\nPrenda a placa na bancada, serre devagar entre duas fileiras de furos e lixe a borda.\nUse óculos e máscara: o pó de fibra de vidro irrita.",
+   "do": {
+    "tool": "hacksaw",
+    "in": "clamps",
+    "scrap": [
+     "90 mm",
+     "70 mm",
+     "1.6 mm",
+     "#2f7d4f"
+    ],
+    "along": [
+     [
+      [
+       "30 mm",
+       "-35 mm",
+       "1.6 mm"
+      ],
+      [
+       "30 mm",
+       "35 mm",
+       "1.6 mm"
+      ]
+     ],
+     [
+      [
+       "-45 mm",
+       "17 mm",
+       "1.6 mm"
+      ],
+      [
+       "30 mm",
+       "17 mm",
+       "1.6 mm"
+      ]
+     ]
+    ]
+   }
+  }
+ ],
+ "steps": [
+  {
+   "title": "Solde os soquetes, o borne e os pinos",
+   "note": "Vá pela placa do desenho: soquetes do ESP32 à esquerda, do driver à direita, borne azul em cima.\nSolde também os pinos MOTOR e CHAVE e os dois pinos do jumper.\nPara os soquetes ficarem retos, encaixe o ESP32 e o driver enquanto solda só as pontas. Depois tire os dois.\nEscreva MOTOR, CHAVE e 12 V ao lado de cada um, e + e − no borne.",
+   "moves": [
+    {
+     "on": "placa",
+     "up": "+y"
+    }
+   ],
+   "do": {
+    "tool": "soldering_iron",
+    "body": "placa",
+    "from": "+y",
+    "at": [
+     [
+      "-27.8 mm",
+      "48.8 mm",
+      "9.3 mm"
+     ],
+     [
+      "7.8 mm",
+      "48.8 mm",
+      "9.3 mm"
+     ],
+     [
+      "-27.8 mm",
+      "48.8 mm",
+      "34.7 mm"
+     ],
+     [
+      "7.8 mm",
+      "48.8 mm",
+      "34.7 mm"
+     ],
+     [
+      "20.6 mm",
+      "48.8 mm",
+      "15.1 mm"
+     ],
+     [
+      "33.4 mm",
+      "48.8 mm",
+      "15.1 mm"
+     ],
+     [
+      "26.5 mm",
+      "48.8 mm",
+      "51 mm"
+     ],
+     [
+      "31.5 mm",
+      "48.8 mm",
+      "51 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "Solde o conversor e o capacitor",
+   "note": "O conversor fica deitado entre os soquetes do ESP32, embaixo dele. O seu pode ser maior que o do desenho: cabe até 22 mm de largura e 8 mm de altura.\nCapacitor: a faixa clara é o negativo. Perna positiva no lado do borne.\nCorte as pernas rentes.",
+   "moves": [
+    {
+     "on": "placa",
+     "up": "-y"
+    },
+    {
+     "add": "conversor",
+     "on": "placa",
+     "from": "-y"
+    },
+    {
+     "add": "cap",
+     "on": "placa",
+     "from": "-y"
+    }
+   ],
+   "solder": {
+    "parts": [
+     "cap"
+    ],
+    "on": "placa",
+    "trim": true
+   }
+  },
+  {
+   "title": "Ligue os 12 V por baixo",
+   "note": "Fio grosso, por baixo da placa.\nVermelho: borne + ao VMOT do driver, à perna + do capacitor e ao IN+ do conversor.\nPreto: borne − ao GND ao lado do VMOT, à perna − do capacitor e ao IN− do conversor.",
+   "wires": [
+    {
+     "color": "#d23a2e",
+     "d": "1.4 mm",
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      "placa",
+      "26.5 mm",
+      "19 mm",
+      "-0.4 mm"
+     ],
+     "to": [
+      "placa",
+      "20.65 mm",
+      "-16.89 mm",
+      "-0.4 mm"
+     ]
+    },
+    {
+     "color": "#23262b",
+     "d": "1.4 mm",
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      "placa",
+      "31.5 mm",
+      "19 mm",
+      "-0.4 mm"
+     ],
+     "to": [
+      "placa",
+      "20.65 mm",
+      "-14.35 mm",
+      "-0.4 mm"
+     ]
+    },
+    {
+     "color": "#d23a2e",
+     "d": "1.4 mm",
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      "placa",
+      "26.5 mm",
+      "19 mm",
+      "-0.4 mm"
+     ],
+     "to": [
+      "placa",
+      "15.25 mm",
+      "17 mm",
+      "-0.4 mm"
+     ]
+    },
+    {
+     "color": "#23262b",
+     "d": "1.4 mm",
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      "placa",
+      "31.5 mm",
+      "19 mm",
+      "-0.4 mm"
+     ],
+     "to": [
+      "placa",
+      "12.75 mm",
+      "17 mm",
+      "-0.4 mm"
+     ]
+    },
+    {
+     "color": "#d23a2e",
+     "d": "1.4 mm",
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      "placa",
+      "15.25 mm",
+      "17 mm",
+      "-0.4 mm"
+     ],
+     "to": [
+      "placa",
+      "-2.6 mm",
+      "-6 mm",
+      "-0.4 mm"
+     ]
+    },
+    {
+     "color": "#23262b",
+     "d": "1.4 mm",
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      "placa",
+      "12.75 mm",
+      "17 mm",
+      "-0.4 mm"
+     ],
+     "to": [
+      "placa",
+      "-2.6 mm",
+      "-14 mm",
+      "-0.4 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ligue os 5 V e o terra",
+   "note": "Vermelho: OUT+ do conversor ao VIN do ESP32, passando pelos dois pinos do jumper.\nPreto: OUT− ao GND do ESP32, e daí ao outro GND do driver, ao lado do FLT.\nNunca use o cabo USB com o jumper no lugar.",
+   "wires": [
+    {
+     "color": "#d23a2e",
+     "d": "1.2 mm",
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      "placa",
+      "-17.4 mm",
+      "-6 mm",
+      "-0.4 mm"
+     ],
+     "to": [
+      "placa",
+      "-27.78 mm",
+      "2.7 mm",
+      "-0.4 mm"
+     ]
+    },
+    {
+     "color": "#23262b",
+     "d": "1.2 mm",
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      "placa",
+      "-17.4 mm",
+      "-14 mm",
+      "-0.4 mm"
+     ],
+     "to": [
+      "placa",
+      "-25.24 mm",
+      "-22.7 mm",
+      "-0.4 mm"
+     ]
+    },
+    {
+     "color": "#23262b",
+     "d": "1.2 mm",
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      "placa",
+      "-25.24 mm",
+      "2.7 mm",
+      "-0.4 mm"
+     ],
+     "to": [
+      "placa",
+      "20.65 mm",
+      "0.89 mm",
+      "-0.4 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ligue os sinais do driver",
+   "note": "GPIO 19 → STEP. GPIO 18 → DIR. GPIO 4 → EN, para soltar o motor parado.\n3V3 → RST, SLP e M2, os três juntos. M0, M1 e FLT ficam sem fio.\nLeia os nomes no seu driver: EN e VMOT ficam na mesma ponta.",
+   "wires": [
+    {
+     "color": "#e0b400",
+     "d": "1.0 mm",
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      "placa",
+      "-4.92 mm",
+      "-22.7 mm",
+      "-0.4 mm"
+     ],
+     "to": [
+      "placa",
+      "33.35 mm",
+      "-1.65 mm",
+      "-0.4 mm"
+     ]
+    },
+    {
+     "color": "#2f8f4f",
+     "d": "1.0 mm",
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      "placa",
+      "-7.46 mm",
+      "-22.7 mm",
+      "-0.4 mm"
+     ],
+     "to": [
+      "placa",
+      "33.35 mm",
+      "0.89 mm",
+      "-0.4 mm"
+     ]
+    },
+    {
+     "color": "#8a5ad0",
+     "d": "1.0 mm",
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      "placa",
+      "-17.62 mm",
+      "-22.7 mm",
+      "-0.4 mm"
+     ],
+     "to": [
+      "placa",
+      "33.35 mm",
+      "-16.89 mm",
+      "-0.4 mm"
+     ]
+    },
+    {
+     "color": "#e8762c",
+     "d": "1.0 mm",
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      "placa",
+      "-27.78 mm",
+      "-22.7 mm",
+      "-0.4 mm"
+     ],
+     "to": [
+      "placa",
+      "33.35 mm",
+      "-9.27 mm",
+      "-0.4 mm"
+     ]
+    },
+    {
+     "color": "#e8762c",
+     "d": "1.0 mm",
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      "placa",
+      "33.35 mm",
+      "-9.27 mm",
+      "-0.4 mm"
+     ],
+     "to": [
+      "placa",
+      "33.35 mm",
+      "-6.73 mm",
+      "-0.4 mm"
+     ]
+    },
+    {
+     "color": "#e8762c",
+     "d": "1.0 mm",
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      "placa",
+      "33.35 mm",
+      "-6.73 mm",
+      "-0.4 mm"
+     ],
+     "to": [
+      "placa",
+      "33.35 mm",
+      "-4.19 mm",
+      "-0.4 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ligue os pinos MOTOR e CHAVE",
+   "note": "MOTOR, vista pelo lado das peças, da esquerda para a direita: B2, B1, A1, A2 do driver. Por baixo, a ordem fica espelhada.\nCHAVE: um pino no GPIO 33, o outro no GND do ESP32.",
+   "wires": [
+    {
+     "color": "#2f6fd0",
+     "d": "1.0 mm",
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      "placa",
+      "20.65 mm",
+      "-11.81 mm",
+      "-0.4 mm"
+     ],
+     "to": [
+      "placa",
+      "-3.81 mm",
+      "18 mm",
+      "-0.4 mm"
+     ]
+    },
+    {
+     "color": "#2f6fd0",
+     "d": "1.0 mm",
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      "placa",
+      "20.65 mm",
+      "-9.27 mm",
+      "-0.4 mm"
+     ],
+     "to": [
+      "placa",
+      "-1.27 mm",
+      "18 mm",
+      "-0.4 mm"
+     ]
+    },
+    {
+     "color": "#2f8f4f",
+     "d": "1.0 mm",
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      "placa",
+      "20.65 mm",
+      "-6.73 mm",
+      "-0.4 mm"
+     ],
+     "to": [
+      "placa",
+      "1.27 mm",
+      "18 mm",
+      "-0.4 mm"
+     ]
+    },
+    {
+     "color": "#2f8f4f",
+     "d": "1.0 mm",
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      "placa",
+      "20.65 mm",
+      "-4.19 mm",
+      "-0.4 mm"
+     ],
+     "to": [
+      "placa",
+      "3.81 mm",
+      "18 mm",
+      "-0.4 mm"
+     ]
+    },
+    {
+     "color": "#ffffff",
+     "d": "1.0 mm",
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      "placa",
+      "-16.73 mm",
+      "18 mm",
+      "-0.4 mm"
+     ],
+     "to": [
+      "placa",
+      "-7.46 mm",
+      "2.7 mm",
+      "-0.4 mm"
+     ]
+    },
+    {
+     "color": "#23262b",
+     "d": "1.0 mm",
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      "placa",
+      "-19.27 mm",
+      "18 mm",
+      "-0.4 mm"
+     ],
+     "to": [
+      "placa",
+      "-25.24 mm",
+      "2.7 mm",
+      "-0.4 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Solde a tomada e confira a polaridade",
+   "note": "25 cm de fio na tomada: vermelho no pino do centro, preto no de fora. Cubra com fita isolante.\nCom as pontas soltas e afastadas, ligue a fonte e meça: vermelho no positivo do multímetro deve dar +12 V. Se der −12 V, não use essa fonte assim.\nDesligue da tomada. Só então aperte no borne: vermelho no +, preto no −. Trocado, o capacitor pode estourar.",
+   "moves": [
+    {
+     "on": "jack",
+     "up": "-y"
+    },
+    {
+     "tool": "soldering_iron",
+     "body": "jack",
+     "from": "-y",
+     "at": [
+      [
+       "2 mm",
+       "57.4 mm",
+       "24 mm"
+      ],
+      [
+       "-2 mm",
+       "57.4 mm",
+       "24 mm"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Confira a placa e acerte 5,0 V",
+   "note": "Ainda sem ESP32 e sem driver, com óculos e com o jumper no lugar.\nCom o multímetro em continuidade: borne + e − não podem apitar juntos, nem VIN e GND.\nLigue os 12 V no borne e gire o trimpot do conversor até ler 5,0 V no VIN. Se ler 0 V, pare e procure o defeito, sem girar mais.\nDesligue da tomada.",
+   "moves": [
+    {
+     "on": "placa",
+     "up": "-y"
+    }
+   ],
+   "do": {
+    "tool": "screwdriver",
+    "does": "nothing",
+    "on": "conversor.trimpot",
+    "from": "-y"
+   }
+  },
+  {
+   "title": "Encaixe o ESP32 e o driver",
+   "note": "Sempre com a fonte fora da tomada.\nESP32: antena para o lado do driver, pino VIN no soquete dos 5 V.\nDriver: VMOT no soquete dos 12 V vermelho. Ao contrário ele queima.\nCole o dissipador no chip, sem tocar nos pinos.",
+   "moves": [
+    {
+     "add": "esp",
+     "on": "placa",
+     "from": "-y"
+    },
+    {
+     "add": "drv",
+     "on": "placa",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Regule a corrente do driver",
+   "note": "Motor desligado, 12 V ligados.\nMeça entre o trimpot do driver e o GND. Gire devagar até 0,50 V: cerca de 1 A.\nQuente demais, o motor pode amolecer o plástico em volta, porque fica fechado. Só suba se ele perder força bombeando, e nunca passe de 0,60 V.\nDesligue da tomada.",
+   "do": {
+    "tool": "screwdriver",
+    "does": "nothing",
+    "on": "drv.trimpot",
+    "from": "-y"
+   }
+  },
+  {
+   "title": "Teste o motor na bancada",
+   "note": "O eixo já vem no motor.\nNo teste 02-motor, da pasta codigo do projeto DrinkAi, troque PINO_EN de -1 para 4. Sem isso o motor fica ligado sem parar e esquenta.\nGrave pelo USB, com a fonte fora da tomada e sem o jumper. A tomada USB fica escondida depois de montar.\nAche os pares: dois fios que apitam no multímetro são uma bobina. Uma vai em B2 e B1, a outra em A1 e A2.\nTire o USB, ponha o jumper e só então ligue a fonte: uma volta para cada lado. Se só tremer, tire a fonte da tomada e troque os pares.\nDeixe o jumper no lugar.",
+   "moves": [
+    {
+     "on": "motor",
+     "up": "+z"
+    },
+    {
+     "add": "eixo",
+     "on": "motor",
+     "from": "+z"
+    }
+   ],
+   "show": [
+    "placa",
+    "motor"
+   ]
+  },
+  {
+   "title": "Ponha os roletes nos rotores",
+   "note": "Rotor de cabeça para baixo, quatro roletes em cada um.\nUm tico de vaselina em cada pino: o rolete gira leve e não cai ao virar.\nLimpe o que escorrer, porque vaselina incha a mangueira.\nRolete preso? Lixe o pino de leve.",
+   "moves": [
+    {
+     "on": "rotores[0]",
+     "up": "-z"
+    },
+    {
+     "add": [
+      "roletes[0]",
+      "roletes[1]",
+      "roletes[2]",
+      "roletes[3]"
+     ],
+     "on": "rotores[0]",
+     "from": "-z"
+    },
+    {
+     "add": [
+      "roletes[4]",
+      "roletes[5]",
+      "roletes[6]",
+      "roletes[7]"
+     ],
+     "on": "rotores[1]",
+     "from": "-z"
+    },
+    {
+     "add": [
+      "roletes[8]",
+      "roletes[9]",
+      "roletes[10]",
+      "roletes[11]"
+     ],
+     "on": "rotores[2]",
+     "from": "-z"
+    },
+    {
+     "add": [
+      "roletes[12]",
+      "roletes[13]",
+      "roletes[14]",
+      "roletes[15]"
+     ],
+     "on": "rotores[3]",
+     "from": "-z"
+    },
+    {
+     "add": [
+      "roletes[16]",
+      "roletes[17]",
+      "roletes[18]",
+      "roletes[19]"
+     ],
+     "on": "rotores[4]",
+     "from": "-z"
+    },
+    {
+     "add": [
+      "roletes[20]",
+      "roletes[21]",
+      "roletes[22]",
+      "roletes[23]"
+     ],
+     "on": "rotores[5]",
+     "from": "-z"
+    },
+    {
+     "add": [
+      "roletes[24]",
+      "roletes[25]",
+      "roletes[26]",
+      "roletes[27]"
+     ],
+     "on": "rotores[6]",
+     "from": "-z"
+    },
+    {
+     "add": [
+      "roletes[28]",
+      "roletes[29]",
+      "roletes[30]",
+      "roletes[31]"
+     ],
+     "on": "rotores[7]",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Parafuse o prato na coluna",
+   "note": "Coluna em pé, com a gruta do copo para a frente.\nO poço de parafuso sozinho fica atrás.\nTrês parafusos, por cima. Eles abrem rosca no plástico: pare assim que encostar.",
+   "moves": [
+    {
+     "on": "coluna",
+     "up": "+z"
+    },
+    {
+     "add": "prato",
+     "on": "coluna",
+     "from": "+z"
+    },
+    {
+     "add": "parafusos[4]",
+     "on": "coluna",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "parafusos[5]",
+     "on": "coluna",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "parafusos[6]",
+     "on": "coluna",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Corte e numere as mangueiras",
+   "note": "Use só silicone de grau alimentício.\n1, 2 e 3: 60 cm. 4, 5 e 7: 55 cm. 6: 50 cm. 8: 45 cm.\nÍmpares ficam à direita e pares à esquerda, contando de trás para a frente.\nCorte reto e ponha fita com o número perto de cada ponta.",
+   "do": {
+    "tool": "scissors",
+    "scrap": [
+     "600 mm",
+     "4 mm",
+     "4 mm",
+     "#f2f2ee"
+    ],
+    "along": [
+     [
+      "-250 mm",
+      "-3 mm",
+      "4 mm"
+     ],
+     [
+      "-250 mm",
+      "3 mm",
+      "4 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "Passe as mangueiras pelo prato",
+   "note": "Uma por pista, na ordem do desenho.\nDesça a ponta pelo furo ao lado da pista. Por baixo da coluna, puxe até o bico e empurre para fora: deixe 3 mm à mostra.\n1, 4 e 5 vão na fileira de cima dos bicos. 6, 2, 3 e 7, na de baixo. A 8 desce reta, à esquerda.\nDeite o resto na pista, sem torcer, e prenda na borda entre os dois dentes.",
+   "moves": [
+    {
+     "add": "mangueira_1",
+     "on": "prato",
+     "from": "+z"
+    },
+    {
+     "add": "mangueira_2",
+     "on": "prato",
+     "from": "+z"
+    },
+    {
+     "add": "mangueira_3",
+     "on": "prato",
+     "from": "+z"
+    },
+    {
+     "add": "mangueira_4",
+     "on": "prato",
+     "from": "+z"
+    },
+    {
+     "add": "mangueira_5",
+     "on": "prato",
+     "from": "+z"
+    },
+    {
+     "add": "mangueira_6",
+     "on": "prato",
+     "from": "+z"
+    },
+    {
+     "add": "mangueira_7",
+     "on": "prato",
+     "from": "+z"
+    },
+    {
+     "add": "mangueira_8",
+     "on": "prato",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Encaixe os oito rotores",
+   "note": "Ponto da cabeça para fora.\nGire de um lado para o outro enquanto empurra, até a aba encostar no prato.\nO tubo deve ficar inteiro atrás dos roletes, sem dobra.",
+   "moves": [
+    {
+     "add": "rotores[0]",
+     "on": "prato",
+     "from": "+z"
+    },
+    {
+     "add": "rotores[1]",
+     "on": "prato",
+     "from": "+z"
+    },
+    {
+     "add": "rotores[2]",
+     "on": "prato",
+     "from": "+z"
+    },
+    {
+     "add": "rotores[3]",
+     "on": "prato",
+     "from": "+z"
+    },
+    {
+     "add": "rotores[4]",
+     "on": "prato",
+     "from": "+z"
+    },
+    {
+     "add": "rotores[5]",
+     "on": "prato",
+     "from": "+z"
+    },
+    {
+     "add": "rotores[6]",
+     "on": "prato",
+     "from": "+z"
+    },
+    {
+     "add": "rotores[7]",
+     "on": "prato",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Teste cada bomba com um sopro",
+   "note": "Segure o rotor no lugar e sopre na mangueira: não pode passar ar.\nDê uma volta no rotor com a mão e sopre de novo.\nPassou ar? Veja se o tubo subiu na pista antes de trocar os roletes.\nDeixe todos os pontos para fora no fim.",
+   "show": [
+    "rotores",
+    "prato"
+   ]
+  },
+  {
+   "title": "Solde e encaixe a chave",
+   "note": "Corte dois fios de 35 cm. Solde um em C e outro em NO, e cubra com fita isolante.\nNa outra ponta, emende o cabinho com plugue de 2 vias.\nPasse os fios pelo furo da vaga e aperte a chave no lugar, com a alavanca para cima.",
+   "moves": [
+    {
+     "on": "chave",
+     "up": "-z"
+    },
+    {
+     "tool": "soldering_iron",
+     "body": "chave",
+     "from": "-z",
+     "at": [
+      [
+       "48.2 mm",
+       "48.2 mm",
+       "192.8 mm"
+      ],
+      [
+       "44 mm",
+       "44 mm",
+       "192.8 mm"
+      ]
+     ]
+    },
+    {
+     "on": "prato",
+     "up": "+z"
+    },
+    {
+     "add": "chave",
+     "on": "prato",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Pendure o motor na tampa",
+   "note": "Motor embaixo, eixo saindo pelo meio da tampa.\nConector do motor virado para trás, no lado oposto à gruta.\nQuatro parafusos por cima. A cabeça deve ficar rente, para o braço passar.",
+   "moves": [
+    {
+     "on": "tampa",
+     "up": "-z"
+    },
+    {
+     "add": "motor",
+     "on": "tampa",
+     "from": "-z"
+    },
+    {
+     "on": "tampa",
+     "up": "+z"
+    },
+    {
+     "add": "parafusos[0]",
+     "on": "motor",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "parafusos[1]",
+     "on": "motor",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "parafusos[2]",
+     "on": "motor",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "parafusos[3]",
+     "on": "motor",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Encaixe a tampa com o motor",
+   "note": "Desça o cabo do motor primeiro, pelo vão quadrado.\nCada cabeça de rotor entra no seu furo, e a chave, na janela dela.\nAperte a borda junto de cada gancho até os quatro clicarem.\nGire cada cabeça: a fenda deve continuar os trilhos da tampa, com o ponto para fora.",
+   "moves": [
+    {
+     "add": "tampa",
+     "on": "prato",
+     "from": "+z",
+     "by": "snap"
+    }
+   ]
+  },
+  {
+   "title": "Prenda a tomada na coluna",
+   "note": "Fonte fora da tomada. Solte os fios do borne.\nPasse os fios por trás da coluna, depois a tomada.\nPor dentro, enfie a porca pelos fios e aperte.",
+   "moves": [
+    {
+     "on": "coluna",
+     "up": "+z"
+    },
+    {
+     "add": "jack",
+     "on": "coluna",
+     "from": "+y",
+     "by": "screw",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Desça a placa nos trilhos da base",
+   "note": "Confira se o jumper está no lugar.\nPeças viradas para o lado do copo, borne para cima.\nEla entra na ranhura e fica em pé, sem parafuso.",
+   "moves": [
+    {
+     "on": "base",
+     "up": "+z"
+    },
+    {
+     "add": "placa",
+     "on": "base",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Ligue os três cabos",
+   "note": "Deite a máquina de lado sobre um pano, com a base ao lado.\nMOTOR: plugue de 4 vias, na ordem que funcionou no teste.\nCHAVE: plugue de 2 vias, em qualquer posição.\n12 V: vermelho no + do borne, preto no −. Puxe de leve para conferir.\nPrenda os cabos longe do motor, que esquenta.",
+   "wires": [
+    {
+     "color": [
+      "#2f6fd0",
+      "#d23a2e",
+      "#2f8f4f",
+      "#23262b"
+     ],
+     "d": "1.2 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      [
+       "motor",
+       "-3.8 mm",
+       "20.8 mm",
+       "-36 mm"
+      ],
+      [
+       "motor",
+       "3.8 mm",
+       "20.8 mm",
+       "-36 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "-3.81 mm",
+       "18 mm",
+       "9.8 mm"
+      ],
+      [
+       "placa",
+       "3.81 mm",
+       "18 mm",
+       "9.8 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#ffffff",
+      "#23262b"
+     ],
+     "d": "1.2 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      [
+       "chave",
+       "2 mm",
+       0,
+       "-0.4 mm"
+      ],
+      [
+       "chave",
+       "4.5 mm",
+       0,
+       "-0.4 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "-16.73 mm",
+       "18 mm",
+       "9.8 mm"
+      ],
+      [
+       "placa",
+       "-19.27 mm",
+       "18 mm",
+       "9.8 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#d23a2e",
+      "#23262b"
+     ],
+     "d": "1.6 mm",
+     "ends": [
+      "attached",
+      "screw"
+     ],
+     "from": [
+      [
+       "jack",
+       "2 mm",
+       0,
+       "-15.4 mm"
+      ],
+      [
+       "jack",
+       "-2 mm",
+       0,
+       "-15.4 mm"
+      ]
+     ],
+     "to": [
+      [
+       "placa",
+       "26.5 mm",
+       "19 mm",
+       "11.8 mm"
+      ],
+      [
+       "placa",
+       "31.5 mm",
+       "19 mm",
+       "11.8 mm"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Feche a base por baixo",
+   "note": "O murinho da base entra por dentro da gruta e centra a coluna.\nVeja se nenhum fio ou mangueira ficou preso na borda.\nTrês parafusos, por baixo. Pare assim que encostar.",
+   "moves": [
+    {
+     "on": "coluna",
+     "up": "-z"
+    },
+    {
+     "add": "base",
+     "on": "coluna",
+     "from": "-z"
+    },
+    {
+     "add": "parafusos[7]",
+     "on": "coluna",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "parafusos[8]",
+     "on": "coluna",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "parafusos[9]",
+     "on": "coluna",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Ponha o braço na catraca",
+   "note": "Máquina em pé, fora da tomada.\nO anel grande vai em volta do eixo, e o pequeno, em cima de uma bomba.\nVisto de cima, empurre o braço no sentido horário: ele estala a cada bomba. No outro sentido, ele trava.\nVeja se as duas linguetas voltam sozinhas. Se não, passe uma lâmina fina nas fendas.",
+   "moves": [
+    {
+     "on": "tampa",
+     "up": "+z"
+    },
+    {
+     "add": "braco",
+     "on": "tampa",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Encaixe a lua no braço",
+   "note": "Desça a lua no anel pequeno, com o desenho para cima.\nGire até os dois pinos caírem na fenda do rotor.\nUm tico de vaselina em cada pino ajuda.",
+   "moves": [
+    {
+     "add": "lua",
+     "on": "braco",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Aperte o sol no eixo do motor",
+   "note": "Alinhe a parte chata do furo com a do eixo.\nCase os dentes com os da lua e empurre reto, com a mão.\nFrouxo: imprima com “Furo do eixo” 0,1 mm menor. Não entra: 0,1 mm maior. Não bata.",
+   "moves": [
+    {
+     "add": "sol",
+     "on": "eixo",
+     "from": "+z",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Confira os dois sentidos com a mão",
+   "note": "Fora da tomada, gire o sol devagar.\nHorário: o braço anda para a próxima bomba.\nAnti-horário: o braço fica parado, a lua gira e a bomba embaixo dela gira junto.\nSe o braço voltar, veja se as duas linguetas se movem livres, sem rebarba.",
+   "do": {
+    "tool": "hand",
+    "does": "nothing",
+    "on": "sol.copa"
+   }
+  },
+  {
+   "title": "Feche a cobertura",
+   "note": "Ela tapa as engrenagens. Desça reto e gire devagar até as quatro travas caírem nos recortes da borda da tampa.\nGire mais um pouco no sentido horário, até o clique.\nPara abrir: fonte fora da tomada, gire no sentido contrário e levante reto. Não subiu? Feche, ligue e tire da tomada enquanto ela bombeia.\nNão desce? A lua parou entre dois sabores. Fora da tomada, gire o sol no sentido horário até o braço estalar e volte até ele travar.\nA máquina não para sozinha sem a cobertura. Com ela fora, nunca ligue a fonte.",
+   "moves": [
+    {
+     "on": "tampa",
+     "up": "+z"
+    },
+    {
+     "add": "cobertura",
+     "on": "tampa",
+     "from": "+z",
+     "by": "snap"
+    }
+   ]
+  },
+  {
+   "title": "Fure as oito tampinhas",
+   "note": "Use óculos. Ponha a tampinha num pedaço de madeira e prenda com grampo, fora da garrafa.\nUm furo de 4 mm no centro, para a mangueira, e um de 1 mm ao lado, para o ar entrar.\nSem o furo de ar, a garrafa murcha e a dose diminui. Tire as rebarbas e lave.",
+   "do": [
+    {
+     "tool": "drill",
+     "in": "scrap_board",
+     "scrap": [
+      "30 mm",
+      "11.5 mm",
+      "#f4f6f7"
+     ],
+     "at": [
+      0,
+      0,
+      "11.5 mm"
+     ],
+     "d": "4 mm"
+    },
+    {
+     "tool": "drill",
+     "in": "scrap_board",
+     "scrap": [
+      "30 mm",
+      "11.5 mm",
+      "#f4f6f7"
+     ],
+     "at": [
+      "8 mm",
+      0,
+      "11.5 mm"
+     ],
+     "d": "1 mm"
+    }
+   ]
+  },
+  {
+   "title": "Encaixe os aros na base",
+   "note": "Chegue cada aro pelo lado e desça a lingueta no rasgo da borda.\nSão só encaixados: levante a máquina pela coluna, nunca pelos aros nem pela cobertura, e sem as garrafas.",
+   "moves": [
+    {
+     "on": "base",
+     "up": "+z"
+    },
+    {
+     "add": "aros[0]",
+     "on": "base",
+     "from": [
+      0.30237,
+      0.953191,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      "6 mm"
+     ]
+    },
+    {
+     "add": "aros[1]",
+     "on": "base",
+     "from": [
+      -0.30237,
+      0.953191,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      "6 mm"
+     ]
+    },
+    {
+     "add": "aros[2]",
+     "on": "base",
+     "from": [
+      0.79653,
+      0.604599,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      "6 mm"
+     ]
+    },
+    {
+     "add": "aros[3]",
+     "on": "base",
+     "from": [
+      -0.79653,
+      0.604599,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      "6 mm"
+     ]
+    },
+    {
+     "add": "aros[4]",
+     "on": "base",
+     "from": [
+      0.999391,
+      0.034899,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      "6 mm"
+     ]
+    },
+    {
+     "add": "aros[5]",
+     "on": "base",
+     "from": [
+      -0.999391,
+      0.034899,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      "6 mm"
+     ]
+    },
+    {
+     "add": "aros[6]",
+     "on": "base",
+     "from": [
+      0.836764,
+      -0.547563,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      "6 mm"
+     ]
+    },
+    {
+     "add": "aros[7]",
+     "on": "base",
+     "from": [
+      -0.836764,
+      -0.547563,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      "6 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ponha as garrafas e as mangueiras",
+   "note": "Garrafa 1 atrás à direita, 2 atrás à esquerda, e assim até a 7 e a 8 na frente.\nPasse cada mangueira pela tampinha de mesmo número, até o fundo da garrafa.\nEncha só até a linha em volta da coluna, a {coluna.nivel as length} da mesa. Mais que isso, o líquido pode descer sozinho para o copo.\nPara tirar uma garrafa, levante até sair do aro e puxe para fora.\nEscreva o sabor em cada garrafa, para ninguém beber a essência pura.\nComece só com água, meia garrafa em cada uma.",
+   "moves": [
+    {
+     "add": "garrafa_1",
+     "on": "aros[0]",
+     "from": [
+      0.30237,
+      0.953191,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      "18 mm"
+     ]
+    },
+    {
+     "add": "garrafa_2",
+     "on": "aros[1]",
+     "from": [
+      -0.30237,
+      0.953191,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      "18 mm"
+     ]
+    },
+    {
+     "add": "garrafa_3",
+     "on": "aros[2]",
+     "from": [
+      0.79653,
+      0.604599,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      "18 mm"
+     ]
+    },
+    {
+     "add": "garrafa_4",
+     "on": "aros[3]",
+     "from": [
+      -0.79653,
+      0.604599,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      "18 mm"
+     ]
+    },
+    {
+     "add": "garrafa_5",
+     "on": "aros[4]",
+     "from": [
+      0.999391,
+      0.034899,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      "18 mm"
+     ]
+    },
+    {
+     "add": "garrafa_6",
+     "on": "aros[5]",
+     "from": [
+      -0.999391,
+      0.034899,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      "18 mm"
+     ]
+    },
+    {
+     "add": "garrafa_7",
+     "on": "aros[6]",
+     "from": [
+      0.836764,
+      -0.547563,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      "18 mm"
+     ]
+    },
+    {
+     "add": "garrafa_8",
+     "on": "aros[7]",
+     "from": [
+      -0.836764,
+      -0.547563,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      "18 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Faça o primeiro teste com água",
+   "note": "Cobertura fechada, copo no lugar, teste 02-motor gravado. Só então ponha a fonte na tomada.\nNum sentido o braço estala a cada bomba, oito por volta. No outro, a máquina bombeia onde parou.\nTeste por no máximo 5 minutos e deixe esfriar: o motor fica fechado e a coluna amolece com calor. Se a coluna ou a tampa esquentar, pare e baixe a corrente do driver.\nA primeira volta depois de ligar é com DIR = HIGH: anote o que ela fez.\nTire a fonte da tomada, abra a cobertura e procure pingos em cada bomba. Seque bem e feche antes de ligar de novo.\nNão há botão de desligar e o teste não para sozinho: fique por perto e tire a fonte da tomada quando acabar.",
+   "show": [
+    "cobertura",
+    "coluna",
+    "garrafa_1"
+   ]
+  },
+  {
+   "title": "Anote os números para o programa",
+   "note": "O programa completo desta máquina ainda não existe. O teste só prova a mecânica.\nUm sabor adiante: 45 graus, ou 400 micropassos.\nNo fim, passe mais 15 graus (133 micropassos) e volte os mesmos 15. É na volta que a lingueta trava no dente: passando menos, o braço pode voltar para o sabor anterior.\nA chave fecha quando o braço passa atrás, à direita. A parada seguinte é a garrafa 3. Depois vêm 5, 7, 8, 6, 4, 2 e 1, no sentido horário visto de cima.\nSolte o motor (EN, GPIO 4) sempre que a máquina parar.",
+   "show": [
+    "braco",
+    "chave",
+    "tampa"
+   ]
+  },
+  {
+   "title": "Meça a dose de cada bomba",
+   "note": "O teste 02-motor não serve aqui: ele não escolhe o sabor. Faça com a mão, com a fonte fora da tomada e sem a cobertura.\nGire o sol no sentido horário até a bomba que quer medir. No sentido anti-horário, ela bombeia.\nEncha a mangueira até pingar. Zere a balança com um copinho.\nGire 30 voltas no sentido anti-horário e pese: 1 g de água é 1 ml.\nPela conta, saem perto de {pi * (1 mm)^2 * 2 * pi * (prato.pista_r - prato.tubo_d / 2) * 0.75 / 1.5 * 30 as volume (ml)}. Use o seu número, não o da conta.\nRepita nas oito, porque cada uma sai um pouco diferente.",
+   "do": {
+    "tool": "scale",
+    "does": "nothing",
+    "scrap": [
+     "50 mm",
+     "60 mm",
+     "#e3f4f6"
+    ]
+   }
+  },
+  {
+   "title": "Lave tudo antes de beber",
+   "note": "Passe água morna com detergente neutro por todas as mangueiras, depois muita água limpa. Enquanto não há programa, gire o sol com a mão, com a fonte fora da tomada.\nOlhe as mangueiras todo mês, pelo lado de fora e nas bombas. Troque na primeira rachadura ou pingo: elas passam perto da placa.\nLave de novo a cada troca de essência e ao menos uma vez por semana. Parou uns dias? Jogue fora a primeira dose e lave: a essência fica parada na mangueira.\nSó a mangueira e a garrafa devem tocar a bebida. Siga a dose do rótulo: 5 ml pode ser demais para uma concentrada.\nA cobertura sai para lavar, com a fonte fora da tomada. Use água morna e a mão: na lava-louça ela entorta.\nLimpe respingos na tampa logo e seque antes de fechar."
+  },
+  {
+   "title": "Tire um rotor nesta ordem",
+   "note": "1. Fonte fora da tomada e copo embaixo dos bicos.\n2. Desrosque a tampinha e tire a mangueira de dentro da garrafa.\n3. Abra a cobertura e puxe o sol, a lua e o braço para cima.\n4. Solte os quatro ganchos, levante a tampa com o motor e só então puxe o rotor.\nCom o nível abaixo da linha da coluna, devem cair só uns pingos. Acima dela, a garrafa pode escorrer para o copo.",
+   "show": [
+    "rotores",
+    "prato",
+    "mangueira_1"
+   ]
+  }
+ ],
+ "flexible": [
+  "mangueira_1",
+  "mangueira_2",
+  "mangueira_3",
+  "mangueira_4",
+  "mangueira_5",
+  "mangueira_6",
+  "mangueira_7",
+  "mangueira_8"
+ ]
+}

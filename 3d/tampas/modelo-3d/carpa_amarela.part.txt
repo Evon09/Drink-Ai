@@ -1,0 +1,13 @@
+partdown 3
+part "Carpa amarela" {
+  material "PETG"
+  color "#e8b84a"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  use molde = part("carpa.part")
+  // Uma cor da primeira à última camada; deita na mesa pela barriga.
+  corpo = import(molde)
+  frame zero = place(origin: [0, 0, 0.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0.2 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

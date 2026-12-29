@@ -1,0 +1,26 @@
+partdown 3
+part "Tampa Dunas" {
+  material "PETG"
+  color "#f6f9fa"
+  made by print(walls: 3, infill: 12)
+  or made by print(process: "SLS"), material "PA12"
+
+  use base = part("tampa_base.part", esp: 16 mm)
+  // Contorno, furos e roscas vêm da base comum a todas as tampas.
+  corpo = import(base)
+  // Distâncias até a beira e até a placa do nome: o relevo morre suave nas duas.
+  let beira = formula(is: min(103.5 mm - sqrt(x * x + y * y), sqrt(x * x + (y + 131 mm) * (y + 131 mm)) - 67.5 mm))
+  let lado = formula(is: max(0, abs(x - 40 mm) - 21 mm))
+  let placa = formula(is: sqrt(lado() * lado() + (y + 42 mm) * (y + 42 mm)) - 6 mm)
+  let calma = formula(is: min(1, min(beira(), max(0, placa())) / 16 mm))
+  // Areia rastelada: dunas largas em S, com sulcos finos que seguem a crista.
+  let onda = formula(is: y + 13 mm * sin(x / 34 mm * 1 rad) + 0.25 * x)
+  let duna = formula(is: 0.6 mm + 3.4 mm * (1 + sin(onda() / 13 mm * 1 rad)) + 0.55 mm * sin(onda() / 0.95 mm * 1 rad))
+  areia = cut(where: [z > 5.4 mm + min(1.7 mm, 1.1 * beira()) + duna() * calma()], detail: 0.8 mm)
+  sketch selo_plano on xy(6 mm) { outline = rect(56 mm, 14 mm, center: [40 mm, -42 mm], corner: 6.99 mm) }
+  selo = extrude(selo_plano, 2.6 mm)
+  sketch nome_plano on xy(8.6 mm) { outline = text("DrinkAi", height: 8 mm, font: bold, at: [40 mm, -46 mm], align: center) }
+  nome = cut(nome_plano, depth: 0.8 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

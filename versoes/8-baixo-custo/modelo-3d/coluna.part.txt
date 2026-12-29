@@ -1,0 +1,73 @@
+partdown 3
+part "Coluna com gruta para o copo" {
+  material "PETG"
+  color "#bfe9ec"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param parede = 1.2 mm in 1.2..2.4 mm "Parede"
+  param aperto_tubo = 3.9 mm in 3.6..4.2 mm "Furo de cada bico: segura a mangueira"
+  param nivel = 145 mm in 120..150 mm "Nível máximo das garrafas"
+  // Quarenta gomos, como uma concha: endurecem a parede fina.
+  let contorno = formula(m, is: circle(r: 70.5 mm - m) + spin(circle(r: 8 mm - m, center: [66 mm, 0]), count: 40))
+  sketch fora_plano on xy(2.4 mm) { outline = contorno(0 mm) }
+  casca = extrude(fora_plano, 177.6 mm)
+  sketch dentro_plano on xy(2.4 mm) { outline = contorno(parede) }
+  oco = cut(dentro_plano)
+  // why: parede da gruta a 45 graus, para imprimir em pé sem suporte; mais grossa onde seguram os bicos.
+  sketch gruta_fora on yz { meio = polygon([[-71.0 mm, 2.4 mm], [-25.0 mm + parede, 2.4 mm], [-25.0 mm + parede, 136.5 mm], [-44.0 mm, 156.7 mm], [-44.0 mm, 163.5 mm], [-60.1 mm, 179.6 mm], [-71.0 mm, 179.6 mm]]) }
+  gruta = revolve(gruta_fora, axis: y, at: -71.0 mm)
+  // Parafusos que prendem a base, por baixo.
+  sketch pes_plano on xy(2.4 mm) { outline = repeat(circle(r: 5.4 mm), at: [[60.945 mm, -31.053 mm], [0.000 mm, 68.400 mm], [-60.945 mm, -31.053 mm]]) }
+  pes = extrude(pes_plano, 12 mm)
+  // Alças inclinadas para os três parafusos do prato.
+  frame quadro_t0 = place(origin: [0, 0, 0], z: [1.00000, -0.00000, 0], x: [0.00000, 1.00000, 0])
+  sketch alca_t0_plano on quadro_t0 { outline = polygon([[61.8 mm, 180.0 mm], [72.6 mm, 180.0 mm], [72.6 mm, 159 mm], [61.8 mm, 170 mm]]) }
+  alca_t0 = extrude(alca_t0_plano, 9 mm, both: true)
+  frame quadro_t1 = place(origin: [0, 0, 0], z: [-0.70711, 0.70711, 0], x: [-0.70711, -0.70711, 0])
+  sketch alca_t1_plano on quadro_t1 { outline = polygon([[61.8 mm, 180.0 mm], [72.6 mm, 180.0 mm], [72.6 mm, 159 mm], [61.8 mm, 170 mm]]) }
+  alca_t1 = extrude(alca_t1_plano, 9 mm, both: true)
+  frame quadro_t2 = place(origin: [0, 0, 0], z: [-0.70711, -0.70711, 0], x: [0.70711, -0.70711, 0])
+  sketch alca_t2_plano on quadro_t2 { outline = polygon([[61.8 mm, 180.0 mm], [72.6 mm, 180.0 mm], [72.6 mm, 159 mm], [61.8 mm, 170 mm]]) }
+  alca_t2 = extrude(alca_t2_plano, 9 mm, both: true)
+  sketch aparo_plano on xy { outline = contorno(0 mm) }
+  aparo = cut(aparo_plano, outside: true)
+  // why: linha de nível. O bico mais baixo sai em z = 159 mm; com a garrafa cheia só até aqui, o líquido volta para ela em vez de descer sozinho quando um rotor sai.
+  sketch nivel_a_plano on xy(nivel - 0.8 mm) { outline = contorno(-0.4 mm) - contorno(0.5 mm) }
+  nivel_a = extrude(nivel_a_plano, 0.4 mm)
+  sketch nivel_b_plano on xy(nivel - 0.4 mm) { outline = contorno(-0.8 mm) - contorno(0.5 mm) }
+  nivel_b = extrude(nivel_b_plano, 0.8 mm)
+  // O vão do copo: poço reto e teto em cone.
+  sketch gruta_dentro on yz { meio = polygon([[-71.0 mm, 0], [-25.0 mm, 0], [-25.0 mm, 136 mm], [-65.0 mm, 176 mm], [-71.0 mm, 176 mm]]) }
+  vao = cut(gruta_dentro, axis: y, at: -71.0 mm)
+  // Sete bicos inclinados e um a prumo.
+  frame bico0 = place(origin: [-6.137 mm, -58.417 mm, 168.000 mm], z: [-0.30998, 0.63555, 0.70711])
+  furo0 = hole(bico0, at: [0, 0], d: aperto_tubo)
+  frame bico1 = place(origin: [0.000 mm, -57.000 mm, 168.000 mm], z: [0.00000, 0.70711, 0.70711])
+  furo1 = hole(bico1, at: [0, 0], d: aperto_tubo)
+  frame bico2 = place(origin: [6.137 mm, -58.417 mm, 168.000 mm], z: [0.30998, 0.63555, 0.70711])
+  furo2 = hole(bico2, at: [0, 0], d: aperto_tubo)
+  frame bico3 = place(origin: [-9.206 mm, -52.125 mm, 161.000 mm], z: [-0.30998, 0.63555, 0.70711])
+  furo3 = hole(bico3, at: [0, 0], d: aperto_tubo)
+  frame bico4 = place(origin: [-3.176 mm, -50.242 mm, 161.000 mm], z: [-0.10696, 0.69897, 0.70711])
+  furo4 = hole(bico4, at: [0, 0], d: aperto_tubo)
+  frame bico5 = place(origin: [3.176 mm, -50.242 mm, 161.000 mm], z: [0.10696, 0.69897, 0.70711])
+  furo5 = hole(bico5, at: [0, 0], d: aperto_tubo)
+  frame bico6 = place(origin: [9.206 mm, -52.125 mm, 161.000 mm], z: [0.30998, 0.63555, 0.70711])
+  furo6 = hole(bico6, at: [0, 0], d: aperto_tubo)
+  frame topo = place(origin: [0, 0, 180.0 mm], z: [0, 0, 1], x: [1, 0, 0])
+  furo_prumo = hole(topo, at: [-9.644 mm, -67.443 mm], d: aperto_tubo, depth: 14 mm)
+  frame piso = place(origin: [0, 0, 2.4 mm], z: [0, 0, -1], x: [1, 0, 0])
+  roscas_base = hole(piso, at: [[59.252 mm, 30.190 mm], [0.000 mm, -66.500 mm], [-59.252 mm, 30.190 mm]], d: 2.7 mm, depth: 9 mm)
+  roscas_topo = hole(topo, at: [[0.000 mm, 66.500 mm], [-47.023 mm, -47.023 mm], [47.023 mm, -47.023 mm]], d: 2.7 mm, depth: 9 mm)
+  // Tomada de 12 V atrás.
+  sketch pad_plano on xz(-68 mm) { outline = rect(17 mm, 17 mm, center: [0, 24 mm], corner: 3 mm) }
+  pad = extrude(pad_plano, 4.6 mm, down: true)
+  sketch face_plano on xz(-72.4 mm) { outline = circle(d: 15 mm, center: [0, 24 mm]) }
+  face = cut(face_plano, depth: 6 mm)
+  sketch jack_plano on xz(-60 mm) { outline = circle(d: 11.4 mm, center: [0, 24 mm]) }
+  jack = cut(jack_plano, depth: 20 mm)
+  frame tomada = place(origin: [0, 72.4 mm, 24 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 2.4 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

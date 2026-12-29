@@ -1,0 +1,18 @@
+partdown 3
+part "Broto do bambu" {
+  material "PETG"
+  color "#8cc56a"
+  // why: já é da máquina; só aparece aqui para mostrar a tampa no lugar.
+  designation ""
+  made by print(walls: 4, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Tampa o último gomo; só encaixa, e sai para crescer mais um andar.
+  sketch fora on xy { outline = rect(46 mm, 18 mm, center: [0, -80.5 mm], corner: 6.5 mm) }
+  corpo = extrude(fora, 14 mm)
+  topo = chamfer(edges(corpo.top, corpo.sides), 2.4 mm)
+  sketch dentro on corpo.bottom { outline = rect(37.4 mm, 12.2 mm, center: [0, 81 mm], corner: 4 mm) }
+  vazio = cut(dentro, depth: 11 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(corpo.top, at: [0, 0])
+}

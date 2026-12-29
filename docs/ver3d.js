@@ -5,7 +5,7 @@ const T = window.THREE, tr = window.tr ?? (s => s), base = document.currentScrip
 window.drinkaiModelo = m => { prontos[m.v] = m; };
 const carrega = v => prontos[v] ? Promise.resolve(prontos[v]) : espera[v] ??= new Promise((ok, erro) => {
   const s = document.createElement('script');
-  s.src = `${base}modelos/v${v}.js`;
+  s.src = `${base}modelos/${typeof v === 'number' ? 'v' : ''}${v}.js`;
   s.onload = () => prontos[v] ? ok(prontos[v]) : erro(new Error('modelo vazio'));
   s.onerror = () => { delete espera[v]; s.remove(); erro(new Error('modelo não encontrado')); };
   document.head.append(s);
@@ -106,28 +106,54 @@ window.ver3d = function (el, op = {}) {
       anima = requestAnimationFrame(quadro);
     });
   }
+  /* Cor da paleta escolhida; em peça escura as quinas ficam claras, para o desenho não sumir */
+  function tinge(s) {
+    const k = s.material.color.set(window.cores?.tinta(s.userData.papel) ?? s.userData.cor);
+    s.userData.risco.material.color.set(0.2126 * k.r + 0.7152 * k.g + 0.0722 * k.b < 0.06 ? 0xc3d3d8 : 0x0b2a33);
+  }
+  function pinta() { for (const c of [...corpos, ...guardadas]) for (const o of c.g.children) if (o.isMesh) tinge(o); pede(); }
   function escolhe(c) { escolhido = c; aplica(); op.aoEscolher?.(c && { id: c.id, nome: c.nome }); }
 
-  async function abre(v) {
-    const minha = ++vez, m = await carrega(v);
-    if (minha !== vez) return false;
-    if (raiz) { cena.remove(raiz); raiz.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); }); }
-    cancelAnimationFrame(anima); est.andares = 1;
-    raiz = new T.Group(); corpos = []; escolhido = null; est.some.clear();
+  /* Cria as peças de um modelo, já com a cor da paleta */
+  function monta(m, v) {
     const ms = m.malhas.map(x => malha(x, m.k));
-    for (const b of m.corpos) {
+    return m.corpos.map(b => {
       const g = new T.Group(), c = { id: b.id, nome: tr(b.n), gr: b.g, casca: !!b.c, a: b.a ?? 0, foge: new T.Vector3(...b.e), g };
       for (const [i, cor, mt] of b.f) {
         const M = new T.Matrix4().fromArray(mt); M.elements[12] = mt[12] * m.k; M.elements[13] = mt[13] * m.k; M.elements[14] = mt[14] * m.k;
         const s = new T.Mesh(ms[i].cheia.clone().applyMatrix4(M), new T.MeshStandardMaterial({ color: cor, roughness: 0.5, metalness: 0, side: T.DoubleSide }));
-        s.userData.c = c;
-        g.add(s, new T.LineSegments(ms[i].riscos.clone().applyMatrix4(M), new T.LineBasicMaterial({ color: 0x0b2a33, transparent: true })));
+        s.userData = { c, cor, papel: window.cores?.papel(v, b, cor) ?? null, risco: new T.LineSegments(ms[i].riscos.clone().applyMatrix4(M), new T.LineBasicMaterial({ color: 0x0b2a33, transparent: true })) };
+        tinge(s); g.add(s, s.userData.risco);
       }
-      corpos.push(c); raiz.add(g);
-    }
+      return c;
+    });
+  }
+  const larga = g => g.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); });
+
+  async function abre(v) {
+    const minha = ++vez, m = await carrega(v);
+    if (minha !== vez) return false;
+    if (raiz) { cena.remove(raiz); larga(raiz); guardadas.forEach(c => larga(c.g)); }
+    cancelAnimationFrame(anima); est.andares = 1;
+    raiz = new T.Group(); escolhido = null; guardadas = []; est.some.clear();
+    corpos = monta(m, v); corpos.forEach(c => raiz.add(c.g));
     cena.add(raiz); tela.setAttribute('aria-label', tr(`Modelo 3D do DrinkAi, versão ${v}. Arraste para girar.`));
     aplica(); enquadra(); op.aoEscolher?.(null);
-    return { frascos: corpos.some(c => c.gr === 'frascos'), parafusos: corpos.some(c => c.gr === 'parafusos'), tubos: corpos.some(c => c.gr === 'tubos'), andares: corpos.some(c => c.a) };
+    return { frascos: corpos.some(c => c.gr === 'frascos'), parafusos: corpos.some(c => c.gr === 'parafusos'), tubos: corpos.some(c => c.gr === 'tubos'), andares: corpos.some(c => c.a), tampas: corpos.some(c => c.id === 'lago') && corpos.some(c => c.a) };
+  }
+
+  /* Tampas do jardim em andares: a nova entra no lugar do lago com pedras. Sem nome, volta a original */
+  let guardadas = [];
+  async function tampa(n) {
+    const minha = ++vez, m = n ? await carrega('tampa-' + n) : null;
+    if (minha !== vez || !raiz) return false;
+    for (const c of corpos.filter(c => c.id.startsWith('tampa.'))) { raiz.remove(c.g); larga(c.g); }
+    corpos = corpos.filter(c => !c.id.startsWith('tampa.')).concat(guardadas); guardadas.forEach(c => raiz.add(c.g)); guardadas = []; escolhido = null;
+    if (m) {
+      const sai = c => /^(lago|pedra_)/.test(c.id); guardadas = corpos.filter(sai); guardadas.forEach(c => raiz.remove(c.g));
+      const novas = monta(m, 7); novas.forEach(c => raiz.add(c.g)); corpos = corpos.filter(c => !sai(c)).concat(novas);
+    }
+    aplica(); op.aoEscolher?.(null); return true;
   }
 
   const raio = new T.Raycaster(); let ini = null;
@@ -156,7 +182,8 @@ window.ver3d = function (el, op = {}) {
   }).observe(el);
 
   return {
-    abre, vista: enquadra, empilha,
+    abre, vista: enquadra, empilha, pinta, tampa,
+    papeis: () => new Set(corpos.flatMap(c => c.g.children.map(o => o.userData.papel)).filter(Boolean)),
     muda(o) { const junto = 'frascos' in o; Object.assign(est, o); aplica(); if (junto || 'separar' in o) enquadra(); },
     esconde() { if (escolhido) { est.some.add(escolhido.id); escolhe(null); } },
     mostra() { est.some.clear(); escolhe(null); }, escondidas: () => est.some.size,

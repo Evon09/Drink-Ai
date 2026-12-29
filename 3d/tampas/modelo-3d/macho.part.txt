@@ -1,0 +1,16 @@
+partdown 3
+part "Molde da rosca" {
+  material "PETG"
+  color "#f6f9fa"
+  // why: não é peça; é o vazio da rosca que o parafuso-prego usa, igual em todos os enfeites e na tampa Lótus.
+  // why: 0,4 mm de raio e 0,2 mm em cada flanco de folga sobre o parafuso-prego; menos que isso prende numa impressora caseira.
+  param d = 10.2 mm in 9.8..10.6 mm "Diâmetro de fora da rosca"
+  param fundura = 5.4 mm in 5..6 mm "Fundura do furo"
+  sketch planta on xy(-1 mm) { outline = circle(d: d) }
+  haste = extrude(planta, fundura + 1 mm)
+  rosca = thread(haste.sides, pitch: 1.5 mm, length: fundura - 0.6 mm, depth: 0.9 mm, from: haste.start)
+  // Boca chanfrada: não deixa a borda da primeira camada apertar a rosca.
+  sketch boca_plano on xz { meio = polygon([[0, -1 mm], [6.6 mm, -1 mm], [4.6 mm, 1 mm], [0, 1 mm]]) }
+  boca = revolve(boca_plano, axis: y)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

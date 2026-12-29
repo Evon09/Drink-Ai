@@ -1,0 +1,25 @@
+partdown 3
+part "ESP32 DevKit" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#23262b"
+  bought
+  designation "ESP32 DevKit V1, 30 pinos, 51,5 x 28,5 mm"
+  sketch pinos_plano on xy { outline = repeat(rect(38.1 mm, 2.5 mm), at: [[0, -12.7 mm], [0, 12.7 mm]]) }
+  pinos = extrude(pinos_plano, 2.6 mm)
+  sketch placa_plano on xy(2.5 mm) { outline = rect(51.5 mm, 28.5 mm, corner: 1 mm) }
+  placa = extrude(placa_plano, 1.6 mm)
+  // Módulo com a antena na ponta e a tomada USB na outra.
+  sketch modulo_plano on xy(4 mm) { outline = rect(18 mm, 16 mm, center: [10 mm, 0]) }
+  modulo = extrude(modulo_plano, 3.2 mm)
+  color modulo "#c3c8ce"
+  sketch antena_plano on xy(4 mm) { outline = rect(6.4 mm, 18 mm, center: [22 mm, 0]) }
+  antena = extrude(antena_plano, 0.9 mm)
+  color antena "#1b1d20"
+  sketch usb_plano on xy(4 mm) { outline = rect(5.6 mm, 7.6 mm, center: [-22.8 mm, 0]) }
+  usb = extrude(usb_plano, 2.7 mm)
+  color usb "#c3c8ce"
+  sketch botoes_plano on xy(4 mm) { outline = repeat(rect(3.4 mm, 3.4 mm), at: [[-21 mm, -8.6 mm], [-21 mm, 8.6 mm]]) }
+  botoes = extrude(botoes_plano, 1.8 mm)
+  color botoes "#e8eaed"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

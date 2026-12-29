@@ -1,0 +1,43 @@
+partdown 3
+part "Tampa com trilhos de areia" {
+  material "PETG"
+  color "#bfe9ec"
+  made by print(walls: 3, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Jardim visto de cima: oito cabeças de rotor giram nos furos.
+  sketch disco_plano on xy(197.0 mm) { outline = circle(r: 80.8 mm) - spin(circle(r: 17.3 mm, center: [49.889 mm, 20.665 mm]), count: 8) - circle(d: 22.6 mm) - spin(rect(6 mm, 11 mm, center: [82.1 mm, 0]), count: 4) }
+  disco = extrude(disco_plano, 3.0 mm)
+  // Reforço no centro, onde os quatro parafusos seguram o motor.
+  sketch centro_plano on xy(199.8 mm) { outline = circle(r: 26 mm) - circle(d: 22.6 mm) }
+  centro = extrude(centro_plano, 0.8 mm)
+  // Trilhos: os dois pinos da lua correm entre eles, de um rotor ao outro.
+  sketch trilhos_plano on xy(199.8 mm) { outline = ((circle(r: 51.8 mm) - circle(r: 48.6 mm)) + (circle(r: 61.6 mm) - circle(r: 58.4 mm))) - spin(circle(r: 17.6 mm, center: [49.889 mm, 20.665 mm]), count: 8) }
+  trilhos = extrude(trilhos_plano, 3.7 mm)
+  // why: catraca de oito dentes. A face reta impede o braço de voltar, e a lua fica parada em cima da bomba.
+  sketch catraca_plano on xy(199.8 mm) { outline = (circle(r: 31.6 mm) - circle(r: 27.6 mm)) - (polygon([[-23.471 mm, -12.302 mm], [-26.216 mm, -14.168 mm], [-26.918 mm, -11.315 mm], [-27.136 mm, -8.712 mm], [-27.017 mm, -5.644 mm], [-25.940 mm, -5.419 mm]]) + polygon([[-7.898 mm, -25.296 mm], [-8.519 mm, -28.556 mm], [-11.033 mm, -27.035 mm], [-13.027 mm, -25.348 mm], [-15.113 mm, -23.095 mm], [-14.510 mm, -22.174 mm]]) + polygon([[12.302 mm, -23.471 mm], [14.168 mm, -26.216 mm], [11.315 mm, -26.918 mm], [8.712 mm, -27.136 mm], [5.644 mm, -27.017 mm], [5.419 mm, -25.940 mm]]) + polygon([[25.296 mm, -7.898 mm], [28.556 mm, -8.519 mm], [27.035 mm, -11.033 mm], [25.348 mm, -13.027 mm], [23.095 mm, -15.113 mm], [22.174 mm, -14.510 mm]]) + polygon([[23.471 mm, 12.302 mm], [26.216 mm, 14.168 mm], [26.918 mm, 11.315 mm], [27.136 mm, 8.712 mm], [27.017 mm, 5.644 mm], [25.940 mm, 5.419 mm]]) + polygon([[7.898 mm, 25.296 mm], [8.519 mm, 28.556 mm], [11.033 mm, 27.035 mm], [13.027 mm, 25.348 mm], [15.113 mm, 23.095 mm], [14.510 mm, 22.174 mm]]) + polygon([[-12.302 mm, 23.471 mm], [-14.168 mm, 26.216 mm], [-11.315 mm, 26.918 mm], [-8.712 mm, 27.136 mm], [-5.644 mm, 27.017 mm], [-5.419 mm, 25.940 mm]]) + polygon([[-25.296 mm, 7.898 mm], [-28.556 mm, 8.519 mm], [-27.035 mm, 11.033 mm], [-25.348 mm, 13.027 mm], [-23.095 mm, 15.113 mm], [-22.174 mm, 14.510 mm]])) }
+  catraca = extrude(catraca_plano, 3.7 mm)
+  // Riscos de areia na borda.
+  sketch areia_plano on xy(199.8 mm) { outline = ((circle(r: 66.4 mm) - circle(r: 65 mm)) + (circle(r: 70.4 mm) - circle(r: 69 mm)) + (circle(r: 74.4 mm) - circle(r: 73 mm))) - spin(circle(r: 17.6 mm, center: [49.889 mm, 20.665 mm]), count: 8) }
+  areia = extrude(areia_plano, 1 mm)
+  sketch chave_plano on xy(204.0 mm) { outline = turn(rect(21 mm, 7.2 mm, center: [70.2 mm, 0]), 45 deg) }
+  // Aba fina em volta: a cobertura das engrenagens pousa nela e trava por baixo, com um quarto de giro curto.
+  sketch aba_plano on xy(197.0 mm) { outline = circle(r: 89.4 mm) - circle(r: 80 mm) - spin(rect(3.9 mm, 11 mm, center: [81.05 mm, 0]), count: 4) - turn(rect(5 mm, 9.6 mm, center: [89.0 mm, 0]), 48.0 deg) - turn(rect(5 mm, 9.6 mm, center: [89.0 mm, 0]), 138.0 deg) - turn(rect(5 mm, 9.6 mm, center: [89.0 mm, 0]), 228.0 deg) - turn(rect(5 mm, 9.6 mm, center: [89.0 mm, 0]), 318.0 deg) }
+  aba = extrude(aba_plano, 1.2 mm)
+  // why: a quina de baixo da aba é a 45 graus porque a trava da cobertura também é, para imprimir sem suporte.
+  sketch quina_plano on xz { outline = polygon([[88.50 mm, 196.9 mm], [90.80 mm, 196.9 mm], [90.80 mm, 199.2 mm]]) }
+  quina = cut(quina_plano, axis: y)
+  // Em cada pé da cobertura: um batente que para o giro e um ressalto baixo que dá o clique.
+  sketch batentes_plano on xy(198.1 mm) { outline = turn(rect(2 mm, 1.8 mm, center: [88.10000000000001 mm, 0]), -11.5 deg) + turn(rect(2 mm, 1.8 mm, center: [88.10000000000001 mm, 0]), 78.5 deg) + turn(rect(2 mm, 1.8 mm, center: [88.10000000000001 mm, 0]), 168.5 deg) + turn(rect(2 mm, 1.8 mm, center: [88.10000000000001 mm, 0]), 258.5 deg) }
+  batentes = extrude(batentes_plano, 1.4 mm)
+  sketch cliques_plano on xy(198.1 mm) { outline = turn(rect(2 mm, 1.2 mm, center: [88.10000000000001 mm, 0]), -4.6 deg) + turn(rect(2 mm, 1.2 mm, center: [88.10000000000001 mm, 0]), 85.4 deg) + turn(rect(2 mm, 1.2 mm, center: [88.10000000000001 mm, 0]), 175.4 deg) + turn(rect(2 mm, 1.2 mm, center: [88.10000000000001 mm, 0]), 265.4 deg) }
+  cliques = extrude(cliques_plano, 0.8 mm)
+  chave = cut(chave_plano)
+  frame piso = place(origin: [0, 0, 200.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  parafusos = hole(piso, at: grid(center: [0, 0], count: [2, 2], step: [31 mm, 31 mm]), d: 3.4 mm, countersink_d: 6.6 mm)
+  frame eixo = place(origin: [0, 0, 200.0 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame motor = place(origin: [0, 0, 197.0 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame cabecas = place(origin: [0, 0, 200.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 197.0 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

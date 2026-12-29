@@ -1,0 +1,20 @@
+partdown 3
+part "Tampa Kumiko" {
+  material "PETG"
+  color "#7fd6e8"
+  made by print(walls: 3, infill: 12)
+  or made by print(process: "SLS"), material "PA12"
+
+  use base = part("tampa_base.part", esp: 7 mm)
+  // Contorno, furos e roscas vêm da base comum a todas as tampas.
+  corpo = import(base)
+  // Uma cor só: a treliça branca é uma peça à parte, que deita em cima desta placa lisa.
+  // Furos do parafuso-prego: cone aberto para baixo, que imprime sem suporte.
+  furos_prego = hole(corpo.bottom, at: [[-57 mm, -60.849 mm], [57 mm, -60.849 mm], [0 mm, 37.879 mm]], d: 10.6 mm, countersink_d: 17.6 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame prego0 = place(origin: [-57 mm, 60.849 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame prego1 = place(origin: [57 mm, 60.849 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame prego2 = place(origin: [0 mm, -37.879 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame topo = place(origin: [0, 0, 7 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

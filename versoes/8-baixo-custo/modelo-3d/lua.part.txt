@@ -1,0 +1,23 @@
+partdown 3
+part "Lua que escolhe o sabor" {
+  material "PETG"
+  color "#bfe9ec"
+  made by print(walls: 3, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+
+  param pino_d = 6 mm in 5.6..6.3 mm "Pinos que entram no rotor"
+  sketch roda_plano on xy(8.1 mm) { outline = gear(36, module: 1.8 mm, backlash: 0.25 mm, turn: 85 deg) }
+  roda = extrude(roda_plano, 6.4 mm)
+  sketch cubo_plano on xy(3.6 mm) { outline = circle(r: 15 mm) }
+  cubo = extrude(cubo_plano, 9 mm)
+  sketch oco_plano on xy(12 mm) { outline = circle(r: 6.4 mm) }
+  oco = cut(oco_plano, depth: 9 mm)
+  // why: dois pinos, para a lua nunca girar fora da bomba e chegar sempre alinhada.
+  sketch pinos_plano on xy(0.4 mm) { outline = circle(d: pino_d, center: [-11 mm, 0]) + circle(d: pino_d, center: [11 mm, 0]) }
+  pinos = extrude(pinos_plano, 3.4 mm)
+  // Lua crescente e crateras, afundadas.
+  sketch desenho_plano on xy(14.5 mm) { outline = (circle(r: 26 mm) - circle(r: 23 mm, center: [8.5 mm, 5 mm])) + circle(r: 3.4 mm, center: [6 mm, 9 mm]) + circle(r: 2.2 mm, center: [15 mm, -2 mm]) + circle(r: 1.6 mm, center: [3 mm, -5 mm]) }
+  desenho = cut(desenho_plano, depth: 0.8 mm)
+  frame eixo = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 14.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

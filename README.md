@@ -55,6 +55,26 @@ One floor with 10 pumps costs **about €202** if you buy everything, in whole p
 |---|---|---|
 | ![Two-floor machine](docs/img/maquina.png) | ![A single floor](docs/img/um-andar.png) | ![Back of the machine](docs/img/costas.png) |
 
+## Your colors, your lid
+
+<p align="center"><a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=7&cores=pb&lang=en"><img src="docs/img/cores.png" width="760" alt="The machine in four palettes: original, black and white, sakura and wood"></a></p>
+
+The [3D model](https://evon09.github.io/Drink-Ai/docs/modelo.html?v=7&lang=en) has eight ready-made palettes, including a black and white one, and lets you pick your own. Each part uses a single color, so any palette prints on an ordinary printer, with one roll per color.
+
+<p align="center"><a href="3d/tampas"><img src="docs/img/tampas.png" width="760" alt="Eight lids: dunes, bubbles, koi, lotus, waves, hills, kumiko and clouds"></a></p>
+
+The top lid swaps too: there are [eight designs](3d/tampas) without the stones. The ornaments are separate parts, held by printed screws, with no glue.
+
+## Want to spend less?
+
+<img src="versoes/8-baixo-custo/foto.png" align="right" width="260" alt="Round machine with eight bottles around it">
+
+The [low-cost version](versoes/8-baixo-custo) serves eight flavors with **a single motor**, reused water bottles and one roll of filament. Buying everything, it costs **about €76**. It does not stack, and the program that picks the flavor does not exist yet.
+
+[Spin in 3D](https://evon09.github.io/Drink-Ai/docs/modelo.html?v=8&lang=en) · [Step-by-step assembly](versoes/8-baixo-custo/assembly.md)
+
+<br clear="right">
+
 ## The app
 
 <p align="center"><a href="https://evon09.github.io/Drink-Ai/docs/app.html?lang=en"><img src="docs/img/app.png" width="720" alt="Three app screens: home, a request for a drink that tastes like tacos, and party mode"></a></p>
@@ -143,9 +163,9 @@ Click a version to spin it in 3D.
 
 | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=1&lang=en"><img src="versoes/1-fuso-e-carrinho/foto.png" width="200" alt="Leadscrew and carriage"></a><br>1. Leadscrew and carriage | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=2&lang=en"><img src="versoes/2-casca-branca/foto.png" width="200" alt="White shell"></a><br>2. White shell | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=3&lang=en"><img src="versoes/3-jardim-zen/foto.png" width="200" alt="Zen garden"></a><br>3. Zen garden | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=4&lang=en"><img src="versoes/4-riacho/foto.png" width="200" alt="Stream"></a><br>4. Stream |
 |---|---|---|---|
-| <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=5&lang=en"><img src="versoes/5-pedras-independentes/foto.png" width="200" alt="Independent stones"></a><br>5. Independent stones | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=6&lang=en"><img src="versoes/6-jardim-com-fuso/foto.png" width="200" alt="Garden with a leadscrew"></a><br>6. Garden with a leadscrew | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=7&lang=en"><img src="versoes/7-jardim-em-andares/foto.png" width="200" alt="Stacked garden (current)"></a><br>7. Stacked garden (current) |  |
+| <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=5&lang=en"><img src="versoes/5-pedras-independentes/foto.png" width="200" alt="Independent stones"></a><br>5. Independent stones | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=6&lang=en"><img src="versoes/6-jardim-com-fuso/foto.png" width="200" alt="Garden with a leadscrew"></a><br>6. Garden with a leadscrew | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=7&lang=en"><img src="versoes/7-jardim-em-andares/foto.png" width="200" alt="Stacked garden (current)"></a><br>7. Stacked garden (current) | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=8&lang=en"><img src="versoes/8-baixo-custo/foto.png" width="200" alt="Low cost"></a><br>8. Low cost |
 
-All seven versions are kept in [versoes](versoes), with their print files.
+All eight versions are kept in [versoes](versoes), with their print files.
 
 ## License
 

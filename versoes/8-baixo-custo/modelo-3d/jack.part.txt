@@ -1,0 +1,17 @@
+partdown 3
+part "Tomada de 12 V de painel" {
+  material "ABS"
+  color "#2b2e33"
+  bought
+  designation "Jack DC de painel 5,5 x 2,1 mm, rosca de 11 mm, com porca"
+  // rough: medidas usuais do tipo DC-022.
+  sketch aba_plano on xy { outline = circle(d: 14 mm) }
+  aba = extrude(aba_plano, 2 mm)
+  sketch rosca_plano on xy { outline = circle(d: 11 mm) }
+  rosca = extrude(rosca_plano, 15 mm, down: true)
+  boca = hole(aba.end, at: [0, 0], d: 5.8 mm, depth: 10 mm)
+  sketch porca_plano on xy(-4.8 mm) { outline = ngon(6, across: 14 mm) }
+  porca = extrude(porca_plano, 2 mm, down: true)
+  color porca "#c3c8ce"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

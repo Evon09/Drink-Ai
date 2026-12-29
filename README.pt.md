@@ -55,6 +55,26 @@ Um andar com 10 bombas sai por **cerca de 202 €** comprando tudo, em pacotes f
 |---|---|---|
 | ![Máquina de dois andares](docs/img/maquina.png) | ![Um andar só](docs/img/um-andar.png) | ![Costas da máquina](docs/img/costas.png) |
 
+## Suas cores, sua tampa
+
+<p align="center"><a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=7&cores=pb&lang=pt"><img src="docs/img/cores.png" width="760" alt="A máquina em quatro paletas: original, preto e branco, sakura e madeira"></a></p>
+
+O [modelo 3D](https://evon09.github.io/Drink-Ai/docs/modelo.html?v=7&lang=pt) tem oito paletas prontas, com uma em preto e branco, e deixa você escolher as suas. Cada peça usa uma cor só, então qualquer paleta sai numa impressora comum, com um rolo por cor.
+
+<p align="center"><a href="3d/tampas/README.pt.md"><img src="docs/img/tampas.png" width="760" alt="Oito tampas: dunas, bolhas, carpas, lótus, ondas, colinas, kumiko e nuvens"></a></p>
+
+E a tampa de cima troca: são [oito desenhos](3d/tampas/README.pt.md) sem as pedras. Os enfeites são peças separadas, presas por parafusos impressos, sem cola.
+
+## Quer gastar menos?
+
+<img src="versoes/8-baixo-custo/foto.png" align="right" width="260" alt="Máquina redonda com oito garrafas em volta">
+
+A [versão de baixo custo](versoes/8-baixo-custo/README.pt.md) serve oito sabores com **um motor só**, garrafas de água reaproveitadas e um rolo de filamento. Comprando tudo, sai por **cerca de 76 €**. Ela não empilha, e o programa que escolhe o sabor ainda não existe.
+
+[Girar em 3D](https://evon09.github.io/Drink-Ai/docs/modelo.html?v=8&lang=pt) · [Montagem passo a passo](versoes/8-baixo-custo/montagem.md)
+
+<br clear="right">
+
 ## O aplicativo
 
 <p align="center"><a href="https://evon09.github.io/Drink-Ai/docs/app.html?lang=pt"><img src="docs/img/app.png" width="720" alt="Três telas do aplicativo: início, pedido de uma bebida sabor tacos e modo festa"></a></p>
@@ -143,9 +163,9 @@ Clique numa versão para girar em 3D.
 
 | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=1&lang=pt"><img src="versoes/1-fuso-e-carrinho/foto.png" width="200" alt="Fuso e carrinho"></a><br>1. Fuso e carrinho | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=2&lang=pt"><img src="versoes/2-casca-branca/foto.png" width="200" alt="Casca branca"></a><br>2. Casca branca | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=3&lang=pt"><img src="versoes/3-jardim-zen/foto.png" width="200" alt="Jardim zen"></a><br>3. Jardim zen | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=4&lang=pt"><img src="versoes/4-riacho/foto.png" width="200" alt="Riacho"></a><br>4. Riacho |
 |---|---|---|---|
-| <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=5&lang=pt"><img src="versoes/5-pedras-independentes/foto.png" width="200" alt="Pedras independentes"></a><br>5. Pedras independentes | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=6&lang=pt"><img src="versoes/6-jardim-com-fuso/foto.png" width="200" alt="Jardim com fuso"></a><br>6. Jardim com fuso | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=7&lang=pt"><img src="versoes/7-jardim-em-andares/foto.png" width="200" alt="Jardim em andares (atual)"></a><br>7. Jardim em andares (atual) |  |
+| <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=5&lang=pt"><img src="versoes/5-pedras-independentes/foto.png" width="200" alt="Pedras independentes"></a><br>5. Pedras independentes | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=6&lang=pt"><img src="versoes/6-jardim-com-fuso/foto.png" width="200" alt="Jardim com fuso"></a><br>6. Jardim com fuso | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=7&lang=pt"><img src="versoes/7-jardim-em-andares/foto.png" width="200" alt="Jardim em andares (atual)"></a><br>7. Jardim em andares (atual) | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=8&lang=pt"><img src="versoes/8-baixo-custo/foto.png" width="200" alt="Baixo custo"></a><br>8. Baixo custo |
 
-As sete versões estão guardadas em [versoes](versoes/README.pt.md), com os arquivos de impressão.
+As oito versões estão guardadas em [versoes](versoes/README.pt.md), com os arquivos de impressão.
 
 ## Licença
 

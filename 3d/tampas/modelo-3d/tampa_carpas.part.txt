@@ -1,0 +1,36 @@
+partdown 3
+part "Tampa Carpas" {
+  material "PETG"
+  color "#7fd6e8"
+  made by print(walls: 3, infill: 12)
+  or made by print(process: "SLS"), material "PA12"
+
+  use base = part("tampa_base.part", esp: 7 mm)
+  let seixo = formula(d, is: offset(round(circle(r: 108 mm) - circle(r: 63 mm, center: [0, -131 mm]), 5 mm), d))
+  let c = [0 mm, 26 mm]
+  // Contorno, furos e roscas vêm da base comum a todas as tampas.
+  corpo = import(base)
+  // Uma cor só: as duas carpas, em roda como yin e yang, são peças à parte. Aqui ficam as ondas em volta delas.
+  sketch ondas_plano on xy(7 mm) {
+    aneis = (circle(r: 5.85 mm, center: c) - circle(r: 4.15 mm, center: c)) + (circle(r: 12.85 mm, center: c) - circle(r: 11.15 mm, center: c)) + (circle(r: 19.85 mm, center: c) - circle(r: 18.15 mm, center: c)) + (circle(r: 70.85 mm, center: c) - circle(r: 69.15 mm, center: c)) + (circle(r: 77.85 mm, center: c) - circle(r: 76.15 mm, center: c)) + (circle(r: 84.85 mm, center: c) - circle(r: 83.15 mm, center: c)) + (circle(r: 91.85 mm, center: c) - circle(r: 90.15 mm, center: c)) + (circle(r: 98.85 mm, center: c) - circle(r: 97.15 mm, center: c)) + (circle(r: 105.85 mm, center: c) - circle(r: 104.15 mm, center: c)) + (circle(r: 112.85 mm, center: c) - circle(r: 111.15 mm, center: c)) + (circle(r: 119.85 mm, center: c) - circle(r: 118.15 mm, center: c)) + (circle(r: 126.85 mm, center: c) - circle(r: 125.15 mm, center: c))
+    outline = (aneis & seixo(-10 mm)) - rect(62 mm, 16 mm, center: [40 mm, -42 mm], corner: 6 mm)
+  }
+  ondas = cut(ondas_plano, depth: 1 mm)
+  sketch nome_plano on xy(7 mm) { outline = text("DrinkAi", height: 8 mm, font: bold, at: [40 mm, -46 mm], align: center) }
+  nome = cut(nome_plano, depth: 0.8 mm)
+  // Bigodes riscados na tampa: soltos na carpa, quebrariam.
+  sketch bigodes_plano on xy(7 mm) { outline = stroke([[-22.4 mm, 64.5 mm], [-27.6 mm, 64 mm], [-32.1 mm, 65.6 mm]], width: 1.4 mm) + stroke([[-20.1 mm, 59.4 mm], [-22.3 mm, 55.6 mm], [-21.65 mm, 50.9 mm]], width: 1.4 mm) + stroke([[22.4 mm, -12.5 mm], [27.6 mm, -12 mm], [32.1 mm, -13.6 mm]], width: 1.4 mm) + stroke([[20.1 mm, -7.4 mm], [22.3 mm, -3.6 mm], [21.65 mm, 1.1 mm]], width: 1.4 mm) }
+  bigodes = cut(bigodes_plano, depth: 1 mm)
+  // Furos do parafuso-prego: cone aberto para baixo, que imprime sem suporte.
+  furos_prego = hole(corpo.bottom, at: [[6 mm, -68 mm], [-6 mm, 16 mm]], d: 10.6 mm, countersink_d: 17.6 mm)
+  // Pinos de posição: a carpa só assenta na posição certa e não gira.
+  sketch pinos_plano on xy(6.5 mm) { outline = repeat(circle(d: 5 mm), at: [[27 mm, 58.2 mm], [-27 mm, -6.2 mm]]) }
+  pinos = extrude(pinos_plano, 3.5 mm)
+  pontas = chamfer(edges(pinos.end), 0.6 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame prego0 = place(origin: [6 mm, 68 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame prego1 = place(origin: [-6 mm, -16 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame carpa_a = place(origin: [0, 26 mm, 7 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame carpa_b = place(origin: [0, 26 mm, 7 mm], z: [0, 0, 1], x: [-1, 0, 0])
+}

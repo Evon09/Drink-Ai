@@ -1,0 +1,16 @@
+partdown 3
+part "Faixa com os nomes 2" {
+  material "Papel cartão" (density: 700 kg/m3, modulus: 3000 MPa, ultimate: 20 MPa)
+  color "#eef3f4"
+  // why: já é da máquina; só aparece aqui para mostrar a tampa no lugar.
+  designation ""
+  made by papercraft
+
+  // why: só identifica as tampas nesta vitrine; não faz parte da máquina.
+  sketch faixa_plano on xy { outline = rect(930 mm, 24 mm, corner: 12 mm) }
+  faixa = extrude(faixa_plano, 0.6 mm)
+  sketch nomes_plano on faixa.top { outline = text("Ondas", height: 13 mm, font: bold, at: [-360 mm, -6.5 mm], align: center) + text("Colinas", height: 13 mm, font: bold, at: [-120 mm, -6.5 mm], align: center) + text("Kumiko", height: 13 mm, font: bold, at: [120 mm, -6.5 mm], align: center) + text("Nuvens", height: 13 mm, font: bold, at: [360 mm, -6.5 mm], align: center) }
+  nomes = extrude(nomes_plano, 0.4 mm)
+  color nomes "#1f5f6e"
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,796 @@
+{
+ "title": "Try it",
+ "about": "Toque numa tampa para pôr na máquina. Na real, os 5 pinos-guia passam de uma tampa para a outra",
+ "show": "world",
+ "format": "4.161",
+ "physics": 8,
+ "result": "illustrated",
+ "place": "dining_table",
+ "design": {
+  "fixed": true,
+  "flexible": [
+   "pino_guia"
+  ],
+  "standIns": {
+   "dunas": [
+    {
+     "cylinder": [
+      "204 mm",
+      "7 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "3.5 mm"
+     ]
+    }
+   ],
+   "bolhas": [
+    {
+     "cylinder": [
+      "204 mm",
+      "7 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "3.5 mm"
+     ]
+    }
+   ],
+   "carpas": [
+    {
+     "cylinder": [
+      "204 mm",
+      "7 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "3.5 mm"
+     ]
+    }
+   ],
+   "lotus": [
+    {
+     "cylinder": [
+      "204 mm",
+      "7 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "3.5 mm"
+     ]
+    }
+   ],
+   "ondas": [
+    {
+     "cylinder": [
+      "204 mm",
+      "7 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "3.5 mm"
+     ]
+    }
+   ],
+   "colinas": [
+    {
+     "cylinder": [
+      "204 mm",
+      "7 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "3.5 mm"
+     ]
+    }
+   ],
+   "kumiko": [
+    {
+     "cylinder": [
+      "204 mm",
+      "7 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "3.5 mm"
+     ]
+    }
+   ],
+   "nuvens": [
+    {
+     "cylinder": [
+      "204 mm",
+      "7 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "3.5 mm"
+     ]
+    }
+   ],
+   "pino_guia": [],
+   "m_junta": [],
+   "faixa_a": [],
+   "faixa_b": [],
+   "carpa_branca": [],
+   "carpa_amarela": [],
+   "flor": [],
+   "miolo": [],
+   "trelica": [],
+   "nuvens_brancas": [],
+   "pregos": []
+  }
+ },
+ "joints": {
+  "vai_dunas.x": {
+   "sound": "plain",
+   "friction": "1 N",
+   "start": "0.00 mm"
+  },
+  "vai_bolhas.x": {
+   "sound": "plain",
+   "friction": "1 N",
+   "start": "0.00 mm"
+  },
+  "vai_carpas.x": {
+   "sound": "plain",
+   "friction": "1 N",
+   "start": "553.17 mm"
+  },
+  "vai_lotus.x": {
+   "sound": "plain",
+   "friction": "1 N",
+   "start": "0.00 mm"
+  },
+  "vai_ondas.x": {
+   "sound": "plain",
+   "friction": "1 N",
+   "start": "0.00 mm"
+  },
+  "vai_colinas.x": {
+   "sound": "plain",
+   "friction": "1 N",
+   "start": "0.00 mm"
+  },
+  "vai_kumiko.x": {
+   "sound": "plain",
+   "friction": "1 N",
+   "start": "0.00 mm"
+  },
+  "vai_nuvens.x": {
+   "sound": "plain",
+   "friction": "1 N",
+   "start": "0.00 mm"
+  },
+  "vai_dunas.y": {
+   "sound": "plain",
+   "friction": "4 N",
+   "start": "0 mm"
+  },
+  "vai_bolhas.y": {
+   "sound": "plain",
+   "friction": "4 N",
+   "start": "0 mm"
+  },
+  "vai_carpas.y": {
+   "sound": "plain",
+   "friction": "4 N",
+   "start": "148 mm"
+  },
+  "vai_lotus.y": {
+   "sound": "plain",
+   "friction": "4 N",
+   "start": "0 mm"
+  },
+  "vai_ondas.y": {
+   "sound": "plain",
+   "friction": "4 N",
+   "start": "0 mm"
+  },
+  "vai_colinas.y": {
+   "sound": "plain",
+   "friction": "4 N",
+   "start": "0 mm"
+  },
+  "vai_kumiko.y": {
+   "sound": "plain",
+   "friction": "4 N",
+   "start": "0 mm"
+  },
+  "vai_nuvens.y": {
+   "sound": "plain",
+   "friction": "4 N",
+   "start": "0 mm"
+  }
+ },
+ "camera": {
+  "from": [
+   "6 deg",
+   "38 deg"
+  ],
+  "at": [
+   0,
+   "0 mm",
+   "30 mm"
+  ],
+  "span": "1330 mm"
+ },
+ "scenes": [
+  {
+   "title": "Dunas a Lótus",
+   "duration": "15.4 s",
+   "expect": [
+    "joint of vai_carpas.y over 147 mm",
+    "joint of vai_lotus.y under 1 mm"
+   ],
+   "steps": [
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "pino_guia",
+     "opacity": 0
+    },
+    {
+     "t": "0.4 s",
+     "for": "0.04 s",
+     "change": "dunas",
+     "opacity": 1,
+     "button": "Dunas"
+    },
+    {
+     "t": "0.45 s",
+     "for": "1 s",
+     "drive": "vai_bolhas.x",
+     "to": "0 mm"
+    },
+    {
+     "t": "0.45 s",
+     "for": "1 s",
+     "drive": "vai_carpas.x",
+     "to": "0 mm"
+    },
+    {
+     "t": "0.45 s",
+     "for": "1 s",
+     "drive": "vai_lotus.x",
+     "to": "0 mm"
+    },
+    {
+     "t": "1.5 s",
+     "for": "0.6 s",
+     "drive": "vai_bolhas.y",
+     "to": "0 mm"
+    },
+    {
+     "t": "1.5 s",
+     "for": "0.6 s",
+     "drive": "vai_carpas.y",
+     "to": "0 mm"
+    },
+    {
+     "t": "1.5 s",
+     "for": "0.6 s",
+     "drive": "vai_lotus.y",
+     "to": "0 mm"
+    },
+    {
+     "t": "1.6 s",
+     "for": "0.5 s",
+     "drive": "vai_dunas.y",
+     "to": "215 mm"
+    },
+    {
+     "t": "2.15 s",
+     "for": "1 s",
+     "drive": "vai_dunas.x",
+     "to": "649.00 mm"
+    },
+    {
+     "t": "3.2 s",
+     "for": "0.5 s",
+     "drive": "vai_dunas.y",
+     "to": "148.6 mm"
+    },
+    {
+     "t": "4 s",
+     "for": "0.04 s",
+     "change": "bolhas",
+     "opacity": 1,
+     "button": "Bolhas"
+    },
+    {
+     "t": "4.05 s",
+     "for": "1 s",
+     "drive": "vai_dunas.x",
+     "to": "0 mm"
+    },
+    {
+     "t": "4.05 s",
+     "for": "1 s",
+     "drive": "vai_carpas.x",
+     "to": "0 mm"
+    },
+    {
+     "t": "4.05 s",
+     "for": "1 s",
+     "drive": "vai_lotus.x",
+     "to": "0 mm"
+    },
+    {
+     "t": "5.1 s",
+     "for": "0.6 s",
+     "drive": "vai_dunas.y",
+     "to": "0 mm"
+    },
+    {
+     "t": "5.1 s",
+     "for": "0.6 s",
+     "drive": "vai_carpas.y",
+     "to": "0 mm"
+    },
+    {
+     "t": "5.1 s",
+     "for": "0.6 s",
+     "drive": "vai_lotus.y",
+     "to": "0 mm"
+    },
+    {
+     "t": "5.2 s",
+     "for": "0.5 s",
+     "drive": "vai_bolhas.y",
+     "to": "215 mm"
+    },
+    {
+     "t": "5.75 s",
+     "for": "1 s",
+     "drive": "vai_bolhas.x",
+     "to": "553.17 mm"
+    },
+    {
+     "t": "6.8 s",
+     "for": "0.5 s",
+     "drive": "vai_bolhas.y",
+     "to": "148.6 mm"
+    },
+    {
+     "t": "7.6 s",
+     "for": "0.04 s",
+     "change": "lotus",
+     "opacity": 1,
+     "button": "Lótus"
+    },
+    {
+     "t": "7.65 s",
+     "for": "1 s",
+     "drive": "vai_dunas.x",
+     "to": "0 mm"
+    },
+    {
+     "t": "7.65 s",
+     "for": "1 s",
+     "drive": "vai_bolhas.x",
+     "to": "0 mm"
+    },
+    {
+     "t": "7.65 s",
+     "for": "1 s",
+     "drive": "vai_carpas.x",
+     "to": "0 mm"
+    },
+    {
+     "t": "8.7 s",
+     "for": "0.6 s",
+     "drive": "vai_dunas.y",
+     "to": "0 mm"
+    },
+    {
+     "t": "8.7 s",
+     "for": "0.6 s",
+     "drive": "vai_bolhas.y",
+     "to": "0 mm"
+    },
+    {
+     "t": "8.7 s",
+     "for": "0.6 s",
+     "drive": "vai_carpas.y",
+     "to": "0 mm"
+    },
+    {
+     "t": "8.8 s",
+     "for": "0.5 s",
+     "drive": "vai_lotus.y",
+     "to": "215 mm"
+    },
+    {
+     "t": "9.35 s",
+     "for": "1 s",
+     "drive": "vai_lotus.x",
+     "to": "649.00 mm"
+    },
+    {
+     "t": "10.4 s",
+     "for": "0.5 s",
+     "drive": "vai_lotus.y",
+     "to": "148.6 mm"
+    },
+    {
+     "t": "11.2 s",
+     "for": "0.04 s",
+     "change": "carpas",
+     "opacity": 1,
+     "button": "Carpas"
+    },
+    {
+     "t": "11.25 s",
+     "for": "1 s",
+     "drive": "vai_dunas.x",
+     "to": "0 mm"
+    },
+    {
+     "t": "11.25 s",
+     "for": "1 s",
+     "drive": "vai_bolhas.x",
+     "to": "0 mm"
+    },
+    {
+     "t": "11.25 s",
+     "for": "1 s",
+     "drive": "vai_lotus.x",
+     "to": "0 mm"
+    },
+    {
+     "t": "12.3 s",
+     "for": "0.6 s",
+     "drive": "vai_dunas.y",
+     "to": "0 mm"
+    },
+    {
+     "t": "12.3 s",
+     "for": "0.6 s",
+     "drive": "vai_bolhas.y",
+     "to": "0 mm"
+    },
+    {
+     "t": "12.3 s",
+     "for": "0.6 s",
+     "drive": "vai_lotus.y",
+     "to": "0 mm"
+    },
+    {
+     "t": "12.4 s",
+     "for": "0.5 s",
+     "drive": "vai_carpas.y",
+     "to": "215 mm"
+    },
+    {
+     "t": "12.95 s",
+     "for": "1 s",
+     "drive": "vai_carpas.x",
+     "to": "553.17 mm"
+    },
+    {
+     "t": "14 s",
+     "for": "0.5 s",
+     "drive": "vai_carpas.y",
+     "to": "148.6 mm"
+    }
+   ]
+  },
+  {
+   "title": "Ondas a Nuvens",
+   "duration": "15.4 s",
+   "expect": [
+    "joint of vai_nuvens.y over 147 mm",
+    "joint of vai_kumiko.y under 1 mm"
+   ],
+   "steps": [
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "pino_guia",
+     "opacity": 0
+    },
+    {
+     "t": "0.4 s",
+     "for": "0.04 s",
+     "change": "ondas",
+     "opacity": 1,
+     "button": "Ondas"
+    },
+    {
+     "t": "0.45 s",
+     "for": "1 s",
+     "drive": "vai_carpas.x",
+     "to": "0 mm"
+    },
+    {
+     "t": "0.45 s",
+     "for": "1 s",
+     "drive": "vai_colinas.x",
+     "to": "0 mm"
+    },
+    {
+     "t": "0.45 s",
+     "for": "1 s",
+     "drive": "vai_kumiko.x",
+     "to": "0 mm"
+    },
+    {
+     "t": "0.45 s",
+     "for": "1 s",
+     "drive": "vai_nuvens.x",
+     "to": "0 mm"
+    },
+    {
+     "t": "1.5 s",
+     "for": "0.6 s",
+     "drive": "vai_carpas.y",
+     "to": "0 mm"
+    },
+    {
+     "t": "1.5 s",
+     "for": "0.6 s",
+     "drive": "vai_colinas.y",
+     "to": "0 mm"
+    },
+    {
+     "t": "1.5 s",
+     "for": "0.6 s",
+     "drive": "vai_kumiko.y",
+     "to": "0 mm"
+    },
+    {
+     "t": "1.5 s",
+     "for": "0.6 s",
+     "drive": "vai_nuvens.y",
+     "to": "0 mm"
+    },
+    {
+     "t": "1.6 s",
+     "for": "0.5 s",
+     "drive": "vai_ondas.y",
+     "to": "215 mm"
+    },
+    {
+     "t": "2.15 s",
+     "for": "1 s",
+     "drive": "vai_ondas.x",
+     "to": "468.61 mm"
+    },
+    {
+     "t": "3.2 s",
+     "for": "0.5 s",
+     "drive": "vai_ondas.y",
+     "to": "148.6 mm"
+    },
+    {
+     "t": "4 s",
+     "for": "0.04 s",
+     "change": "colinas",
+     "opacity": 1,
+     "button": "Colinas"
+    },
+    {
+     "t": "4.05 s",
+     "for": "1 s",
+     "drive": "vai_carpas.x",
+     "to": "0 mm"
+    },
+    {
+     "t": "4.05 s",
+     "for": "1 s",
+     "drive": "vai_ondas.x",
+     "to": "0 mm"
+    },
+    {
+     "t": "4.05 s",
+     "for": "1 s",
+     "drive": "vai_kumiko.x",
+     "to": "0 mm"
+    },
+    {
+     "t": "4.05 s",
+     "for": "1 s",
+     "drive": "vai_nuvens.x",
+     "to": "0 mm"
+    },
+    {
+     "t": "5.1 s",
+     "for": "0.6 s",
+     "drive": "vai_carpas.y",
+     "to": "0 mm"
+    },
+    {
+     "t": "5.1 s",
+     "for": "0.6 s",
+     "drive": "vai_ondas.y",
+     "to": "0 mm"
+    },
+    {
+     "t": "5.1 s",
+     "for": "0.6 s",
+     "drive": "vai_kumiko.y",
+     "to": "0 mm"
+    },
+    {
+     "t": "5.1 s",
+     "for": "0.6 s",
+     "drive": "vai_nuvens.y",
+     "to": "0 mm"
+    },
+    {
+     "t": "5.2 s",
+     "for": "0.5 s",
+     "drive": "vai_colinas.y",
+     "to": "215 mm"
+    },
+    {
+     "t": "5.75 s",
+     "for": "1 s",
+     "drive": "vai_colinas.x",
+     "to": "323.11 mm"
+    },
+    {
+     "t": "6.8 s",
+     "for": "0.5 s",
+     "drive": "vai_colinas.y",
+     "to": "148.6 mm"
+    },
+    {
+     "t": "7.6 s",
+     "for": "0.04 s",
+     "change": "kumiko",
+     "opacity": 1,
+     "button": "Kumiko"
+    },
+    {
+     "t": "7.65 s",
+     "for": "1 s",
+     "drive": "vai_carpas.x",
+     "to": "0 mm"
+    },
+    {
+     "t": "7.65 s",
+     "for": "1 s",
+     "drive": "vai_ondas.x",
+     "to": "0 mm"
+    },
+    {
+     "t": "7.65 s",
+     "for": "1 s",
+     "drive": "vai_colinas.x",
+     "to": "0 mm"
+    },
+    {
+     "t": "7.65 s",
+     "for": "1 s",
+     "drive": "vai_nuvens.x",
+     "to": "0 mm"
+    },
+    {
+     "t": "8.7 s",
+     "for": "0.6 s",
+     "drive": "vai_carpas.y",
+     "to": "0 mm"
+    },
+    {
+     "t": "8.7 s",
+     "for": "0.6 s",
+     "drive": "vai_ondas.y",
+     "to": "0 mm"
+    },
+    {
+     "t": "8.7 s",
+     "for": "0.6 s",
+     "drive": "vai_colinas.y",
+     "to": "0 mm"
+    },
+    {
+     "t": "8.7 s",
+     "for": "0.6 s",
+     "drive": "vai_nuvens.y",
+     "to": "0 mm"
+    },
+    {
+     "t": "8.8 s",
+     "for": "0.5 s",
+     "drive": "vai_kumiko.y",
+     "to": "215 mm"
+    },
+    {
+     "t": "9.35 s",
+     "for": "1 s",
+     "drive": "vai_kumiko.x",
+     "to": "323.11 mm"
+    },
+    {
+     "t": "10.4 s",
+     "for": "0.5 s",
+     "drive": "vai_kumiko.y",
+     "to": "148.6 mm"
+    },
+    {
+     "t": "11.2 s",
+     "for": "0.04 s",
+     "change": "nuvens",
+     "opacity": 1,
+     "button": "Nuvens"
+    },
+    {
+     "t": "11.25 s",
+     "for": "1 s",
+     "drive": "vai_carpas.x",
+     "to": "0 mm"
+    },
+    {
+     "t": "11.25 s",
+     "for": "1 s",
+     "drive": "vai_ondas.x",
+     "to": "0 mm"
+    },
+    {
+     "t": "11.25 s",
+     "for": "1 s",
+     "drive": "vai_colinas.x",
+     "to": "0 mm"
+    },
+    {
+     "t": "11.25 s",
+     "for": "1 s",
+     "drive": "vai_kumiko.x",
+     "to": "0 mm"
+    },
+    {
+     "t": "12.3 s",
+     "for": "0.6 s",
+     "drive": "vai_carpas.y",
+     "to": "0 mm"
+    },
+    {
+     "t": "12.3 s",
+     "for": "0.6 s",
+     "drive": "vai_ondas.y",
+     "to": "0 mm"
+    },
+    {
+     "t": "12.3 s",
+     "for": "0.6 s",
+     "drive": "vai_colinas.y",
+     "to": "0 mm"
+    },
+    {
+     "t": "12.3 s",
+     "for": "0.6 s",
+     "drive": "vai_kumiko.y",
+     "to": "0 mm"
+    },
+    {
+     "t": "12.4 s",
+     "for": "0.5 s",
+     "drive": "vai_nuvens.y",
+     "to": "215 mm"
+    },
+    {
+     "t": "12.95 s",
+     "for": "1 s",
+     "drive": "vai_nuvens.x",
+     "to": "468.61 mm"
+    },
+    {
+     "t": "14 s",
+     "for": "0.5 s",
+     "drive": "vai_nuvens.y",
+     "to": "148.6 mm"
+    }
+   ]
+  }
+ ]
+}

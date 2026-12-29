@@ -1,0 +1,35 @@
+partdown 3
+part "Rotor da bomba" {
+  material "PETG"
+  color "#bfe9ec"
+  made by print(walls: 4, infill: 50)
+  or made by print(process: "SLS"), material "PA12"
+
+  param rolete_r = 12.8 mm in 12.4..13.2 mm "Raio do centro dos roletes"
+  param pino_d = 6.6 mm in 6..6.6 mm "Diâmetro dos pinos dos roletes"
+  // Aba que fica presa embaixo da tampa.
+  sketch aba_plano on xy(12.3 mm) { outline = circle(d: 36 mm) }
+  aba = extrude(aba_plano, 2.5 mm)
+  // Cabeça à vista, com a fenda curva que continua os trilhos da tampa.
+  sketch cabeca_plano on xy(14.6 mm) { outline = circle(d: 34 mm) }
+  cabeca = extrude(cabeca_plano, 6.9 mm)
+  sketch fenda_plano on xy(21.5 mm) { outline = (circle(r: 58.4 mm, center: [0, -54.0 mm]) - circle(r: 51.8 mm, center: [0, -54.0 mm])) + polygon([[-18 mm, -7.2 mm], [-14.6 mm, -4.4 mm], [-14.2 mm, 2.2 mm], [-18 mm, 3.4 mm]]) + polygon([[18 mm, -7.2 mm], [14.6 mm, -4.4 mm], [14.2 mm, 2.2 mm], [18 mm, 3.4 mm]]) }
+  fenda = cut(fenda_plano, depth: 3.5 mm)
+  // Eixo central, que gira no mancal do prato.
+  sketch cubo_plano on xy(5 mm) { outline = circle(d: 13 mm) }
+  cubo = extrude(cubo_plano, 7.5 mm)
+  sketch eixo_plano on xy(0.4 mm) { outline = circle(d: 9.6 mm) }
+  eixo = extrude(eixo_plano, 4.8 mm)
+  // Quatro pinos para os roletes, impressos junto.
+  sketch pinos_plano on xy(0.8 mm) { outline = repeat(circle(d: pino_d), at: ring(center: [0, 0], d: 2 * rolete_r, count: 4, start: 45 deg)) }
+  pinos = extrude(pinos_plano, 11.7 mm)
+  // why: o tubo empurra o pino de lado o tempo todo; a raiz em cone é onde ele quebraria.
+  sketch raiz_plano on xy(12.3 mm) { outline = repeat(circle(d: 10.2 mm), at: ring(center: [0, 0], d: 2 * rolete_r, count: 4, start: 45 deg)) }
+  raiz_pinos = extrude(raiz_plano, 3.1 mm, down: true, draft: 30 deg)
+  // Ponto que marca o lado de fora.
+  sketch ponto_plano on xy(21.5 mm) { outline = circle(d: 2.4 mm, center: [0, 12.4 mm]) }
+  ponto = cut(ponto_plano, depth: 1 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame roletes = place(origin: [0, 0, 0.3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 21.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,26 @@
+partdown 3
+part "Tampa Colinas" {
+  material "PETG"
+  color "#8cc56a"
+  made by print(walls: 3, infill: 12)
+  or made by print(process: "SLS"), material "PA12"
+
+  use base = part("tampa_base.part", esp: 24 mm)
+  // Contorno, furos e roscas vêm da base comum a todas as tampas.
+  corpo = import(base)
+  // Distâncias até a beira e até a placa do nome: o relevo morre suave nas duas.
+  let beira = formula(is: min(103.5 mm - sqrt(x * x + y * y), sqrt(x * x + (y + 131 mm) * (y + 131 mm)) - 67.5 mm))
+  let lado = formula(is: max(0, abs(x - 40 mm) - 21 mm))
+  let placa = formula(is: sqrt(lado() * lado() + (y + 42 mm) * (y + 42 mm)) - 6 mm)
+  let calma = formula(is: min(1, min(beira(), max(0, placa())) / 16 mm))
+  // Colinas em terraços: curvas de nível de 1,5 mm, com degraus inclinados que imprimem sem suporte.
+  let morro = formula(is: (15 mm / (1 + ((x + 40 mm) * (x + 40 mm) + (y - 36 mm) * (y - 36 mm)) / 900 mm2) + 9.5 mm / (1 + ((x - 42 mm) * (x - 42 mm) + (y - 26 mm) * (y - 26 mm)) / 576 mm2) + 6 mm / (1 + ((x - 4 mm) * (x - 4 mm) + (y - 82 mm) * (y - 82 mm)) / 400 mm2) + 6.5 mm / (1 + ((x + 58 mm) * (x + 58 mm) + (y + 34 mm) * (y + 34 mm)) / 484 mm2) + 4 mm / (1 + ((x - 84 mm) * (x - 84 mm) + (y + 14 mm) * (y + 14 mm)) / 324 mm2)) * calma() / 1.5 mm)
+  let degrau = formula(is: floor(morro()) + min(1, max(0, (morro() - floor(morro()) - 0.62) / 0.38)))
+  terra = cut(where: [z > 5.4 mm + min(1.7 mm, 1.1 * beira()) + 1.5 mm * degrau()], detail: 0.7 mm)
+  sketch selo_plano on xy(6 mm) { outline = rect(56 mm, 14 mm, center: [40 mm, -42 mm], corner: 6.99 mm) }
+  selo = extrude(selo_plano, 2.6 mm)
+  sketch nome_plano on xy(8.6 mm) { outline = text("DrinkAi", height: 8 mm, font: bold, at: [40 mm, -46 mm], align: center) }
+  nome = cut(nome_plano, depth: 0.8 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

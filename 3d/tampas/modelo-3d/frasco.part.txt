@@ -1,0 +1,13 @@
+partdown 3
+part "Frasco de essência 250 ml" {
+  material "PET" (density: 1380 kg/m3)
+  color "#d7f3ea"
+  bought
+  designation ""
+  // rough: medidas supostas; a pessoa não escolheu o frasco.
+  sketch perfil on xz {
+    meio = polygon([[0, 0], [30 mm, 0], [30 mm, 92 mm], [27 mm, 100 mm], [12 mm, 109 mm], [12 mm, 118 mm], [11 mm, 118 mm], [11 mm, 108.5 mm], [26.3 mm, 99.3 mm], [29.2 mm, 91.8 mm], [29.2 mm, 0.8 mm], [0, 0.8 mm]])
+  }
+  corpo = revolve(perfil, axis: y)
+  frame fundo = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

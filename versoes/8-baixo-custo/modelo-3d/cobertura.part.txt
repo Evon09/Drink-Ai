@@ -1,0 +1,76 @@
+partdown 3
+part "Cobertura com jardim de ondas" {
+  material "PETG"
+  color "#bfe9ec"
+  made by print(walls: 3, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  param parede = 1 mm in 1..1.4 mm "Parede"
+  param topo = 229.0 mm in 229..236 mm "Altura da face de cima"
+  // Os mesmos quarenta gomos da coluna, bem rasos: dão pega para girar e somem na borda arredondada.
+  let contorno = formula(m, is: spin(circle(r: 18 mm - m, center: [74.5 mm, 0]), count: 40) + circle(r: 80 mm))
+  sketch fora_plano on xy(196 mm) { outline = contorno(0 mm) }
+  casca = extrude(fora_plano, topo - 196 mm)
+  // why: a borda começa a 45 graus, para imprimir de cabeça para baixo sem suporte, e passa por fora da ponta da lua.
+  sketch borda_plano on xz { meio = path([0, 195 mm], line([92.7 mm, 195 mm]), line([92.7 mm, topo - 11.5 mm]), arc([87.93 mm, topo], through: [91.46 mm, topo - 5.27 mm]), line([0, topo])) }
+  borda = cut(borda_plano, axis: y, outside: true)
+  // Parede e face finas: a força vem das nervuras.
+  oco = shell(open: casca.start, wall: parede)
+  // Jardim: uma gota com ondas em volta, bolhas e dunas de areia. Riscos de 0,6 mm, sem pedra.
+  sketch riscos_plano on xy(topo) { outline = (stroke([-90.000 mm, -15.778 mm], spline([[-75.000 mm, -11.958 mm], [-60.000 mm, -7.380 mm], [-45.000 mm, -3.356 mm], [-30.000 mm, -1.064 mm], [-15.000 mm, -1.261 mm], [0.000 mm, -4.101 mm], [15.000 mm, -9.098 mm], [30.000 mm, -15.242 mm], [45.000 mm, -21.247 mm], [60.000 mm, -25.860 mm], [75.000 mm, -28.163 mm], [90.000 mm, -27.801 mm]]), width: 1.5 mm) + stroke([-90.000 mm, -27.767 mm], spline([[-75.000 mm, -24.010 mm], [-60.000 mm, -19.594 mm], [-45.000 mm, -15.660 mm], [-30.000 mm, -13.232 mm], [-15.000 mm, -12.970 mm], [0.000 mm, -15.008 mm], [15.000 mm, -18.922 mm], [30.000 mm, -23.834 mm], [45.000 mm, -28.625 mm], [60.000 mm, -32.205 mm], [75.000 mm, -33.775 mm], [90.000 mm, -33.027 mm]]), width: 1.5 mm) + stroke([-90.000 mm, -39.756 mm], spline([[-75.000 mm, -36.062 mm], [-60.000 mm, -31.808 mm], [-45.000 mm, -27.963 mm], [-30.000 mm, -25.401 mm], [-15.000 mm, -24.680 mm], [0.000 mm, -25.915 mm], [15.000 mm, -28.746 mm], [30.000 mm, -32.426 mm], [45.000 mm, -36.003 mm], [60.000 mm, -38.549 mm], [75.000 mm, -39.387 mm], [90.000 mm, -38.253 mm]]), width: 1.5 mm) + stroke([-90.000 mm, -51.745 mm], spline([[-75.000 mm, -48.114 mm], [-60.000 mm, -44.022 mm], [-45.000 mm, -40.267 mm], [-30.000 mm, -37.569 mm], [-15.000 mm, -36.389 mm], [0.000 mm, -36.821 mm], [15.000 mm, -38.570 mm], [30.000 mm, -41.018 mm], [45.000 mm, -43.381 mm], [60.000 mm, -44.894 mm], [75.000 mm, -44.999 mm], [90.000 mm, -43.479 mm]]), width: 1.5 mm) + stroke([-90.000 mm, -63.734 mm], spline([[-75.000 mm, -60.166 mm], [-60.000 mm, -56.236 mm], [-45.000 mm, -52.571 mm], [-30.000 mm, -49.737 mm], [-15.000 mm, -48.099 mm], [0.000 mm, -47.728 mm], [15.000 mm, -48.394 mm], [30.000 mm, -49.610 mm], [45.000 mm, -50.759 mm], [60.000 mm, -51.239 mm], [75.000 mm, -50.612 mm], [90.000 mm, -48.705 mm]]), width: 1.5 mm) + stroke([-90.000 mm, -75.722 mm], spline([[-75.000 mm, -72.218 mm], [-60.000 mm, -68.450 mm], [-45.000 mm, -64.875 mm], [-30.000 mm, -61.906 mm], [-15.000 mm, -59.808 mm], [0.000 mm, -58.635 mm], [15.000 mm, -58.218 mm], [30.000 mm, -58.201 mm], [45.000 mm, -58.137 mm], [60.000 mm, -57.584 mm], [75.000 mm, -56.224 mm], [90.000 mm, -53.930 mm]]), width: 1.5 mm) + (((circle(r: 24.75 mm, center: [-14.000 mm, 25.000 mm]) - circle(r: 23.25 mm, center: [-14.000 mm, 25.000 mm])) + (circle(r: 32.75 mm, center: [-14.000 mm, 25.000 mm]) - circle(r: 31.25 mm, center: [-14.000 mm, 25.000 mm])) + (circle(r: 40.75 mm, center: [-14.000 mm, 25.000 mm]) - circle(r: 39.25 mm, center: [-14.000 mm, 25.000 mm])) + (circle(r: 48.75 mm, center: [-14.000 mm, 25.000 mm]) - circle(r: 47.25 mm, center: [-14.000 mm, 25.000 mm]))) & polygon([[-95.000 mm, 95.000 mm], [-95.000 mm, -11.677 mm], [-85.000 mm, -9.666 mm], [-75.000 mm, -6.958 mm], [-65.000 mm, -3.909 mm], [-55.000 mm, -0.913 mm], [-45.000 mm, 1.644 mm], [-35.000 mm, 3.422 mm], [-25.000 mm, 4.168 mm], [-15.000 mm, 3.739 mm], [-5.000 mm, 2.122 mm], [5.000 mm, -0.568 mm], [15.000 mm, -4.098 mm], [25.000 mm, -8.144 mm], [35.000 mm, -12.325 mm], [45.000 mm, -16.247 mm], [55.000 mm, -19.543 mm], [65.000 mm, -21.915 mm], [75.000 mm, -23.163 mm], [85.000 mm, -23.213 mm], [95.000 mm, -22.120 mm], [95.000 mm, 95.000 mm]])) + (offset(path([-14.000 mm, 44.000 mm], spline([[-8.800 mm, 34.000 mm], [-5.000 mm, 25.000 mm], [-7.600 mm, 18.400 mm], [-14.000 mm, 16.000 mm], [-20.400 mm, 18.400 mm], [-23.000 mm, 25.000 mm], [-19.200 mm, 34.000 mm], [-14.000 mm, 44.000 mm]])), 0.75 mm) - offset(path([-14.000 mm, 44.000 mm], spline([[-8.800 mm, 34.000 mm], [-5.000 mm, 25.000 mm], [-7.600 mm, 18.400 mm], [-14.000 mm, 16.000 mm], [-20.400 mm, 18.400 mm], [-23.000 mm, 25.000 mm], [-19.200 mm, 34.000 mm], [-14.000 mm, 44.000 mm]])), -0.75 mm)) + (circle(r: 9.25 mm, center: [46.000 mm, 36.000 mm]) - circle(r: 7.75 mm, center: [46.000 mm, 36.000 mm])) + (circle(r: 5.55 mm, center: [63.000 mm, 20.000 mm]) - circle(r: 4.05 mm, center: [63.000 mm, 20.000 mm])) + (circle(r: 5.95 mm, center: [37.000 mm, 61.000 mm]) - circle(r: 4.45 mm, center: [37.000 mm, 61.000 mm])) + (circle(r: 3.55 mm, center: [61.000 mm, 44.000 mm]) - circle(r: 2.05 mm, center: [61.000 mm, 44.000 mm]))) & circle(r: 83.75 mm) }
+  riscos = cut(riscos_plano, depth: 0.6 mm)
+  // why: por baixo de cada risco há um reforço igual, para a face não ficar fina ali.
+  sketch reforcos_plano on xy(topo - 0.9 mm) { outline = (stroke([-90.000 mm, -15.778 mm], spline([[-75.000 mm, -11.958 mm], [-60.000 mm, -7.380 mm], [-45.000 mm, -3.356 mm], [-30.000 mm, -1.064 mm], [-15.000 mm, -1.261 mm], [0.000 mm, -4.101 mm], [15.000 mm, -9.098 mm], [30.000 mm, -15.242 mm], [45.000 mm, -21.247 mm], [60.000 mm, -25.860 mm], [75.000 mm, -28.163 mm], [90.000 mm, -27.801 mm]]), width: 2.7 mm) + stroke([-90.000 mm, -27.767 mm], spline([[-75.000 mm, -24.010 mm], [-60.000 mm, -19.594 mm], [-45.000 mm, -15.660 mm], [-30.000 mm, -13.232 mm], [-15.000 mm, -12.970 mm], [0.000 mm, -15.008 mm], [15.000 mm, -18.922 mm], [30.000 mm, -23.834 mm], [45.000 mm, -28.625 mm], [60.000 mm, -32.205 mm], [75.000 mm, -33.775 mm], [90.000 mm, -33.027 mm]]), width: 2.7 mm) + stroke([-90.000 mm, -39.756 mm], spline([[-75.000 mm, -36.062 mm], [-60.000 mm, -31.808 mm], [-45.000 mm, -27.963 mm], [-30.000 mm, -25.401 mm], [-15.000 mm, -24.680 mm], [0.000 mm, -25.915 mm], [15.000 mm, -28.746 mm], [30.000 mm, -32.426 mm], [45.000 mm, -36.003 mm], [60.000 mm, -38.549 mm], [75.000 mm, -39.387 mm], [90.000 mm, -38.253 mm]]), width: 2.7 mm) + stroke([-90.000 mm, -51.745 mm], spline([[-75.000 mm, -48.114 mm], [-60.000 mm, -44.022 mm], [-45.000 mm, -40.267 mm], [-30.000 mm, -37.569 mm], [-15.000 mm, -36.389 mm], [0.000 mm, -36.821 mm], [15.000 mm, -38.570 mm], [30.000 mm, -41.018 mm], [45.000 mm, -43.381 mm], [60.000 mm, -44.894 mm], [75.000 mm, -44.999 mm], [90.000 mm, -43.479 mm]]), width: 2.7 mm) + stroke([-90.000 mm, -63.734 mm], spline([[-75.000 mm, -60.166 mm], [-60.000 mm, -56.236 mm], [-45.000 mm, -52.571 mm], [-30.000 mm, -49.737 mm], [-15.000 mm, -48.099 mm], [0.000 mm, -47.728 mm], [15.000 mm, -48.394 mm], [30.000 mm, -49.610 mm], [45.000 mm, -50.759 mm], [60.000 mm, -51.239 mm], [75.000 mm, -50.612 mm], [90.000 mm, -48.705 mm]]), width: 2.7 mm) + stroke([-90.000 mm, -75.722 mm], spline([[-75.000 mm, -72.218 mm], [-60.000 mm, -68.450 mm], [-45.000 mm, -64.875 mm], [-30.000 mm, -61.906 mm], [-15.000 mm, -59.808 mm], [0.000 mm, -58.635 mm], [15.000 mm, -58.218 mm], [30.000 mm, -58.201 mm], [45.000 mm, -58.137 mm], [60.000 mm, -57.584 mm], [75.000 mm, -56.224 mm], [90.000 mm, -53.930 mm]]), width: 2.7 mm) + (((circle(r: 25.35 mm, center: [-14.000 mm, 25.000 mm]) - circle(r: 22.65 mm, center: [-14.000 mm, 25.000 mm])) + (circle(r: 33.35 mm, center: [-14.000 mm, 25.000 mm]) - circle(r: 30.65 mm, center: [-14.000 mm, 25.000 mm])) + (circle(r: 41.35 mm, center: [-14.000 mm, 25.000 mm]) - circle(r: 38.65 mm, center: [-14.000 mm, 25.000 mm])) + (circle(r: 49.35 mm, center: [-14.000 mm, 25.000 mm]) - circle(r: 46.65 mm, center: [-14.000 mm, 25.000 mm]))) & polygon([[-95.000 mm, 95.000 mm], [-95.000 mm, -11.677 mm], [-85.000 mm, -9.666 mm], [-75.000 mm, -6.958 mm], [-65.000 mm, -3.909 mm], [-55.000 mm, -0.913 mm], [-45.000 mm, 1.644 mm], [-35.000 mm, 3.422 mm], [-25.000 mm, 4.168 mm], [-15.000 mm, 3.739 mm], [-5.000 mm, 2.122 mm], [5.000 mm, -0.568 mm], [15.000 mm, -4.098 mm], [25.000 mm, -8.144 mm], [35.000 mm, -12.325 mm], [45.000 mm, -16.247 mm], [55.000 mm, -19.543 mm], [65.000 mm, -21.915 mm], [75.000 mm, -23.163 mm], [85.000 mm, -23.213 mm], [95.000 mm, -22.120 mm], [95.000 mm, 95.000 mm]])) + (offset(path([-14.000 mm, 44.000 mm], spline([[-8.800 mm, 34.000 mm], [-5.000 mm, 25.000 mm], [-7.600 mm, 18.400 mm], [-14.000 mm, 16.000 mm], [-20.400 mm, 18.400 mm], [-23.000 mm, 25.000 mm], [-19.200 mm, 34.000 mm], [-14.000 mm, 44.000 mm]])), 1.35 mm) - offset(path([-14.000 mm, 44.000 mm], spline([[-8.800 mm, 34.000 mm], [-5.000 mm, 25.000 mm], [-7.600 mm, 18.400 mm], [-14.000 mm, 16.000 mm], [-20.400 mm, 18.400 mm], [-23.000 mm, 25.000 mm], [-19.200 mm, 34.000 mm], [-14.000 mm, 44.000 mm]])), -1.35 mm)) + (circle(r: 9.85 mm, center: [46.000 mm, 36.000 mm]) - circle(r: 7.15 mm, center: [46.000 mm, 36.000 mm])) + (circle(r: 6.15 mm, center: [63.000 mm, 20.000 mm]) - circle(r: 3.4499999999999997 mm, center: [63.000 mm, 20.000 mm])) + (circle(r: 6.550000000000001 mm, center: [37.000 mm, 61.000 mm]) - circle(r: 3.85 mm, center: [37.000 mm, 61.000 mm])) + (circle(r: 4.15 mm, center: [61.000 mm, 44.000 mm]) - circle(r: 1.4499999999999997 mm, center: [61.000 mm, 44.000 mm]))) & circle(r: 84.35 mm) }
+  reforcos = extrude(reforcos_plano, 0.7 mm, down: true)
+  // why: estrela de oito nervuras, que descem pela parede; cada uma acaba num pé. Sem ela, a mão apoiada em cima afundava o disco até o sol. Por baixo sobram 2,7 mm até o sol e a lua.
+  sketch miolo_plano on xy(topo - 0.5 mm) { outline = circle(r: 8 mm) - circle(r: 5.6 mm) }
+  miolo = extrude(miolo_plano, topo - 220.2 mm, down: true)
+  frame quadro_nervura = place(origin: [0, 0, 0], z: [-0.13917, -0.99027, 0], x: [0.99027, -0.13917, 0])
+  sketch nervura_plano on quadro_nervura { outline = polygon([[6.5 mm, 219.7 mm], [6.5 mm, topo - 0.5 mm], [87.7 mm, topo - 0.5 mm], [90.7 mm, topo - 5 mm], [91.9 mm, topo - 9 mm], [91.9 mm, 203 mm], [91.6 mm, 203 mm], [89.4 mm, 206 mm], [89.4 mm, 218.8 mm], [88 mm, 217.4 mm], [28 mm, 217.4 mm], [27.8 mm, 219.7 mm]]) }
+  nervura = extrude(nervura_plano, 2 mm, both: true)
+  // A perna de cada nervura é mais larga no canto, onde a parede mais trabalha.
+  sketch perna_plano on quadro_nervura { outline = polygon([[86.5 mm, topo - 0.5 mm], [87.7 mm, topo - 0.5 mm], [90.7 mm, topo - 5 mm], [91.9 mm, topo - 9 mm], [91.9 mm, 203 mm], [91.6 mm, 203 mm], [89.4 mm, 206 mm], [89.4 mm, 219.5 mm], [86.5 mm, 222.4 mm]]) }
+  perna = extrude(perna_plano, 7 mm, both: true)
+  nervuras = spin(nervura + perna, count: 8, about: z)
+  // Oito pés pousam na aba da tampa e quatro travas passam por baixo dela.
+  frame quadro_pe0 = place(origin: [0, 0, 0], z: [-0.13917, -0.99027, 0], x: [0.99027, -0.13917, 0])
+  sketch pe0_plano on quadro_pe0 { outline = polygon([[87.9 mm, 198.3 mm], [94 mm, 198.3 mm], [94 mm, 204 mm], [93.1 mm, 204 mm], [87.9 mm, 198.8 mm]]) }
+  pe0 = extrude(pe0_plano, 8 mm, both: true)
+  frame quadro_pe1 = place(origin: [0, 0, 0], z: [0.60182, -0.79864, 0], x: [0.79864, 0.60182, 0])
+  sketch pe1_plano on quadro_pe1 { outline = polygon([[87.9 mm, 198.3 mm], [94 mm, 198.3 mm], [94 mm, 204 mm], [93.1 mm, 204 mm], [87.9 mm, 198.8 mm]]) }
+  pe1 = extrude(pe1_plano, 8 mm, both: true)
+  frame quadro_pe2 = place(origin: [0, 0, 0], z: [0.99027, -0.13917, 0], x: [0.13917, 0.99027, 0])
+  sketch pe2_plano on quadro_pe2 { outline = polygon([[87.9 mm, 198.3 mm], [94 mm, 198.3 mm], [94 mm, 204 mm], [93.1 mm, 204 mm], [87.9 mm, 198.8 mm]]) }
+  pe2 = extrude(pe2_plano, 8 mm, both: true)
+  frame quadro_pe3 = place(origin: [0, 0, 0], z: [0.79864, 0.60182, 0], x: [-0.60182, 0.79864, 0])
+  sketch pe3_plano on quadro_pe3 { outline = polygon([[87.9 mm, 198.3 mm], [94 mm, 198.3 mm], [94 mm, 204 mm], [93.1 mm, 204 mm], [87.9 mm, 198.8 mm]]) }
+  pe3 = extrude(pe3_plano, 8 mm, both: true)
+  frame quadro_pe4 = place(origin: [0, 0, 0], z: [0.13917, 0.99027, 0], x: [-0.99027, 0.13917, 0])
+  sketch pe4_plano on quadro_pe4 { outline = polygon([[87.9 mm, 198.3 mm], [94 mm, 198.3 mm], [94 mm, 204 mm], [93.1 mm, 204 mm], [87.9 mm, 198.8 mm]]) }
+  pe4 = extrude(pe4_plano, 8 mm, both: true)
+  frame quadro_pe5 = place(origin: [0, 0, 0], z: [-0.60182, 0.79864, 0], x: [-0.79864, -0.60182, 0])
+  sketch pe5_plano on quadro_pe5 { outline = polygon([[87.9 mm, 198.3 mm], [94 mm, 198.3 mm], [94 mm, 204 mm], [93.1 mm, 204 mm], [87.9 mm, 198.8 mm]]) }
+  pe5 = extrude(pe5_plano, 8 mm, both: true)
+  frame quadro_pe6 = place(origin: [0, 0, 0], z: [-0.99027, 0.13917, 0], x: [-0.13917, -0.99027, 0])
+  sketch pe6_plano on quadro_pe6 { outline = polygon([[87.9 mm, 198.3 mm], [94 mm, 198.3 mm], [94 mm, 204 mm], [93.1 mm, 204 mm], [87.9 mm, 198.8 mm]]) }
+  pe6 = extrude(pe6_plano, 8 mm, both: true)
+  frame quadro_pe7 = place(origin: [0, 0, 0], z: [-0.79864, -0.60182, 0], x: [0.60182, -0.79864, 0])
+  sketch pe7_plano on quadro_pe7 { outline = polygon([[87.9 mm, 198.3 mm], [94 mm, 198.3 mm], [94 mm, 204 mm], [93.1 mm, 204 mm], [87.9 mm, 198.8 mm]]) }
+  pe7 = extrude(pe7_plano, 8 mm, both: true)
+  frame quadro_trava0 = place(origin: [0, 0, 0], z: [0.52992, -0.84805, 0], x: [0.84805, 0.52992, 0])
+  sketch trava0_plano on quadro_trava0 { outline = polygon([[87.2 mm, 193.9 mm], [94 mm, 193.9 mm], [94 mm, 202.15 mm], [87.2 mm, 195.35 mm]]) }
+  trava0 = extrude(trava0_plano, 8 mm, both: true)
+  frame quadro_trava1 = place(origin: [0, 0, 0], z: [0.84805, 0.52992, 0], x: [-0.52992, 0.84805, 0])
+  sketch trava1_plano on quadro_trava1 { outline = polygon([[87.2 mm, 193.9 mm], [94 mm, 193.9 mm], [94 mm, 202.15 mm], [87.2 mm, 195.35 mm]]) }
+  trava1 = extrude(trava1_plano, 8 mm, both: true)
+  frame quadro_trava2 = place(origin: [0, 0, 0], z: [-0.52992, 0.84805, 0], x: [-0.84805, -0.52992, 0])
+  sketch trava2_plano on quadro_trava2 { outline = polygon([[87.2 mm, 193.9 mm], [94 mm, 193.9 mm], [94 mm, 202.15 mm], [87.2 mm, 195.35 mm]]) }
+  trava2 = extrude(trava2_plano, 8 mm, both: true)
+  frame quadro_trava3 = place(origin: [0, 0, 0], z: [-0.84805, -0.52992, 0], x: [0.52992, -0.84805, 0])
+  sketch trava3_plano on quadro_trava3 { outline = polygon([[87.2 mm, 193.9 mm], [94 mm, 193.9 mm], [94 mm, 202.15 mm], [87.2 mm, 195.35 mm]]) }
+  trava3 = extrude(trava3_plano, 8 mm, both: true)
+  sketch aparo_plano on xy { outline = contorno(0 mm) }
+  aparo = cut(aparo_plano, outside: true)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, topo], z: [0, 0, 1], x: [1, 0, 0])
+}

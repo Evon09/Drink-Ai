@@ -1,0 +1,36 @@
+partdown 3
+part "Treliça Kumiko" {
+  material "PETG"
+  color "#f6f9fa"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+
+  use macho = part("macho.part")
+  let seixo = formula(d, is: offset(round(circle(r: 108 mm) - circle(r: 63 mm, center: [0, -131 mm]), 5 mm), d))
+  let cima = [[-57.000 mm, -92.727 mm], [57.000 mm, -92.727 mm], [-76.000 mm, -59.818 mm], [-38.000 mm, -59.818 mm], [0.000 mm, -59.818 mm], [38.000 mm, -59.818 mm], [76.000 mm, -59.818 mm], [-95.000 mm, -26.909 mm], [-57.000 mm, -26.909 mm], [-19.000 mm, -26.909 mm], [19.000 mm, -26.909 mm], [57.000 mm, -26.909 mm], [95.000 mm, -26.909 mm], [-114.000 mm, 6.000 mm], [-76.000 mm, 6.000 mm], [-38.000 mm, 6.000 mm], [0.000 mm, 6.000 mm], [38.000 mm, 6.000 mm], [76.000 mm, 6.000 mm], [114.000 mm, 6.000 mm], [-95.000 mm, 38.909 mm], [-57.000 mm, 38.909 mm], [-19.000 mm, 38.909 mm], [19.000 mm, 38.909 mm], [57.000 mm, 38.909 mm], [95.000 mm, 38.909 mm], [-76.000 mm, 71.818 mm], [-38.000 mm, 71.818 mm], [0.000 mm, 71.818 mm], [38.000 mm, 71.818 mm], [76.000 mm, 71.818 mm], [-57.000 mm, 104.727 mm], [-19.000 mm, 104.727 mm], [19.000 mm, 104.727 mm], [57.000 mm, 104.727 mm]]
+  let baixo = [[-76.000 mm, -81.757 mm], [-38.000 mm, -81.757 mm], [0.000 mm, -81.757 mm], [38.000 mm, -81.757 mm], [76.000 mm, -81.757 mm], [-95.000 mm, -48.848 mm], [-57.000 mm, -48.848 mm], [-19.000 mm, -48.848 mm], [19.000 mm, -48.848 mm], [57.000 mm, -48.848 mm], [95.000 mm, -48.848 mm], [-114.000 mm, -15.939 mm], [-76.000 mm, -15.939 mm], [-38.000 mm, -15.939 mm], [0.000 mm, -15.939 mm], [38.000 mm, -15.939 mm], [76.000 mm, -15.939 mm], [114.000 mm, -15.939 mm], [-95.000 mm, 16.970 mm], [-57.000 mm, 16.970 mm], [-19.000 mm, 16.970 mm], [19.000 mm, 16.970 mm], [57.000 mm, 16.970 mm], [95.000 mm, 16.970 mm], [-76.000 mm, 49.879 mm], [-38.000 mm, 49.879 mm], [0.000 mm, 49.879 mm], [38.000 mm, 49.879 mm], [76.000 mm, 49.879 mm], [-57.000 mm, 82.788 mm], [-19.000 mm, 82.788 mm], [19.000 mm, 82.788 mm], [57.000 mm, 82.788 mm], [-38.000 mm, 115.697 mm], [0.000 mm, 115.697 mm], [38.000 mm, 115.697 mm]]
+  // Kumiko asanoha, a folha de cânhamo das treliças japonesas, numa peça só: folhas baixas e grade alta.
+  sketch folhas_plano on xy {
+    folha = polygon([[-15.495 mm, -9.870 mm], [15.495 mm, -9.870 mm], [0.000 mm, -0.924 mm]]) + polygon([[16.295 mm, -8.484 mm], [0.800 mm, 18.354 mm], [0.800 mm, 0.462 mm]]) + polygon([[-0.800 mm, 18.354 mm], [-16.295 mm, -8.484 mm], [-0.800 mm, 0.462 mm]])
+    vaos = repeat(folha, at: cima) + repeat(turn(folha, 180 deg), at: baixo)
+    outline = seixo(-7 mm) - ((vaos & seixo(-10 mm)) - rect(62 mm, 16 mm, center: [40 mm, -42 mm], corner: 5 mm))
+  }
+  folhas = extrude(folhas_plano, 1.8 mm)
+  sketch grade_plano on xy(1.6 mm) {
+    vao = polygon([[-17.528 mm, -10.120 mm], [17.528 mm, -10.120 mm], [0.000 mm, 20.239 mm]])
+    vaos = repeat(vao, at: cima) + repeat(turn(vao, 180 deg), at: baixo)
+    outline = seixo(-7.4 mm) - ((vaos & seixo(-9.6 mm)) + rect(59 mm, 13 mm, center: [40 mm, -42 mm], corner: 4 mm))
+  }
+  grade = extrude(grade_plano, 1.8 mm)
+  // Três tachas sextavadas, como as que cobrem os pregos das portas japonesas; dentro delas fica a rosca.
+  sketch tachas_plano on xy { outline = repeat(ngon(6, across: 16 mm), at: [[-57 mm, 60.849 mm], [57 mm, 60.849 mm], [0 mm, -37.879 mm]]) }
+  tachas = extrude(tachas_plano, 7 mm)
+  tachas_borda = chamfer(edges(tachas.end), 1.2 mm)
+  sketch nome_plano on xy(1.8 mm) { outline = text("DrinkAi", height: 8 mm, font: bold, at: [40 mm, -46 mm], align: center) }
+  nome = cut(nome_plano, depth: 0.8 mm)
+  rosca0 = cut(import: macho, origin: [57 mm, -60.849 mm, 0 mm])
+  rosca1 = cut(import: macho, origin: [-57 mm, -60.849 mm, 0 mm])
+  rosca2 = cut(import: macho, origin: [0 mm, 37.879 mm, 0 mm])
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

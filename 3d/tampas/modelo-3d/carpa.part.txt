@@ -1,0 +1,26 @@
+partdown 3
+part "Carpa" {
+  material "PETG"
+  color "#f6f9fa"
+  // why: a mesma carpa serve às duas cores; cada uma é impressa inteira numa cor só, porque a impressora tem um bico.
+  use macho = part("macho.part")
+  carpa = sculpt([
+    limb([[-21.63 mm, 36.00 mm, 0 mm], [-17.08 mm, 38.37 mm, 0 mm], [-9.45 mm, 40.92 mm, 0 mm], [1.47 mm, 41.97 mm, 0 mm], [14.36 mm, 39.47 mm, 0 mm], [25.86 mm, 33.10 mm, 0 mm], [33.98 mm, 24.69 mm, 0 mm], [38.37 mm, 17.08 mm, 0 mm]], d: [[9 mm, 9 mm, 9 mm], [14.5 mm, 14.5 mm, 13 mm], [19 mm, 19 mm, 16.4 mm], [21.5 mm, 21.5 mm, 17.4 mm], [19.5 mm, 19.5 mm, 15.6 mm], [14.5 mm, 14.5 mm, 12.6 mm], [9 mm, 9 mm, 9.4 mm], [5.5 mm, 5.5 mm, 7 mm]]),
+    slab(spline([[37.05 mm, 19.78 mm], [40.74 mm, 18.14 mm], [46.27 mm, 10.76 mm], [53.00 mm, -0.51 mm], [55.74 mm, -14.10 mm], [53.21 mm, -20.44 mm], [49.13 mm, -13.68 mm], [45.12 mm, -5.84 mm], [41.86 mm, -3.40 mm], [37.56 mm, -5.77 mm], [31.33 mm, -10.36 mm], [25.35 mm, -11.88 mm], [25.64 mm, -8.47 mm], [30.95 mm, -1.78 mm], [35.55 mm, 8.26 mm], [35.99 mm, 16.03 mm]]), 5.4 mm, on: xy, round: 3 mm, blend: 2.4 mm),
+    slab(spline([[-14.83 mm, 45.65 mm], [-13.22 mm, 53.39 mm], [-6.18 mm, 61.69 mm], [4.34 mm, 64.86 mm], [10.16 mm, 62.17 mm], [6.51 mm, 56.63 mm], [-0.24 mm, 51.00 mm], [-6.91 mm, 46.49 mm]]), 5.2 mm, on: xy, round: 3 mm, blend: 1.6 mm),
+    slab(spline([[-11.12 mm, 34.24 mm], [-6.97 mm, 28.15 mm], [-2.19 mm, 21.89 mm], [1.27 mm, 18.96 mm], [3.39 mm, 20.72 mm], [3.08 mm, 26.82 mm], [-0.15 mm, 33.00 mm], [-5.44 mm, 36.60 mm]]), 5.2 mm, on: xy, round: 3 mm, blend: 1.6 mm),
+    slab(spline([[19.12 mm, 42.94 mm], [26.06 mm, 46.15 mm], [33.43 mm, 45.55 mm], [36.95 mm, 41.42 mm], [32.10 mm, 39.63 mm], [25.97 mm, 39.17 mm]]), 4.8 mm, on: xy, round: 3 mm, blend: 1.4 mm),
+    slab(spline([[15.05 mm, 33.80 mm], [15.24 mm, 26.99 mm], [16.27 mm, 22.17 mm], [18.97 mm, 21.27 mm], [20.77 mm, 25.64 mm], [20.45 mm, 30.84 mm]]), 4.8 mm, on: xy, round: 3 mm, blend: 1.4 mm),
+    ball([-20.12 mm, 43.14 mm, 4.4 mm], d: 2.8 mm, blend: 0.4 mm),
+    ball([-15.38 mm, 32.99 mm, 4.4 mm], d: 2.8 mm, blend: 0.4 mm),
+    // Nadadeira das costas.
+    limb([[-6 mm, 42 mm, 6 mm], [2 mm, 42.4 mm, 9 mm], [12 mm, 40.8 mm, 8.4 mm], [20 mm, 37.3 mm, 5.2 mm]], d: [2.6 mm, 3.4 mm, 3.2 mm, 2.2 mm], blend: 1.8 mm)
+  ], blend: 4 mm, detail: 0.45 mm)
+  sola = cut(below: xy(0.2 mm))
+  // Rosca do parafuso-prego e furo do pino de posição, os dois abertos para baixo.
+  rosca = cut(import: macho, origin: [-6 mm, -42 mm, -0.2 mm])
+  sketch pino_plano on xy(3.9 mm) { outline = circle(d: 5.6 mm, center: [27 mm, 32.2 mm]) }
+  pino = cut(pino_plano, depth: 5 mm)
+  frame zero = place(origin: [0, 0, 0.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0.2 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,46 @@
+partdown 3
+part "Nuvens" {
+  material "PETG"
+  color "#f6f9fa"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  // why: cinco nuvens numa peça só, unidas por fitas de vento; soltas, seriam cinco peças e cinco parafusos.
+  use macho = part("macho.part")
+  nuvens = sculpt([
+    ball([-62 mm, 34 mm, 0], d: [28 mm, 28 mm, 26 mm]),
+    ball([-44 mm, 42 mm, 0], d: [38 mm, 38 mm, 36 mm]),
+    ball([-24 mm, 38 mm, 0], d: [32 mm, 32 mm, 30 mm]),
+    ball([-8 mm, 32 mm, 0], d: [22 mm, 22 mm, 22 mm]),
+    ball([-40 mm, 28 mm, 0], d: [30 mm, 30 mm, 26 mm]),
+    ball([-22 mm, 26 mm, 0], d: [26 mm, 26 mm, 24 mm]),
+    ball([26 mm, 72 mm, 0], d: [20 mm, 20 mm, 20 mm]),
+    ball([38 mm, 76 mm, 0], d: [28 mm, 28 mm, 28 mm]),
+    ball([54 mm, 70 mm, 0], d: [24 mm, 24 mm, 24 mm]),
+    ball([42 mm, 66 mm, 0], d: [24 mm, 24 mm, 22 mm]),
+    ball([52 mm, 22 mm, 0], d: [24 mm, 24 mm, 22 mm]),
+    ball([66 mm, 28 mm, 0], d: [32 mm, 32 mm, 30 mm]),
+    ball([82 mm, 20 mm, 0], d: [22 mm, 22 mm, 22 mm]),
+    ball([66 mm, 16 mm, 0], d: [26 mm, 26 mm, 24 mm]),
+    ball([-76 mm, -28 mm, 0], d: [18 mm, 18 mm, 18 mm]),
+    ball([-64 mm, -23 mm, 0], d: [26 mm, 26 mm, 26 mm]),
+    ball([-50 mm, -28 mm, 0], d: [20 mm, 20 mm, 20 mm]),
+    ball([-62 mm, -33 mm, 0], d: [22 mm, 22 mm, 20 mm]),
+    ball([4 mm, -8 mm, 0], d: [16 mm, 16 mm, 16 mm]),
+    ball([15 mm, -4 mm, 0], d: [22 mm, 22 mm, 22 mm]),
+    ball([27 mm, -9 mm, 0], d: [16 mm, 16 mm, 16 mm]),
+    // Fitas de vento que ligam as nuvens.
+    slab(stroke([-30 mm, 42 mm], spline([[-10 mm, 52 mm], [10 mm, 58 mm], [30 mm, 70 mm]]), width: 7 mm), 6 mm, on: xy, round: 3 mm, blend: 2.5 mm),
+    slab(stroke([-68 mm, -24 mm], spline([[-82 mm, -6 mm], [-76 mm, 16 mm], [-56 mm, 32 mm]]), width: 7 mm), 6 mm, on: xy, round: 3 mm, blend: 2.5 mm),
+    slab(stroke([-14 mm, 32 mm], spline([[4 mm, 24 mm], [14 mm, 10 mm], [16 mm, -4 mm]]), width: 7 mm), 6 mm, on: xy, round: 3 mm, blend: 2.5 mm),
+    slab(stroke([26 mm, -8 mm], spline([[42 mm, -6 mm], [52 mm, 6 mm], [62 mm, 20 mm]]), width: 7 mm), 6 mm, on: xy, round: 3 mm, blend: 2.5 mm),
+    slab(stroke([52 mm, 70 mm], spline([[72 mm, 60 mm], [80 mm, 44 mm], [74 mm, 26 mm]]), width: 7 mm), 6 mm, on: xy, round: 3 mm, blend: 2.5 mm)
+  ], blend: 1.6 mm, detail: 0.6 mm)
+  sola = cut(below: xy(0 mm))
+  // Roscas dos três parafusos-prego, abertas para baixo.
+  rosca0 = cut(import: macho, origin: [63 mm, 27 mm, 0 mm])
+  rosca1 = cut(import: macho, origin: [-36 mm, -70 mm, 0 mm])
+  rosca2 = cut(import: macho, origin: [-66 mm, -22 mm, 0 mm])
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

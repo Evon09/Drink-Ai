@@ -1,0 +1,44 @@
+{
+ "title": "Partida com tubo colado",
+ "format": "5.161",
+ "target": 2,
+ "body": "rotores[0]",
+ "inputs": [
+  "30 N",
+  "rotor.rolete_r",
+  "rotor.pino_d"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d14k0s852166136261;axis=z;parts=0dpsn,1,0 25ces,1,1 26qv3,1,0 2i56w,1,0 33ng9,1,0 4s6cb,1,1 4yx6q,1,0 5hhik,1,0 6868h,1,1 9418m,1,1 991gl,1,0 99k5n,1,0 9n6hj,10,0 a9fwt,1,0 b5uka,7,2 b65r1,1,1 cul22,1,0 ei5vx,1,0 f6obw,1,0 gufpl,1,0 hcizz,1,0 jhkpa,1,0 lkons,1,0 nf5l4,1,0 ojxsz,1,0 ooiyn,1,0 qvlsr,1,0 qw77x,1,0 swhsl,1,0 t12q6,8,0 t1zjx,32,6 thw0x,1,0 vq83i,1,0 w4o1w,1,1 wzrkf,1,1 y568m,1,0 zrpul,1,1;25ces:contact=-18,18,-18,18 -18,18,-18,-11.1 0.4,21.5,0.4,21.5;4s6cb:contact=-18,18,-18,18 -18,18,-18,18 0.4,21.5,0.4,21.5;6868h:contact=-18,18,-18,18 -18,18,-18,18 0.4,21.5,11.9,21.5;9418m:contact=-18,18,-18,18 -18,18,-18,18 0.4,21.5,0.4,20.6;b5uka:contact=-18,18,-18,12.7,-12.7,18 -18,18,-18,-18,9.6,9.6 0.4,21.5,0.4,0.4,21.5,21.5;b65r1:contact=-18,18,-18,18 -18,18,-18,18 0.4,21.5,15,21.5;t1zjx:contact=-18,18,-18,-13.7,-13.7,4.4,4.4,18,-18,-4.4,-4.4,13.8,13.8,18 -18,18,-18,-18,-13.7,-13.7,4.4,4.4,-9.2,-9.2,-4.4,-4.4,13.7,13.7 0.4,21.5,0.4,0.4,0.4,0.4,0.4,0.4,8.9,8.9,8.9,8.9,8.9,8.9;w4o1w:contact=-18,18,-1.1,18 -18,18,14.1,18 0.4,21.5,0.4,21.5;wzrkf:contact=-18,18,-4.4,18 -18,18,-18,18 0.4,21.5,0.4,21.5;zrpul:contact=-18,18,-18,18 -18,18,-18,18 0.4,21.5,0.4,21.5;9418m:material=PETG;b65r1:material=PETG;6868h:material=PETG;4s6cb:material=Silicone;zrpul:material=Silicone;30 N @  @ 30=30;rotor.rolete_r @ rotor.rolete_r:mm1:12.8 @ rotor.rolete_r=12.8;rotor.pino_d @ rotor.pino_d:mm1:6.6 @ rotor.pino_d=6.6;9418m:layout=26200,0,0,-54,9.3,36,36,21.1;b5uka:layout=0,53.2,0,-61.7,0,36,36,21.1;t1zjx:layout=2830,54.8,0,-54,4.6,36,36,21.1;zrpul:layout=28200,0,9.5,-4.5,-61.5,36,36,21.1;#=phbqma",
+  "touches": "0=1;0:9418m=1;0:b65r1=1;0:6868h=1;0:4s6cb=0.82;0:zrpul=1;1=1;1:9418m=1;1:t1zjx=1;1:zrpul=1",
+  "strength": "formed=",
+  "answer": "source=d14k0s852166136261;axis=z;solid=2621554521;strength=149039589;up=[0,0,1];asked=3184696040;seconds=16"
+ },
+ "partBox": [
+  [-18,-18,0.4],
+  [18,18,21.5]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,0],
+ "loadDuration": "3600 s",
+ "clamps": [
+  {
+   "name": "Pinos da lua",
+   "faces": [
+    "fenda concave [0,0,-1] from [-14.98,2.45,18] to [14.98,4.4,21.5] 0t7z-lpm3-101-@2e74",
+    "fenda convex [0,0,-1] from [-14.59,-4.3,18] to [14.59,-2.2,21.5] 0t7z-lpm3-101-@qia9"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Tubo amassado",
+   "faces": [
+    "pinos convex [0,0,1] from [5.75,5.75,0.8] to [12.35,12.35,9.2] 0t7z-seke-314-dn77-1b01-@zvgq"
+   ],
+   "force": ["-21.2 N","-21.2 N",0],
+   "supports": false
+  }
+ ]
+}

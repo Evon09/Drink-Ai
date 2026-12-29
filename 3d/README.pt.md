@@ -9,6 +9,8 @@ Quebrou uma peça? Clique nela no [modelo 3D](https://evon09.github.io/Drink-Ai/
 > [!WARNING]
 > Nada disto foi impresso ainda. Comece pela [bomba de teste](uma-bomba-de-teste.3mf), monte e veja se ela puxa água. Rodapé, base e casca têm 216 mm: cabem na mesa, mas **sem aba (brim)**.
 
+**Outra tampa?** Em [tampas](tampas/README.pt.md) há oito desenhos que servem no lugar do lago com pedras.
+
 ## Peças da máquina
 
 | Arquivo | Peça | Cor | Um andar | Cada andar a mais | Paredes | Preenchimento | Suporte |

@@ -1,0 +1,694 @@
+{
+ "title": "Try it",
+ "about": "Escolha uma garrafa e veja a dose cair. Em “Por dentro”, a cobertura sobe só para mostrar o motor trabalhando",
+ "show": "world",
+ "format": "4.161",
+ "physics": 8,
+ "result": "tempo",
+ "place": "kitchen",
+ "let": {
+  "volta": "3.1416 * (1 mm)^2 * 2 * 3.1416 * (prato.pista_r - prato.tubo_d / 2) * 0.75",
+  "voltas": "dose / volta",
+  "tempo": "voltas * 0.6 s",
+  "par": "cos(garrafa * 90 deg)^2",
+  "parada": "par * (10 - garrafa) / 2 + (1 - par) * (garrafa + 9) / 2"
+ },
+ "design": {
+  "fixed": true,
+  "hollow": [
+   "coluna",
+   "base",
+   "mangueira_1",
+   "mangueira_2",
+   "mangueira_3",
+   "mangueira_4",
+   "mangueira_5",
+   "mangueira_6",
+   "mangueira_7",
+   "mangueira_8"
+  ],
+  "finish": {
+   "garrafa_1": "gloss",
+   "garrafa_2": "gloss",
+   "garrafa_3": "gloss",
+   "garrafa_4": "gloss",
+   "garrafa_5": "gloss",
+   "garrafa_6": "gloss",
+   "garrafa_7": "gloss",
+   "garrafa_8": "gloss"
+  },
+  "bends": [
+   {
+    "part": "braco",
+    "from": [
+     "-31 mm",
+     "-7 mm",
+     "0.5 mm"
+    ],
+    "to": [
+     "-4.8 mm",
+     "29.5 mm",
+     "9 mm"
+    ]
+   }
+  ],
+  "flexible": [
+   "cobertura",
+   "sol",
+   "chave",
+   "mangueira_1",
+   "mangueira_2",
+   "mangueira_3",
+   "mangueira_4",
+   "mangueira_5",
+   "mangueira_6",
+   "mangueira_7",
+   "mangueira_8"
+  ]
+ },
+ "joints": {
+  "escolhe": {
+   "start": "-0.75 deg",
+   "friction": "0.01 N·m",
+   "sound": "ratchet"
+  },
+  "bombeia": {
+   "sound": "motor"
+  }
+ },
+ "props": {
+  "copo": {
+   "model": "tumbler",
+   "mass": "180 g",
+   "at": [
+    "-10 mm",
+    "-245 mm",
+    0
+   ]
+  },
+  "agua": {
+   "model": "water_bottle",
+   "mass": "500 g",
+   "at": [
+    "-215 mm",
+    "-70 mm",
+    0
+   ]
+  },
+  "pessego": {
+   "model": "apple",
+   "mass": "150 g",
+   "at": [
+    "200 mm",
+    "-130 mm",
+    0
+   ]
+  }
+ },
+ "vessels": {
+  "copo": {
+   "volume": "220 ml",
+   "color": "#f4fbff"
+  }
+ },
+ "taps": {
+  "bico_1": {
+   "at": [
+    "coluna",
+    "0.0 mm",
+    "-59.0 mm",
+    "166.0 mm"
+   ],
+   "toward": [
+    0.0,
+    -0.707,
+    -0.707
+   ],
+   "d": "2 mm",
+   "rate": "dose / tempo * liga * max(0, 1 - abs(garrafa - 1))",
+   "color": "#7ed6a5"
+  },
+  "bico_2": {
+   "at": [
+    "coluna",
+    "-2.9 mm",
+    "-52.2 mm",
+    "159.0 mm"
+   ],
+   "toward": [
+    0.107,
+    -0.699,
+    -0.707
+   ],
+   "d": "2 mm",
+   "rate": "dose / tempo * liga * max(0, 1 - abs(garrafa - 2))",
+   "color": "#d8e85a"
+  },
+  "bico_3": {
+   "at": [
+    "coluna",
+    "2.9 mm",
+    "-52.2 mm",
+    "159.0 mm"
+   ],
+   "toward": [
+    -0.107,
+    -0.699,
+    -0.707
+   ],
+   "d": "2 mm",
+   "rate": "dose / tempo * liga * max(0, 1 - abs(garrafa - 3))",
+   "color": "#ffb347"
+  },
+  "bico_4": {
+   "at": [
+    "coluna",
+    "-5.3 mm",
+    "-60.2 mm",
+    "166.0 mm"
+   ],
+   "toward": [
+    0.31,
+    -0.636,
+    -0.707
+   ],
+   "d": "2 mm",
+   "rate": "dose / tempo * liga * max(0, 1 - abs(garrafa - 4))",
+   "color": "#ff7f8a"
+  },
+  "bico_5": {
+   "at": [
+    "coluna",
+    "5.3 mm",
+    "-60.2 mm",
+    "166.0 mm"
+   ],
+   "toward": [
+    -0.31,
+    -0.636,
+    -0.707
+   ],
+   "d": "2 mm",
+   "rate": "dose / tempo * liga * max(0, 1 - abs(garrafa - 5))",
+   "color": "#b28ae0"
+  },
+  "bico_6": {
+   "at": [
+    "coluna",
+    "-8.3 mm",
+    "-53.9 mm",
+    "159.0 mm"
+   ],
+   "toward": [
+    0.31,
+    -0.636,
+    -0.707
+   ],
+   "d": "2 mm",
+   "rate": "dose / tempo * liga * max(0, 1 - abs(garrafa - 6))",
+   "color": "#7fa8f0"
+  },
+  "bico_7": {
+   "at": [
+    "coluna",
+    "8.3 mm",
+    "-53.9 mm",
+    "159.0 mm"
+   ],
+   "toward": [
+    -0.31,
+    -0.636,
+    -0.707
+   ],
+   "d": "2 mm",
+   "rate": "dose / tempo * liga * max(0, 1 - abs(garrafa - 7))",
+   "color": "#ffc9a3"
+  },
+  "bico_8": {
+   "at": [
+    "coluna",
+    "-9.6 mm",
+    "-67.4 mm",
+    "168.2 mm"
+   ],
+   "toward": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "d": "2 mm",
+   "rate": "dose / tempo * liga * max(0, 1 - abs(garrafa - 8))",
+   "color": "#f2dc8c"
+  }
+ },
+ "camera": {
+  "from": [
+   "22 deg",
+   "27 deg"
+  ],
+  "at": [
+   0,
+   "-30 mm",
+   "115 mm"
+  ],
+  "span": "520 mm"
+ },
+ "scenes": [
+  {
+   "title": "Uma dose, qualquer sabor",
+   "duration": "28 s",
+   "expect": [
+    "copo on the counter",
+    "volume of copo over 215 ml"
+   ],
+   "sliders": [
+    {
+     "name": "Garrafa",
+     "id": "garrafa",
+     "range": [
+      "1",
+      "8"
+     ],
+     "value": "1",
+     "step": "1"
+    },
+    {
+     "name": "Dose",
+     "id": "dose",
+     "range": [
+      "2 ml",
+      "6 ml"
+     ],
+     "value": "5 ml",
+     "step": "1 ml",
+     "shownAs": "volume (ml)"
+    }
+   ],
+   "readouts": [
+    {
+     "name": "Tempo da dose",
+     "text": "≈ {tempo as time}"
+    },
+    {
+     "name": "No copo",
+     "volume": "copo",
+     "shownAs": "volume (ml)"
+    }
+   ],
+   "steps": [
+    {
+     "t": "0.3 s",
+     "for": "2.6 s",
+     "carry": "copo",
+     "to": [
+      "2 mm",
+      "-73 mm",
+      "4 mm"
+     ],
+     "lift": "3 mm",
+     "button": "Pôr o copo"
+    },
+    {
+     "t": "3.6 s",
+     "for": "1 s",
+     "camera": {
+      "from": [
+       "16 deg",
+       "34 deg"
+      ],
+      "at": [
+       0,
+       "-20 mm",
+       "165 mm"
+      ],
+      "span": "400 mm"
+     },
+     "button": "Pedir a dose"
+    },
+    {
+     "t": "4.4 s",
+     "for": "0.4 s * parada",
+     "drive": "escolhe",
+     "to": "-45 deg * parada - 9 deg",
+     "hand": false
+    },
+    {
+     "t": "7.7 s",
+     "for": "0.5 s",
+     "drive": "escolhe",
+     "to": "-45 deg * parada - 0.6 deg",
+     "hand": false
+    },
+    {
+     "t": "8.3 s",
+     "for": "tempo",
+     "drive": "bombeia",
+     "to": "540 deg * voltas",
+     "hand": false
+    },
+    {
+     "t": "8.3 s",
+     "for": "tempo",
+     "drive": "gira_0",
+     "to": "-360 deg * voltas * max(0, 1 - abs(garrafa - 3))",
+     "hand": false
+    },
+    {
+     "t": "8.3 s",
+     "for": "tempo",
+     "drive": "gira_1",
+     "to": "-360 deg * voltas * max(0, 1 - abs(garrafa - 1))",
+     "hand": false
+    },
+    {
+     "t": "8.3 s",
+     "for": "tempo",
+     "drive": "gira_2",
+     "to": "-360 deg * voltas * max(0, 1 - abs(garrafa - 2))",
+     "hand": false
+    },
+    {
+     "t": "8.3 s",
+     "for": "tempo",
+     "drive": "gira_3",
+     "to": "-360 deg * voltas * max(0, 1 - abs(garrafa - 4))",
+     "hand": false
+    },
+    {
+     "t": "8.3 s",
+     "for": "tempo",
+     "drive": "gira_4",
+     "to": "-360 deg * voltas * max(0, 1 - abs(garrafa - 6))",
+     "hand": false
+    },
+    {
+     "t": "8.3 s",
+     "for": "tempo",
+     "drive": "gira_5",
+     "to": "-360 deg * voltas * max(0, 1 - abs(garrafa - 8))",
+     "hand": false
+    },
+    {
+     "t": "8.3 s",
+     "for": "tempo",
+     "drive": "gira_6",
+     "to": "-360 deg * voltas * max(0, 1 - abs(garrafa - 7))",
+     "hand": false
+    },
+    {
+     "t": "8.3 s",
+     "for": "tempo",
+     "drive": "gira_7",
+     "to": "-360 deg * voltas * max(0, 1 - abs(garrafa - 5))",
+     "hand": false
+    },
+    {
+     "t": "8.5 s",
+     "for": "0.1 s",
+     "set": "liga",
+     "to": 1
+    },
+    {
+     "t": "9.4 s",
+     "for": "1.2 s",
+     "camera": {
+      "from": [
+       "18 deg",
+       "22 deg"
+      ],
+      "at": [
+       0,
+       "-40 mm",
+       "110 mm"
+      ],
+      "span": "400 mm"
+     }
+    },
+    {
+     "t": "8.4 s + tempo",
+     "for": "0.1 s",
+     "set": "liga",
+     "to": 0
+    },
+    {
+     "t": "24 s",
+     "for": "2.6 s",
+     "carry": "copo",
+     "to": [
+      "0 mm",
+      "-230 mm",
+      "2 mm"
+     ],
+     "lift": "3 mm",
+     "button": "Pegar a bebida"
+    },
+    {
+     "t": "24 s",
+     "for": "1 s",
+     "camera": {
+      "from": [
+       "22 deg",
+       "22 deg"
+      ],
+      "at": [
+       0,
+       "-60 mm",
+       "105 mm"
+      ],
+      "span": "480 mm"
+     }
+    }
+   ],
+   "inputs": [
+    "170 mm <= coluna.zmax <= 190 mm",
+    "1 mm <= base.espessura <= 4 mm"
+   ]
+  },
+  {
+   "title": "Por dentro",
+   "duration": "28 s",
+   "expect": [
+    "copo on the counter",
+    "volume of copo over 215 ml"
+   ],
+   "sliders": [
+    {
+     "name": "Garrafa",
+     "id": "garrafa",
+     "range": [
+      "1",
+      "8"
+     ],
+     "value": "1",
+     "step": "1"
+    },
+    {
+     "name": "Dose",
+     "id": "dose",
+     "range": [
+      "2 ml",
+      "6 ml"
+     ],
+     "value": "5 ml",
+     "step": "1 ml",
+     "shownAs": "volume (ml)"
+    }
+   ],
+   "readouts": [
+    {
+     "name": "Tempo da dose",
+     "text": "≈ {tempo as time}"
+    },
+    {
+     "name": "No copo",
+     "volume": "copo",
+     "shownAs": "volume (ml)"
+    }
+   ],
+   "steps": [
+    {
+     "t": "0.3 s",
+     "for": "2.6 s",
+     "carry": "copo",
+     "to": [
+      "2 mm",
+      "-73 mm",
+      "4 mm"
+     ],
+     "lift": "3 mm",
+     "button": "Pôr o copo"
+    },
+    {
+     "t": "3.2 s",
+     "for": "1 s",
+     "camera": {
+      "from": [
+       "12 deg",
+       "27 deg"
+      ],
+      "at": [
+       0,
+       0,
+       "222 mm"
+      ],
+      "span": "330 mm"
+     },
+     "button": "Erguer só para ver"
+    },
+    {
+     "t": "3.3 s",
+     "for": "0.4 s",
+     "drive": "abre",
+     "to": "16 deg",
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "3.7 s",
+     "for": "0.9 s",
+     "drive": "abre.z",
+     "to": "90 mm",
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "4.7 s",
+     "for": "0.4 s * parada",
+     "drive": "escolhe",
+     "to": "-45 deg * parada - 9 deg",
+     "hand": false
+    },
+    {
+     "t": "7.8 s",
+     "for": "0.5 s",
+     "drive": "escolhe",
+     "to": "-45 deg * parada - 0.6 deg",
+     "hand": false
+    },
+    {
+     "t": "8.3 s",
+     "for": "tempo",
+     "drive": "bombeia",
+     "to": "540 deg * voltas",
+     "hand": false
+    },
+    {
+     "t": "8.3 s",
+     "for": "tempo",
+     "drive": "gira_0",
+     "to": "-360 deg * voltas * max(0, 1 - abs(garrafa - 3))",
+     "hand": false
+    },
+    {
+     "t": "8.3 s",
+     "for": "tempo",
+     "drive": "gira_1",
+     "to": "-360 deg * voltas * max(0, 1 - abs(garrafa - 1))",
+     "hand": false
+    },
+    {
+     "t": "8.3 s",
+     "for": "tempo",
+     "drive": "gira_2",
+     "to": "-360 deg * voltas * max(0, 1 - abs(garrafa - 2))",
+     "hand": false
+    },
+    {
+     "t": "8.3 s",
+     "for": "tempo",
+     "drive": "gira_3",
+     "to": "-360 deg * voltas * max(0, 1 - abs(garrafa - 4))",
+     "hand": false
+    },
+    {
+     "t": "8.3 s",
+     "for": "tempo",
+     "drive": "gira_4",
+     "to": "-360 deg * voltas * max(0, 1 - abs(garrafa - 6))",
+     "hand": false
+    },
+    {
+     "t": "8.3 s",
+     "for": "tempo",
+     "drive": "gira_5",
+     "to": "-360 deg * voltas * max(0, 1 - abs(garrafa - 8))",
+     "hand": false
+    },
+    {
+     "t": "8.3 s",
+     "for": "tempo",
+     "drive": "gira_6",
+     "to": "-360 deg * voltas * max(0, 1 - abs(garrafa - 7))",
+     "hand": false
+    },
+    {
+     "t": "8.3 s",
+     "for": "tempo",
+     "drive": "gira_7",
+     "to": "-360 deg * voltas * max(0, 1 - abs(garrafa - 5))",
+     "hand": false
+    },
+    {
+     "t": "8.5 s",
+     "for": "0.1 s",
+     "set": "liga",
+     "to": 1
+    },
+    {
+     "t": "13 s",
+     "for": "1.2 s",
+     "camera": {
+      "from": [
+       "18 deg",
+       "22 deg"
+      ],
+      "at": [
+       0,
+       "-40 mm",
+       "110 mm"
+      ],
+      "span": "400 mm"
+     }
+    },
+    {
+     "t": "8.4 s + tempo",
+     "for": "0.1 s",
+     "set": "liga",
+     "to": 0
+    },
+    {
+     "t": "24 s",
+     "for": "2.6 s",
+     "carry": "copo",
+     "to": [
+      "0 mm",
+      "-230 mm",
+      "2 mm"
+     ],
+     "lift": "3 mm",
+     "button": "Pegar a bebida"
+    },
+    {
+     "t": "24 s",
+     "for": "1 s",
+     "camera": {
+      "from": [
+       "22 deg",
+       "22 deg"
+      ],
+      "at": [
+       0,
+       "-60 mm",
+       "105 mm"
+      ],
+      "span": "480 mm"
+     }
+    }
+   ],
+   "inputs": [
+    "170 mm <= coluna.zmax <= 190 mm",
+    "1 mm <= base.espessura <= 4 mm"
+   ]
+  }
+ ]
+}

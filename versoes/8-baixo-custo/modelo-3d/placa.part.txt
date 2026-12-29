@@ -1,0 +1,31 @@
+partdown 3
+part "Placa única" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#2f7d4f"
+  bought
+  designation "Placa perfurada cortada em 75 x 52 mm, com soquetes e pinos soldados"
+  sketch placa_plano on xy { outline = rect(75 mm, 52 mm, corner: 1 mm) }
+  placa = extrude(placa_plano, 1.6 mm)
+  // Soquetes: ESP32 e driver encaixam e saem.
+  sketch soq_esp_plano on xy(1.5 mm) { outline = rect(38.1 mm, 2.5 mm, center: [-10 mm, -22.7 mm]) + rect(38.1 mm, 2.5 mm, center: [-10 mm, 2.7 mm]) }
+  soq_esp = extrude(soq_esp_plano, 8.6 mm)
+  color soq_esp "#1b1d20"
+  sketch soq_drv_plano on xy(1.5 mm) { outline = rect(2.5 mm, 20.3 mm, center: [20.65 mm, -8 mm]) + rect(2.5 mm, 20.3 mm, center: [33.35 mm, -8 mm]) }
+  soq_drv = extrude(soq_drv_plano, 8.6 mm)
+  color soq_drv "#1b1d20"
+  // Borne dos 12 V e pinos dos plugues do motor e da chave.
+  sketch borne_plano on xy(1.5 mm) { outline = rect(10.2 mm, 8 mm, center: [29 mm, 19 mm]) }
+  borne = extrude(borne_plano, 10 mm)
+  color borne "#2f6fd0"
+  sketch pinos_plano on xy(1.5 mm) { outline = rect(10.2 mm, 2.5 mm, center: [0, 18 mm]) + rect(5.1 mm, 2.5 mm, center: [-18 mm, 18 mm]) }
+  pinos = extrude(pinos_plano, 8 mm)
+  color pinos "#23262b"
+  sketch nomes_plano on xy(1.5 mm) { outline = text("MOTOR", height: 2.4 mm, font: bold, at: [0, 12 mm], align: center) + text("CHAVE", height: 2.4 mm, font: bold, at: [-18 mm, 12 mm], align: center) + text("12 V", height: 2.4 mm, font: bold, at: [29 mm, 11 mm], align: center) }
+  nomes = extrude(nomes_plano, 0.2 mm)
+  color nomes "#ffffff"
+  frame esp = place(origin: [-10 mm, -10 mm, 10.1 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame drv = place(origin: [27 mm, -8 mm, 10.1 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame cap = place(origin: [14 mm, 17 mm, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame buck = place(origin: [-10 mm, -10 mm, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

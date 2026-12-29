@@ -1,0 +1,24 @@
+partdown 3
+part "Tampa Nuvens" {
+  material "PETG"
+  color "#2fb4cc"
+  made by print(walls: 3, infill: 12)
+  or made by print(process: "SLS"), material "PA12"
+
+  use base = part("tampa_base.part", esp: 7 mm)
+  // Contorno, furos e roscas vêm da base comum a todas as tampas.
+  corpo = import(base)
+  // Uma cor só: as nuvens são uma peça à parte. Aqui fica o céu com vento, em sulcos de 1 mm.
+  sketch vento_plano on xy(7 mm) { outline = stroke([-58 mm, 74 mm], spline([[-34 mm, 80 mm], [-8 mm, 74 mm], [12 mm, 70 mm]]), width: 1.7 mm) + stroke([-60 mm, 2 mm], spline([[-40 mm, 6 mm], [-14 mm, 10 mm], [2 mm, 12 mm]]), width: 1.7 mm) + stroke([-40 mm, -10 mm], spline([[-24 mm, -14 mm], [-8 mm, -20 mm]]), width: 1.7 mm) + stroke([28 mm, 46 mm], spline([[46 mm, 42 mm], [66 mm, 46 mm]]), width: 1.7 mm) + stroke([44 mm, -14 mm], spline([[66 mm, -16 mm], [92 mm, -8 mm]]), width: 1.7 mm) + stroke([-82 mm, 52 mm], spline([[-74 mm, 60 mm], [-66 mm, 66 mm]]), width: 1.7 mm) }
+  vento = cut(vento_plano, depth: 1 mm)
+  sketch nome_plano on xy(7 mm) { outline = text("DrinkAi", height: 8 mm, font: bold, at: [40 mm, -46 mm], align: center) }
+  nome = cut(nome_plano, depth: 0.8 mm)
+  // Furos do parafuso-prego: cone aberto para baixo, que imprime sem suporte.
+  furos_prego = hole(corpo.bottom, at: [[-63 mm, 27 mm], [36 mm, -70 mm], [66 mm, -22 mm]], d: 10.6 mm, countersink_d: 17.6 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame prego0 = place(origin: [-63 mm, -27 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame prego1 = place(origin: [36 mm, 70 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame prego2 = place(origin: [66 mm, 22 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame topo = place(origin: [0, 0, 7 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Mangueira 8" {
+  material "Silicone" (density: 1150 kg/m3)
+  color "#f2dc8c"
+  bought
+  designation "Tubo de silicone alimentício 2 x 4 mm, um pedaço de 45 cm, sem emenda"
+  // Uma mangueira só, do fundo da garrafa até o bico.
+  tubo = tube(along: spline([[-98.74 mm, -64.61 mm, 9.00 mm], [-98.74 mm, -64.61 mm, 22.87 mm], [-98.74 mm, -64.61 mm, 36.73 mm], [-98.74 mm, -64.61 mm, 50.60 mm], [-98.74 mm, -64.61 mm, 64.47 mm], [-98.74 mm, -64.61 mm, 78.33 mm], [-98.74 mm, -64.61 mm, 92.20 mm], [-98.74 mm, -64.61 mm, 106.07 mm], [-98.74 mm, -64.61 mm, 119.93 mm], [-98.74 mm, -64.61 mm, 133.80 mm], [-98.74 mm, -64.61 mm, 147.67 mm], [-98.74 mm, -64.61 mm, 161.53 mm], [-98.74 mm, -64.61 mm, 175.40 mm], [-98.74 mm, -64.61 mm, 189.27 mm], [-98.74 mm, -64.61 mm, 203.13 mm], [-98.74 mm, -64.61 mm, 217.00 mm], [-98.15 mm, -64.84 mm, 221.02 mm], [-96.43 mm, -65.52 mm, 224.64 mm], [-93.75 mm, -66.57 mm, 227.52 mm], [-90.38 mm, -67.89 mm, 229.36 mm], [-86.63 mm, -69.36 mm, 230.00 mm], [-75.65 mm, -73.66 mm, 230.00 mm], [-64.66 mm, -77.97 mm, 230.00 mm], [-60.92 mm, -79.44 mm, 229.36 mm], [-57.54 mm, -80.76 mm, 227.52 mm], [-54.87 mm, -81.81 mm, 224.64 mm], [-53.15 mm, -82.48 mm, 221.02 mm], [-52.55 mm, -82.72 mm, 217.00 mm], [-52.55 mm, -82.72 mm, 209.00 mm], [-52.55 mm, -82.72 mm, 201.00 mm], [-52.31 mm, -82.13 mm, 196.98 mm], [-51.60 mm, -80.42 mm, 193.36 mm], [-50.50 mm, -77.77 mm, 190.48 mm], [-49.12 mm, -74.42 mm, 188.64 mm], [-47.58 mm, -70.71 mm, 188.00 mm], [-43.81 mm, -61.61 mm, 188.00 mm], [-40.05 mm, -52.52 mm, 188.00 mm], [-36.28 mm, -43.42 mm, 188.00 mm], [-34.07 mm, -39.60 mm, 188.00 mm], [-30.95 mm, -36.48 mm, 188.00 mm], [-27.13 mm, -34.28 mm, 188.00 mm], [-22.87 mm, -33.13 mm, 188.00 mm], [-18.46 mm, -33.13 mm, 188.00 mm], [-14.20 mm, -34.28 mm, 188.00 mm], [-10.38 mm, -36.48 mm, 188.00 mm], [-7.26 mm, -39.60 mm, 188.00 mm], [-5.05 mm, -43.42 mm, 188.00 mm], [-3.91 mm, -47.68 mm, 188.00 mm], [-3.91 mm, -52.10 mm, 188.00 mm], [-5.05 mm, -56.36 mm, 188.00 mm], [-7.44 mm, -62.12 mm, 188.00 mm], [-8.12 mm, -63.77 mm, 187.72 mm], [-8.73 mm, -65.25 mm, 186.90 mm], [-9.22 mm, -66.43 mm, 185.63 mm], [-9.54 mm, -67.18 mm, 184.02 mm], [-9.64 mm, -67.44 mm, 182.24 mm], [-9.64 mm, -67.44 mm, 169.00 mm]]), d: 4 mm)
+  // Dois roletes amassam o tubo na volta da bomba.
+  sketch roletes_plano on xy(194 mm) { outline = repeat(circle(r: 4.8 mm), at: [[-25.563 mm, -38.064 mm], [-8.839 mm, -44.991 mm]]) }
+  roletes = cut(roletes_plano, depth: 12 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

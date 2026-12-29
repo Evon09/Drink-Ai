@@ -1,0 +1,20 @@
+partdown 3
+part "Aro de garrafa" {
+  material "PETG"
+  color "#bfe9ec"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+
+  param garrafa_d = 66 mm in 60..68 mm "Diâmetro da garrafa"
+  param altura = 12 mm in 8..20 mm "Altura do aro"
+  // Anel fino que segura o pé da garrafa; cada um encaixa sozinho na base.
+  sketch anel_plano on xy { outline = circle(d: garrafa_d + 4 mm, center: [118.0 mm, 0]) - circle(d: garrafa_d + 1.6 mm, center: [118.0 mm, 0]) }
+  anel = extrude(anel_plano, altura)
+  sketch lingua_plano on xy(2.5 mm) { outline = rect(9.6 mm, 14 mm, center: [79.4 mm, 0], corner: 2 mm) }
+  lingua = extrude(lingua_plano, 2 mm)
+  sketch pino_plano on xy { outline = slot(from: [78 mm, -4 mm], to: [78 mm, 4 mm], width: 4 mm) }
+  pino = extrude(pino_plano, 3 mm)
+  frame eixo = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame garrafa = place(origin: [118.0 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [118.0 mm, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

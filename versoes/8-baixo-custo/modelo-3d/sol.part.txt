@@ -1,0 +1,24 @@
+partdown 3
+part "Sol: roda do motor" {
+  material "PETG"
+  color "#bfe9ec"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+
+  param furo_d = 5.1 mm in 5..5.3 mm "Furo do eixo do motor"
+  // Cubo com dois encaixes: empurra o braço num sentido e desliza no outro.
+  sketch cubo_plano on xy(3.6 mm) { outline = circle(r: 12 mm) - (polygon([[-0.608 mm, 10.182 mm], [-0.426 mm, 12.993 mm], [4.232 mm, 12.292 mm], [8.356 mm, 9.959 mm], [7.713 mm, 9.193 mm], [5.775 mm, 10.003 mm], [3.796 mm, 10.431 mm], [1.849 mm, 10.488 mm]]) + polygon([[0.608 mm, -10.182 mm], [0.426 mm, -12.993 mm], [-4.232 mm, -12.292 mm], [-8.356 mm, -9.959 mm], [-7.713 mm, -9.193 mm], [-5.775 mm, -10.003 mm], [-3.796 mm, -10.431 mm], [-1.849 mm, -10.488 mm]])) }
+  cubo = extrude(cubo_plano, 5 mm)
+  sketch roda_plano on xy(8.5 mm) { outline = gear(24, module: 1.8 mm, backlash: 0.25 mm) }
+  roda = extrude(roda_plano, 6.5 mm)
+  // why: a aba tapa o encontro das duas engrenagens, para não morder o dedo quando a cobertura está fora, e segura a lua no lugar.
+  // Copa em cone: imprime de cabeça para baixo, sem suporte.
+  sketch copa_perfil on xz { meio = polygon([[0, 14.4 mm], [19.4 mm, 14.4 mm], [19.4 mm, 14.9 mm], [26 mm, 14.9 mm], [26 mm, 15.4 mm], [24.4 mm, 17 mm], [0, 17 mm]]) }
+  copa = revolve(copa_perfil, axis: y)
+  sketch raios_plano on xy(17 mm) { outline = spin(slot(from: [7 mm, 0], to: [22 mm, 0], width: 0.8 mm, end_width: 3 mm), count: 16) }
+  raios = cut(raios_plano, depth: 1 mm)
+  sketch furo_plano on xy(19.3 mm) { outline = circle(d: furo_d) - rect(8 mm, 2 mm, center: [0, 3.05 mm]) }
+  furo = cut(furo_plano, depth: 16 mm)
+  frame eixo = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 17 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

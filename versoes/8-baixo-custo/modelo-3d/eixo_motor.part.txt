@@ -1,0 +1,11 @@
+partdown 3
+part "Eixo do motor" {
+  material "1045 steel"
+  color "#b9bec4"
+  bought
+  designation ""
+  // Desenhado à parte para poder girar.
+  sketch plano on xy(-6 mm) { outline = circle(d: 5 mm) - rect(5 mm, 2 mm, center: [0, 3 mm]) }
+  eixo = extrude(plano, 28 mm)
+  frame face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
