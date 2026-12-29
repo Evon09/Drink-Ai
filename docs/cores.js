@@ -5,7 +5,7 @@ const PAPEIS = [['casca', 'Casca e base'], ['gira', 'Peças que giram'], ['agua'
 /* id, nome, [casca, gira, água, planta, detalhe]; a original usa as cores do próprio modelo */
 const PALETAS = [
   ['original', 'Original', null],
-  ['pb', 'Preto e branco', ['#f5f5f3', '#1d1e20', '#1d1e20', '#1d1e20', '#f5f5f3']],
+  ['pb', 'Preto e branco', ['#f5f5f3', '#2e3033', '#2e3033', '#2e3033', '#f5f5f3']],
   ['noite', 'Noite', ['#26292e', '#f0f1ee', '#5cc3d6', '#5d8f5c', '#e3b23c']],
   ['sakura', 'Sakura', ['#fdf3f4', '#cf5f80', '#f4b6c6', '#93ab72', '#8a5a44']],
   ['matcha', 'Matcha', ['#f4f0e2', '#58753f', '#c3d89f', '#7d9f56', '#b0824a']],

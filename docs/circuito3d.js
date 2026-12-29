@@ -94,8 +94,7 @@ window.palco3d = async function (el, op = {}) {
   r.setPixelRatio(Math.min(devicePixelRatio, fino ? 1.75 : 2)); r.toneMapping = T.NeutralToneMapping;
   const tela = r.domElement; tela.tabIndex = 0; tela.setAttribute('role', 'img'); el.prepend(tela);
   const cena = new T.Scene(), cam = new T.PerspectiveCamera(26, 1, 4, 6000); cam.up.set(0, 0, 1);
-  cena.environment = new T.PMREMGenerator(r).fromScene(new T.RoomEnvironment(), .04).texture; cena.environmentIntensity = .85;
-  const sol = new T.DirectionalLight(0xffffff, 1.7); cena.add(sol, sol.target);
+  const ilumina = window.ver3dLuz(r, cena, cam, 0);
   const mov = new T.OrbitControls(cam, tela); mov.enableDamping = !calmo; mov.dampingFactor = .12; mov.minDistance = 25; mov.maxDistance = 2400;
 
   /* ---- monta tudo uma vez só */
@@ -104,7 +103,7 @@ window.palco3d = async function (el, op = {}) {
   for (const b of m.pecas) {
     const g = new T.Group(), M = new T.Matrix4().fromArray(b.m), cx = new T.Box3(), dela = new T.Box3(), c = { id: b.id, g, op: 0, alvo: 0, brilho: 0, mira: 0, mats: [], linhas: [], torre: b.g === 'torre' };
     for (const [i, cor] of b.f) {
-      const a = new T.Mesh(ms[i].cheia, new T.MeshStandardMaterial({ color: cor, roughness: .5, metalness: 0, side: T.DoubleSide, transparent: true })), l = new T.LineSegments(ms[i].riscos, new T.LineBasicMaterial({ color: 0x0b2a33, transparent: true }));
+      const a = new T.Mesh(ms[i].cheia, new T.MeshStandardMaterial({ color: cor, roughness: .5, metalness: 0, side: T.DoubleSide, transparent: true, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 })), l = new T.LineSegments(ms[i].riscos, new T.LineBasicMaterial({ color: 0x0b2a33, transparent: true }));
       a.userData.c = c; for (const o of [a, l]) { o.matrixAutoUpdate = false; o.matrix.copy(M); g.add(o); }
       if (b.furos) furos(a.material, b.furos);
       c.mats.push(a.material); c.linhas.push(l.material); ms[i].cheia.computeBoundingBox(); dela.union(ms[i].cheia.boundingBox);
@@ -307,7 +306,7 @@ window.palco3d = async function (el, op = {}) {
       f.mat.color.lerp(f.cinza && !(so && eu) ? f.chata : f.propria, q);
       const raioX = !!so && eu && !mapa; if (f.mat.depthTest === raioX) { f.mat.depthTest = !raioX; f.mat.side = raioX ? 0 : T.DoubleSide; f.a.renderOrder = raioX ? 5 : 0; f.mat.needsUpdate = true; }
     }
-    poeGiro(); mov.update(); sol.position.copy(cam.position).add(V3.set(-60, 0, 160)); sol.target.position.copy(mov.target); r.render(cena, cam); poeRotulos();
+    poeGiro(); mov.update(); ilumina(mov.target); r.render(cena, cam); poeRotulos();
   }
   function acorda() { if (!rodando && visivel && !document.hidden) { rodando = true; antes = performance.now(); requestAnimationFrame(quadro); } }
   document.addEventListener('visibilitychange', acorda);
