@@ -56,11 +56,12 @@ void setup() {
 void loop() {
   const String s = linha();
   const int n = s.toInt();
+  luzes::muda(luzes::ESPERA);   // com a tampa de luz: sai do vermelho, se o último pedido deu erro
   if (s == "z") diz(alinhaTodas() && zera(), "Pronto.");
   else if (s == "encher") diz(todas(ENCHER_ML), "Tubos cheios. Jogue fora o que caiu no copo.");
   else if (s == "lavar") diz(todas(LAVAR_ML), "Lavado. Repita com agua limpa.");
   else if (s == "montagem") diz(alinhaTodas() && zera() && vaiPara(1), "Pode tirar da tomada e mexer nos andares.");
-  else if (n >= 1 && n <= QUANTAS) { if (existe(RECEITAS[n - 1])) diz(prepara(RECEITAS[n - 1]), "Pronto, pode beber."); }
+  else if (n >= 1 && n <= QUANTAS) { if (existe(RECEITAS[n - 1])) { const bool certo = prepara(RECEITAS[n - 1]); if (certo) luzes::muda(luzes::PRONTO); diz(certo, "Pronto, pode beber."); } }
   else Serial.println("Nao entendi.");
   desliga();
   menu();

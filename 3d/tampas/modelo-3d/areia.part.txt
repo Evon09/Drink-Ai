@@ -1,0 +1,34 @@
+partdown 3
+part "Areia" {
+  material "PETG"
+  color "#f6f9fa"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  let seixo = formula(d, is: offset(round(circle(r: 108 mm) - circle(r: 63 mm, center: [0, -131 mm]), 5 mm), d))
+  // Deita em cima da tampa, e as dez pedrinhas passam por ela. O branco segura a luz: só as pedrinhas brilham.
+  sketch planta on xy { outline = seixo(-8.4 mm) }
+  corpo = extrude(planta, 3 mm)
+  borda = chamfer(edges(corpo.top, corpo.sides), 1 mm)
+  sketch janelas_plano on corpo.top { outline = turn(spin(path([76.8282 mm, -6.0540 mm], line([75.7317 mm, 7.6583 mm]), arc([64.2683 mm, 7.6583 mm], center: [70 mm, 7.2 mm], way: ccw), line([63.1718 mm, -6.0540 mm]), arc([76.8282 mm, -6.0540 mm], center: [70 mm, -6.6 mm], way: ccw)), count: 10, step: 30 deg), -45 deg) }
+  janelas = cut(janelas_plano)
+  // Quatro molas finas apertam quatro pedrinhas: encaixa e solta com a mão, sem parafuso.
+  sketch molas_plano on corpo.top { outline = turn(polygon([[61.807 mm, -10.582 mm], [63.640 mm, 12.345 mm], [62.444 mm, 12.441 mm], [60.610 mm, -10.486 mm]]), -15 deg) + turn(polygon([[61.807 mm, -10.582 mm], [63.640 mm, 12.345 mm], [62.444 mm, 12.441 mm], [60.610 mm, -10.486 mm]]), 45 deg) + turn(polygon([[61.807 mm, -10.582 mm], [63.640 mm, 12.345 mm], [62.444 mm, 12.441 mm], [60.610 mm, -10.486 mm]]), 135 deg) + turn(polygon([[61.807 mm, -10.582 mm], [63.640 mm, 12.345 mm], [62.444 mm, 12.441 mm], [60.610 mm, -10.486 mm]]), 195 deg) }
+  molas = cut(molas_plano)
+  sketch bicos_plano on xy { outline = turn(polygon([[62.923 mm, -4.150 mm], [63.720 mm, 5.818 mm], [64.527 mm, 2.744 mm], [64.209 mm, -1.243 mm]]), -15 deg) + turn(polygon([[62.923 mm, -4.150 mm], [63.720 mm, 5.818 mm], [64.527 mm, 2.744 mm], [64.209 mm, -1.243 mm]]), 45 deg) + turn(polygon([[62.923 mm, -4.150 mm], [63.720 mm, 5.818 mm], [64.527 mm, 2.744 mm], [64.209 mm, -1.243 mm]]), 135 deg) + turn(polygon([[62.923 mm, -4.150 mm], [63.720 mm, 5.818 mm], [64.527 mm, 2.744 mm], [64.209 mm, -1.243 mm]]), 195 deg) }
+  bicos = extrude(bicos_plano, 3 mm)
+  sketch nome_plano on xy(3 mm) { outline = text("DrinkAi", height: 8 mm, font: bold, at: [0, -47 mm], align: center) }
+  nome = cut(nome_plano, depth: 0.8 mm)
+  // Areia rastelada: ondas que nascem em volta de cada pedrinha, se juntam e viram círculos no centro.
+  let raio = formula(is: sqrt(x * x + y * y))
+  let giro = formula(is: 7.5 deg * (1 + cos(12 * atan2(y, x))))
+  let longe = formula(is: max(0, raio() * sin(giro()) - 6.9 mm))
+  let onda = formula(is: sqrt((raio() - 70 mm) * (raio() - 70 mm) + longe() * longe()) - 6 mm)
+  let beira = formula(is: min(99.6 mm - raio(), sqrt(x * x + (y + 131 mm) * (y + 131 mm)) - 71.4 mm))
+  let lado = formula(is: max(0, abs(x) - 20 mm))
+  let placa = formula(is: sqrt(lado() * lado() + (y + 43 mm) * (y + 43 mm)) - 6.4 mm)
+  let calma = formula(is: min(1, max(0, min(min(beira() - 2 mm, placa()), onda() - 1.4 mm)) / 1 mm))
+  areia = cut(where: [z > 3.05 mm - 1 mm * calma() * max(0, sin((onda() - 1.6 mm) / 4.7 mm * 360 deg))], detail: 0.55 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

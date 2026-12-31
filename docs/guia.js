@@ -3,10 +3,10 @@
 (() => {
 const l = window.lingua === 'en' ? 1 : 0, L = a => Array.isArray(a) ? a[l] : a, $ = i => document.getElementById(i), T = (pt, en) => l ? en : pt;
 const h = (tag, at, ...f) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(at ?? {})) if (k.startsWith('on')) e[k] = v; else if (v === true) e.setAttribute(k, ''); else if (v !== false && v != null) e.setAttribute(k, v); e.append(...f.flat(9).filter(x => x != null && x !== false)); return e; };
-const estado = { dois: false, tag: false, passo: PASSOS[0].id, feitos: [], ok: {} };
+const estado = { dois: false, tag: false, luz: false, passo: PASSOS[0].id, feitos: [], ok: {} };
 try { Object.assign(estado, JSON.parse(localStorage.getItem('drinkai.circuito') ?? '{}')); } catch { /* sem armazenamento */ }
 const guarda = () => { try { localStorage.setItem('drinkai.circuito', JSON.stringify(estado)); } catch { /* sem armazenamento */ } };
-const TESTES = { encaixa: '01-esp', jtorre: '02-motor', jandares: '04-lamina', jresto: '06-torre', topo: '05-chaves', cima: '08-dois-andares', confere: '09-maquina-completa', pfrascos: '11-etiquetas' };
+const TESTES = { encaixa: '01-esp', jtorre: '02-motor', jandares: '04-lamina', jresto: '06-torre', topo: '05-chaves', cima: '08-dois-andares', confere: '09-maquina-completa', pfrascos: '11-etiquetas', ligaluz: '12-luzes' };
 const painel = $('painel'), pe = $('pe'), trilho = $('trilho'), ficha = $('ficha'), botoes = $('botoes'), tocador = $('tocador');
 let palco = null, aba = 'passos', peca = null, vez = null, baixo = false, comPecas = false, lista = false;
 
@@ -171,7 +171,7 @@ function poeTrilho() {
   const v = abertos(), agora = passo();
   trilho.replaceChildren(h('div', { class: 'caps' }, CAPITULOS.filter(c => v.some(p => p.cap === c.id)).map(c => { const ps = v.filter(p => p.cap === c.id); return h('div', { style: `flex-grow:${ps.length}`, class: agora.cap === c.id ? 'on' : '' }, h('span', {}, L(c.t)), h('div', {}, ps.map(p => h('button', { type: 'button', title: L(p.t), 'aria-label': `${T('Passo', 'Step')} ${v.indexOf(p) + 1}: ${L(p.t)}`, 'aria-current': p === agora ? 'step' : null, class: estado.feitos.includes(p.id) ? 'fez' : '', onclick: () => vai(p.id) })))); })),
     h('div', { class: 'op' }, h('button', { type: 'button', 'aria-pressed': String(lista), onclick: () => { lista = !lista; tela(true); } }, T('Todos os passos', 'All steps')),
-      ...[['dois', T('Segundo andar', 'Second floor')], ['tag', T('Etiquetas nos frascos', 'Bottle tags')]].map(([k, t]) => h('button', { type: 'button', 'aria-pressed': String(estado[k]), onclick: () => { estado[k] = !estado[k]; const p = PASSOS.find(x => x.id === estado.passo); if (p.op && !p.op.split(' ').every(z => estado[z])) estado.passo = abertos()[Math.max(0, abertos().findIndex(x => PASSOS.indexOf(x) > PASSOS.indexOf(p)))].id; guarda(); tela(); desenha({ camera: false }); } }, h('i', { class: 'cx' }), t))));
+      ...[['dois', T('Segundo andar', 'Second floor')], ['tag', T('Etiquetas nos frascos', 'Bottle tags')], ['luz', T('Tampa com luzes', 'Lid with lights')]].map(([k, t]) => h('button', { type: 'button', 'aria-pressed': String(estado[k]), onclick: () => { estado[k] = !estado[k]; const p = PASSOS.find(x => x.id === estado.passo); if (p.op && !p.op.split(' ').every(z => estado[z])) estado.passo = abertos()[Math.max(0, abertos().findIndex(x => PASSOS.indexOf(x) > PASSOS.indexOf(p)))].id; guarda(); tela(); desenha({ camera: false }); } }, h('i', { class: 'cx' }), t))));
 }
 
 /* ---- peças */
@@ -203,7 +203,7 @@ const ETAPAS = [
   { id: 'dose', t: ['Serve a dose', 'Pours the dose'], x: ['Cada volta da bomba empurra perto de 0,25 ml.', 'Each pump turn pushes about 0.25 ml.'] },
   { id: 'fim', t: ['Confere e descansa', 'Checks and rests'], x: ['O sensor hall confirma a lâmina reta, e os motores desligam.', 'The hall sensor confirms the blade is straight, and the motors turn off.'] }];
 const ate = (d, f) => new Promise(ok => { sim.tarefa = { t: 0, d, f, ok }; });
-function passaTempo(dt) { const k = sim.tarefa; if (!k) return; k.t += dt; const x = palco.calmo && k.t < k.d ? 0 : Math.min(1, k.t / k.d); if (x) k.f(x); if (x >= 1) { sim.tarefa = null; k.ok(); } }
+function passaTempo(dt) { luzes(dt); const k = sim.tarefa; if (!k) return; k.t += dt; const x = palco.calmo && k.t < k.d ? 0 : Math.min(1, k.t / k.d); if (x) k.f(x); if (x >= 1) { sim.tarefa = null; k.ok(); } }
 const poeTorre = g => { sim.graus = g; palco.giro(g * Math.PI / 180); }, macio = x => x * x * (3 - 2 * x);
 function leitura(o) { for (const [k, v] of Object.entries(o)) { const e = $('l-' + k); if (e && e.textContent !== v) e.textContent = v; } }
 const trocas = () => Math.max(0, Math.floor((sim.graus + 68) / 30)), num = x => x.toFixed(2).replace('.', l ? '.' : ',');
@@ -221,27 +221,41 @@ async function serve() {
     const g0 = sim.graus; palco.acende(['zero.1'], ['torre.*']); if (!await fase('zero', Math.abs(g0 + 61.2) / 60 + .4, x => { poeTorre(g0 + (-61.2 - g0) * macio(x)); leitura({ torre: Math.round(Math.max(0, sim.graus + 61.2)) + '°', ir: String(trocas()) }); })) return;
     palco.brilha(['chave_z']); if (!await fase('zero', .7)) return; palco.brilha([]); sim.zerada = true;
   }
-  palco.vaga(n - 1); palco.acende(['sensor.3'], ['torre.*']);
+  modoLuz('segue'); palco.vaga(n - 1); palco.acende(['sensor.3'], ['torre.*']);
   const mostraT = () => leitura({ torre: Math.round(Math.max(0, sim.graus + 60)) + '°', ir: `${trocas()} ${T('de', 'of')} ${n - 1}` }), g1 = sim.graus, antes = alvo - 8;
   if (g1 > antes) { const volta = antes - 6; if (!await fase('vai', Math.abs(g1 - volta) / 60 + .4, x => { poeTorre(Math.max(-61.2, g1 + (volta - g1) * macio(x))); mostraT(); })) return; }
   const g2 = sim.graus; if (g2 < antes && !await fase('vai', (antes - g2) / 60 + .4, x => { poeTorre(g2 + (antes - g2) * macio(x)); mostraT(); })) return;
   const g3 = sim.graus; if (!await fase('fino', 1.5, x => { poeTorre(g3 + (alvo - g3) * x); mostraT(); })) return;
-  const a = (n * 30 - 75) * Math.PI / 180; palco.brilha(['rotor.*'], .5); palco.acende(['andares.11', `mang.${n}`], ['motor0.*']); palco.foca([`bomba[${n - 1}]`, 'motor_b[0]', `frascos[${n - 1}]`], [Math.cos(a - .75), Math.sin(a - .75), .7], 1.25);
-  const voltas = sim.ml / .25; if (!await fase('dose', voltas, x => { palco.lamina(x * voltas * Math.PI * 2); leitura({ dose: `${num(x * sim.ml)} ml` }); })) return;
-  palco.brilha([]); palco.acende(['hall0.3'], ['andares.14']); leitura({ mot: T('desligados', 'off') }); if (!await fase('fim', 2.4)) return;
+  const a = (n * 30 - 75) * Math.PI / 180; palco.brilha(['rotor.*'], .5); palco.acende(['andares.11', `mang.${n}`], ['motor0.*']); palco.foca([`bomba[${n - 1}]`, 'motor_b[0]', `frascos[${n - 1}]`, ...(estado.luz ? [`vaga0.seixo[${n - 1}]`] : [])], [Math.cos(a - .75), Math.sin(a - .75), .7], 1.25);
+  modoLuz('serve'); const voltas = sim.ml / .25; if (!await fase('dose', voltas, x => { palco.lamina(x * voltas * Math.PI * 2); leitura({ dose: `${num(x * sim.ml)} ml` }); })) return;
+  modoLuz('pronto'); palco.brilha([]); palco.acende(['hall0.3'], ['andares.14']); leitura({ mot: T('desligados', 'off') }); if (!await fase('fim', 2.4)) return;
   document.querySelectorAll('#etapas li').forEach(e => { e.className = 'fez'; }); longe(); b.textContent = T('Servir de novo', 'Pour again'); palco.acende(['fios.nada']);
 }
-function para() { sim.vez++; sim.tarefa = null; const b = $('servir'); if (b) b.textContent = T('Servir', 'Pour'); }
+/* tampa com luzes: a mesma ideia do código. A luz anda com a torre na cor do sabor, para em cima da bomba dele, e no fim todas acendem em onda. */
+const LUZ = { t: 0, modo: 'espera', onda: 0 };
+function luzes(dt) {
+  if (aba !== 'sim' || !estado.luz) return; LUZ.t += dt; const onde = sim.graus / 30 + 2, alvo = sim.n - 1, pulsa = palco.calmo ? 1 : .8 + .2 * Math.sin(LUZ.t * 5);
+  for (let k = 0; k < 10; k++) {
+    const cor = CORES[alvo]; let f = 0; const perto = Math.max(0, 1 - Math.abs(onde - k));
+    if (LUZ.modo === 'segue') { f = k === alvo ? Math.max(.35, perto) : perto * .7; }
+    else if (LUZ.modo === 'serve' && k === alvo) f = pulsa;
+    else if (LUZ.modo === 'pronto') f = palco.calmo ? .8 : Math.max(0, Math.min(1, (LUZ.t - LUZ.onda) * 7 - Math.abs(k - alvo))) * Math.max(0, Math.min(1, 3 - (LUZ.t - LUZ.onda)));
+    palco.luz(k, cor, f);
+  }
+}
+const modoLuz = m => { LUZ.modo = m; LUZ.onda = LUZ.t; };
+function para() { sim.vez++; sim.tarefa = null; modoLuz('espera'); const b = $('servir'); if (b) b.textContent = T('Servir', 'Pour'); }
 function cenaSim(op) {
   if (!palco) return; fechaFicha(); vez = null; poeTocador(); baixo = false; palco.porBaixo(false);
-  palco.mostra({ s: ['placa', 'conversor', 'cap[2]', 'esp', 'drv[2]', 'jumper', 'telhado', 'tampa_rede', 'driver[0]', 'drv[0]', 'cap[0]', 'motor_b[0]', 'motor_t', 'eixo_b[0]', 'eixo_t', 'pinhao', 'lamina[0]', 'hall[0]', 'imas[0]', 'imas[1]', 'rotor.*', 'sensor_ir', 'chave_z', 'chave_c', 'plugue_entra[0]', 'plugue_sai[0]', 'plugue_motor[0]', 'plugue_hall[0]', 'espera_0', 'fim_linha_1', 'chave_f_1', 'p_andares', 'p_torre', 'p_sensor', 'p_zero', 'p_casca', 'bucha'], v: ['rodape', 'base[0]', 'mesa[0]', 'torre[0]', 'pescoco[0]', 'casca[0]', 'gomo', 'bico', `bomba[${sim.n - 1}]`, `frascos[${sim.n - 1}]`, `tampas_f[${sim.n - 1}]`, `folha[${sim.n - 1 >> 1}]`], vidro: .1,
-    a: ['andares.*', 'torre.*', 'sensor.*', 'zero.*', 'casca.*', 'motor0.*', 'hall0.*', 'sai0.*', 'topo0.*', `mang.${sim.n}`, 'doze.*'], velhos: .3, foco: ['rodape', 'casca[0]', 'espera_0'], d: [-.5, -1, .75], folga: .98, r: [] }, op);
+  palco.mostra({ s: ['placa', 'conversor', 'cap[2]', 'esp', 'drv[2]', 'jumper', 'telhado', 'tampa_rede', 'driver[0]', 'drv[0]', 'cap[0]', 'motor_b[0]', 'motor_t', 'eixo_b[0]', 'eixo_t', 'pinhao', 'lamina[0]', 'hall[0]', 'imas[0]', 'imas[1]', 'rotor.*', 'sensor_ir', 'chave_z', 'chave_c', 'plugue_entra[0]', 'plugue_sai[0]', 'plugue_motor[0]', 'plugue_hall[0]', 'espera_0', 'laco_0.*', 'fim_linha_1', 'chave_f_1', ...(estado.luz ? ['vaga0.fita', 'vaga0.led[*]', 'vaga0.cap', 'vaga0.plugue'] : []), 'p_andares', 'p_torre', 'p_sensor', 'p_zero', 'p_casca', 'bucha'], v: [...(estado.luz ? ['vaga0.tampa'] : []), 'rodape', 'base[0]', 'mesa[0]', 'torre[0]', 'pescoco[0]', 'casca[0]', 'gomo', 'bico', `bomba[${sim.n - 1}]`, `frascos[${sim.n - 1}]`, `tampas_f[${sim.n - 1}]`, `folha[${sim.n - 1 >> 1}]`], vidro: .1,
+    a: ['andares.*', 'torre.*', 'sensor.*', 'zero.*', 'casca.*', 'motor0.*', 'hall0.*', 'sai0.*', 'topo0.*', `mang.${sim.n}`, 'doze.*', ...(estado.luz ? ['tira0.*'] : [])], velhos: .3, foco: ['rodape', 'casca[0]', 'espera_0'], d: [-.5, -1, .75], folga: .98, r: [] }, op);
   poeTorre(sim.graus); palco.vaga(sim.n - 1); palco.legenda(T('A máquina servindo uma bebida', 'The machine pouring a drink')); poeBotoes();
 }
 function telaSim() {
   painel.replaceChildren(h('h2', { tabindex: -1 }, T('Veja o circuito trabalhar', 'Watch the circuit work')), h('p', { class: 'por' }, T('Escolha a bomba e a dose. O desenho segue a mesma ordem do código, na velocidade prevista. É uma simulação.', 'Pick the pump and the dose. The drawing follows the same order as the code, at the planned speed. It is a simulation.')),
     h('div', { class: 'linha' }, h('span', { id: 't-b' }, T('Bomba', 'Pump')), h('div', { class: 'bombas', role: 'group', 'aria-labelledby': 't-b' }, CORES.map((c, i) => h('button', { type: 'button', 'aria-pressed': String(sim.n === i + 1), style: `--c:${c}`, onclick: () => { para(); sim.n = i + 1; telaSim(); cenaSim({ camera: false }); serve(); } }, String(i + 1))))),
     h('div', { class: 'linha' }, h('span', { id: 't-d' }, T('Dose', 'Dose')), h('div', { class: 'doses', role: 'group', 'aria-labelledby': 't-d' }, [1, 2, 3].map(x => h('button', { type: 'button', 'aria-pressed': String(sim.ml === x), onclick: () => { para(); sim.ml = x; telaSim(); } }, `${x} ml`)))),
+    h('div', { class: 'linha' }, h('span', {}, T('Tampa', 'Lid')), h('div', { class: 'doses' }, h('button', { type: 'button', 'aria-pressed': String(estado.luz), onclick: () => { estado.luz = !estado.luz; guarda(); para(); telaSim(); cenaSim({ camera: false }); serve(); } }, T('Com luzes', 'With lights')))),
     h('dl', { class: 'leit' }, [['torre', T('Torre', 'Tower'), '0°'], ['ir', T('Trocas no sensor', 'Sensor changes'), '0'], ['mot', T('Motores', 'Motors'), T('desligados', 'off')], ['dose', T('Dose', 'Dose'), '0 ml']].map(([k, t, v]) => h('div', {}, h('dt', {}, t), h('dd', { id: 'l-' + k }, v)))),
     h('ol', { id: 'etapas' }, ETAPAS.map(e => h('li', { 'data-e': e.id }, h('b', {}, L(e.t)), h('span', {}, L(e.x))))));
   pe.replaceChildren(h('button', { type: 'button', id: 'servir', class: 'v', onclick: () => { if (sim.tarefa) para(); else serve(); } }, T('Servir', 'Pour')));

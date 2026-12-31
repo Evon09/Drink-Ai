@@ -151,6 +151,17 @@ In 3D: [see these cables in the guide](https://evon09.github.io/Drink-Ai/docs/ci
 4. Close it with two M3 × 8 from outside, as between floors.
 5. Drill each bottle cap: 4 mm for the tube and 1.5 mm for air. Label, fill, and push the tube to the bottom.
 
+## The light lid (optional)
+
+In 3D: [see these cables in the guide](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=en#passo-fita). For one or two floors, with the [Fireflies](../3d/tampas) lid in place of the pond.
+
+1. **Strip:** cut 20 LEDs. At its start, solder three 25 cm wires and the 100 µF capacitor, with the stripe on GND. The wires end in one half of the 3-way plug.
+2. Stick the strip upright on the inner wall of the groove, lights facing out. The first LED sits next to where the wires come in. Lay the wires, the capacitor and the plug in their pockets, and push the white sand on from above.
+3. **Pigtail:** three flexible 10 cm wires on the other half of the plug. The 5 V one takes the PTC and the diode, with the stripe toward the lid. The data one takes the 330 Ω resistor. On the other end, a loose contact on each wire.
+4. **Unplug the machine.** On the waiting socket, push GND onto pin 6, 5 V onto pin 7 and data onto pin 11. Check with the multimeter: a wrong pin can send 12 V to the strip and to the ESP32.
+5. Join the plug, close the lid and turn the tower by hand, end to end. The pigtail must not pull tight.
+6. In [ajustes.h](../codigo/libraries/DrinkAi/src/ajustes.h), set `LUZES` to 1. **[Test 12](../codigo)**.
+
 ## The bottle tags (optional)
 
 In 3D: [see these cables in the guide](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=en#passo-etiqueta).

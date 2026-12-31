@@ -53,13 +53,15 @@ const IMPRESSAO = {
 /* a de baixo custo sai toda de um rolo só, sem suporte: [paredes, preenchimento] */
 const IMPRESSAO8 = { base: [3, '20%'], coluna: [3, '15%'], prato: [3, '12%'], tampa: [3, '25%'], braco: [4, '60%'], sol: [4, '30%'], lua: [3, '30%'], cobertura: [3, '100%'], rotor: [4, '50%'], rolete: [4, '100%, 0,12 mm'], aro: [3, '20%'] };
 /* tampas trocáveis da versão 7, em 3d/tampas: [paredes, preenchimento]; todas sem suporte */
-const IMPRESSAO_TAMPAS = { 'carpa-branca': [3, '15%'], 'carpa-amarela': [3, '15%'], flor: [3, '15%'], 'nuvens-brancas': [3, '15%'], trelica: [3, '20%'], miolo: [4, '100%'], 'parafuso-prego': [4, '100%'] };
+const IMPRESSAO_TAMPAS = { 'carpa-branca': [3, '15%'], 'carpa-amarela': [3, '15%'], flor: [3, '15%'], 'nuvens-brancas': [3, '15%'], trelica: [3, '20%'], miolo: [4, '100%'], areia: [3, '15%'], 'parafuso-prego': [4, '100%'] };
 const NOME_STL = {"bomba-com-base":["Bomba com a base, num arquivo só","Pump with its base, in a single file"],"engrenagem-bomba":["Engrenagem da bomba","Pump gear"],"pedra-base":["Pedra, parte de baixo","Stone, lower half"],"pedra-bomba":["Pedra, parte da bomba","Stone, pump half"],"pires":["Pires de musgo","Moss saucer"]};
 
 /* arquivos de uma peça: [{ arq, nome, url, como }]; lista vazia quando a peça é comprada */
 function imprime(id, v = 7) {
   const l = window.lingua === 'en' ? 1 : 0, como = (p, q, sup) => ['PETG', p + (l ? ' walls' : ' paredes'), l ? 'infill ' + q.replace('0,12 mm', '0.12 mm layers') : 'preenchimento ' + q.replace('0,12 mm', 'camada de 0,12 mm'), sup && (l ? 'needs support' : 'com suporte')].filter(Boolean).join(', ');
+  if (/^tampa\.(luz|fita-led|plugue-luz|capacitor-luz)/.test(id)) return [];   // comprados
   if (id.startsWith('tampa.')) { const arq = id.slice(6).replace(/\[.*/, ''), [p, q] = IMPRESSAO_TAMPAS[arq] ?? [3, '12%']; return [{ arq, url: `${BASE_STL}3d/tampas/stl/${arq}.stl`, como: como(p, q) }]; }
+  if (/^vaga\d\.(tampa|seixo)/.test(id)) return [['tampa-vagalumes', 'Tampa Vaga-lumes, transparente', 'Fireflies lid, clear'], ['areia', 'Areia, branca', 'Sand, white']].map(([arq, pt, en]) => ({ ...imprime('tampa.' + arq)[0], nome: l ? en : pt }));
   const m = STL_DE[v] ?? {}; id = id.replace(/^rotor\./, 'bomba[0].').replace('fim_linha_1', 'fim_linha'); const fs = m[id.replace(/\[[-\d,]+\]/g, '[]')] ?? m[id] ?? [];
   return fs.map(arq => { const q = v === 8 ? null : IMPRESSAO[arq]; return { arq, nome: q?.[0][l] ?? NOME_STL[arq]?.[l], url: `${BASE_STL}versoes/${PASTAS[v]}/3d/stl/${arq}.stl`,
     como: v === 8 ? como(...IMPRESSAO8[arq]) : v === 7 && q ? ['PETG', q[1][l], q[2][l] + (l ? ' walls' : ' paredes'), (l ? 'infill ' : 'preenchimento ') + q[3][l], q[4][l] && (l ? 'needs support' : 'com suporte')].filter(Boolean).join(', ') : '' }; });

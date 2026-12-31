@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1420 1270" font-family="Segoe UI,Arial,sans-serif"><rect width="1420" height="1270" fill="#fff"/><text x="24" y="36" font-size="20" fill="#1a1a1a" text-anchor="start" font-weight="700">Ligações do DrinkAi</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1420 1392" font-family="Segoe UI,Arial,sans-serif"><rect width="1420" height="1392" fill="#fff"/><text x="24" y="36" font-size="20" fill="#1a1a1a" text-anchor="start" font-weight="700">Ligações do DrinkAi</text>
 <text x="24" y="58" font-size="13" fill="#555" text-anchor="start">As etiquetas com o mesmo nome são o mesmo fio.</text>
 <rect x="520" y="90" width="190" height="850" rx="10" fill="#eef6e3" stroke="#3f6d14" stroke-width="1.8"/>
 <text x="615" y="112" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="700">ESP32 DevKit (WROOM)</text>
@@ -176,6 +176,26 @@
 <text x="1082" y="868.5" font-size="12.5" fill="#1a1a1a" text-anchor="end" font-family="Consolas,monospace">VCC</text>
 <g class="fio" data-f="gnd"><polyline points="1285,842 1285,872" fill="none" stroke="transparent" stroke-width="16"/><polyline class="l" points="1285,842 1285,872" fill="none" stroke="#4a4a4a" stroke-width="2.4" stroke-linejoin="round"/></g>
 <text x="1285" y="888" font-size="12" fill="#4a4a4a" text-anchor="middle" font-weight="700">GND</text>
+<rect x="900" y="948" width="190" height="122" rx="10" fill="#eaf7fa" stroke="#0088a8" stroke-width="1.8" stroke-dasharray="7 5"/>
+<text x="995" y="970" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="700">Fita de LED (opcional)</text>
+<g class="fio" data-f="luz"><polyline points="710,996 900,996" fill="none" stroke="transparent" stroke-width="16"/><polyline class="l" points="710,996 900,996" fill="none" stroke="#0088a8" stroke-width="2.4" stroke-linejoin="round"/></g>
+<g class="fio" data-f="luz"><path class="l" d="M710 996H694" stroke="#0088a8" stroke-width="2.4"/><rect class="r" x="440.4" y="986" width="253.6" height="20" rx="10" fill="#fff" stroke="#0088a8" stroke-width="1.8"/><text x="567.1999999999999" y="1000.5" font-size="12" text-anchor="middle" fill="#0088a8" font-weight="700">GPIO 17, ou 16 com dois andares</text></g>
+<text x="908" y="1000.5" font-size="12.5" fill="#1a1a1a" text-anchor="start" font-family="Consolas,monospace">DIN</text>
+<rect x="742" y="987" width="58" height="18" rx="9" fill="#fff" stroke="#0088a8" stroke-width="1.6"/>
+<text x="771" y="1000" font-size="11" fill="#0088a8" text-anchor="middle" font-weight="700">330 Ω</text>
+<g class="fio" data-f="luz_v"><polyline points="1090,996 1276,996" fill="none" stroke="transparent" stroke-width="16"/><polyline class="l" points="1090,996 1276,996" fill="none" stroke="#d0603a" stroke-width="2.4" stroke-linejoin="round"/></g>
+<text x="1082" y="1000.5" font-size="12.5" fill="#1a1a1a" text-anchor="end" font-family="Consolas,monospace">+</text>
+<g class="fio" data-f="v5"><path class="l" d="M1260 996H1276" stroke="#d0603a" stroke-width="2.4"/><rect class="r" x="1276" y="986" width="40.8" height="20" rx="10" fill="#fff" stroke="#d0603a" stroke-width="1.8"/><text x="1296.4" y="1000.5" font-size="12" text-anchor="middle" fill="#d0603a" font-weight="700">5 V</text></g>
+<rect x="1106" y="987" width="62" height="18" rx="9" fill="#fff" stroke="#d0603a" stroke-width="1.6"/>
+<text x="1137" y="1000" font-size="11" fill="#d0603a" text-anchor="middle" font-weight="700">1N4007</text>
+<rect x="1178" y="987" width="72" height="18" rx="9" fill="#fff" stroke="#d0603a" stroke-width="1.6"/>
+<text x="1214" y="1000" font-size="11" fill="#d0603a" text-anchor="middle" font-weight="700">PTC 0,5 A</text>
+<text x="1082" y="1034.5" font-size="12.5" fill="#1a1a1a" text-anchor="end" font-family="Consolas,monospace">−</text>
+<g class="fio" data-f="gnd"><path class="l" d="M1090 1030H1106" stroke="#4a4a4a" stroke-width="2.4"/><rect class="r" x="1106" y="1020" width="40.8" height="20" rx="10" fill="#fff" stroke="#4a4a4a" stroke-width="1.8"/><text x="1126.4" y="1034.5" font-size="12" text-anchor="middle" fill="#4a4a4a" font-weight="700">GND</text></g>
+<text x="995" y="1058" font-size="12.5" fill="#555" text-anchor="middle">20 LEDs, 100 µF entre + e −</text>
+<text x="426" y="1030" font-size="12.5" fill="#555" text-anchor="start">Sai do soquete de espera, no alto da torre:</text>
+<text x="426" y="1048" font-size="12.5" fill="#555" text-anchor="start">pinos 11 (dados), 7 (5 V) e 6 (GND).</text>
+<g transform="translate(0 122)">
 <text x="24" y="985" font-size="17" fill="#1a1a1a" text-anchor="start" font-weight="700">Plugues da placa principal</text>
 <text x="24" y="1006" font-size="13" fill="#555" text-anchor="start">Cada andar usa o STEP A e o HALL A e passa B e C uma posição adiante. Por isso todos os andares são iguais.</text>
 <text x="24" y="1036" font-size="14" fill="#1a1a1a" text-anchor="start" font-weight="700">ANDARES</text>
@@ -302,4 +322,5 @@
 <text x="1361" y="1160" font-size="10.5" fill="#777" text-anchor="middle">2</text>
 <text x="1361" y="1178" font-size="11" fill="#c2452d" text-anchor="middle" font-weight="700">LAÇO</text>
 <text x="24" y="1226" font-size="13" fill="#333" text-anchor="start">10 kΩ: sempre do fio para 3V3. Cada driver leva 100 µF entre VMOT e GND. Sensores hall em 5 V e GND.</text>
-<text x="24" y="1248" font-size="13" fill="#c2452d" text-anchor="start" font-weight="700">Ainda não foi montado nem testado. Peça para alguém que entende de eletrônica conferir antes de ligar.</text></svg>
+<text x="24" y="1248" font-size="13" fill="#c2452d" text-anchor="start" font-weight="700">Ainda não foi montado nem testado. Peça para alguém que entende de eletrônica conferir antes de ligar.</text>
+</g></svg>

@@ -126,7 +126,28 @@
    "miolo": [],
    "trelica": [],
    "nuvens_brancas": [],
-   "pregos": []
+   "pregos": [],
+   "vagalumes": [
+    {
+     "cylinder": [
+      "204 mm",
+      "12 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "6 mm"
+     ]
+    }
+   ],
+   "faixa_c": [],
+   "areia": [],
+   "fita": [],
+   "plugue_luz": [],
+   "capacitor_luz": []
+  },
+  "finish": {
+   "vagalumes": "frosted"
   }
  },
  "joints": {
@@ -206,6 +227,16 @@
    "start": "0 mm"
   },
   "vai_nuvens.y": {
+   "sound": "plain",
+   "friction": "4 N",
+   "start": "0 mm"
+  },
+  "vai_vagalumes.x": {
+   "sound": "plain",
+   "friction": "1 N",
+   "start": "0.00 mm"
+  },
+  "vai_vagalumes.y": {
    "sound": "plain",
    "friction": "4 N",
    "start": "0 mm"
@@ -789,6 +820,300 @@
      "for": "0.5 s",
      "drive": "vai_nuvens.y",
      "to": "148.6 mm"
+    }
+   ]
+  },
+  {
+   "title": "Luzes",
+   "duration": "12.0 s",
+   "expect": [
+    "joint of vai_vagalumes.y over 147 mm"
+   ],
+   "camera": {
+    "from": [
+     "4 deg",
+     "52 deg"
+    ],
+    "at": [
+     0,
+     "300 mm",
+     "150 mm"
+    ],
+    "span": "330 mm"
+   },
+   "lights": {
+    "l0": {
+     "on": "fita[0]",
+     "lm": 0,
+     "color": "#ff3b30"
+    },
+    "l1": {
+     "on": "fita[3]",
+     "lm": 0,
+     "color": "#35d04f"
+    },
+    "l2": {
+     "on": "fita[4]",
+     "lm": 0,
+     "color": "#3aa0ff"
+    },
+    "l3": {
+     "on": "fita[7]",
+     "lm": 0,
+     "color": "#ffb000"
+    },
+    "l4": {
+     "on": "fita[9]",
+     "lm": 0,
+     "color": "#c050ff"
+    }
+   },
+   "electronics": {
+    "loop": {
+     "rayTraced": "on > 0"
+    }
+   },
+   "steps": [
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "pino_guia",
+     "opacity": 0
+    },
+    {
+     "t": "0.4 s",
+     "for": "0.04 s",
+     "change": "vagalumes",
+     "opacity": 1,
+     "button": "Pôr na máquina"
+    },
+    {
+     "t": "0.45 s",
+     "for": "0.6 s",
+     "drive": "vai_carpas.y",
+     "to": "200 mm"
+    },
+    {
+     "t": "1.1 s",
+     "for": "1 s",
+     "drive": "vai_carpas.x",
+     "to": "0 mm"
+    },
+    {
+     "t": "2.2 s",
+     "for": "0.6 s",
+     "drive": "vai_carpas.y",
+     "to": "0 mm"
+    },
+    {
+     "t": "1.6 s",
+     "for": "0.5 s",
+     "drive": "vai_vagalumes.y",
+     "to": "215 mm"
+    },
+    {
+     "t": "2.3 s",
+     "for": "1 s",
+     "drive": "vai_vagalumes.x",
+     "to": "360 mm"
+    },
+    {
+     "t": "3.4 s",
+     "for": "0.5 s",
+     "drive": "vai_vagalumes.y",
+     "to": "148.6 mm"
+    },
+    {
+     "t": "4.4 s",
+     "for": "0.05 s",
+     "set": "on",
+     "to": 1,
+     "button": "Bomba 1"
+    },
+    {
+     "t": "4.45 s",
+     "for": "0.3 s",
+     "light": "l0",
+     "lm": 8
+    },
+    {
+     "t": "4.45 s",
+     "for": "0.3 s",
+     "light": "l1",
+     "lm": 0
+    },
+    {
+     "t": "4.45 s",
+     "for": "0.3 s",
+     "light": "l2",
+     "lm": 0
+    },
+    {
+     "t": "4.45 s",
+     "for": "0.3 s",
+     "light": "l3",
+     "lm": 0
+    },
+    {
+     "t": "4.45 s",
+     "for": "0.3 s",
+     "light": "l4",
+     "lm": 0
+    },
+    {
+     "t": "5.8 s",
+     "for": "0.05 s",
+     "set": "on",
+     "to": 1,
+     "button": "Bomba 4"
+    },
+    {
+     "t": "5.85 s",
+     "for": "0.3 s",
+     "light": "l0",
+     "lm": 0
+    },
+    {
+     "t": "5.85 s",
+     "for": "0.3 s",
+     "light": "l1",
+     "lm": 8
+    },
+    {
+     "t": "5.85 s",
+     "for": "0.3 s",
+     "light": "l2",
+     "lm": 0
+    },
+    {
+     "t": "5.85 s",
+     "for": "0.3 s",
+     "light": "l3",
+     "lm": 0
+    },
+    {
+     "t": "5.85 s",
+     "for": "0.3 s",
+     "light": "l4",
+     "lm": 0
+    },
+    {
+     "t": "7.2 s",
+     "for": "0.05 s",
+     "set": "on",
+     "to": 1,
+     "button": "Bomba 5"
+    },
+    {
+     "t": "7.25 s",
+     "for": "0.3 s",
+     "light": "l0",
+     "lm": 0
+    },
+    {
+     "t": "7.25 s",
+     "for": "0.3 s",
+     "light": "l1",
+     "lm": 0
+    },
+    {
+     "t": "7.25 s",
+     "for": "0.3 s",
+     "light": "l2",
+     "lm": 8
+    },
+    {
+     "t": "7.25 s",
+     "for": "0.3 s",
+     "light": "l3",
+     "lm": 0
+    },
+    {
+     "t": "7.25 s",
+     "for": "0.3 s",
+     "light": "l4",
+     "lm": 0
+    },
+    {
+     "t": "8.6 s",
+     "for": "0.05 s",
+     "set": "on",
+     "to": 1,
+     "button": "Bomba 8"
+    },
+    {
+     "t": "8.65 s",
+     "for": "0.3 s",
+     "light": "l0",
+     "lm": 0
+    },
+    {
+     "t": "8.65 s",
+     "for": "0.3 s",
+     "light": "l1",
+     "lm": 0
+    },
+    {
+     "t": "8.65 s",
+     "for": "0.3 s",
+     "light": "l2",
+     "lm": 0
+    },
+    {
+     "t": "8.65 s",
+     "for": "0.3 s",
+     "light": "l3",
+     "lm": 8
+    },
+    {
+     "t": "8.65 s",
+     "for": "0.3 s",
+     "light": "l4",
+     "lm": 0
+    },
+    {
+     "t": "10.0 s",
+     "for": "0.05 s",
+     "set": "on",
+     "to": 1,
+     "button": "Bomba 10"
+    },
+    {
+     "t": "10.05 s",
+     "for": "0.3 s",
+     "light": "l0",
+     "lm": 0
+    },
+    {
+     "t": "10.05 s",
+     "for": "0.3 s",
+     "light": "l1",
+     "lm": 0
+    },
+    {
+     "t": "10.05 s",
+     "for": "0.3 s",
+     "light": "l2",
+     "lm": 0
+    },
+    {
+     "t": "10.05 s",
+     "for": "0.3 s",
+     "light": "l3",
+     "lm": 0
+    },
+    {
+     "t": "10.05 s",
+     "for": "0.3 s",
+     "light": "l4",
+     "lm": 8
+    },
+    {
+     "t": "11.4 s",
+     "for": "0.05 s",
+     "set": "on",
+     "to": 0,
+     "button": "Apagar"
     }
    ]
   }

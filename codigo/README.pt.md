@@ -34,6 +34,7 @@ Abra o teste em **File > Sketchbook**, clique em **Upload** e abra o **Serial Mo
 | [09-maquina-completa](09-maquina-completa/09-maquina-completa.ino) | Tudo | Escolha a receita no monitor e beba | Volte ao teste da parte que falhou |
 | [10-sensor-torre](10-sensor-torre/10-sensor-torre.ino) | O sensor infravermelho, com a torre na base e **sem as bombas**. Faça logo depois do teste 6 | Ele diz os números para pôr em `ajustes.h`, e a torre acha o lugar nas dez paradas | Trocas a mais ou a menos: ajuste o trimpot do HW-201, ou tire os fios da frente dele |
 | [11-etiquetas](11-etiquetas/11-etiquetas.ino) | A leitora e um frasco com etiqueta (opcional) | O monitor diz o sabor ao pôr o frasco, e "sem frasco" ao tirar | Sempre "sem frasco": lingueta sem tocar o cobre. Defeito: curto ou molhado |
+| [12-luzes](12-luzes/12-luzes.ino) | A tampa Vaga-lumes, com `LUZES` em 1 (opcional) | `4` acende a pedrinha da bomba 4, e `passeio` faz a luz andar em volta | Nada acende: diodo ao contrário ou contato no pino errado. Só a primeira: fita ao contrário. Conta ao contrário: `LUZES_INVERTE` |
 
 Enquanto a chave do topo não existe, ponha um jumper entre LAÇO e EN no soquete de espera, no alto do pescoço, nos testes 4 a 6. Tire esse jumper quando montar o lago.
 
@@ -54,6 +55,24 @@ Tudo que muda de uma máquina para outra está em [ajustes.h](libraries/DrinkAi/
 Ele vem desligado. Passe no teste 10, escreva os números que ele mostrar e mude `TORRE_SENSOR` para 1. A partir daí a torre conta as trocas do sinal, usa a última antes de cada bomba para se corrigir e, se perder a conta, volta ao zero e tenta de novo. Se falhar duas vezes, ela para e avisa.
 
 Numa simulação no computador, com passos perdidos de propósito, a torre sem sensor errou boa parte das paradas. Com o sensor ela chegou certo ou parou com aviso. Numa placa de verdade isso ainda não foi testado.
+
+## As luzes da tampa
+
+São opcionais, da tampa [Vaga-lumes](../3d/tampas/README.pt.md), e vêm desligadas. Monte pelo [guia 3D](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=pt#passo-fita), mude `LUZES` para 1 e faça o teste 12. A partir daí os testes 7, 8 e 9 acendem a pedrinha da bomba escolhida.
+
+| Em `ajustes.h` | Para que serve |
+|---|---|
+| `LUZES_CORES_1` e `LUZES_CORES_2` | A cor de cada bomba, nos andares 1 e 2. Ponha a do sabor que está nela |
+| `LUZES_BRILHO` | De 0 a 255 |
+| `LUZES_MAX_MA` | Limite de corrente da fita. Deixe em 250: o cabo e o conversor não foram pensados para mais |
+| `LUZES_INVERTE` | 1 se a bomba 1 acender no lugar da 10 |
+
+No teste 12, escreva `1` a `10`, `passeio`, `branco`, `festa`, `erro` ou `apaga`. Com `branco`, meça a tensão na fita: de 3,7 a 4,3 V.
+
+- **Só com um ou dois andares.** As luzes usam o fio de STEP do andar que não existe: GPIO 17 com um andar, GPIO 16 com dois. Com três, o programa nem compila e explica o motivo.
+- **Ao ligar**, elas podem piscar em cores soltas por um instante, até o programa assumir.
+
+Numa simulação no computador, cada bomba acendeu a pedrinha certa, com um e com dois andares. Numa fita de verdade isso ainda não foi testado.
 
 ## O que falta
 

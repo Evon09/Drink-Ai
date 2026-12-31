@@ -27,3 +27,12 @@
 
 // ---- Sensor hall ----
 #define HALL_ATIVO LOW            // o A3144 vai para LOW perto do ímã
+
+// ---- Luzes da tampa Vaga-lumes, opcionais. Veja o teste 12 ----
+#define LUZES 0                   // 1 com a tampa de luz montada. Só com 1 ou 2 andares
+#define LUZES_BRILHO 90           // 0 a 255
+#define LUZES_MAX_MA 250          // corrente que a fita pode gastar, com folga para o diodo e o cabo
+#define LUZES_INVERTE 0           // 1 se a bomba 1 acender no lugar da 10
+// Uma cor para cada bomba, da 1 à 10: use a cor do sabor que está nela. Vermelho, verde e azul, de 00 a FF cada.
+#define LUZES_CORES_1 {0xFF2030, 0xFF6000, 0xFFB000, 0x80FF00, 0x00FF50, 0x00D0FF, 0x0050FF, 0x6020FF, 0xFF20D0, 0xFF9050}   // andar 1
+#define LUZES_CORES_2 {0xFF2030, 0xFF6000, 0xFFB000, 0x80FF00, 0x00FF50, 0x00D0FF, 0x0050FF, 0x6020FF, 0xFF20D0, 0xFF9050}   // andar 2

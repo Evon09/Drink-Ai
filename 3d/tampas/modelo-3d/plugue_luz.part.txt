@@ -1,0 +1,13 @@
+partdown 3
+part "Plugue de três vias" {
+  material "Nylon"
+  color "#22262b"
+  bought
+
+  // JST SM, macho e fêmea juntos: costuma vir soldado na fita.
+  sketch corpo_plano on xy(1 mm) { outline = rect(10.6 mm, 36 mm, corner: 1 mm) }
+  corpo = extrude(corpo_plano, 7 mm)
+  sketch trava_plano on xy(0.4 mm) { outline = rect(5 mm, 14 mm, center: [0, 4 mm]) }
+  trava = extrude(trava_plano, 1 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

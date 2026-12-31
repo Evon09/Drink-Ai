@@ -151,6 +151,17 @@ Em 3D: [veja estes cabos no guia](https://evon09.github.io/Drink-Ai/docs/circuit
 4. Feche com dois M3 × 8 por fora, como entre os andares.
 5. Fure cada tampa de frasco: 4 mm para o tubo e 1,5 mm para o ar. Etiquete, encha e enfie o tubo até o fundo.
 
+## A tampa de luzes (opcional)
+
+Em 3D: [veja estes cabos no guia](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=pt#passo-fita). Vale para um ou dois andares, com a tampa [Vaga-lumes](../3d/tampas/README.pt.md) no lugar do lago.
+
+1. **Fita:** corte 20 LEDs. No começo dela, solde três fios de 25 cm e o capacitor de 100 µF, com a listra no GND. Os fios terminam numa metade do plugue de 3 vias.
+2. Cole a fita em pé na parede de dentro do sulco, com as luzes para fora. O primeiro LED fica ao lado da entrada dos fios. Deite os fios, o capacitor e o plugue nas covas, e encaixe a areia branca por cima.
+3. **Rabicho:** três fios flexíveis de 10 cm na outra metade do plugue. No de 5 V vão o PTC e o diodo, com a listra para a tampa. No de dados vai o resistor de 330 Ω. Na outra ponta, um contato solto em cada fio.
+4. **Tire da tomada.** No soquete de espera, encaixe o GND no pino 6, o 5 V no 7 e os dados no 11. Confira com o multímetro: um pino errado pode levar 12 V para a fita e para o ESP32.
+5. Una o plugue, feche a tampa e gire a torre com a mão, de ponta a ponta. O rabicho não pode esticar.
+6. Em [ajustes.h](../codigo/libraries/DrinkAi/src/ajustes.h), mude `LUZES` para 1. **[Teste 12](../codigo/README.pt.md)**.
+
 ## As etiquetas dos frascos (opcional)
 
 Em 3D: [veja estes cabos no guia](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=pt#passo-etiqueta).

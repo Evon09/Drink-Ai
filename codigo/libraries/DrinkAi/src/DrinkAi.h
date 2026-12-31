@@ -2,6 +2,7 @@
 #pragma once
 #include <Arduino.h>
 #include "ajustes.h"
+#include "Luzes.h"
 
 #if ANDARES < 1 || ANDARES > 3
 #error "ANDARES tem de ser 1, 2 ou 3"
@@ -28,7 +29,7 @@ inline bool torreSabe = false;           // já passou pela chave de zero?
 inline long torrePos = 0;                // micropassos a partir da chave de zero
 inline const char *erro = "";
 
-inline bool falha(const char *texto) { erro = texto; return false; }
+inline bool falha(const char *texto) { erro = texto; luzes::muda(luzes::ERRO); return false; }
 
 // ---- Liga e desliga ----
 // Com tudo fechado, o resistor de 4,7 kΩ do EN puxa este fio para cima. Aberto, ele cai.
@@ -61,6 +62,7 @@ inline void prepara() {
   pinMode(ZERO, INPUT_PULLUP);
   pinMode(IR, INPUT);
   desliga();
+  if (LUZES) luzes::prepara(BOMBA_STEP[ANDARES % 3], &torrePos, TORRE_ZERO, VAGA);   // o STEP do andar que não existe leva os dados da fita
 }
 
 // ---- Pulsos ----
@@ -69,7 +71,8 @@ inline void pulso(int pino, float rpm) {
   delayMicroseconds((uint32_t)(60000000.0f / (rpm * VOLTA)) - 4);
 }
 // Move um ou mais motores juntos, com rampa. Cada um para quando chega na conta dele.
-inline void pulsos(const int *pinos, const long *quantos, int n, float rpm) {
+// Com pos, soma passo nela a cada pulso, para a luz saber onde a torre está no meio do caminho.
+inline void pulsos(const int *pinos, const long *quantos, int n, float rpm, long *pos = nullptr, long passo = 1) {
   long total = 0;
   for (int k = 0; k < n; k++) total = max(total, quantos[k]);
   const long rampa = max(1L, min(total / 2, VOLTA / 4));
@@ -82,6 +85,7 @@ inline void pulsos(const int *pinos, const long *quantos, int n, float rpm) {
     for (int k = 0; k < n; k++) if (i < quantos[k]) digitalWrite(pinos[k], HIGH);
     delayMicroseconds(4);
     for (int k = 0; k < n; k++) digitalWrite(pinos[k], LOW);
+    if (pos) *pos += passo;
     delayMicroseconds((uint32_t)(60000000.0f / (v * VOLTA)) - 4);
   }
 }
@@ -115,7 +119,7 @@ inline bool noZero() { return digitalRead(ZERO) == LOW; }
 inline void andaTorre(long n) {
   if (!n) return;
   const long q = labs(n);
-  sentidoTorre(n > 0); pulsos(&TORRE_STEP, &q, 1, TORRE_RPM); torrePos += n;
+  sentidoTorre(n > 0); pulsos(&TORRE_STEP, &q, 1, TORRE_RPM, &torrePos, n > 0 ? 1 : -1);
 }
 // O sensor olha a roda de seis dentes da bucha: o sinal troca um pouco antes de cada parada.
 // Ele não evita perder passo: descobre e corrige.
@@ -181,6 +185,7 @@ inline bool vaiPara(int bomba) {
   if (!todasAlinhadas() || !torreSabe) return falha("Alinhe e zere antes.");
   if (!liga()) return false;
   const long alvo = TORRE_ZERO + (bomba - 1) * VAGA;
+  luzes::segue(bomba);
 #if TORRE_SENSOR
   if (bomba == 1) {                                        // no começo do curso quem confere é a chave de zero
     if (torrePos != alvo) { if (!zera()) return false; andaTorre(alvo); }
@@ -222,14 +227,15 @@ inline bool vaiPara(int bomba) {
 // Devolve em ml[] o que de fato saiu, pela conta de ML_POR_VOLTA.
 inline bool dosa(float *ml) {
   if (!torreSabe) return falha("Zere a torre antes.");
-  int pinos[ANDARES]; long quantos[ANDARES]; int n = 0;
+  int pinos[ANDARES]; long quantos[ANDARES]; int n = 0; uint8_t quais = 0;
   for (int a = 0; a < ANDARES; a++) {
     const long meias = lround(max(0.0f, ml[a]) / ML_POR_VOLTA * 2);
     ml[a] = meias * ML_POR_VOLTA / 2;
-    if (meias) { if (!alinhada[a]) return falha("Alinhe as laminas antes."); pinos[n] = BOMBA_STEP[a]; quantos[n++] = meias * VOLTA / 2 + LAMINA_FOLGA; }
+    if (meias) { if (!alinhada[a]) return falha("Alinhe as laminas antes."); quais |= 1 << a; pinos[n] = BOMBA_STEP[a]; quantos[n++] = meias * VOLTA / 2 + LAMINA_FOLGA; }
   }
   if (!n) return true;
   if (!liga()) return false;
+  luzes::serve(lround((torrePos - TORRE_ZERO) / (float)VAGA) + 1, quais);
   sentidoBomba(true);
   pulsos(pinos, quantos, n, BOMBA_RPM);
   delay(150);

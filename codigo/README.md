@@ -34,6 +34,7 @@ Open the test from **File > Sketchbook**, click **Upload** and open the **Serial
 | [09-maquina-completa](09-maquina-completa/09-maquina-completa.ino) | Everything | Pick a recipe in the monitor and drink | Go back to the test of the part that failed |
 | [10-sensor-torre](10-sensor-torre/10-sensor-torre.ino) | The infrared sensor, with the tower on the base and **without the pumps**. Do it right after test 6 | It tells you the numbers to put in `ajustes.h`, and the tower finds its place at all ten stops | Too many or too few flips: adjust the HW-201 trimpot, or move wires away from its lamps |
 | [11-etiquetas](11-etiquetas/11-etiquetas.ino) | The reader board and a tagged bottle (optional) | The monitor names the flavor when you place the bottle, and "sem frasco" (no bottle) when you take it away | Always "sem frasco": the tongue does not touch the copper. Fault: shorted or wet |
+| [12-luzes](12-luzes/12-luzes.ino) | The Fireflies lid, with `LUZES` set to 1 (optional) | `4` lights the pebble of pump 4, and `passeio` (a stroll) sends the light around | Nothing lights: diode backward or a contact on the wrong pin. Only the first one: strip the wrong way round. Counts backward: `LUZES_INVERTE` |
 
 Until the top switch exists, put a jumper between LOOP (LAÇO) and EN on the waiting socket, at the top of the neck, in tests 4 to 6. Remove that jumper when you fit the pond.
 
@@ -54,6 +55,24 @@ Everything that changes from one machine to another is in [ajustes.h](libraries/
 It comes switched off. Pass test 10, write down the numbers it shows and set `TORRE_SENSOR` to 1. From then on the tower counts the signal flips, uses the last one before each pump to correct its position and, if it loses count, goes home and tries again. If it fails twice, it stops and says so.
 
 In a computer simulation, with steps lost on purpose, the tower without the sensor got many stops wrong. With the sensor it either arrived right or stopped with a warning. This has not been tested on a real board yet.
+
+## The lid lights
+
+They are optional, belong to the [Fireflies](../3d/tampas) lid, and come switched off. Build it with the [3D guide](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=en#passo-fita), set `LUZES` to 1 and run test 12. From then on tests 7, 8 and 9 light the pebble of the chosen pump.
+
+| In `ajustes.h` | What it does |
+|---|---|
+| `LUZES_CORES_1` and `LUZES_CORES_2` | The color of each pump, on floors 1 and 2. Use the color of its flavor |
+| `LUZES_BRILHO` | Brightness, 0 to 255 |
+| `LUZES_MAX_MA` | Current limit of the strip. Leave it at 250: the cable and the converter were not planned for more |
+| `LUZES_INVERTE` | 1 if pump 1 lights up in place of pump 10 |
+
+In test 12, type `1` to `10`, `passeio` (stroll), `branco` (white), `festa` (party), `erro` (error) or `apaga` (off). With `branco`, measure the voltage on the strip: 3.7 to 4.3 V.
+
+- **Only with one or two floors.** The lights use the STEP wire of the floor that is not there: GPIO 17 with one floor, GPIO 16 with two. With three, the program does not compile and says why.
+- **At power-up** they may flash random colors for a moment, until the program takes over.
+
+In a computer simulation, every pump lit the right pebble, with one and with two floors. This has not been tested on a real strip yet.
 
 ## What is missing
 

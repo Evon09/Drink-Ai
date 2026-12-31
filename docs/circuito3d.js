@@ -116,7 +116,7 @@ window.palco3d = async function (el, op = {}) {
   /* corpo do resistor: rc = [meio, outro ponto na mesma direção, comprimento] */
   function corpo([meio, outro, L], pai, valor) {
     const g = new T.Group(), mats = [], cil = (d, l, y, cor) => { const o = new T.Mesh(new T.CylinderGeometry(d / 2, d / 2, l, 16), new T.MeshStandardMaterial({ color: cor, roughness: .55, transparent: true })); o.position.y = y; mats.push(o.material); g.add(o); };
-    cil(2.3, L, 0, '#e2c58f'); (/^4/.test(valor) ? ['#e8c21f', '#7a4fb5', '#c0302b', '#b98a1e'] : ['#6b3e1e', '#1d1d1d', '#e07b1f', '#b98a1e']).map((cor, i) => [cor, [-.3, -.12, .06, .3][i]]).forEach(([cor, y]) => cil(2.42, L * .08, y * L, cor));
+    cil(2.3, L, 0, '#e2c58f'); (/^4/.test(valor) ? ['#e8c21f', '#7a4fb5', '#c0302b', '#b98a1e'] : /^330/.test(valor) ? ['#e8851f', '#e8851f', '#6b3e1e', '#b98a1e'] : ['#6b3e1e', '#1d1d1d', '#e07b1f', '#b98a1e']).map((cor, i) => [cor, [-.3, -.12, .06, .3][i]]).forEach(([cor, y]) => cil(2.42, L * .08, y * L, cor));
     const p = new T.Vector3(...meio); g.position.copy(p); g.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), new T.Vector3(...outro).sub(p).normalize()); pai.add(g); return mats;
   }
   for (const f of m.fios) {
@@ -211,7 +211,7 @@ window.palco3d = async function (el, op = {}) {
     const S = new Set(pecas(c.s)), V = new Set(pecas(c.v)), ordem = Object.entries(c.n ?? {}).map(([k, d]) => [pecas(k), d]), N = new Set(ordem.flatMap(o => o[0])), AB = Object.fromEntries(Object.entries(c.abre ?? {}).flatMap(([k, d]) => pecas(k).map(i => [i, d]))), PL = pecas(c.pl), fn = janelas(c.f), fa = janelas(c.a), volta = new Set(fios(c.volta));
     for (const p of P.values()) {
       const ab = AB[p.id]; p.fora = ab ? new T.Vector3(...ab) : null;
-      p.alvo = S.has(p.id) || PL.includes(p.id) ? 1 : V.has(p.id) ? c.vidro ?? .15 : N.has(p.id) ? 1 : 0; p.brilho = 0; p.g.position.set(...(ab ?? [0, 0, 0]));
+      p.alvo = S.has(p.id) || PL.includes(p.id) ? 1 : V.has(p.id) ? c.vidro ?? .15 : N.has(p.id) ? 1 : 0; p.brilho = p.luz = 0; p.g.position.set(...(ab ?? [0, 0, 0]));
       if (rapido) p.op = p.alvo;
     }
     const vez = i => .35 + (c.ritmo ? i * c.ritmo : Math.min(i, 8) * .1);
@@ -297,7 +297,7 @@ window.palco3d = async function (el, op = {}) {
     aoQuadro?.(dt); const q = calmo ? 1 : 1 - Math.exp(-dt * 9);
     for (const p of P.values()) {
       const quer = p.alvo * (so && p.alvo < 1 ? .7 : 1); p.op += (quer - p.op) * q; if (Math.abs(quer - p.op) < .004) p.op = quer; p.g.visible = p.op > .004; if (!p.g.visible) continue;
-      const cheio = p.op > .985; for (const a of p.mats) { a.opacity = cheio ? 1 : p.op; a.depthWrite = p.op > .6; if (a.transparent === cheio) { a.transparent = !cheio; a.needsUpdate = true; } a.emissive.setRGB(.2, .6, .1); a.emissiveIntensity = Math.max(p.brilho * .5, p.mira * .34); }
+      const cheio = p.op > .985; for (const a of p.mats) { a.opacity = cheio ? 1 : p.op; a.depthWrite = p.op > .6; if (a.transparent === cheio) { a.transparent = !cheio; a.needsUpdate = true; } if (p.luz) { a.color.copy(p.tinta); a.emissive.copy(p.tinta); a.emissiveIntensity = .75 * p.luz; } else { a.emissive.setRGB(.2, .6, .1); a.emissiveIntensity = Math.max(p.brilho * .5, p.mira * .34); } }
       for (const a of p.linhas) a.opacity = cheio ? .3 : Math.min(.3, .1 + p.op * .6) * Math.min(1, p.op * 9);
     }
     for (const f of F.values()) {
@@ -357,7 +357,7 @@ window.palco3d = async function (el, op = {}) {
     giro(g) { if (g !== undefined) comum.giro.value = g; return comum.giro.value; }, lamina(g) { if (g !== undefined) giroL = g; return giroL; }, vaga(v) { vaga = v; },
     acende(q, volta = []) { const A = new Set(fios(q)), B = new Set(fios(volta)); for (const f of F.values()) { const on = A.has(f.id) || B.has(f.id); f.fl = on ? 1 : 0; f.cinza = !!f.chata && !on; f.alvo = f.alvo ? (on ? 1 : .22) : 0; f.u.sent.value = B.has(f.id) ? -1 : 1; } },
     mira(q) { const S = new Set(q ? pecas(q) : []); for (const p of P.values()) p.mira = S.has(p.id) ? 1 : 0; acorda(); },
-    brilha(q, v = 1) { for (const p of P.values()) p.brilho = 0; for (const i of pecas(q)) P.get(i).brilho = v; }, cadaQuadro(f) { aoQuadro = f; acorda(); }, calmo
+    brilha(q, v = 1) { for (const p of P.values()) p.brilho = 0; for (const i of pecas(q)) P.get(i).brilho = v; }, luz(k, cor, f) { const p = P.get(`vaga0.seixo[${k}]`); if (!p) return; (p.tinta ??= new T.Color()).set(cor); p.luz = f; p.alvo = p.op = f < .03 ? 0 : Math.min(.96, .25 + f); }, cadaQuadro(f) { aoQuadro = f; acorda(); }, calmo
   };
 };
 })();

@@ -61,9 +61,11 @@ One floor with 10 pumps costs **about €202** if you buy everything, in whole p
 
 The [3D model](https://evon09.github.io/Drink-Ai/docs/modelo.html?v=7&lang=en) has eight ready-made palettes, including a black and white one, and lets you pick your own. Each part uses a single color, so any palette prints on an ordinary printer, with one roll per color.
 
-<p align="center"><a href="3d/tampas"><img src="docs/img/tampas.png" width="760" alt="Eight lids: dunes, bubbles, koi, lotus, waves, hills, kumiko and clouds"></a></p>
+<p align="center"><a href="3d/tampas"><img src="docs/img/tampas.png" width="760" alt="Nine lids: dunes, bubbles, koi, lotus, waves, hills, kumiko, clouds and fireflies"></a></p>
 
-The top lid swaps too: there are [eight designs](3d/tampas) without the stones. The ornaments are separate parts, held by printed screws, with no glue.
+The top lid swaps too: there are [nine designs](3d/tampas) without the stones. The ornaments are separate parts, held by printed screws, with no glue.
+
+The ninth, [Fireflies](https://evon09.github.io/Drink-Ai/docs/modelo.html?v=7&tampa=vagalumes&lang=en), is optional and lights up: an LED strip glows in the pebble above the pump that is pouring, in the color of the flavor. It uses wires that already climb the tower, and works with one or two floors.
 
 ## Want to spend less?
 

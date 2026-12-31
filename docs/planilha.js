@@ -1,5 +1,5 @@
 /* Faz a lista de compras em .xlsx dentro do navegador, sem servidor. Os itens e as contas vêm de compras.js.
-   planilha(est, en) devolve os bytes do arquivo. est é o mesmo estado da página: a andares, b bombas, e etiquetas, u uma cor só, tem o que a pessoa já tem.
+   planilha(est, en) devolve os bytes do arquivo. est é o mesmo estado da página: a andares, b bombas, e etiquetas, l tampa de luzes, u uma cor só, tem o que a pessoa já tem.
    As células levam a fórmula e também o valor, para o arquivo abrir certo até em quem não recalcula. */
 (raiz => {
 const C = typeof module === 'object' ? require('./compras.js') : raiz.COMPRAS;
@@ -55,8 +55,8 @@ function planilha(est, en) {
   const F = (f, v) => ({ f, v });
 
   const N = { res: t('Resumo', 'Summary'), com: t('Compras', 'Shopping'), man: t('Mangueira', 'Tube'), fil: t('Filamento', 'Filament') };
-  const nome = { F: t('Andares', 'Floors'), P: t('Bombas', 'Pumps'), T: t('Etiquetas', 'BottleTags'), M: t('Metros', 'TubeMetres'), C: t('CoresFilamento', 'FilamentColors'), KT: t('KgTotal', 'KgTotal'), KB: t('KgBranco', 'KgWhite'), KA: t('KgAzul', 'KgBlue'), KC: t('KgTransparente', 'KgClear'), KV: t('KgVerde', 'KgGreen') };
-  const SIM = t('Sim', 'Yes'), NAO = t('Não', 'No'), form = s => s.replace(/\{(\w+)\}/g, (_, k) => k === 'E' ? `${nome.T}="${SIM}"` : nome[k]);
+  const nome = { F: t('Andares', 'Floors'), P: t('Bombas', 'Pumps'), T: t('Etiquetas', 'BottleTags'), Z: t('TampaDeLuzes', 'LightLid'), M: t('Metros', 'TubeMetres'), C: t('CoresFilamento', 'FilamentColors'), KT: t('KgTotal', 'KgTotal'), KB: t('KgBranco', 'KgWhite'), KA: t('KgAzul', 'KgBlue'), KC: t('KgTransparente', 'KgClear'), KV: t('KgVerde', 'KgGreen') };
+  const SIM = t('Sim', 'Yes'), NAO = t('Não', 'No'), form = s => s.replace(/\{(\w+)\}/g, (_, k) => k === 'E' ? `${nome.T}="${SIM}"` : k === 'L' ? `AND(${nome.Z}="${SIM}",${nome.F}<3)` : nome[k]);
 
   // ---------------- mangueira
   const fm = nova(N.man, [11, 13, ...Array(10).fill(6), 10, 10]);
@@ -74,17 +74,17 @@ function planilha(est, en) {
   fm.extra = { congela: [0, 5] };
 
   // ---------------- filamento: cada cor é uma soma de peças vezes quantas a máquina leva
-  const ff = nova(N.fil, [18, 9, 9, 10, 9, 9, 9, 9, 9, 10, 10, 13]), QUE = ['1', 'F', 'cima', 'P', 'folhas', 'longos', 'medios', 'gomos', 'E'], coef = {};
-  for (const [cor, g, k] of C.PECAS) { const [q, m = 1] = typeof k === 'number' ? ['1', k] : k.split('*'); (coef[cor] ??= Array(9).fill(0))[QUE.indexOf(q)] += g * m; }
+  const ff = nova(N.fil, [18, 9, 9, 10, 9, 9, 9, 9, 9, 10, 10, 10, 13]), QUE = ['1', 'F', 'cima', 'P', 'folhas', 'longos', 'medios', 'gomos', 'E', 'L'], coef = {};
+  for (const [cor, g, k] of C.PECAS) { const [q, m = 1] = typeof k === 'number' ? ['1', k] : k.split('*'); (coef[cor] ??= Array(QUE.length).fill(0))[QUE.indexOf(q)] += g * m; }
   poe(ff, 'A1', t('Filamento PETG', 'PETG filament'), 'titulo');
   poe(ff, 'A2', t('Gramas das peças já impressas, tiradas do modelo 3D. Aqui não precisa mudar nada.', 'Grams of the printed parts, taken from the 3D model. Nothing to change here.'), 'nota');
   poe(ff, 'A3', t('A tampa amarela da rede usa qualquer resto de filamento.', 'The yellow mains cover can use any scrap of filament.'), 'nota');
-  linha(ff, 5, 0, [t('Cor', 'Color'), ...(L ? ['Fixed', 'Per floor', 'Per extra floor', 'Per pump', 'Per leaf', 'Per long leaf', 'Per mid leaf', 'Per bamboo segment', 'Per tagged bottle', 'Grams', 'Kg with 10% waste'] : ['Fixo', 'Por andar', 'Por andar a mais', 'Por bomba', 'Por folha', 'Por folha longa', 'Por folha média', 'Por gomo de bambu', 'Por frasco com etiqueta', 'Gramas', 'Kg com 10% de perdas'])], ['cab', ...Array(11).fill('cabd')]);
+  linha(ff, 5, 0, [t('Cor', 'Color'), ...(L ? ['Fixed', 'Per floor', 'Per extra floor', 'Per pump', 'Per leaf', 'Per long leaf', 'Per mid leaf', 'Per bamboo segment', 'Per tagged bottle', 'With the light lid', 'Grams', 'Kg with 10% waste'] : ['Fixo', 'Por andar', 'Por andar a mais', 'Por bomba', 'Por folha', 'Por folha longa', 'Por folha média', 'Por gomo de bambu', 'Por frasco com etiqueta', 'Com a tampa de luzes', 'Gramas', 'Kg com 10% de perdas'])], ['cab', ...Array(12).fill('cabd')]);
   const pares = a => `(${[0, 2, 4, 6, 8].map(i => `(${N.man}!${LETRA(2 + i)}${6 + 2 * a}+${N.man}!${LETRA(3 + i)}${6 + 2 * a}>0)`).join('+')})`;
-  linha(ff, 6, 0, [t('Quantos', 'How many'), 1, F(nome.F, c.F), F(`${nome.F}-1`, c.cima), F(nome.P, c.P), F(`${pares(0)}+G6+H6`, c.folhas), F(`IF(${nome.F}>1,${pares(1)},0)`, c.longos), F(`IF(${nome.F}>2,${pares(2)},0)`, c.medios), F(`MAX(0,${nome.F}-2)`, c.gomos), F(`IF(${form('{E}')},${nome.P},0)`, c.E), '', ''], ['forte', ...Array(9).fill('nn'), 'txt', 'txt']);
+  linha(ff, 6, 0, [t('Quantos', 'How many'), 1, F(nome.F, c.F), F(`${nome.F}-1`, c.cima), F(nome.P, c.P), F(`${pares(0)}+G6+H6`, c.folhas), F(`IF(${nome.F}>1,${pares(1)},0)`, c.longos), F(`IF(${nome.F}>2,${pares(2)},0)`, c.medios), F(`MAX(0,${nome.F}-2)`, c.gomos), F(`IF(${form('{E}')},${nome.P},0)`, c.E), F(`IF(${form('{L}')},1,0)`, c.L), '', ''], ['forte', ...Array(10).fill('nn'), 'txt', 'txt']);
   const CORES = { branco: ['Branco', 'White'], agua: ['Azul', 'Blue'], translucido: ['Transparente', 'Clear'], verde: ['Verde', 'Green'], amarelo: ['Amarelo', 'Yellow'] };
-  Object.keys(coef).forEach((k, i) => { const l = 7 + i; linha(ff, l, 0, [x(CORES[k]), ...coef[k].map(v => +v.toFixed(3)), F(`SUMPRODUCT(B${l}:J${l},B$6:J$6)`, c.g[k]), F(`K${l}*1.1/1000`, c.g[k] * 1.1 / 1000)], ['forte', ...Array(9).fill('dado'), 'n', 'n2']); });
-  linha(ff, 12, 0, ['Total', ...Array(9).fill(''), F('SUM(K7:K11)', c.kg * 1000), F('SUM(L7:L11)', c.kg * 1.1)], ['total', ...Array(9).fill('total'), 'totaln', 'totalg']);
+  Object.keys(coef).forEach((k, i) => { const l = 7 + i; linha(ff, l, 0, [x(CORES[k]), ...coef[k].map(v => +v.toFixed(3)), F(`SUMPRODUCT(B${l}:K${l},B$6:K$6)`, c.g[k]), F(`L${l}*1.1/1000`, c.g[k] * 1.1 / 1000)], ['forte', ...Array(10).fill('dado'), 'n', 'n2']); });
+  linha(ff, 12, 0, ['Total', ...Array(10).fill(''), F('SUM(L7:L11)', c.kg * 1000), F('SUM(M7:M11)', c.kg * 1.1)], ['total', ...Array(10).fill('total'), 'totaln', 'totalg']);
   ff.extra = { congela: [1, 5] };
 
   // ---------------- compras
@@ -106,35 +106,36 @@ function planilha(est, en) {
   fc.extra = { congela: [2, 4], filtro: `A4:N${n1}`, deitada: 1 };
 
   // ---------------- resumo
-  const fr = nova(N.res, [30, 15, 19, 19, 13, 14]), dia = C.VISTO.split('-'), data = L ? `${dia[2]} December ${dia[0]}` : `${dia[2]}/${dia[1]}/${dia[0]}`;
+  const fr = nova(N.res, [30, 15, 19, 19, 13, 14]), [d0, d1] = C.VISTO.map(d => d.split('-')), data = L ? `${d0[2]} to ${d1[2]} December ${d1[0]}` : `${d0[2]} a ${d1[2]}/${d1[1]}/${d1[0]}`;
   poe(fr, 'A1', t('DrinkAi: o que comprar', 'DrinkAi: what to buy'), 'titulo');
   poe(fr, 'A2', t('Mude só as células amarelas, em qualquer aba. O resto se calcula sozinho.', 'Change only the yellow cells, on any sheet. The rest works itself out.'), 'nota');
-  poe(fr, 'A3', t(`Preços vistos em ${data}, com IVA. Onde diz “estimativa”, ninguém conferiu na loja.`, `Prices seen on ${data}, VAT included. Where it says “estimate”, nobody has checked a shop.`), 'nota');
+  poe(fr, 'A3', t(`Preços vistos de ${data}, com IVA. Onde diz “estimativa”, ninguém conferiu na loja.`, `Prices seen from ${data}, VAT included. Where it says “estimate”, nobody has checked a shop.`), 'nota');
   linha(fr, 5, 0, [t('Sua máquina', 'Your machine'), '', '', '', '', ''], 'cab');
   const par = (li, a, v, s, o) => { poe(fr, 'A' + li, a, 'forte'); poe(fr, 'B' + li, v, s); poe(fr, 'C' + li, o, 'txt'); for (const k of 'DEF') poe(fr, k + li, '', 'txt'); fr.une.push(`C${li}:F${li}`); };
   par(6, t('Andares', 'Floors'), c.F, 'entra', t('1, 2 ou 3. Cada um leva até 10 sabores', '1, 2 or 3. Each one holds up to 10 flavors'));
   par(7, t('Etiquetas nos frascos', 'Bottle tags'), c.tag ? SIM : NAO, 'entra', t(`${SIM} ou ${NAO}. São opcionais: a máquina reconhece cada frasco`, `${SIM} or ${NAO}. Optional: the machine recognizes each bottle`));
-  par(8, t('Cores de filamento', 'Filament colors'), c.uma ? 1 : 4, 'entra', t('4 ou 1. Com uma cor só, sobra menos e sai mais barato', '4 or 1. A single color wastes less and costs less'));
-  par(9, t('Sabores', 'Flavors'), F(nome.P, c.P), 'nn', t('Escolha as bombas na aba Mangueira', 'Pick the pumps on the Tube sheet'));
-  par(10, t('Mangueira, em metros', 'Tube, in metres'), F(nome.M, c.m), 'n1', t('Soma dos cortes. A lista compra um pouco mais', 'Sum of the cuts. The list buys a little more'));
-  par(11, t('Filamento, em kg', 'Filament, in kg'), F(nome.KT, c.kg * 1.1), 'n1', t('Com 10% de perdas', 'With 10% waste'));
-  linha(fr, 13, 0, L ? ['Shop', 'Parts', 'Shipping, if you pay it', 'Free shipping from', 'Shipping', 'Total'] : ['Loja', 'Peças', 'Frete, se pagar', 'Frete grátis a partir de', 'Frete', 'Total'], ['cab', ...Array(5).fill('cabd')]);
+  par(8, t('Tampa de luzes', 'Light lid'), est.l ? SIM : NAO, 'entra', t(`${SIM} ou ${NAO}. É opcional, e só serve com um ou dois andares`, `${SIM} or ${NAO}. Optional, and only for one or two floors`));
+  par(9, t('Cores de filamento', 'Filament colors'), c.uma ? 1 : 4, 'entra', t('4 ou 1. Com uma cor só, sobra menos e sai mais barato', '4 or 1. A single color wastes less and costs less'));
+  par(10, t('Sabores', 'Flavors'), F(nome.P, c.P), 'nn', t('Escolha as bombas na aba Mangueira', 'Pick the pumps on the Tube sheet'));
+  par(11, t('Mangueira, em metros', 'Tube, in metres'), F(nome.M, c.m), 'n1', t('Soma dos cortes. A lista compra um pouco mais', 'Sum of the cuts. The list buys a little more'));
+  par(12, t('Filamento, em kg', 'Filament, in kg'), F(nome.KT, c.kg * 1.1), 'n1', t('Com 10% de perdas', 'With 10% waste'));
+  linha(fr, 14, 0, L ? ['Shop', 'Parts', 'Shipping, if you pay it', 'Free shipping from', 'Shipping', 'Total'] : ['Loja', 'Peças', 'Frete, se pagar', 'Frete grátis a partir de', 'Frete', 'Total'], ['cab', ...Array(5).fill('cabd')]);
   let geral = 0, fretes = 0;
   C.LOJAS.forEach(([n, fre, gra], k) => {
-    const li = 14 + k, v = compra[k], paga = v === 0 || (gra > 0 && v >= gra) ? 0 : fre; geral += v + paga; fretes += paga;
+    const li = 15 + k, v = compra[k], paga = v === 0 || (gra > 0 && v >= gra) ? 0 : fre; geral += v + paga; fretes += paga;
     poe(fr, 'A' + li, k === 2 ? t('Outras lojas', 'Other shops') : x(n), 'forte');
-    poe(fr, 'B' + li, k === 2 ? F(`${N.com}!J${l}-SUM(B14:B15)`, v) : F(`SUMIFS(${N.com}!J${n0}:J${n1},${N.com}!K${n0}:K${n1},A${li})`, v), 'eur'); poe(fr, 'C' + li, fre, 'entrae'); poe(fr, 'D' + li, gra || '', 'entrae');
+    poe(fr, 'B' + li, k === 2 ? F(`${N.com}!J${l}-SUM(B15:B16)`, v) : F(`SUMIFS(${N.com}!J${n0}:J${n1},${N.com}!K${n0}:K${n1},A${li})`, v), 'eur'); poe(fr, 'C' + li, fre, 'entrae'); poe(fr, 'D' + li, gra || '', 'entrae');
     poe(fr, 'E' + li, F(`IF(B${li}<0.005,0,IF(AND(D${li}>0,B${li}>=D${li}),0,C${li}))`, paga), 'eur'); poe(fr, 'F' + li, F(`B${li}+E${li}`, v + paga), 'eur');
   });
-  linha(fr, 17, 0, ['Total', F('SUM(B14:B16)', soma), '', '', F('SUM(E14:E16)', fretes), F('SUM(F14:F16)', geral)], ['total', 'totale', 'total', 'total', 'totale', 'totale']);
-  linha(fr, 19, 0, [t('Antes de comprar', 'Before you buy'), '', '', '', '', ''], 'cab');
+  linha(fr, 18, 0, ['Total', F('SUM(B15:B17)', soma), '', '', F('SUM(E15:E17)', fretes), F('SUM(F15:F17)', geral)], ['total', 'totale', 'total', 'total', 'totale', 'totale']);
+  linha(fr, 20, 0, [t('Antes de comprar', 'Before you buy'), '', '', '', '', ''], 'cab');
   (L ? ['Start with two or three pumps if you like: type 0 for the others on the Tube sheet.', 'Shipping for the other shops is left at zero. Type it in once you know which ones you will use.', 'Prices and stock change. Check the cart before you pay.', 'The electronics count assumes whole packs, so some parts are left over as spares.', 'Have an electrician check the mains wiring before you plug it in for the first time.', 'This machine has not been built or tested yet. Measure one of each part before you order many.']
     : ['Dá para começar com duas ou três bombas: escreva 0 nas outras, na aba Mangueira.', 'O frete das outras lojas está em zero. Escreva o valor quando souber em quais vai comprar.', 'Preço e estoque mudam. Confira no carrinho antes de pagar.', 'A conta usa pacotes inteiros, então algumas peças sobram como reserva.', 'Peça a um eletricista para conferir a ligação da rede antes de pôr na tomada pela primeira vez.', 'A máquina ainda não foi montada nem testada. Meça uma peça de cada antes de comprar muitas.'])
-    .forEach((s, k) => { poe(fr, 'A' + (20 + k), s, 'txt'); for (const q of 'BCDEF') poe(fr, q + (20 + k), '', 'txt'); fr.une.push(`A${20 + k}:F${20 + k}`); });
-  fr.valida.push(['B6', 'list', '"1,2,3"', '1, 2, 3'], ['B7', 'list', `"${SIM},${NAO}"`, `${SIM}, ${NAO}`], ['B8', 'list', '"4,1"', '4, 1']);
+    .forEach((s, k) => { poe(fr, 'A' + (21 + k), s, 'txt'); for (const q of 'BCDEF') poe(fr, q + (21 + k), '', 'txt'); fr.une.push(`A${21 + k}:F${21 + k}`); });
+  fr.valida.push(['B6', 'list', '"1,2,3"', '1, 2, 3'], ['B7:B8', 'list', `"${SIM},${NAO}"`, `${SIM}, ${NAO}`], ['B9', 'list', '"4,1"', '4, 1']);
 
   // ---------------- arquivo
-  const folhas = [fr, fc, fm, ff], nomes = [[nome.F, `${N.res}!$B$6`], [nome.T, `${N.res}!$B$7`], [nome.C, `${N.res}!$B$8`], [nome.P, `${N.man}!$M$12`], [nome.M, `${N.man}!$N$12`], [nome.KT, `${N.fil}!$L$12`], [nome.KB, `${N.fil}!$L$7`], [nome.KA, `${N.fil}!$L$8`], [nome.KC, `${N.fil}!$L$9`], [nome.KV, `${N.fil}!$L$10`]];
+  const folhas = [fr, fc, fm, ff], nomes = [[nome.F, `${N.res}!$B$6`], [nome.T, `${N.res}!$B$7`], [nome.Z, `${N.res}!$B$8`], [nome.C, `${N.res}!$B$9`], [nome.P, `${N.man}!$M$12`], [nome.M, `${N.man}!$N$12`], [nome.KT, `${N.fil}!$M$12`], [nome.KB, `${N.fil}!$M$7`], [nome.KA, `${N.fil}!$M$8`], [nome.KC, `${N.fil}!$M$9`], [nome.KV, `${N.fil}!$M$10`]];
   const NS = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"', X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n', PR = 'http://schemas.openxmlformats.org/package/2006', OR = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
   const xmlFolha = (f, i) => {
     const porLinha = new Map(); let maior = 0;

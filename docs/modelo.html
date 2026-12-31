@@ -38,6 +38,7 @@ input[type=range]{width:100%;height:36px;accent-color:#7fae14;margin:0}
 .pal{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .pal button{display:flex;flex-direction:column;align-items:stretch;gap:6px;border-radius:16px;padding:8px 10px;font-size:15px;line-height:1.2;text-align:left}
 .pal i{display:flex;height:18px;border-radius:9px;overflow:hidden;border:1px solid var(--line)}.pal i b{flex:1}.pal i.muda{background:linear-gradient(90deg,#e3476b,#f2a35e,#e3d23c,#5cc37a,#3f8fcb,#8a5fc4)}
+.lz{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}.lz button{padding:0;border-color:var(--c)}.lz button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#173540}
 #minhas{display:grid;gap:6px;margin-top:10px}#minhas label{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:500;min-height:44px}
 input[type=color]{width:64px;height:40px;padding:3px;border:2px solid var(--ink);border-radius:12px;background:var(--bg);cursor:pointer}
 p{margin:0}.b+.n{margin-top:8px}.n{color:var(--soft);font-size:15px}
@@ -56,6 +57,7 @@ aside a{color:inherit;font-weight:700}
 <div><span class="t">Ver de</span><div class="b" id="vistas"></div></div>
 <div id="pilha" hidden><span class="t">Andares</span><div class="b"><button id="um">Só um andar</button><button id="dois">Pôr o segundo andar</button></div><p class="n">Veja a tampa subir, o andar novo descer e os tubos entrarem.</p></div>
 <label id="ltampa" hidden>Tampa<select id="tampa"></select></label>
+<div id="lluz" role="group" aria-labelledby="tluz" hidden><span class="t" id="tluz">Acender a bomba</span><div class="lz" id="luzes"></div><p class="n" style="margin-top:8px">A luz anda com a torre, na cor do sabor, e para em cima da bomba escolhida. <a href="circuito.html#passo-fita">Ver como ligar</a></p></div>
 <div><span class="t">Mostrar</span><div class="b"><button id="frascos" aria-pressed="true">Frascos</button><button id="parafusos" aria-pressed="true">Parafusos</button><button id="tubos" aria-pressed="true">Tubos e fios</button><button id="dentro" aria-pressed="false">Por dentro</button></div></div>
 <div role="group" aria-labelledby="tcor"><span class="t" id="tcor">Cores</span><div class="pal" id="pal"></div><div id="minhas" hidden></div><p class="n" id="rolos" style="margin-top:8px"></p></div>
 <label>Separar as peças<input type="range" id="separar" min="0" max="1" step="0.01" value="0"></label>
@@ -73,9 +75,14 @@ const V = [['1-fuso-e-carrinho', 'Fuso e carrinho'], ['2-casca-branca', 'Casca b
 const $ = i => document.getElementById(i), palco = $('palco'), nome = $('nome');
 $('v').innerHTML = V.map((x, i) => `<option value="${i + 1}">${i + 1}. ${x[1]}${i === ATUAL - 1 ? ' (atual)' : ''}</option>`).reverse().join('');
 const q = +new URLSearchParams(location.search).get('v'); $('v').value = V[q - 1] ? q : ATUAL;
-const TAMPAS = [['', 'Lago com pedras'], ['dunas', 'Dunas'], ['bolhas', 'Bolhas'], ['carpas', 'Carpas'], ['lotus', 'Lótus'], ['ondas', 'Ondas'], ['colinas', 'Colinas'], ['kumiko', 'Kumiko'], ['nuvens', 'Nuvens']];
+const TAMPAS = [['', 'Lago com pedras'], ['dunas', 'Dunas'], ['bolhas', 'Bolhas'], ['carpas', 'Carpas'], ['lotus', 'Lótus'], ['ondas', 'Ondas'], ['colinas', 'Colinas'], ['kumiko', 'Kumiko'], ['nuvens', 'Nuvens'], ['vagalumes', 'Vaga-lumes, com luzes']];
 $('tampa').innerHTML = TAMPAS.map(([i, n]) => `<option value="${i}">${n}</option>`).join('');
 { const t = new URLSearchParams(location.search).get('tampa'); if (TAMPAS.some(x => x[0] === t)) $('tampa').value = t; }
+/* Tampa com luzes: um botão por bomba, com as cores dos sabores do guia */
+const SABOR = ['#e35d6a', '#f08a3c', '#e8c33a', '#9ccc3c', '#3fb36b', '#2fb4cc', '#3a7fd5', '#7a5fd0', '#c05fc0', '#b07a4a'];
+function acende(n) { [...$('luzes').children].forEach((b, i) => b.setAttribute('aria-pressed', i === n)); cena.acende(n, SABOR[n]); }
+$('luzes').append(...SABOR.map((c, i) => { const b = document.createElement('button'); b.textContent = i + 1; b.style.setProperty('--c', c); b.onclick = () => acende(i); return b; }));
+function comLuz() { const tem = !!cena?.temLuz(); $('lluz').hidden = !tem; if (tem) acende(3); }
 let cena = null, minha = cores.qual() === 'minha';
 const PADRAO = ['#f6f9fa', '#2fb4cc', '#7fd6e8', '#8cc56a', '#e8b84a'];
 function mostraNome(p) {
@@ -94,11 +101,11 @@ function mostraNome(p) {
 async function abre() {
   const v = +$('v').value, pasta = V[v - 1][0];
   $('arq').href = `https://github.com/Evon09/Drink-Ai/tree/main/versoes/${pasta}/3d`;
-  try { cena ??= ver3d(palco, { aoEscolher: mostraNome }); const tem = await cena.abre(v); if (!tem) return; $('frascos').hidden = !tem.frascos; $('parafusos').hidden = !tem.parafusos; $('tubos').hidden = !tem.tubos; $('pilha').hidden = !tem.andares; $('ltampa').hidden = !tem.tampas; if (tem.tampas && $('tampa').value) await cena.tampa($('tampa').value); paleta(); if (tem.andares && new URLSearchParams(location.search).has('andares')) monta(2); }
+  try { cena ??= ver3d(palco, { aoEscolher: mostraNome }); const tem = await cena.abre(v); if (!tem) return; $('frascos').hidden = !tem.frascos; $('parafusos').hidden = !tem.parafusos; $('tubos').hidden = !tem.tubos; $('pilha').hidden = !tem.andares; $('ltampa').hidden = !tem.tampas; if (tem.tampas && $('tampa').value) await cena.tampa($('tampa').value); comLuz(); paleta(); if (tem.andares && new URLSearchParams(location.search).has('andares')) monta(2); }
   catch (e) { console.error(e); palco.innerHTML = `<img src="../versoes/${pasta}/foto.png" alt="Foto da versão ${v}">`; cena = null; }
 }
 $('v').onchange = () => { const u = new URL(location.href); u.searchParams.set('v', $('v').value); history.replaceState(null, '', u.search); abre(); };
-$('tampa').onchange = async () => { const t = $('tampa').value, u = new URL(location.href); if (t) u.searchParams.set('tampa', t); else u.searchParams.delete('tampa'); history.replaceState(null, '', u.search || u.pathname); if (await cena?.tampa(t)) { cena.vista(t ? [-0.45, -0.8, 1.1] : [-0.62, -1, 0.5]); paleta(); } };
+$('tampa').onchange = async () => { const t = $('tampa').value, u = new URL(location.href); if (t) u.searchParams.set('tampa', t); else u.searchParams.delete('tampa'); history.replaceState(null, '', u.search || u.pathname); if (await cena?.tampa(t)) { cena.vista(t ? [-0.45, -0.8, 1.1] : [-0.62, -1, 0.5]); comLuz(); paleta(); } };
 for (const [t, d] of [['Frente', [-0.62, -1, 0.5]], ['Costas', [0.5, 1, 0.4]], ['Cima', [0, -0.35, 1]], ['Baixo', [0, -0.35, -1]]]) { const b = $('vistas').appendChild(document.createElement('button')); b.textContent = t; b.onclick = () => cena?.vista(d); }
 for (const i of ['frascos', 'parafusos', 'tubos', 'dentro']) $(i).onclick = () => { const s = $(i).getAttribute('aria-pressed') !== 'true'; $(i).setAttribute('aria-pressed', s); cena?.muda({ [i]: s }); };
 /* Cores: paletas prontas, ou uma cor para cada grupo de peças */
@@ -119,7 +126,7 @@ function paleta() {
   for (const b of $('pal').children) b.setAttribute('aria-pressed', b.dataset.id === sou);
   $('minhas').hidden = sou !== 'minha';
   [...$('minhas').children].forEach((l, i) => { l.hidden = !tem.has(cores.PAPEIS[i][0]); l.lastChild.value = (t ?? PADRAO)[i]; });
-  const n = t ? new Set(cores.PAPEIS.flatMap(([p], i) => tem.has(p) ? t[i] : [])).size : +$('v').value === 8 ? 1 : tem.size;
+  const n = t ? new Set(cores.PAPEIS.flatMap(([p], i) => tem.has(p) ? t[i] : [])).size + tem.has('transparente') : +$('v').value === 8 ? 1 : tem.size;
   $('rolos').textContent = n === 1 ? 'Uma cor só: um rolo de filamento.' : `São ${n} cores, um rolo de cada. Cada peça sai inteira numa cor, sem trocar o filamento no meio.`;
 }
 /* Andares: volta para um só na hora, ou mostra o segundo chegando */

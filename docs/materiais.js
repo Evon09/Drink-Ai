@@ -6,7 +6,7 @@ const num = (n, c = 0) => n.toLocaleString(L ? 'en' : 'pt-BR', { minimumFraction
 const COR = ['#c98a00', '#3aa655', '#f08a24', '#7b4fc4', '#e3476b', '#2f9fd0', '#d9c21c', '#8a4b2a', '#5cc9a7', '#b0002c'];
 const TINTA = { branco: ['#f6f9fa', 'Branco', 'White'], agua: ['#2fb4cc', 'Azul-água', 'Aqua'], translucido: ['#a5e6f2', 'Azul translúcido', 'Clear blue'], verde: ['#8cc56a', 'Verde', 'Green'], amarelo: ['#e8b84a', 'Amarelo', 'Yellow'] };
 
-let est = { a: 1, b: [0, 1, 2].map(() => Array(10).fill(true)), e: false, u: false, tem: {} };
+let est = { a: 1, b: [0, 1, 2].map(() => Array(10).fill(true)), e: false, l: false, u: false, tem: {} };
 try { const g = JSON.parse(localStorage.getItem('drinkai.materiais')); if (g?.b?.length === 3 && g.a >= 1 && g.a <= 3) est = { ...est, ...g }; } catch { /* começa do zero */ }
 const guarda = () => { try { localStorage.setItem('drinkai.materiais', JSON.stringify(est)); } catch { /* sem armazenamento */ } };
 
@@ -64,7 +64,7 @@ function mostra() {
     dado(t('Filamento', 'Filament'), num(c.kg, 1) + ' kg', 'PETG'),
     dado(t('Custo total', 'Total cost'), euro(l.reduce((s, i) => s + i.e, 0)), t('sem o frete', 'before shipping')));
   el('aneis').replaceChildren(...Array.from({ length: est.a }, (_, a) => anel(a, c)));
-  el('etq').setAttribute('aria-pressed', !!est.e); el('uma').setAttribute('aria-pressed', !!est.u);
+  el('etq').setAttribute('aria-pressed', !!est.e); el('luz').setAttribute('aria-pressed', c.luz); el('luz').disabled = est.a > 2; el('semluz').hidden = est.a < 3; el('uma').setAttribute('aria-pressed', !!est.u);
   const linhas = []; let g = '';
   for (const i of l) {
     if (i.g !== g) linhas.push(cria('tr', {}, cria('th', { class: 'g', colspan: 4, scope: 'rowgroup', texto: g = i.g })));
@@ -84,6 +84,7 @@ function mostra() {
 }
 function copia() {}
 el('etq').onclick = () => { est.e = !est.e; mostra(); };
+el('luz').onclick = () => { est.l = !est.l; mostra(); };
 el('uma').onclick = () => { est.u = !est.u; mostra(); };
 const diz = s => { el('ok').textContent = s; setTimeout(() => { el('ok').textContent = ''; }, 4000); };
 el('baixa').onclick = () => {

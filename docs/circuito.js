@@ -1,7 +1,7 @@
 /* Esquema das ligações do DrinkAi. Usado pela página do circuito e para gerar ligacoes.svg e wiring.svg:
    node docs/circuito.js   (grava os dois arquivos)
    Cada texto é [português, inglês]. */
-const COR = { sinal: '#1f6fae', hall: '#7a4fb5', dir: '#0f8a7a', seg: '#c2452d', v12: '#b8860b', v5: '#d0603a', gnd: '#4a4a4a', mot: '#4d8a1f', ir: '#c2307a', tag: '#2f7a5e' };
+const COR = { sinal: '#1f6fae', hall: '#7a4fb5', dir: '#0f8a7a', seg: '#c2452d', v12: '#b8860b', v5: '#d0603a', gnd: '#4a4a4a', mot: '#4d8a1f', ir: '#c2307a', tag: '#2f7a5e', luz: '#0088a8' };
 
 const FIOS = [
   { id: 'rede', cor: 'seg', nome: ['Rede de 230 V', '230 V mains'], de: ['Cabo de força com terra, preso por um prensa-cabo', 'Earthed power cord, held by a cable gland'], para: ['Bornes L, N e terra da fonte', 'L, N and earth terminals on the supply'], nota: ['Marrom no L, azul no N, verde e amarelo no terra, sempre. Tudo embaixo do telhado e da tampa amarela, parafusada. Não há tecla: para desligar, tire da tomada. Só abra com o cabo fora da parede. Peça a um eletricista para conferir.', 'Brown to L, blue to N, green and yellow to earth, always. All of it stays under the roof and the yellow cover, screwed on. There is no switch: to turn it off, unplug it. Open it only with the cord out of the wall. Ask an electrician to check it.'] },
@@ -27,7 +27,9 @@ const FIOS = [
   { id: 'tag_s', cor: 'sinal', nome: ['Endereço das etiquetas, S0 a S3', 'Tag address, S0 to S3'], de: ['GPIO 13, 14, 21 e 22', 'GPIO 13, 14, 21 and 22'], para: ['S0, S1, S2 e S3 da leitora de cada andar', 'S0, S1, S2 and S3 on every floor reader'], nota: ['Quatro fios. Juntos eles escolhem qual dos dez frascos vai ser lido. Opcional.', 'Four wires. Together they pick which of the ten bottles is read. Optional.'] },
   { id: 'tag_sig', cor: 'tag', gpio: 34, nome: ['Leitura das etiquetas, SIG', 'Tag reading, SIG'], de: ['SIG da leitora de cada andar', 'SIG on every floor reader'], para: ['GPIO 34, com um único 10 kΩ para 3V3', 'GPIO 34, with a single 10 kΩ to 3V3'], nota: ['A tensão diz qual resistor está embaixo do frasco. Perto de 3,3 V: sem frasco. Um só resistor para todos os andares. Opcional.', 'The voltage tells which resistor is under the bottle. Near 3.3 V: no bottle. One resistor for all floors. Optional.'] },
   { id: 'tag_en', cor: 'dir', nome: ['Liga a leitora de cada andar', 'Turns on each floor reader'], de: ['GPIO 4, 5 e 15', 'GPIO 4, 5 and 15'], para: ['EN da leitora dos andares 1, 2 e 3', 'EN on the readers of floors 1, 2 and 3'], nota: ['Um fio por andar, com 10 kΩ para 3V3 em cada plaquinha. Só uma liga por vez. Opcional.', 'One wire per floor, with 10 kΩ to 3V3 on each board. Only one is on at a time. Optional.'] },
-  { id: 'tag_c', cor: 'tag', nome: ['Leitores embaixo dos frascos', 'Readers under the bottles'], de: ['C0 a C9 da leitora', 'C0 to C9 on the reader'], para: ['Uma lingueta de cada leitor; a outra vai ao GND', 'One tongue of each reader; the other goes to GND'], nota: ['C0 é a bomba 1 e C9 é a bomba 10. O frasco fecha o contato com os dois anéis de cobre da etiqueta. Opcional.', 'C0 is pump 1 and C9 is pump 10. The bottle closes the contact with the two copper rings on its tag. Optional.'] }
+  { id: 'tag_c', cor: 'tag', nome: ['Leitores embaixo dos frascos', 'Readers under the bottles'], de: ['C0 a C9 da leitora', 'C0 to C9 on the reader'], para: ['Uma lingueta de cada leitor; a outra vai ao GND', 'One tongue of each reader; the other goes to GND'], nota: ['C0 é a bomba 1 e C9 é a bomba 10. O frasco fecha o contato com os dois anéis de cobre da etiqueta. Opcional.', 'C0 is pump 1 and C9 is pump 10. The bottle closes the contact with the two copper rings on its tag. Optional.'] },
+  { id: 'luz', cor: 'luz', nome: ['Dados das luzes da tampa', 'Lid lights data'], de: ['GPIO 17 com um andar, GPIO 16 com dois. Chega ao pino 11 do soquete de espera', 'GPIO 17 with one floor, GPIO 16 with two. It reaches pin 11 of the waiting socket'], para: ['Entrada DIN da fita de LED, com 330 Ω no caminho', 'DIN on the LED strip, with 330 Ω on the way'], nota: ['É o STEP do próximo andar, que sobe pela torre sem uso. Com três andares não sobra fio, e a tampa de luz não funciona. Opcional.', 'It is the STEP of the next floor, which climbs the tower unused. With three floors no wire is left, and the light lid does not work. Optional.'] },
+  { id: 'luz_v', cor: 'v5', nome: ['5 V das luzes da tampa', 'Lid lights 5 V'], de: ['Pinos 7 (5 V) e 6 (GND) do soquete de espera', 'Pins 7 (5 V) and 6 (GND) of the waiting socket'], para: ['+ e − da fita de LED', '+ and − on the LED strip'], nota: ['No fio de 5 V vão um fusível rearmável de 0,5 A e um diodo 1N4007, nesta ordem. O diodo baixa a tensão para perto de 4,2 V, e assim a fita entende os 3,3 V do ESP32. Opcional.', 'The 5 V wire has a 0.5 A resettable fuse and a 1N4007 diode, in this order. The diode drops the voltage to about 4.2 V, so the strip understands the 3.3 V from the ESP32. Optional.'] }
 ];
 
 /* Plugues da placa principal. O fio vermelho do cabo chato é sempre a via 1. */
@@ -88,7 +90,16 @@ function esquema(l = 0) {
   P.push(`<rect x="742" y="825" width="58" height="18" rx="9" fill="#fff" stroke="${COR.tag}" stroke-width="1.6"/>`); t(771, 838, '10 kΩ', { c: COR.tag, a: 'middle', b: 1, f: 11 });
   t(908, 898, ['CD74HC4067, uma por andar', 'CD74HC4067, one per floor'], { c: '#555', f: 12.5 });
   cx(1230, 762, 110, 80, ['10 leitores', '10 readers'], { f: '#eef8f3', c: COR.tag, d: 1 }); fio('tag_c', [1090, 822], [1230, 822]); pino(1082, 822, 'C0 a C9'.replace(' a ', l ? '–' : ' a '), 'end'); tag('v33', 1090, 864, '3V3'); pino(1082, 864, 'VCC', 'end'); tag('gnd', 1285, 842, 'GND'); P.pop(); fio('gnd', [1285, 842], [1285, 872]); t(1285, 888, 'GND', { a: 'middle', b: 1, f: 12, c: COR.gnd });
+  /* luzes da tampa */
+  cx(900, 948, 190, 122, ['Fita de LED (opcional)', 'LED strip (optional)'], { f: '#eaf7fa', c: COR.luz, d: 1 });
+  fio('luz', [710, 996], [900, 996]); tag('luz', 710, 996, ['GPIO 17, ou 16 com dois andares', 'GPIO 17, or 16 with two floors'][l], -1); pino(908, 996, 'DIN');
+  P.push(`<rect x="742" y="987" width="58" height="18" rx="9" fill="#fff" stroke="${COR.luz}" stroke-width="1.6"/>`); t(771, 1000, '330 Ω', { c: COR.luz, a: 'middle', b: 1, f: 11 });
+  fio('luz_v', [1090, 996], [1276, 996]); pino(1082, 996, '+', 'end'); tag('v5', 1260, 996, '5 V');
+  for (const [x, w, s] of [[1106, 62, '1N4007'], [1178, 72, 'PTC 0,5 A']]) { P.push(`<rect x="${x}" y="987" width="${w}" height="18" rx="9" fill="#fff" stroke="${COR.v5}" stroke-width="1.6"/>`); t(x + w / 2, 1000, l ? s.replace(',', '.') : s, { c: COR.v5, a: 'middle', b: 1, f: 11 }); }
+  pino(1082, 1030, '−', 'end'); tag('gnd', 1090, 1030, 'GND'); t(995, 1058, ['20 LEDs, 100 µF entre + e −', '20 LEDs, 100 µF across + and −'], { a: 'middle', c: '#555', f: 12.5 });
+  t(426, 1030, ['Sai do soquete de espera, no alto da torre:', 'From the waiting socket, at the top of the tower:'], { c: '#555', f: 12.5 }); t(426, 1048, ['pinos 11 (dados), 7 (5 V) e 6 (GND).', 'pins 11 (data), 7 (5 V) and 6 (GND).'], { c: '#555', f: 12.5 });
   /* plugues */
+  P.push('<g transform="translate(0 122)">');
   t(24, 985, ['Plugues da placa principal', 'Plugs on the main board'], { f: 17, b: 1 });
   t(24, 1006, ['Cada andar usa o STEP A e o HALL A e passa B e C uma posição adiante. Por isso todos os andares são iguais.', 'Each floor uses STEP A and HALL A and passes B and C one position along. That is why every floor is the same.'], { c: '#555' });
   let px = 24, py = 1030;
@@ -101,7 +112,8 @@ function esquema(l = 0) {
   });
   t(24, 1226, ['10 kΩ: sempre do fio para 3V3. Cada driver leva 100 µF entre VMOT e GND. Sensores hall em 5 V e GND.', '10 kΩ: always from the wire to 3V3. Each driver gets 100 µF between VMOT and GND. Hall sensors on 5 V and GND.'], { c: '#333' });
   t(24, 1248, ['Ainda não foi montado nem testado. Peça para alguém que entende de eletrônica conferir antes de ligar.', 'Not built or tested yet. Ask someone who knows electronics to check it before you power it.'], { c: COR.seg, b: 1 });
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1420 1270" font-family="Segoe UI,Arial,sans-serif"><rect width="1420" height="1270" fill="#fff"/>${P.join('\n')}</svg>`;
+  P.push('</g>');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1420 1392" font-family="Segoe UI,Arial,sans-serif"><rect width="1420" height="1392" fill="#fff"/>${P.join('\n')}</svg>`;
 }
 if (typeof module !== 'undefined') {
   const fs = require('fs'), path = require('path');

@@ -60,6 +60,20 @@ Cada frasco leva embaixo um resistor de valor diferente. Ao encaixar o frasco, a
 
 Os valores são 680 Ω, 1 k, 1,5 k, 2,2 k, 3,3 k, 4,7 k, 6,8 k, 10 k, 15 k, 22 k, 33 k e 47 kΩ. São 12 sabores diferentes. Dois frascos do mesmo sabor podem ter o mesmo resistor.
 
+### Tampa de luzes (opcional)
+
+A tampa [Vaga-lumes](../3d/tampas/README.pt.md) acende a pedrinha em cima da bomba que está servindo. Serve com um ou dois andares.
+
+| Peça | Qtd | € aprox. |
+|---|---|---|
+| Fita WS2812B, 5 V, 60 LEDs por metro, 10 mm, sem capa de silicone. Vão 20 LEDs | 1 m | 12 |
+| Par de plugues JST SM de 3 vias, com fios | 1 | 1 |
+| Fusível rearmável (PTC) de 0,5 A | 1 | 0,5 |
+| Diodo 1N4007, pacote de 10 | 1 | 1 |
+| Resistor de 330 Ω, pacote de 10 | 1 | 1,1 |
+
+Vão também um capacitor de 100 µF e três contatos JST-XH, dos pacotes que você já compra, e um pouco mais de filamento. A fita, os plugues e o PTC são estimativas. As fitas de 1 m que achei em lojas de Portugal eram à prova d'água, e essas não cabem no sulco.
+
 ### Parafusos M3
 
 Um andar usa 27 e cada andar a mais usa 18. As bombas não levam nenhum: fecham com encaixes.
@@ -114,6 +128,7 @@ O modelo desenha o primeiro andar inteiro e as bombas 1, 2, 9 e 10 do segundo. A
 | Etiquetas: S0, S1, S2, S3 | 13, 14, 21, 22 | leitora de cada andar |
 | Etiquetas: SIG | 34 | leitora de cada andar, com um único 10 kΩ para 3V3 |
 | Etiquetas: EN, andares 1, 2 e 3 | 4, 5, 15 | leitora do andar, com 10 kΩ para 3V3 |
+| Luzes da tampa, opcional | 17 com um andar, 16 com dois | fita de LED, pelo fio de STEP do andar que não existe |
 | Chave de zero | 33 | microchave e GND |
 | Laço das tampas | 27 | chave da casca, cabos dos andares, chave do topo e EN |
 
@@ -155,6 +170,18 @@ Toda peça do circuito é um módulo que sai da máquina sem ferro de solda.
 **ANDARES**, na ordem: 12 V em 1 a 3, GND em 4 a 6, 5 V em 7, LAÇO em 8, EN em 9, DIR em 10, STEP A, B e C em 11 a 13, HALL A, B e C em 14 a 16. Cada andar usa o STEP A e o HALL A, e passa o B como A e o C como B para cima. Assim todas as placas dos andares são iguais.
 
 **FRASCOS**, na ordem: 3V3, GND, S0, S1, S2, S3, SIG, EN A, EN B, EN C. Sobe por dentro do bambu e troca de lugar do mesmo jeito.
+
+**LUZES**, opcional: três contatos soltos no soquete de espera do último andar, ao lado dos dois da chave do topo.
+
+| Pino do soquete | Vai em | No caminho |
+|---|---|---|
+| 6, GND | − da fita | |
+| 7, 5 V | + da fita | PTC de 0,5 A e depois um 1N4007, com a listra para a tampa |
+| 11, STEP livre | DIN da fita | 330 Ω |
+
+- **Tensão:** o diodo deixa a fita com perto de 4,2 V. Assim ela entende o sinal de 3,3 V do ESP32 sem outro chip.
+- **Corrente:** o programa segura a fita em 250 mA. Toda branca no máximo, ela pediria perto de 1 A.
+- **Somou um andar?** Os contatos passam para o soquete do andar de cima. Com três andares não sobra fio.
 
 ### Como a torre percebe que perdeu passo
 

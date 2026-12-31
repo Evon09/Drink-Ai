@@ -1,5 +1,5 @@
 /* Tudo que o DrinkAi leva: quantidades, lojas e preços. A página Materiais (materiais.js) e a planilha (planilha.js) saem daqui.
-   Em cada item: q faz a conta na página, e f é a mesma conta escrita como fórmula de planilha. {F} andares, {P} bombas, {E} tem etiquetas?, {M} metros de mangueira. */
+   Em cada item: q faz a conta na página, e f é a mesma conta escrita como fórmula de planilha. {F} andares, {P} bombas, {E} tem etiquetas?, {L} tem a tampa de luzes?, {M} metros de mangueira. */
 (raiz => {
 // Corte de cada bomba, 1 a 10, em cm
 const CORTE = [[80, 80, 90, 95, 95, 100, 95, 90, 85, 80], [65, 65, 75, 80, 80, 85, 80, 80, 70, 65], [80, 85, 90, 95, 100, 100, 100, 95, 85, 85]];
@@ -9,20 +9,21 @@ const PECAS = [
   ['agua', 54, 'F'], ['agua', 53, 'F'], ['agua', 21, 1], ['agua', 48, 'cima'], ['agua', 7, 1], ['agua', 2, 1], ['agua', 8, 'F'], ['agua', 5, 'P'], ['agua', 6, 'P'], ['agua', 3, 'P'],
   ['translucido', 2, 8], ['translucido', 2, 'cima*4'], ['translucido', 113, 1], ['translucido', 52, 1], ['translucido', 20, 'P'], ['translucido', 5, 'E'],
   ['verde', 63, 1], ['verde', 54, 'gomos'], ['verde', 41, 1], ['verde', 7, 1], ['verde', 5, 1], ['verde', 45, 'folhas'], ['verde', 27, 'longos'], ['verde', 22, 'medios'], ['verde', 7, 'E'],
-  ['amarelo', 20, 1], ['amarelo', 6, 1]];
+  ['amarelo', 20, 1], ['amarelo', 6, 1],
+  ['branco', 50, 'L'], ['translucido', 27, 'L']];           // tampa Vaga-lumes: 64 g de areia no lugar de 14 g de pedras, e 140 g da peça transparente no lugar dos 113 g do lago
 const cima = x => Math.ceil(+x.toFixed(6));
 function conta(est) {
   const F = est.a, usa = est.b.slice(0, F), P = usa.flat().filter(Boolean).length, cm = usa.map((v, a) => v.reduce((s, x, i) => s + (x ? CORTE[a][i] : 0), 0));
-  const pares = usa.map(v => [0, 2, 4, 6, 8].filter(i => v[i] || v[i + 1]).length), folhas = pares.reduce((a, b) => a + b, 0), E = !!est.e;
-  const q = { F, P, folhas, longos: F > 1 ? pares[1] : 0, medios: F > 2 ? pares[2] : 0, E: E ? P : 0, cima: F - 1, gomos: Math.max(0, F - 2) };
+  const pares = usa.map(v => [0, 2, 4, 6, 8].filter(i => v[i] || v[i + 1]).length), folhas = pares.reduce((a, b) => a + b, 0), E = !!est.e, luz = !!est.l && F < 3;   // as luzes só têm fio livre com um ou dois andares
+  const q = { F, P, folhas, longos: F > 1 ? pares[1] : 0, medios: F > 2 ? pares[2] : 0, E: E ? P : 0, cima: F - 1, gomos: Math.max(0, F - 2), L: luz ? 1 : 0 };
   const g = {}; for (const [c, gr, k] of PECAS) g[c] = (g[c] ?? 0) + gr * (typeof k === 'number' ? k : k.split('*').reduce((s, x) => s * (q[x] ?? +x), 1));
   const m = cm.reduce((a, b) => a + b, 0) / 100, gramas = Object.values(g).reduce((a, b) => a + b, 0);
-  return { ...q, tag: E, cm, m, compra: P ? cima(m + 0.3) : 0, g, kg: gramas / 1000, uma: !!est.u };
+  return { ...q, tag: E, luz, cm, m, compra: P ? cima(m + 0.3) : 0, g, kg: gramas / 1000, uma: !!est.u };
 }
-const VISTO = '2026-12-28';                                  // dia em que os preços foram vistos nas lojas
+const VISTO = ['2026-12-28', '2026-12-31'];                  // primeiro e último dia em que os preços foram vistos nas lojas
 // [nome, frete, grátis a partir de]
 const LOJAS = [['Mauser', 3.49, 50], ['Botnroll', 4.5, 50], [['Outra loja', 'Another shop'], 0, 0]];
-const GRUPOS = [['Eletrônica', 'Electronics'], ['Bombas e frascos', 'Pumps and bottles'], ['Parafusos M3', 'M3 screws'], ['Montagem', 'Assembly'], ['Etiquetas dos frascos', 'Bottle tags']];
+const GRUPOS = [['Eletrônica', 'Electronics'], ['Bombas e frascos', 'Pumps and bottles'], ['Parafusos M3', 'M3 screws'], ['Montagem', 'Assembly'], ['Etiquetas dos frascos', 'Bottle tags'], ['Tampa de luzes', 'Light lid']];
 // Itens que a página junta numa linha só
 const PAIS = {
   xh: [['Plugues brancos JST-XH', 'White JST-XH plugs'], ['Motores, sensores e chaves', 'Motors, sensors and switches']],
@@ -45,7 +46,7 @@ const ITENS = [
   { g: 0, id: 'ima', n: ['Ímã de neodímio de 5 × 2 mm', '5 × 2 mm neodymium magnet'], o: ['Dois em cada lâmina', 'Two on each blade'], q: c => 2 * c.F, f: '2*{F}', u: un, k: 10, e: 2.6, l: OU, c: ['O modelo foi feito para 2 mm de altura.', 'The model was made for magnets 2 mm tall.'] },
   { g: 0, id: 'ir', n: ['Módulo infravermelho HW-201', 'HW-201 infrared module'], o: ['Confere a posição da torre. Já vem com os resistores', 'Checks where the tower is. Comes with its resistors'], q: () => 1, f: '1', u: un, k: 1, e: 1.45, l: MA, r: '096-8829', c: ['Ligue em 3V3, nunca em 5 V.', 'Power it from 3V3, never 5 V.'] },
   { g: 0, id: 'chave', n: ['Microchave com alavanca, tipo KW12-3', 'Lever microswitch, KW12-3 type'], o: ['Zero da torre, casca e tampa de cima', 'Tower zero, shell and top cover'], q: () => 3, f: '3', u: un, k: 1, e: 0.82, l: MA, r: '010-0122', c: ['Corpo de 20 × 6,4 mm, com alavanca reta de uns 17 mm.', 'Body of 20 × 6.4 mm, with a straight lever of about 17 mm.'] },
-  { g: 0, id: 'cap', n: ['Capacitor de 100 µF, 35 V', '100 µF, 35 V capacitor'], o: ['Um por driver', 'One per driver'], q: c => 1 + c.F, f: '1+{F}', u: un, k: 5, e: 1.15, l: MA, r: '004-1065', c: ['De 35 V ou mais. Um de 10 V pode estourar nos 12 V.', '35 V or more. A 10 V one can burst on 12 V.'] },
+  { g: 0, id: 'cap', n: ['Capacitor de 100 µF, 35 V', '100 µF, 35 V capacitor'], o: ['Um por driver. A tampa de luzes leva mais um', 'One per driver. The light lid takes one more'], q: c => 1 + c.F + c.L, f: '1+{F}+IF({L},1,0)', u: un, k: 5, e: 1.15, l: MA, r: '004-1065', c: ['De 35 V ou mais. Um de 10 V pode estourar nos 12 V.', '35 V or more. A 10 V one can burst on 12 V.'] },
   { g: 0, id: 'perf', n: ['Placa perfurada de 9 × 15 cm', '9 × 15 cm perfboard'], o: ['Dela saem a principal, de 60 × 80 mm, e as dos andares, de 40 × 34 mm', 'It gives the 60 × 80 mm main board and the 40 × 34 mm floor boards'], q: c => c.F > 2 && c.tag ? 2 : 1, f: 'IF(AND({F}>2,{E}),2,1)', u: un, k: 1, e: 1.6, l: MA, r: '095-9441', c: ['Furos a 2,54 mm, soltos uns dos outros. Duas placas de 7 × 9 cm também servem para um andar.', 'Holes 2.54 mm apart, not joined together. Two 7 × 9 cm boards also work for one floor.'] },
   { g: 0, id: 'fita16', n: ['Cabo chato de 16 vias', '16-way flat cable'], o: ['Liga a placa principal aos andares', 'Joins the main board to the floors'], q: c => cima(0.7 * c.F + 0.1), f: 'ROUNDUP(0.7*{F}+0.1,0)', u: uni, k: 1, e: 2, l: OU, c: ['Um cabo IDE velho, de 40 fios, pode ser dividido em tiras de 16. O de 80 fios não serve.', 'An old 40-wire IDE cable can be split into 16-way strips. The 80-wire kind does not work.'] },
   { g: 0, id: 'idc', n: ['Plugue IDC fêmea de 16 vias', '16-way IDC socket plug'], o: ['Três por andar, prensados no cabo', 'Three per floor, pressed onto the cable'], q: c => 3 * c.F, f: '3*{F}', u: un, k: 2, e: 0.92, l: MA, r: '011-0604' },
@@ -54,7 +55,7 @@ const ITENS = [
   { g: 0, id: 'xh-s3', pai: 'xh', n: ['Soquete JST-XH de 3 vias', '3-way JST-XH header'], o: ['Sensores, na placa', 'Sensors, on the board'], q: c => 1 + c.F, f: '1+{F}', u: un, k: 1, e: 0.23, l: MA, r: '011-1827' },
   { g: 0, id: 'xh-s2', pai: 'xh', n: ['Soquete JST-XH de 2 vias', '2-way JST-XH header'], o: ['Chaves ZERO e CASCA, na placa', 'ZERO and CASCA switches, on the board'], q: () => 2, f: '2', u: un, k: 1, e: 0.14, l: MA, r: '011-2225' },
   { g: 0, id: 'xh-p4', pai: 'xh', n: ['Plugue JST-XH de 4 vias, sem contatos', '4-way JST-XH plug, without contacts'], o: ['Cabo de cada motor', 'Cable of each motor'], q: c => 1 + c.F, f: '1+{F}', u: un, k: 10, e: 1.4, l: MA, r: '011-1169', c: ['O cabo do motor costuma vir com outro plugue: corte e ponha este.', 'The motor cable usually comes with a different plug: cut it off and fit this one.'] },
-  { g: 0, id: 'xh-c', pai: 'xh', n: ['Contato para plugue JST-XH', 'Contact for JST-XH plug'], o: ['Quatro em cada cabo de motor', 'Four on each motor cable'], q: c => 4 * (1 + c.F), f: '4*(1+{F})', u: un, k: 2, e: 0.3, l: MA, r: '011-0848', c: ['Pede alicate de crimpar. Leve uns dois a mais.', 'Needs a crimping tool. Get a couple of spares.'] },
+  { g: 0, id: 'xh-c', pai: 'xh', n: ['Contato para plugue JST-XH', 'Contact for JST-XH plug'], o: ['Quatro em cada cabo de motor. A tampa de luzes leva mais três', 'Four on each motor cable. The light lid takes three more'], q: c => 4 * (1 + c.F) + 3 * c.L, f: '4*(1+{F})+IF({L},3,0)', u: un, k: 2, e: 0.3, l: MA, r: '011-0848', c: ['Pede alicate de crimpar. Leve uns dois a mais.', 'Needs a crimping tool. Get a couple of spares.'] },
   { g: 0, id: 'xh-p3', pai: 'xh', n: ['Plugue JST-XH de 3 vias, com fios', '3-way JST-XH plug, with wires'], o: ['Sensores hall e HW-201', 'Hall sensors and HW-201'], q: c => 1 + c.F, f: '1+{F}', u: un, k: 1, e: 0.5, l: MA, r: '035-5313', c: ['Os fios têm 20 cm. O do HW-201 pede 40 cm: emende e isole.', 'The wires are 20 cm long. The HW-201 needs 40 cm: extend and insulate them.'] },
   { g: 0, id: 'xh-p2', pai: 'xh', n: ['Plugue JST-XH de 2 vias, com fios', '2-way JST-XH plug, with wires'], o: ['Chaves ZERO e CASCA', 'ZERO and CASCA switches'], q: () => 2, f: '2', u: un, k: 1, e: 0.7, l: MA, r: '035-5314', c: ['Os fios têm 20 cm, e a chave de zero pede 40 cm: emende e isole.', 'The wires are 20 cm long, and the home switch needs 40 cm: extend and insulate them.'] },
   { g: 0, id: 'b16', n: ['Barra de pinos fêmea, 16 furos', '16-hole female header strip'], o: ['Soquete do ESP32. Corte um furo e fique com 15', 'ESP32 socket. Cut one hole off to get 15'], q: () => 2, f: '2', u: un, k: 1, e: 0.3, l: MA, r: '012-0083', c: ['Se acabar, ponha duas barras de 8 em linha no lugar de cada uma.', 'If it sells out, use two 8-hole strips in a row in place of each one.'] },
@@ -91,6 +92,11 @@ const ITENS = [
   { g: 4, id: 'cobre', n: ['Fita de cobre de 10 mm, rolo', '10 mm copper tape, roll'], o: ['Contatos dos frascos. Corte ao meio, para 5 mm', 'Bottle contacts. Cut it in half, to 5 mm'], q: c => c.tag ? 1 : 0, f: 'IF({E},1,0)', u: un, k: 1, e: 4.7, l: MA, r: '096-7908' },
   { g: 4, id: 'r1', n: ['Kit de resistores de 1%', '1% resistor kit'], o: ['Um valor por sabor', 'One value per flavor'], q: c => c.tag ? 1 : 0, f: 'IF({E},1,0)', u: kit, k: 1, e: 4, l: OU, c: ['Precisa ter 680 Ω, 1 k, 1,5 k, 2,2 k, 3,3 k, 4,7 k, 6,8 k, 10 k, 15 k, 22 k, 33 k e 47 kΩ. Ele já cobre os de 10 kΩ e 4,7 kΩ da lista.', 'It must include 680 Ω, 1 k, 1.5 k, 2.2 k, 3.3 k, 4.7 k, 6.8 k, 10 k, 15 k, 22 k, 33 k and 47 kΩ. It also covers the 10 kΩ and 4.7 kΩ ones on the list.'] },
   { g: 4, id: 'f28', n: ['Fio 28 AWG, em cores', '28 AWG wire, several colors'], o: ['Dos leitores até a plaquinha', 'From the readers to the board'], q: c => c.tag ? 5 * c.F : 0, f: 'IF({E},5*{F},0)', u: uni, k: 1, e: 0.4, l: OU },
+  { g: 5, id: 'fitaled', a: 1, n: ['Fita de LED WS2812B, 5 V, 60 LEDs por metro', 'WS2812B LED strip, 5 V, 60 LEDs per meter'], o: ['A tampa usa um pedaço de 20 LEDs, perto de 33 cm', 'The lid uses a piece of 20 LEDs, about 33 cm'], q: c => c.L, f: 'IF({L},1,0)', u: uni, k: 1, e: 12, l: OU, c: ['Compre a de 10 mm sem capa de silicone, IP20 ou IP30. A à prova d’água, IP65 ou IP67, não cabe no sulco.', 'Get the 10 mm one without a silicone sleeve, IP20 or IP30. The waterproof one, IP65 or IP67, does not fit the groove.'] },
+  { g: 5, id: 'smled', n: ['Par de plugues JST SM de 3 vias, com fios', 'Pair of 3-way JST SM plugs, with wires'], o: ['Solta a tampa do resto da máquina', 'Unplugs the lid from the rest of the machine'], q: c => c.L, f: 'IF({L},1,0)', u: un, k: 1, e: 1, l: OU, c: ['Um lado macho e um fêmea, com uns 10 cm de fio cada.', 'One male and one female side, with about 10 cm of wire each.'] },
+  { g: 5, id: 'ptc', n: ['Fusível rearmável (PTC) de 0,5 A', '0.5 A resettable fuse (PTC)'], o: ['Protege o fio da fita', 'Protects the wire to the strip'], q: c => c.L, f: 'IF({L},1,0)', u: un, k: 1, e: 0.5, l: OU, c: ['Com duas pernas, de 0,4 a 0,5 A. Um mais forte pode não proteger o fio fino.', 'With two legs, 0.4 to 0.5 A. A bigger one may not protect the thin wire.'] },
+  { g: 5, id: 'd4007', n: ['Diodo 1N4007', '1N4007 diode'], o: ['Baixa um pouco os 5 V, para a fita entender o sinal do ESP32', 'Lowers the 5 V a little, so the strip understands the ESP32 signal'], q: c => c.L, f: 'IF({L},1,0)', u: un, k: 10, e: 0.98, l: MA, r: '007-0209', c: ['A listra vai para o lado da tampa.', 'The stripe goes toward the lid.'] },
+  { g: 5, id: 'r330', n: ['Resistor de 330 Ω', '330 Ω resistor'], o: ['No fio de dados da fita', 'On the data wire of the strip'], q: c => c.L, f: 'IF({L},1,0)', u: un, k: 10, e: 1.1, l: MA, r: '104-7570' },
 ];
 for (const i of ITENS) {
   i.link = i.r ? (i.r.startsWith('http') ? i.r : 'https://mauser.pt/' + i.r) : '';

@@ -1,7 +1,7 @@
 partdown 3
 assembly "DrinkAi tampas do jardim" {
-  // Oito tampas sem pedra para o mesmo andar de cima. A escolhida vai para a máquina; as outras ficam na vitrine.
-  param escolhida: count = 3 in 1..8 "Tampa na máquina: 1 Dunas, 2 Bolhas, 3 Carpas, 4 Lótus, 5 Ondas, 6 Colinas, 7 Kumiko, 8 Nuvens"
+  // Nove tampas sem pedra para o mesmo andar de cima. A escolhida vai para a máquina; as outras ficam na vitrine.
+  param escolhida: count = 3 in 1..9 "Tampa na máquina: 1 Dunas, 2 Bolhas, 3 Carpas, 4 Lótus, 5 Ondas, 6 Colinas, 7 Kumiko, 8 Nuvens, 9 Vaga-lumes"
   let fundo = 300 mm
   let chao = 4 mm
   use andar = assembly("andar.asm")
@@ -15,6 +15,7 @@ assembly "DrinkAi tampas do jardim" {
   use colinas = part("tampa_colinas.part")
   use kumiko = part("tampa_kumiko.part")
   use nuvens = part("tampa_nuvens.part")
+  use vagalumes = part("tampa_vagalumes.part")
   // Enfeites de uma cor só, presos na tampa deles; viajam com ela.
   use carpa_branca = part("carpa_branca.part")
   use carpa_amarela = part("carpa_amarela.part")
@@ -23,8 +24,13 @@ assembly "DrinkAi tampas do jardim" {
   use trelica = part("trelica.part")
   use nuvens_brancas = part("nuvem.part")
   use pregos = part("prego.part", copies: 8)
+  use areia = part("areia.part")
+  use fita = part("fita_led.part", copies: 10)
+  use plugue_luz = part("plugue_luz.part")
+  use capacitor_luz = part("capacitor_luz.part")
   use faixa_a = part("faixa_a.part")
   use faixa_b = part("faixa_b.part")
+  use faixa_c = part("faixa_c.part")
   joint j_base = fixed(world, andar.base.zero, same_way: true, offset_a: place(origin: [0, fundo, chao], z: [0, 0, 1], x: [1, 0, 0]))
   // Junta da tampa: os mesmos cinco pinos-guia e dois M3 de hoje.
   joint pg0 = fixed(andar.casca.zero, pino_guia[0].topo, same_way: true, offset_a: place(origin: [96 mm, 0 mm, andar.casca.topo], z: [0, 0, 1], x: [1, 0, 0]))
@@ -51,11 +57,26 @@ assembly "DrinkAi tampas do jardim" {
   joint vai_kumiko = planar(world, kumiko.zero, same_way: true, offset_a: place(origin: [120 mm, 0 mm, 0], z: [0.92847669, 0.37139068, 0], x: [-0.37139068, 0.92847669, 0]), offset_b: place(origin: [0, 0, 0], z: [0.92847669, 0.37139068, 0], x: [-0.37139068, 0.92847669, 0]), limit: 0..0.01 deg, limit_x: 0..324.1 mm, limit_y: 0..320 mm, at_x: 323.1099 mm * v7, at_y: (chao + andar.casca.topo) * v7)
   let v8 = 1 - min(1, abs(escolhida - 8))
   joint vai_nuvens = planar(world, nuvens.zero, same_way: true, offset_a: place(origin: [360 mm, 0 mm, 0], z: [0.64018440, 0.76822128, 0], x: [-0.76822128, 0.64018440, 0]), offset_b: place(origin: [0, 0, 0], z: [0.64018440, 0.76822128, 0], x: [-0.76822128, 0.64018440, 0]), limit: 0..0.01 deg, limit_x: 0..469.6 mm, limit_y: 0..320 mm, at_x: 468.6150 mm * v8, at_y: (chao + andar.casca.topo) * v8)
+  let v9 = 1 - min(1, abs(escolhida - 9))
+  joint vai_vagalumes = planar(world, vagalumes.zero, same_way: true, offset_a: place(origin: [360 mm, 300 mm, 0], z: [0.00000000, 1.00000000, 0], x: [-1.00000000, 0.00000000, 0]), offset_b: place(origin: [0, 0, 0], z: [0.00000000, 1.00000000, 0], x: [-1.00000000, 0.00000000, 0]), limit: 0..0.01 deg, limit_x: 0..361.0 mm, limit_y: 0..320 mm, at_x: 360.0000 mm * v9, at_y: (chao + andar.casca.topo) * v9)
   joint en_carpa_a = fixed(carpas.carpa_a, carpa_branca.zero, same_way: true)
   joint en_carpa_b = fixed(carpas.carpa_b, carpa_amarela.zero, same_way: true)
   joint en_flor = fixed(lotus.flor, flor.zero, same_way: true)
   joint en_miolo = fixed(flor.zero, miolo.zero, same_way: true, offset_a: place(origin: [0, 0, 0], z: [0, 0, 1], x: [cos(162 deg), sin(162 deg), 0]))
   joint en_trelica = fixed(kumiko.topo, trelica.zero, same_way: true)
+  joint en_areia = fixed(vagalumes.topo, areia.zero, same_way: true)
+  joint en_fita0 = fixed(vagalumes.zero, fita[0].zero, same_way: true, offset_a: place(origin: [0, 0, 0], z: [0, 0, 1], x: [0.707107, -0.707107, 0]))
+  joint en_fita1 = fixed(vagalumes.zero, fita[1].zero, same_way: true, offset_a: place(origin: [0, 0, 0], z: [0, 0, 1], x: [0.965926, -0.258819, 0]))
+  joint en_fita2 = fixed(vagalumes.zero, fita[2].zero, same_way: true, offset_a: place(origin: [0, 0, 0], z: [0, 0, 1], x: [0.965926, 0.258819, 0]))
+  joint en_fita3 = fixed(vagalumes.zero, fita[3].zero, same_way: true, offset_a: place(origin: [0, 0, 0], z: [0, 0, 1], x: [0.707107, 0.707107, 0]))
+  joint en_fita4 = fixed(vagalumes.zero, fita[4].zero, same_way: true, offset_a: place(origin: [0, 0, 0], z: [0, 0, 1], x: [0.258819, 0.965926, 0]))
+  joint en_fita5 = fixed(vagalumes.zero, fita[5].zero, same_way: true, offset_a: place(origin: [0, 0, 0], z: [0, 0, 1], x: [-0.258819, 0.965926, 0]))
+  joint en_fita6 = fixed(vagalumes.zero, fita[6].zero, same_way: true, offset_a: place(origin: [0, 0, 0], z: [0, 0, 1], x: [-0.707107, 0.707107, 0]))
+  joint en_fita7 = fixed(vagalumes.zero, fita[7].zero, same_way: true, offset_a: place(origin: [0, 0, 0], z: [0, 0, 1], x: [-0.965926, 0.258819, 0]))
+  joint en_fita8 = fixed(vagalumes.zero, fita[8].zero, same_way: true, offset_a: place(origin: [0, 0, 0], z: [0, 0, 1], x: [-0.965926, -0.258819, 0]))
+  joint en_fita9 = fixed(vagalumes.zero, fita[9].zero, same_way: true, offset_a: place(origin: [0, 0, 0], z: [0, 0, 1], x: [-0.707107, -0.707107, 0]))
+  joint en_plugue = fixed(vagalumes.assento_plugue, plugue_luz.zero, same_way: true)
+  joint en_capacitor = fixed(vagalumes.assento_cap, capacitor_luz.zero, same_way: true)
   joint en_nuvens = fixed(nuvens.topo, nuvens_brancas.zero, same_way: true)
   // Os giros só casam o desenho das roscas; na mão, é girar até encostar.
   joint en_prego0 = fixed(carpas.prego0, pregos[0].zero, same_way: true, offset_a: place(origin: [0, 0, 0], z: [0, 0, 1], x: [cos(122 deg), sin(122 deg), 0]))
@@ -68,6 +89,7 @@ assembly "DrinkAi tampas do jardim" {
   joint en_prego7 = fixed(nuvens.prego2, pregos[7].zero, same_way: true, offset_a: place(origin: [0, 0, 0], z: [0, 0, 1], x: [cos(122 deg), sin(122 deg), 0]))
   joint j_faixa_a = fixed(world, faixa_a.zero, same_way: true, offset_a: place(origin: [0, -348 mm, 0], z: [0, 0, 1], x: [1, 0, 0]))
   joint j_faixa_b = fixed(world, faixa_b.zero, same_way: true, offset_a: place(origin: [0, -112 mm, 0], z: [0, 0, 1], x: [1, 0, 0]))
+  joint j_faixa_c = fixed(world, faixa_c.zero, same_way: true, offset_a: place(origin: [360 mm, 188 mm, 0], z: [0, 0, 1], x: [1, 0, 0]))
   fit rosca_pinos = threaded(pino_guia, dunas, pitch: 1.5 mm)
   fit rosca_bolhas = threaded(pino_guia, bolhas, pitch: 1.5 mm)
   fit rosca_carpas = threaded(pino_guia, carpas, pitch: 1.5 mm)
@@ -76,6 +98,7 @@ assembly "DrinkAi tampas do jardim" {
   fit rosca_colinas = threaded(pino_guia, colinas, pitch: 1.5 mm)
   fit rosca_kumiko = threaded(pino_guia, kumiko, pitch: 1.5 mm)
   fit rosca_nuvens = threaded(pino_guia, nuvens, pitch: 1.5 mm)
+  fit rosca_vagalumes = threaded(pino_guia, vagalumes, pitch: 1.5 mm)
   fit rosca_junta = threaded(m_junta, andar.casca)
   fit rosca_junta_p = threaded(m_junta, pino_guia)
 }

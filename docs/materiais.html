@@ -26,7 +26,7 @@ h3{font-size:18px;font-weight:800;margin:0}
 p{margin:0 0 12px;max-width:68ch}.s{color:var(--soft)}
 main{padding-block:12px 56px}section{padding-top:40px}
 button,label.op{font:inherit;font-weight:700;color:inherit;background:none;border:2px solid currentColor;border-radius:22px;min-height:44px;padding:8px 18px;cursor:pointer}
-button[aria-pressed=true]{background:#b5dc3a;border-color:#b5dc3a;color:#22380a}
+button[aria-pressed=true]{background:#b5dc3a;border-color:#b5dc3a;color:#22380a}button:disabled{opacity:.45;cursor:default}
 .bt{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 dl{display:grid;grid-template-columns:repeat(4,auto);gap:8px 24px;margin:0}
@@ -78,8 +78,9 @@ table,tbody,tfoot{display:block}thead{display:none}
 <div><p>Compre silicone próprio para alimentos, com 2 mm por dentro e 4 mm por fora. Na hora de montar, deixe 35 cm entre o frasco e a bomba.</p>
 <p class="s">As medidas saíram do modelo 3D. Ele desenha o andar 1 inteiro e as bombas 1, 2, 9 e 10 do andar 2. As outras são por comparação.</p></div></div></section>
 <section><h2>Lista de compras</h2>
-<p>Marque o que você já tem, e ele sai do total. Os preços são de 28 de dezembro de 2026, com IVA e em pacotes fechados. O frete é à parte.</p>
-<div class="bt nao"><button id="etq" aria-pressed="false">Com etiquetas nos frascos</button><button id="uma" aria-pressed="false">Filamento de uma cor só</button></div>
+<p>Marque o que você já tem, e ele sai do total. Os preços são de 28 a 31 de dezembro de 2026, com IVA e em pacotes fechados. O frete é à parte.</p>
+<div class="bt nao"><button id="etq" aria-pressed="false">Com etiquetas nos frascos</button><button id="luz" aria-pressed="false">Com a tampa de luzes</button><button id="uma" aria-pressed="false">Filamento de uma cor só</button></div>
+<p class="s nao" id="semluz" style="margin-top:10px" hidden>A tampa de luzes só serve com um ou dois andares: com três, falta fio livre no cabo.</p>
 <div class="bt nao baixa"><button id="baixa">Baixar a planilha</button><button id="copia">Copiar a lista</button><span id="ok" role="status"></span></div>
 <p class="s nao">A planilha leva o tamanho e as marcas que você escolheu aqui, com o total de cada loja. Mude um número nela e as contas se refazem.</p>
 <table><thead><tr><th>Tenho</th><th>Material</th><th>Quantidade</th><th class="e">€</th></tr></thead><tbody id="lista"></tbody><tfoot><tr><td colspan="2">Falta comprar</td><td></td><td class="e" id="total"></td></tr></tfoot></table>

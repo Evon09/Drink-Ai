@@ -14,7 +14,7 @@ const PALETAS = [
   ['por-do-sol', 'Pôr do sol', ['#fff2e2', '#d9592f', '#f7b05b', '#8c3f5e', '#4a2c4f']],
 ];
 /* cor do modelo -> papel, só para o que é impresso */
-const PAPEL = { f6f9fa: 'casca', '2fb4cc': 'gira', '7fd6e8': 'agua', '8fdcea': 'agua', '8cc56a': 'planta', e8b84a: 'detalhe' };
+const PAPEL = { f6f9fa: 'casca', '2fb4cc': 'gira', '7fd6e8': 'agua', '8fdcea': 'agua', '8cc56a': 'planta', e8b84a: 'detalhe', e4f4f7: 'transparente' };   // transparente não muda com a paleta: deixa passar a luz
 const V1 = { '8fb9d2': 'casca', '5b6166': 'agua', e07b1a: 'gira', '22407a': 'gira', e0b020: 'detalhe' };
 /* a de baixo custo é desenhada em uma cor; aqui cada peça ganha o seu papel */
 const V8 = { base: 'casca', coluna: 'casca', tampa: 'casca', rolete: 'casca', prato: 'gira', braco: 'gira', rotor: 'gira', cobertura: 'agua', lua: 'agua', aro: 'planta', sol: 'detalhe' };

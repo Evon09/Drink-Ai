@@ -1,0 +1,10 @@
+partdown 3
+part "Capacitor 100 µF" {
+  material "Aluminum"
+  color "#26364f"
+  bought
+
+  sketch lata_plano on xz(-6 mm) { outline = circle(d: 8 mm, center: [0, 4.4 mm]) }
+  lata = extrude(lata_plano, 12 mm, both: false)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

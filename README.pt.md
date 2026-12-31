@@ -61,9 +61,11 @@ Um andar com 10 bombas sai por **cerca de 202 €** comprando tudo, em pacotes f
 
 O [modelo 3D](https://evon09.github.io/Drink-Ai/docs/modelo.html?v=7&lang=pt) tem oito paletas prontas, com uma em preto e branco, e deixa você escolher as suas. Cada peça usa uma cor só, então qualquer paleta sai numa impressora comum, com um rolo por cor.
 
-<p align="center"><a href="3d/tampas/README.pt.md"><img src="docs/img/tampas.png" width="760" alt="Oito tampas: dunas, bolhas, carpas, lótus, ondas, colinas, kumiko e nuvens"></a></p>
+<p align="center"><a href="3d/tampas/README.pt.md"><img src="docs/img/tampas.png" width="760" alt="Nove tampas: dunas, bolhas, carpas, lótus, ondas, colinas, kumiko, nuvens e vaga-lumes"></a></p>
 
-E a tampa de cima troca: são [oito desenhos](3d/tampas/README.pt.md) sem as pedras. Os enfeites são peças separadas, presas por parafusos impressos, sem cola.
+E a tampa de cima troca: são [nove desenhos](3d/tampas/README.pt.md) sem as pedras. Os enfeites são peças separadas, presas por parafusos impressos, sem cola.
+
+A nona, [Vaga-lumes](https://evon09.github.io/Drink-Ai/docs/modelo.html?v=7&tampa=vagalumes&lang=pt), é opcional e acende: uma fita de LED ilumina a pedrinha em cima da bomba que está servindo, na cor do sabor. Ela usa fios que já sobem pela torre e serve com um ou dois andares.
 
 ## Quer gastar menos?
 

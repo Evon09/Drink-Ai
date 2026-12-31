@@ -2,19 +2,20 @@
  "title": "Build it",
  "about": "Uma cor por peça: o que vai em cada mesa e como cada tampa se monta",
  "show": "build",
- "format": "4.161",
+ "format": "4.163",
  "buy": [
   {
    "name": "Filamento {material} branco",
    "parts": [
     "tampa_dunas.part",
+    "areia.part",
     "carpa_branca.part",
     "flor.part",
     "trelica.part",
     "nuvem.part",
     "prego.part"
    ],
-   "note": "Cerca de {parts.mass as mass} para as oito tampas, sem contar perdas.\nDunas, carpa branca, flor, treliça, nuvens e os oito parafusos-prego.",
+   "note": "Cerca de {parts.mass as mass} para as nove tampas, sem contar perdas.\nDunas, areia da Vaga-lumes, carpa branca, flor, treliça, nuvens e os oito parafusos-prego.",
    "inputs": [
     "material = PETG"
    ]
@@ -26,7 +27,17 @@
     "tampa_carpas.part",
     "tampa_kumiko.part"
    ],
-   "note": "Cerca de {parts.mass as mass} para as oito tampas, sem contar perdas.\nTampas Bolhas, Carpas e Kumiko. Translúcido fica com cara de água.",
+   "note": "Cerca de {parts.mass as mass} para as nove tampas, sem contar perdas.\nTampas Bolhas, Carpas e Kumiko. Translúcido fica com cara de água.",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "Filamento {material} transparente",
+   "parts": [
+    "tampa_vagalumes.part"
+   ],
+   "note": "Cerca de {parts.mass as mass}, sem contar perdas.\nTampa Vaga-lumes. Transparente ou leitoso: um plástico azul mudaria as cores da luz.",
    "inputs": [
     "material = PETG"
    ]
@@ -37,7 +48,7 @@
     "tampa_ondas.part",
     "tampa_nuvens.part"
    ],
-   "note": "Cerca de {parts.mass as mass} para as oito tampas, sem contar perdas.\nTampas Ondas e Nuvens.",
+   "note": "Cerca de {parts.mass as mass} para as nove tampas, sem contar perdas.\nTampas Ondas e Nuvens.",
    "inputs": [
     "material = PETG"
    ]
@@ -48,7 +59,7 @@
     "tampa_colinas.part",
     "tampa_lotus.part"
    ],
-   "note": "Cerca de {parts.mass as mass} para as oito tampas, sem contar perdas.\nTampas Colinas e Lótus.",
+   "note": "Cerca de {parts.mass as mass} para as nove tampas, sem contar perdas.\nTampas Colinas e Lótus.",
    "inputs": [
     "material = PETG"
    ]
@@ -59,10 +70,31 @@
     "carpa_amarela.part",
     "miolo.part"
    ],
-   "note": "Cerca de {parts.mass as mass} para as oito tampas, sem contar perdas.\nCarpa amarela e miolo da lótus.",
+   "note": "Cerca de {parts.mass as mass} para as nove tampas, sem contar perdas.\nCarpa amarela e miolo da lótus.",
    "inputs": [
     "material = PETG"
    ]
+  },
+  {
+   "name": "Fita de LED WS2812B, 5 V, 60 por metro",
+   "parts": [
+    "fita_led.part"
+   ],
+   "note": "É uma tira só, com os dez trechos de 2 LEDs: corte 20 LEDs, uns 33 cm, no traço entre dois LEDs.\nSem capa de silicone (IP30), com 10 mm de largura. Fique com a ponta que tem o plugue."
+  },
+  {
+   "name": "Plugue JST SM de três vias, macho e fêmea",
+   "parts": [
+    "plugue_luz.part"
+   ],
+   "note": "Costuma vir soldado na ponta da fita. Confira os dois lados."
+  },
+  {
+   "name": "Capacitor de 100 µF, 16 V ou mais",
+   "parts": [
+    "capacitor_luz.part"
+   ],
+   "note": "De 8 mm de diâmetro. Segura a tensão quando os LEDs acendem juntos."
   }
  ],
  "tools": [
@@ -88,7 +120,8 @@
   "tampa_frasco.part": true,
   "parafuso_chato.part": true,
   "faixa_a.part": true,
-  "faixa_b.part": true
+  "faixa_b.part": true,
+  "faixa_c.part": true
  },
  "inputs": [
   "9 mm <= prego.d <= 9.6 mm",
@@ -99,7 +132,7 @@
  "before": [
   {
    "title": "Escolha a tampa",
-   "note": "Imprima só as peças dela; as oito servem no mesmo andar.\nUma peça e uma cor: Dunas, Bolhas, Ondas e Colinas.\nCarpas: tampa azul-claro, uma carpa branca, uma amarela e 2 parafusos-prego. {carpas.mass + carpa_branca.mass + carpa_amarela.mass as mass} mais os parafusos.\nLótus: tampa verde, flor branca e miolo amarelo. {lotus.mass + flor.mass + miolo.mass as mass}.\nKumiko: tampa azul-claro, treliça branca e 3 parafusos-prego. {kumiko.mass + trelica.mass as mass} mais os parafusos.\nNuvens: tampa azul-água, nuvens brancas e 3 parafusos-prego. {nuvens.mass + nuvens_brancas.mass as mass} mais os parafusos."
+   "note": "Imprima só as peças dela; as nove servem no mesmo andar.\nUma peça e uma cor: Dunas, Bolhas, Ondas e Colinas.\nCarpas: tampa azul-claro, uma carpa branca, uma amarela e 2 parafusos-prego. {carpas.mass + carpa_branca.mass + carpa_amarela.mass as mass} mais os parafusos.\nLótus: tampa verde, flor branca e miolo amarelo. {lotus.mass + flor.mass + miolo.mass as mass}.\nKumiko: tampa azul-claro, treliça branca e 3 parafusos-prego. {kumiko.mass + trelica.mass as mass} mais os parafusos.\nNuvens: tampa azul-água, nuvens brancas e 3 parafusos-prego. {nuvens.mass + nuvens_brancas.mass as mass} mais os parafusos.\nVaga-lumes: tampa translúcida, areia branca e a fita de LED. {vagalumes.mass + areia.mass as mass} de plástico."
   },
   {
    "title": "Teste a rosca antes",
@@ -107,7 +140,7 @@
   },
   {
    "title": "Imprima uma cor por mesa",
-   "note": "As oito tampas dão 12 mesas. Troque o rolo entre uma mesa e outra, nunca no meio.\nBranco, 4 mesas: Dunas; treliça com parafusos-prego; nuvens; flor com a carpa branca.\nAzul-claro, 3: Bolhas; Carpas; Kumiko.\nAzul-água, 2: Ondas; Nuvens.\nVerde, 2: Colinas; Lótus.\nAmarelo, 1: carpa amarela com o miolo da lótus.\nTudo já sai deitado do jeito certo e sem suporte: não gire as peças.\nTreliça: mesa limpa e primeira camada devagar, porque as linhas são finas."
+   "note": "As nove tampas dão 14 mesas. Troque o rolo entre uma mesa e outra, nunca no meio.\nBranco, 5 mesas: Dunas; areia da Vaga-lumes; treliça com parafusos-prego; nuvens; flor com a carpa branca.\nAzul-claro, 3: Bolhas; Carpas; Kumiko.\nTransparente, 1: Vaga-lumes.\nAzul-água, 2: Ondas; Nuvens.\nVerde, 2: Colinas; Lótus.\nAmarelo, 1: carpa amarela com o miolo da lótus.\nTudo já sai deitado do jeito certo e sem suporte: não gire as peças.\nTreliça: mesa limpa e primeira camada devagar, porque as linhas são finas."
   }
  ],
  "steps": [
@@ -121,7 +154,8 @@
       "ondas",
       "colinas",
       "faixa_a",
-      "faixa_b"
+      "faixa_b",
+      "faixa_c"
      ],
      "on": "dunas",
      "from": "+z",
@@ -267,6 +301,51 @@
    ]
   },
   {
+   "title": "Vaga-lumes: cole a fita",
+   "note": "Vire a tampa. A fita fica em pé na parede de dentro da canaleta, com os LEDs para fora.\nO primeiro LED fica ao lado da canaleta dos fios, com a seta da fita apontando para longe dela.\nSolde o capacitor em + e − e deite na cova dele, com a faixa no −.",
+   "moves": [
+    {
+     "add": "vagalumes",
+     "on": "dunas",
+     "from": "+z",
+     "up": "+z"
+    },
+    {
+     "add": [
+      "fita",
+      "capacitor_luz"
+     ],
+     "on": "vagalumes",
+     "from": "-z",
+     "up": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Vaga-lumes: guarde o plugue",
+   "note": "Deite os três fios na canaleta curva e o plugue na cova, sem nada para fora do plano da tampa.\nO outro lado do plugue é um rabicho de 10 cm, com três contatos no soquete de espera, no alto da torre: GND no pino 6, 5 V no 7 e dados no 11.\nNo fio de 5 V vão um fusível rearmável de 0,5 A e um diodo 1N4007, com a faixa para a tampa. No de dados, um resistor de 330 Ω.\nCom a máquina fora da tomada, confira os três com o multímetro antes de ligar. Serve com um ou dois andares.",
+   "moves": [
+    {
+     "add": "plugue_luz",
+     "on": "vagalumes",
+     "from": "-z",
+     "up": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Vaga-lumes: encaixe a areia",
+   "note": "Nome DrinkAi para a frente, uma pedrinha em cada janela.\nAperte com as mãos perto das quatro molas, até encostar. Para soltar, puxe pela beira.",
+   "moves": [
+    {
+     "add": "areia",
+     "on": "vagalumes",
+     "from": "+z",
+     "up": "+z"
+    }
+   ]
+  },
+  {
    "title": "Passe os cinco pinos-guia",
    "note": "São os da tampa que está hoje na máquina. Tire os dois M3 dos lados, levante a tampa e solte os pinos.\nRosqueie os cinco por baixo da tampa nova.",
    "moves": [
@@ -282,7 +361,7 @@
   },
   {
    "title": "Ponha a tampa na máquina",
-   "note": "Os quatro pinos de fora entram nos copos da casca; o do centro aperta a chave de segurança.\nPonha de volta os dois M3, um de cada lado.\nServe igual para as oito tampas.",
+   "note": "Os quatro pinos de fora entram nos copos da casca; o do centro aperta a chave de segurança.\nPonha de volta os dois M3, um de cada lado.\nServe igual para as nove tampas.",
    "moves": [
     {
      "add": "andar",
@@ -314,7 +393,7 @@
   },
   {
    "title": "Para lavar",
-   "note": "Tire a tampa e lave com água morna e detergente. Não vai à lava-louças: o PETG entorta.\nOs enfeites ficam presos. De vez em quando solte-os, porque a água pode ficar parada embaixo.\nSeque bem antes de pôr de volta.\nMiolo e parafusos soltos são pequenos: longe de crianças pequenas.",
+   "note": "Tire a tampa e lave com água morna e detergente. Não vai à lava-louças: o PETG entorta.\nOs enfeites ficam presos. De vez em quando solte-os, porque a água pode ficar parada embaixo.\nVaga-lumes: desligue o plugue e passe só um pano úmido; a fita não pode molhar.\nSeque bem antes de pôr de volta.\nMiolo e parafusos soltos são pequenos: longe de crianças pequenas.",
    "show": [
     "carpas"
    ]

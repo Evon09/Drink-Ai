@@ -1,0 +1,42 @@
+partdown 3
+part "Tampa Vaga-lumes" {
+  material "PETG"
+  color "#e4f4f7"
+  made by print(walls: 3, infill: 12)
+  or made by print(process: "SLS"), material "PA12"
+
+  use base = part("tampa_base.part", esp: 12.4 mm)
+  // Contorno, furos e roscas vêm da base comum a todas as tampas.
+  corpo = import(base)
+  // Dez pedrinhas que acendem, uma em cima de cada bomba.
+  sketch pedrinhas_plano on xy(12 mm) { outline = turn(spin(path([76.4793 mm, -6.0819 mm], line([75.3828 mm, 7.6304 mm]), arc([64.6172 mm, 7.6304 mm], center: [70 mm, 7.2 mm], way: ccw), line([63.5207 mm, -6.0819 mm]), arc([76.4793 mm, -6.0819 mm], center: [70 mm, -6.6 mm], way: ccw)), count: 10, step: 30 deg), -45 deg) }
+  pedrinhas = extrude(pedrinhas_plano, 6.2 mm)
+  macio = fillet(edges(pedrinhas.end, pedrinhas.sides), 3.2 mm)
+  // Canaleta da fita, aberta por baixo: por cima a tampa é inteira, sem emenda por onde a água entre.
+  // why: a fita fica em pé na parede de dentro; nesse raio, 60 LEDs por metro dão dois LEDs para cada bomba.
+  sketch canal_plano on xy(10.8 mm) { outline = (circle(r: 76.5 mm) - circle(r: 63.5 mm)) & polygon([[0, 0], [63.025 mm, -113.701 mm], [98.310 mm, -85.059 mm], [121.581 mm, -46.022 mm], [129.993 mm, -1.361 mm], [122.518 mm, 43.466 mm], [100.070 mm, 82.982 mm], [65.393 mm, 112.356 mm], [22.723 mm, 127.999 mm], [-22.723 mm, 127.999 mm], [-65.393 mm, 112.356 mm], [-100.070 mm, 82.982 mm], [-122.518 mm, 43.466 mm], [-129.993 mm, -1.361 mm], [-121.581 mm, -46.022 mm], [-98.310 mm, -85.059 mm], [-63.025 mm, -113.701 mm]]) - turn(spin(rect(12.3 mm, 2.4 mm, center: [71.35 mm, 0]), count: 9, step: 30 deg), -30 deg) }
+  canal = cut(canal_plano, depth: 11 mm)
+  // why: as nove divisórias chegam a 1,2 mm da fita, para a luz de uma bomba quase não passar para a vizinha.
+  // Cada pedrinha é oca, para a luz atravessar só 2 mm de plástico.
+  // why: a película de 0,4 mm entre a canaleta e o oco é a ponte da impressora; sem ela, a borda do oco começaria no ar.
+  sketch ocas_plano on xy(15.4 mm) { outline = turn(spin(path([74.0870 mm, -6.2732 mm], line([72.9905 mm, 7.4391 mm]), arc([67.0095 mm, 7.4391 mm], center: [70 mm, 7.2 mm], way: ccw), line([65.9130 mm, -6.2732 mm]), arc([74.0870 mm, -6.2732 mm], center: [70 mm, -6.6 mm], way: ccw)), count: 10, step: 30 deg), -45 deg) }
+  ocas = cut(ocas_plano, depth: 4.2 mm)
+  // Boca e canaleta dos três fios: o piso do andar fecha por baixo.
+  sketch boca_plano on xy(10.8 mm) { outline = turn(rect(9 mm, 5 mm, center: [66.5 mm, 0]), -63.2 deg) }
+  boca = cut(boca_plano, depth: 11 mm)
+  sketch fios_plano on xy(4 mm) { outline = turn(rect(16 mm, 5 mm, center: [56.5 mm, 0]), -63.2 deg) + ((circle(r: 54 mm) - circle(r: 49 mm)) & polygon([[0, 0], [52.876 mm, -118.761 mm], [95.385 mm, -88.327 mm], [122.467 mm, -43.609 mm], [129.743 mm, 8.163 mm], [116.036 mm, 58.614 mm], [83.562 mm, 99.586 mm]])) }
+  fios = cut(fios_plano, depth: 5 mm)
+  // Cova do plugue de três vias: o piso do andar segura o plugue lá dentro, e a saída é estreita demais para ele passar.
+  sketch plugue_plano on xy(8.6 mm) { outline = turn(rect(12.6 mm, 40 mm, center: [50.3 mm, 0], corner: 1 mm), 68 deg) }
+  plugue = cut(plugue_plano, depth: 9 mm)
+  // O rabicho sai para o meio, no fundo da máquina: metade do giro da torre para cada lado.
+  sketch saida_plano on xy(5 mm) { outline = turn(rect(20 mm, 6 mm, center: [45 mm, 0]), 93 deg) }
+  saida = cut(saida_plano, depth: 6 mm)
+  sketch cap_plano on xy(9.2 mm) { outline = turn(rect(9.8 mm, 15 mm, center: [51.5 mm, 0], corner: 1 mm), -12 deg) }
+  cap = cut(cap_plano, depth: 10 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame topo = place(origin: [0, 0, 12.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame assento_plugue = place(origin: [18.843 mm, 46.637 mm, 0], z: [0, 0, 1], x: [0.374607, 0.927184, 0])
+  frame assento_cap = place(origin: [50.375 mm, -10.707 mm, 0], z: [0, 0, 1], x: [0.978148, -0.207912, 0])
+}

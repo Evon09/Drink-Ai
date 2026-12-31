@@ -99,6 +99,7 @@ window.ver3d = function (el, op = {}) {
   const entrou = (c, t) => !c.a || c.a === 3 || t >= [0, 0.42, 0.22, 0, 0.78][c.a];
   function aplica() {
     for (const c of corpos) {
+      if (c.luz != null) { c.g.position.copy(c.foge).multiplyScalar(est.separar); c.g.position.z += sobe(c, est.andares); brilha(c); continue; }
       c.g.visible = !est.some.has(c.id) && entrou(c, est.andares) && (c.gr === 'maquina' || est[c.gr]) && !(c.gr !== 'maquina' && c.gr !== 'frascos' && est.separar > 0.02);
       c.g.position.copy(c.foge).multiplyScalar(est.separar); c.g.position.z += sobe(c, est.andares);
       const claro = est.dentro && c.casca;
@@ -109,8 +110,30 @@ window.ver3d = function (el, op = {}) {
         o.castShadow = o.receiveShadow = o.isMesh && !claro;
       }
     }
-    caixa.makeEmpty(); for (const c of corpos) if (c.g.visible) { c.g.updateMatrixWorld(true); caixa.union(c.cx.clone().translate(c.g.position)); }
+    caixa.makeEmpty(); for (const c of corpos) if (c.g.visible && c.luz == null) { c.g.updateMatrixWorld(true); caixa.union(c.cx.clone().translate(c.g.position)); }
     pede();
+  }
+  /* Tampa com luzes: cada pedrinha acesa é uma peça a mais, com um clarão em volta. f vai de 0 (apagada) a 1 */
+  let halo = null;
+  function clarao() {
+    if (halo) return halo; const t = document.createElement('canvas'); t.width = t.height = 128; const x = t.getContext('2d'), g = x.createRadialGradient(64, 64, 8, 64, 64, 64);
+    for (const [a, o] of [[0, 1], [0.35, 0.75], [0.65, 0.25], [1, 0]]) g.addColorStop(a, `rgba(255,255,255,${o})`); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return halo = new T.CanvasTexture(t);
+  }
+  function brilha(c) {
+    c.g.visible = c.f > 0.02 && !est.some.has('tampa.tampa-vagalumes');
+    for (const o of c.g.children) if (o.isMesh) { const m = o.material; m.transparent = true; o.castShadow = o.receiveShadow = false; if (o.userData.halo) { m.opacity = c.f * 0.8 * Math.max(0, 1 - est.separar * 8); m.color.set(c.tom); } else { m.opacity = Math.min(1, 0.3 + c.f); m.color.set(c.tom); m.emissive.set(c.tom); m.emissiveIntensity = 0.75 * c.f; } } else o.visible = false;
+  }
+  let acesa = 0, onda = 0;
+  /* como no programa: a luz anda com a torre na cor do sabor escolhido, pedrinha por pedrinha, e para em cima da bomba dele */
+  function acende(n, cor) {
+    const L = corpos.filter(c => c.luz != null); cancelAnimationFrame(onda); if (!L.length) return;
+    const de = acesa, ini = performance.now(), dura = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 260 * Math.abs(n - de) + 1; acesa = n;
+    const quadro = agora => {
+      const x = dura ? Math.min(1, (agora - ini) / dura) : 1, onde = de + (n - de) * x * x * (3 - 2 * x);
+      for (const c of L) { const perto = Math.max(0, 1 - Math.abs(onde - c.luz)); if (c.luz === n) { c.tom = cor; c.f = Math.max(0.3, perto); } else { c.tom = cor; c.f = x < 1 ? perto * 0.8 : 0; } brilha(c); }
+      pede(); if (x < 1) onda = requestAnimationFrame(quadro);
+    };
+    quadro(ini);
   }
   function enquadra(d = lado) {
     lado = d;
@@ -145,20 +168,21 @@ window.ver3d = function (el, op = {}) {
     const k = s.material.color.set(window.cores?.tinta(s.userData.papel) ?? s.userData.cor);
     s.userData.risco.material.color.set(0.2126 * k.r + 0.7152 * k.g + 0.0722 * k.b < 0.06 ? 0xc3d3d8 : 0x0b2a33);
   }
-  function pinta() { for (const c of [...corpos, ...guardadas]) for (const o of c.g.children) if (o.isMesh) tinge(o); pede(); }
+  function pinta() { for (const c of [...corpos, ...guardadas]) for (const o of c.g.children) if (o.isMesh && c.luz == null) tinge(o); pede(); }
   function escolhe(c) { escolhido = c; aplica(); op.aoEscolher?.(c && { id: c.id, nome: c.nome }); }
 
   /* Cria as peças de um modelo, já com a cor da paleta */
   function monta(m, v) {
     const ms = m.malhas.map(x => malha(x, m.k));
     return m.corpos.map(b => {
-      const g = new T.Group(), c = { id: b.id, nome: tr(b.n), gr: b.g, casca: !!b.c, a: b.a ?? 0, foge: new T.Vector3(...b.e), g, cx: new T.Box3() };
+      const g = new T.Group(), c = { id: b.id, nome: tr(b.n), gr: b.g, casca: !!b.c, luz: b.l, f: 0, tom: '#ffffff', a: b.a ?? 0, foge: new T.Vector3(...b.e), g, cx: new T.Box3() };
       for (const [i, cor, mt] of b.f) {
         const M = new T.Matrix4().fromArray(mt); M.elements[12] = mt[12] * m.k; M.elements[13] = mt[13] * m.k; M.elements[14] = mt[14] * m.k;
         const s = new T.Mesh(ms[i].cheia.clone().applyMatrix4(M), new T.MeshStandardMaterial({ color: cor, roughness: 0.5, metalness: 0, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }));   // o recuo deixa as linhas inteiras
         s.userData = { c, cor, papel: window.cores?.papel(v, b, cor) ?? null, risco: new T.LineSegments(ms[i].riscos.clone().applyMatrix4(M), new T.LineBasicMaterial({ color: 0x0b2a33, transparent: true })) };
         tinge(s); g.add(s, s.userData.risco); s.geometry.computeBoundingBox(); c.cx.union(s.geometry.boundingBox);
       }
+      if (c.luz != null) { const p = c.cx.getCenter(new T.Vector3()), h = new T.Mesh(new T.PlaneGeometry(62, 62), new T.MeshBasicMaterial({ map: clarao(), transparent: true, depthWrite: false, toneMapped: false })); h.position.set(p.x, p.y, c.cx.min.z + 3.3); h.userData = { c, halo: true, cor: 0xffffff, papel: null, risco: { material: { color: new T.Color() } } }; g.add(h); }
       return c;
     });
   }
@@ -196,7 +220,7 @@ window.ver3d = function (el, op = {}) {
     if (!op.aoEscolher || !ini || Math.hypot(e.clientX - ini[0], e.clientY - ini[1]) > 5) return;
     const b = tela.getBoundingClientRect();
     raio.setFromCamera(new T.Vector2((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2), cam);
-    const alvo = raio.intersectObjects(corpos.filter(c => c.g.visible && !(est.dentro && c.casca)).flatMap(c => c.g.children.filter(o => o.isMesh)), false)[0];
+    const alvo = raio.intersectObjects(corpos.filter(c => c.g.visible && c.luz == null && !(est.dentro && c.casca)).flatMap(c => c.g.children.filter(o => o.isMesh)), false)[0];
     escolhe(alvo ? alvo.object.userData.c : null);
   });
   tela.addEventListener('keydown', e => {
@@ -216,13 +240,13 @@ window.ver3d = function (el, op = {}) {
   }).observe(el);
 
   return {
-    abre, vista: enquadra, empilha, pinta, tampa,
+    abre, vista: enquadra, empilha, pinta, tampa, acende, temLuz: () => corpos.some(c => c.luz != null),
     papeis: () => new Set(corpos.flatMap(c => c.g.children.map(o => o.userData.papel)).filter(Boolean)),
     muda(o) { const junto = 'frascos' in o; Object.assign(est, o); aplica(); if (junto || 'separar' in o) enquadra(); },
     esconde() { if (escolhido) { est.some.add(escolhido.id); escolhe(null); } },
     mostra() { est.some.clear(); escolhe(null); }, escondidas: () => est.some.size,
     estado: () => ({ ...est, some: new Set(est.some) }), corpos: () => corpos,
-    pecas: () => corpos.map(c => ({ id: c.id, nome: c.nome, g: c.gr }))
+    pecas: () => corpos.filter(c => c.luz == null).map(c => ({ id: c.id, nome: c.nome, g: c.gr }))
   };
 };
 })();

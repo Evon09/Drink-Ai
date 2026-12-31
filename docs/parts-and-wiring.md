@@ -60,6 +60,20 @@ Each bottle carries a resistor of a different value underneath. When you place t
 
 The values are 680 Ω, 1 k, 1.5 k, 2.2 k, 3.3 k, 4.7 k, 6.8 k, 10 k, 15 k, 22 k, 33 k and 47 kΩ. That makes 12 different flavors. Two bottles of the same flavor can share a value.
 
+### Light lid (optional)
+
+The [Fireflies](../3d/tampas) lid lights the pebble above the pump that is pouring. It works with one or two floors.
+
+| Part | Qty | € approx. |
+|---|---|---|
+| WS2812B strip, 5 V, 60 LEDs per meter, 10 mm, without a silicone sleeve. It takes 20 LEDs | 1 m | 12 |
+| Pair of 3-way JST SM plugs, with wires | 1 | 1 |
+| 0.5 A resettable fuse (PTC) | 1 | 0.5 |
+| 1N4007 diode, pack of 10 | 1 | 1 |
+| 330 Ω resistor, pack of 10 | 1 | 1.1 |
+
+It also takes a 100 µF capacitor and three JST-XH contacts, from the packs you already buy, and a little more filament. The strip, the plugs and the PTC are estimates. The 1 m strips I found in shops in Portugal were waterproof, and those do not fit the groove.
+
 ### M3 screws
 
 One floor takes 27 and each extra floor takes 18. The pumps take none: they click together.
@@ -114,6 +128,7 @@ The model draws all of the first floor and pumps 1, 2, 9 and 10 of the second. T
 | Tags: S0, S1, S2, S3 | 13, 14, 21, 22 | every floor reader |
 | Tags: SIG | 34 | every floor reader, with a single 10 kΩ to 3V3 |
 | Tags: EN, floors 1, 2 and 3 | 4, 5, 15 | that floor's reader, with 10 kΩ to 3V3 |
+| Lid lights, optional | 17 with one floor, 16 with two | LED strip, on the STEP wire of the floor that is not there |
 | Home switch | 33 | microswitch and GND |
 | Lid loop | 27 | shell switch, floor cables, top switch and EN |
 
@@ -155,6 +170,18 @@ Every part of the circuit is a module that comes out of the machine without a so
 **ANDARES**, in order: 12 V on 1 to 3, GND on 4 to 6, 5 V on 7, LOOP on 8, EN on 9, DIR on 10, STEP A, B and C on 11 to 13, HALL A, B and C on 14 to 16. Each floor uses STEP A and HALL A, and passes B up as A and C up as B. That way every floor board is the same.
 
 **FRASCOS**, in order: 3V3, GND, S0, S1, S2, S3, SIG, EN A, EN B, EN C. It runs up inside the bamboo and shifts the same way.
+
+**LIGHTS**, optional: three loose contacts on the waiting socket of the top floor, next to the two from the top switch.
+
+| Socket pin | Goes to | On the way |
+|---|---|---|
+| 6, GND | − of the strip | |
+| 7, 5 V | + of the strip | 0.5 A PTC, then a 1N4007 with the stripe toward the lid |
+| 11, spare STEP | DIN of the strip | 330 Ω |
+
+- **Voltage:** the diode leaves the strip at about 4.2 V. That way it understands the 3.3 V signal from the ESP32 with no extra chip.
+- **Current:** the program holds the strip at 250 mA. All white at full power, it would ask for about 1 A.
+- **Added a floor?** The contacts move to the socket on the top floor. With three floors no wire is left.
 
 ### How the tower notices lost steps
 

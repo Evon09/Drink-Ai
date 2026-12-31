@@ -15,7 +15,7 @@ async function suporte() {
 
 /* Junta as cores de uma peça numa malha só: menos trabalho para o óculos */
 function junta(c) {
-  const ms = c.g.children.filter(o => o.isMesh), n = ms.reduce((s, o) => s + o.geometry.attributes.position.count, 0);
+  const ms = c.g.children.filter(o => o.isMesh && !o.userData.halo), n = ms.reduce((s, o) => s + o.geometry.attributes.position.count, 0);
   const p = new Float32Array(n * 3), q = new Float32Array(n * 3), cor = new Float32Array(n * 3); let i = 0;
   for (const o of ms) {
     const a = o.geometry.attributes, k = o.material.color;
@@ -74,7 +74,7 @@ function monta(r, sessao, visor, sala, chao, guarda) {
   /* A máquina: "todo" anda, gira e cresce com as mãos; "base" troca milímetro por metro e Z por Y */
   const todo = new T.Group(), base = new T.Group(), mm = new T.Group(); cena.add(todo); todo.add(base); base.add(mm);
   todo.visible = false; base.scale.setScalar(0.001); base.rotation.x = -Math.PI / 2;
-  const corpos = visor.corpos().map(c => {
+  const corpos = visor.corpos().filter(c => c.luz == null || c.f > 0.2).map(c => {
     const geo = guarda(junta(c)), g = new T.Mesh(geo, guarda(new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, metalness: 0, side: T.DoubleSide })));
     const b = { id: c.id, nome: c.nome, gr: c.gr, casca: c.casca, foge: c.foge, g, cx: geo.boundingBox, solto: false, mao: null };
     if (c.casca) {
