@@ -1,0 +1,26 @@
+partdown 3
+part "Leitor do frasco" {
+  material "PETG"
+  color "#7fd6e8"
+  made by print(walls: 3, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Fica no fundo da folha. Duas linguetas com fita de cobre encostam nos anéis da etiqueta.
+  sketch planta on xy { outline = circle(r: 23.6 mm) }
+  corpo = extrude(planta, 3 mm)
+  borda = chamfer(edges(corpo.end), 0.4 mm)
+  // Vão por baixo e rasgo em volta: a lingueta de 0,6 mm cede como mola.
+  sketch vao_plano on xy(2.4 mm) { outline = rect(9.6 mm, 18 mm, center: [7.5 mm, 1 mm]) + rect(9.6 mm, 18 mm, center: [-14.5 mm, 1 mm]) }
+  vao = cut(vao_plano, depth: 2.4 mm)
+  sketch rasgo_plano on xy(3 mm) { outline = (rect(9.6 mm, 18 mm, center: [7.5 mm, 1 mm]) - rect(7 mm, 17 mm, center: [7.5 mm, 0])) + (rect(9.6 mm, 18 mm, center: [-14.5 mm, 1 mm]) - rect(7 mm, 17 mm, center: [-14.5 mm, 0])) }
+  rasgo = cut(rasgo_plano, depth: 1 mm)
+  // Canaleta por cima para os dois fios soldados na fita.
+  sketch fios_plano on xy(3 mm) { outline = rect(26 mm, 1.8 mm, center: [-4.5 mm, -12.4 mm]) + turn(rect(16 mm, 3.2 mm, center: [17 mm, 0]), -123.80 deg) }
+  fios = cut(fios_plano, depth: 1.4 mm)
+  sketch saida_plano on xy(3 mm) { outline = turn(rect(6 mm, 3.2 mm, center: [23.2 mm, 0]), -123.80 deg) }
+  saida = cut(saida_plano, depth: 2.7 mm)
+  sketch pinos_plano on xy { outline = repeat(circle(d: 4 mm), at: [[-3.5 mm, 0], [17.5 mm, 0]]) }
+  pinos = extrude(pinos_plano, 1.2 mm, down: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(corpo.end, at: [0, 0])
+}

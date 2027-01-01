@@ -1,0 +1,17 @@
+partdown 3
+part "Par de plugues entre andares" {
+  material "Nylon" (density: 1140 kg/m3)
+  color "#23262b"
+  bought
+  designation "Soquete IDC de 16 vias numa plaquinha de 30 x 10 mm, e o plugue do cabo de cima"
+  // Fica deitado, com a chave de um só lado: não entra ao contrário.
+  sketch soquete_plano on xz(-10.4 mm) { outline = rect(27.9 mm, 8.9 mm, center: [0, 4.5 mm]) }
+  soquete = extrude(soquete_plano, 9.2 mm)
+  sketch placa_plano on xz(-12 mm) { outline = rect(30 mm, 9 mm, center: [0, 4.5 mm]) }
+  placa = extrude(placa_plano, 1.7 mm)
+  color placa "#2f7d4f"
+  sketch plugue_plano on xz(-1.3 mm) { outline = rect(25.4 mm, 6.2 mm, center: [0, 4.5 mm]) }
+  plugue = extrude(plugue_plano, 13 mm)
+  color plugue "#3a3e45"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

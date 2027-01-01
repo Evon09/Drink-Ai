@@ -1,0 +1,20 @@
+partdown 3
+part "Pino-guia" {
+  material "PETG"
+  color "#7fd6e8"
+  made by print(walls: 6, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Rosqueia com a mão sob cada andar e sob o lago; entra no copo do rodapé ou da casca de baixo.
+  sketch perfil on xz { meio = polygon([[0, -13 mm], [4.6 mm, -13 mm], [5.8 mm, -11.6 mm], [5.8 mm, -11.4 mm], [3.8 mm, -9.4 mm], [3.8 mm, -6.6 mm], [5.8 mm, -4.6 mm], [5.8 mm, 0], [0, 0]]) }
+  corpo = revolve(perfil, axis: y)
+  sketch rosca_plano on xy(-0.1 mm) { outline = circle(d: 8.5 mm) }
+  haste = extrude(rosca_plano, 4.5 mm)
+  bico = chamfer(edges(haste.end), 0.6 mm)
+  rosca = thread(haste.sides, pitch: 1.5 mm, length: 4.2 mm, from: haste.end)
+  // Fenda para girar com uma moeda.
+  sketch fenda_plano on corpo.bottom { outline = rect(12 mm, 1.8 mm) }
+  fenda = cut(fenda_plano, depth: 2 mm)
+  frame topo = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, -13 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,57 @@
+partdown 3
+part "Casca do andar" {
+  material "PETG"
+  color "#f6f9fa"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param topo = 144 mm in 140..150 mm "Altura da casca"
+  param parede = 2 mm in 1.6..2.4 mm "Parede"
+  let seixo = formula(d, is: offset(round(circle(r: 108 mm) - circle(r: 63 mm, center: [0, -131 mm]), 5 mm), d))
+  // Igual em todos os andares: em cima encaixa outro andar ou o lago.
+  sketch planta on xy(3 mm) { outline = seixo(0 mm) }
+  corpo = extrude(planta, topo - 3 mm)
+  ombro = chamfer(edges(corpo.top, corpo.sides), [3.5 mm, 6 mm], along: corpo.top)
+  suave = chamfer(edges(ombro, corpo.sides), 1.5 mm)
+  oco = shell(open: corpo.bottom, wall: parede)
+  // Arcos por onde os tubos vão aos frascos; a casca sobe sem soltar tubo.
+  sketch arcos_plano on xy(29.5 mm) { outline = turn(spin(rect(12 mm, 6 mm, center: [104 mm, 16.9 mm]), count: 10, step: 30 deg), -45 deg) }
+  arcos = cut(arcos_plano, depth: 27 mm)
+  sketch porta_plano on xy(48 mm) { outline = rect(20 mm, 8 mm, center: [0, -67 mm]) }
+  porta = cut(porta_plano, depth: 46 mm)
+  // Respiros finos demais para um dedo, entre os frascos.
+  sketch respiros_plano on xy(107 mm) { outline = spin(spin(rect(12 mm, 3 mm, center: [107 mm, 0]), count: 3, step: 4 deg), count: 7, step: 30 deg) }
+  respiros = cut(respiros_plano, depth: 28 mm)
+  // Pino que aperta a chave de segurança.
+  sketch pino_a on xy(54.1 mm) { outline = move(turn(rect(6 mm, 7 mm, center: [6 mm, 68 mm]), -20 deg), by: [0, -131 mm]) }
+  sketch pino_b on xy(60.4 mm) { outline = move(turn(rect(6 mm, 0.8 mm, center: [6 mm, 64.8 mm]), -20 deg), by: [0, -131 mm]) }
+  pino = loft([pino_a, pino_b])
+  // Reforços e encaixes das folhas do andar de cima.
+  sketch reforco_plano on xy(topo - 7 mm) { outline = turn(spin(rect(24 mm, 66 mm, center: [98 mm, 0]), count: 5, step: 60 deg), -30 deg) & seixo(-5 mm) }
+  reforco = extrude(reforco_plano, 6 mm)
+  sketch vaga_plano on xy(topo) { outline = turn(spin(rect(20 mm, 60.8 mm, center: [103 mm, 0]), count: 5, step: 60 deg), -30 deg) }
+  vaga = cut(vaga_plano, depth: 4.4 mm)
+  sketch centro_plano on xy(topo) { outline = circle(r: 40 mm) }
+  centro = cut(centro_plano, depth: 6 mm)
+  // Copos dos quatro pinos-guia do andar de cima; dois recebem um M3 por fora.
+  sketch copos_plano on xy(topo - 16 mm) { outline = repeat(circle(d: 21.6 mm), at: [[96.000 mm, 0.000 mm], [48.000 mm, 83.138 mm], [-48.000 mm, 83.138 mm], [-96.000 mm, 0.000 mm]]) & seixo(-1 mm) }
+  copos = extrude(copos_plano, 15 mm)
+  furos_copo = hole(corpo.top.near([0, 80 mm, topo]), at: [[96.000 mm, 0.000 mm], [48.000 mm, 83.138 mm], [-48.000 mm, 83.138 mm], [-96.000 mm, 0.000 mm]], d: 12 mm, depth: 14 mm, countersink_d: 13 mm)
+  frame junta0 = place(origin: [108.000 mm, 0.000 mm, topo - 8 mm], z: [1.000000, 0.000000, 0])
+  junta_m3_0 = hole(junta0, at: [0, 0], d: 2.6 mm, countersink_d: 6.4 mm, depth: 7 mm)
+  frame junta3 = place(origin: [-108.000 mm, 0.000 mm, topo - 8 mm], z: [-1.000000, 0.000000, 0])
+  junta_m3_3 = hole(junta3, at: [0, 0], d: 2.6 mm, countersink_d: 6.4 mm, depth: 7 mm)
+  frame prende0 = place(origin: [107.852 mm, 5.652 mm, 9.4 mm], z: [0.998630, 0.052336, 0])
+  prende_m3_0 = hole(prende0, at: [0, 0], d: 3.4 mm, countersink_d: 6.4 mm, depth: 4 mm)
+  frame prende3 = place(origin: [-107.852 mm, -5.652 mm, 9.4 mm], z: [-0.998630, -0.052336, 0])
+  prende_m3_3 = hole(prende3, at: [0, 0], d: 3.4 mm, countersink_d: 6.4 mm, depth: 4 mm)
+  // Trilhos: o tubo que desce do frasco encaixa aqui, de lado, com o dedo.
+  sketch trilhos_plano on xy(34 mm) { outline = turn(spin(polygon([[105.8 mm, 13.5 mm], [110.2 mm, 13.5 mm], [110.2 mm, 15.3 mm], [109.5 mm, 14.95 mm], [105.8 mm, 14.95 mm]]) + polygon([[104.6 mm, 20.3 mm], [110.2 mm, 20.3 mm], [110.2 mm, 18.5 mm], [109.5 mm, 18.85 mm], [104.6 mm, 18.85 mm]]), count: 10, step: 30 deg), -45 deg) }
+  trilhos = extrude(trilhos_plano, 92 mm)
+  // Topo inclinado, para imprimir de cabeça para baixo sem suporte.
+  sketch rampa_plano on xz { meio = polygon([[108.05 mm, 134 mm], [108.05 mm, 124 mm], [114.05 mm, 117 mm], [122 mm, 117 mm], [122 mm, 134 mm]]) }
+  rampa = cut(rampa_plano, axis: y)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Girada na mesa: os trilhos ficam de cada lado dos eixos e a casca cabe em 220 mm.
+  frame print_bed = place(origin: [0, 0, topo], z: [0, 0, 1], x: [0.986996, 0.160743, 0])
+}

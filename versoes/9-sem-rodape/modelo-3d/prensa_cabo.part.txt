@@ -1,0 +1,18 @@
+partdown 3
+part "Prensa-cabo PG9" {
+  material "Nylon" (density: 1140 kg/m3)
+  color "#2b2e33"
+  bought
+  designation "Prensa-cabo de nylon PG9, para cabo de 4 a 8 mm, com porca"
+  // A porca de fora aperta o cabo pela capa. Furo de 15,6 mm na parede.
+  sketch flange_plano on xz { outline = polygon([[12.471 mm, 0.000 mm], [6.235 mm, 10.800 mm], [-6.235 mm, 10.800 mm], [-12.471 mm, 0.000 mm], [-6.235 mm, -10.800 mm], [6.235 mm, -10.800 mm]]) }
+  flange = extrude(flange_plano, 5 mm, down: true)
+  sketch cupula_plano on xz(-4.9 mm) { outline = polygon([[11.547 mm, 0.000 mm], [5.774 mm, 10.000 mm], [-5.774 mm, 10.000 mm], [-11.547 mm, 0.000 mm], [-5.774 mm, -10.000 mm], [5.774 mm, -10.000 mm]]) }
+  cupula = extrude(cupula_plano, 10 mm, down: true)
+  cupula_b = chamfer(edges(cupula.end), 3 mm)
+  sketch rosca_plano on xz(-0.1 mm) { outline = circle(d: 15 mm) }
+  rosca = extrude(rosca_plano, 8.1 mm)
+  sketch furo_plano on xz(12 mm) { outline = circle(d: 8 mm) }
+  furo = cut(furo_plano, depth: 30 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

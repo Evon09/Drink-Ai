@@ -1,0 +1,26 @@
+partdown 3
+part "Bucha do andar de baixo" {
+  material "PETG"
+  color "#2fb4cc"
+  made by print(walls: 5, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+
+  // No andar de baixo não há eixo: esta bucha segura a torre no mancal e leva a roda que o sensor infravermelho lê.
+  sketch perfil on xz { meio = polygon([[7 mm, -27 mm], [11 mm, -36.8 mm], [24 mm, -36.8 mm], [24 mm, -34.6 mm], [14 mm, -34.6 mm], [14 mm, -22.5 mm], [10.5 mm, -22.5 mm], [10.5 mm, 21 mm], [7 mm, 21 mm]]) }
+  corpo = revolve(perfil, axis: y)
+  // Seis dentes e seis vãos de 30 graus: 8 graus antes de cada parada passa uma borda, e o sensor troca de sinal.
+  // Fita isolante preta em volta do miolo, para o vão não devolver luz.
+  sketch aro_plano on xy(-34.7 mm) { outline = circle(r: 24 mm) - circle(r: 21.5 mm) }
+  aro = extrude(aro_plano, 11.4 mm)
+  sketch vaos_plano on xy(-23.2 mm) { outline = spin(polygon([[15.188 mm, 6.447 mm], [27.615 mm, 11.722 mm], [18.054 mm, 23.959 mm], [9.930 mm, 13.177 mm]]), count: 6, step: 60 deg) }
+  vaos = cut(vaos_plano, depth: 13.8 mm)
+  // Fenda num dos vãos: a bucha abraça os fios de lado, e os plugues ficam prontos.
+  sketch fenda_plano on xy(21.1 mm) { outline = turn(rect(30 mm, 3.4 mm, center: [15 mm, 0]), 158 deg) }
+  fenda = cut(fenda_plano, depth: 58 mm)
+  frame ya = place(origin: [0, 10.5 mm, 15 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame yb = place(origin: [0, -10.5 mm, 15 mm], z: [0, -1, 0], x: [-1, 0, 0])
+  aperto_a = hole(ya, at: [[0, 0]], d: 2.6 mm, depth: 4.5 mm)
+  aperto_b = hole(yb, at: [[0, 0]], d: 2.6 mm, depth: 4.5 mm)
+  frame eixo = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, -36.8 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

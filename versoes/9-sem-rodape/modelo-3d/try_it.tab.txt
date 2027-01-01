@@ -1,0 +1,1628 @@
+{
+ "title": "Try it",
+ "about": "Dosar, somar um andar e ver tubos e fios",
+ "show": "world",
+ "format": "4.160",
+ "physics": 8,
+ "result": "simulated",
+ "place": "kitchen",
+ "design": {
+  "fixed": true,
+  "standIns": {
+   "bandeja": [
+    {
+     "cylinder": [
+      "104 mm",
+      "10 mm"
+     ],
+     "at": [
+      0,
+      "-131 mm",
+      "1 mm"
+     ]
+    }
+   ],
+   "bico": [],
+   "gomo": [],
+   "base": [],
+   "mesa": [],
+   "torre": [],
+   "pescoco": [],
+   "eixo_garra": [],
+   "bucha": [],
+   "fim_linha": [],
+   "poste": [],
+   "folha": [],
+   "ponteira": [],
+   "broto": [],
+   "mang_a1": [],
+   "mang_a2": [],
+   "mang_a3": [],
+   "mang_a4": [],
+   "mang_a5": [],
+   "mang_a6": [],
+   "mang_a7": [],
+   "mang_a8": [],
+   "mang_a9": [],
+   "mang_a10": [],
+   "mang_b1": [],
+   "mang_b2": [],
+   "mang_b9": [],
+   "mang_b10": [],
+   "chicote_a": [],
+   "chicote_b": [],
+   "fios_a": [],
+   "fios_b": [],
+   "leitor": [],
+   "contatos": [],
+   "etiqueta": [],
+   "resistor": [],
+   "leitora": [],
+   "sensor_ir": [],
+   "drv": [],
+   "cap": [],
+   "rabicho": [],
+   "caixa_fonte": [],
+   "tampa_fonte": [],
+   "fonte": [],
+   "cabo_forca": [],
+   "cabo_12v": [],
+   "prensa": [],
+   "porca_pg": [],
+   "pe_caixa": [],
+   "m_caixa": [],
+   "grampo": [],
+   "gaveta": [],
+   "m_gaveta": [],
+   "placa": [],
+   "esp": [],
+   "conversor": [],
+   "cabos_poco": [],
+   "cabo_usb": [],
+   "conector": []
+  },
+  "flexible": [
+   "motor_b",
+   "motor_t",
+   "eixo_b",
+   "eixo_t",
+   "mang_a1",
+   "mang_a2",
+   "mang_a3",
+   "mang_a4",
+   "mang_a5",
+   "mang_a6",
+   "mang_a7",
+   "mang_a8",
+   "mang_a9",
+   "mang_a10",
+   "mang_b1",
+   "mang_b2",
+   "mang_b9",
+   "mang_b10",
+   "cabos_poco",
+   "rabicho",
+   "cabo_usb",
+   "cabo_forca",
+   "cabo_12v"
+  ]
+ },
+ "joints": {
+  "gira_torre": {
+   "sound": "motor"
+  },
+  "gira": {
+   "sound": "motor"
+  },
+  "gira_alta": {
+   "sound": "motor"
+  }
+ },
+ "props": {
+  "copo": {
+   "model": "tumbler",
+   "size": [
+    "66 mm",
+    "66 mm",
+    "112 mm"
+   ],
+   "at": [
+    "bandeja",
+    0,
+    "-131 mm",
+    "6.3 mm"
+   ]
+  },
+  "essencias0": {
+   "at": [
+    "design",
+    0,
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "99.8 mm",
+       "-99.8 mm",
+       "34.6 mm"
+      ],
+      [
+       "99.8 mm",
+       "-99.8 mm",
+       "50.6 mm"
+      ],
+      [
+       "99.8 mm",
+       "-99.8 mm",
+       "67.6 mm"
+      ]
+     ],
+     "d": "57 mm",
+     "color": "#c98a00",
+     "opacity": 0.75,
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "136.4 mm",
+       "-36.5 mm",
+       "34.6 mm"
+      ],
+      [
+       "136.4 mm",
+       "-36.5 mm",
+       "50.6 mm"
+      ],
+      [
+       "136.4 mm",
+       "-36.5 mm",
+       "67.6 mm"
+      ]
+     ],
+     "d": "57 mm",
+     "color": "#3aa655",
+     "opacity": 0.75,
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "136.4 mm",
+       "36.5 mm",
+       "34.6 mm"
+      ],
+      [
+       "136.4 mm",
+       "36.5 mm",
+       "50.6 mm"
+      ],
+      [
+       "136.4 mm",
+       "36.5 mm",
+       "67.6 mm"
+      ]
+     ],
+     "d": "57 mm",
+     "color": "#f08a24",
+     "opacity": 0.75,
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "99.8 mm",
+       "99.8 mm",
+       "34.6 mm"
+      ],
+      [
+       "99.8 mm",
+       "99.8 mm",
+       "50.6 mm"
+      ],
+      [
+       "99.8 mm",
+       "99.8 mm",
+       "67.6 mm"
+      ]
+     ],
+     "d": "57 mm",
+     "color": "#7b4fc4",
+     "opacity": 0.75,
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "36.5 mm",
+       "136.4 mm",
+       "34.6 mm"
+      ],
+      [
+       "36.5 mm",
+       "136.4 mm",
+       "50.6 mm"
+      ],
+      [
+       "36.5 mm",
+       "136.4 mm",
+       "67.6 mm"
+      ]
+     ],
+     "d": "57 mm",
+     "color": "#e3476b",
+     "opacity": 0.75,
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "-36.5 mm",
+       "136.4 mm",
+       "34.6 mm"
+      ],
+      [
+       "-36.5 mm",
+       "136.4 mm",
+       "50.6 mm"
+      ],
+      [
+       "-36.5 mm",
+       "136.4 mm",
+       "67.6 mm"
+      ]
+     ],
+     "d": "57 mm",
+     "color": "#2f9fd0",
+     "opacity": 0.75,
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "-99.8 mm",
+       "99.8 mm",
+       "34.6 mm"
+      ],
+      [
+       "-99.8 mm",
+       "99.8 mm",
+       "50.6 mm"
+      ],
+      [
+       "-99.8 mm",
+       "99.8 mm",
+       "67.6 mm"
+      ]
+     ],
+     "d": "57 mm",
+     "color": "#d9c21c",
+     "opacity": 0.75,
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "-136.4 mm",
+       "36.5 mm",
+       "34.6 mm"
+      ],
+      [
+       "-136.4 mm",
+       "36.5 mm",
+       "50.6 mm"
+      ],
+      [
+       "-136.4 mm",
+       "36.5 mm",
+       "67.6 mm"
+      ]
+     ],
+     "d": "57 mm",
+     "color": "#8a4b2a",
+     "opacity": 0.75,
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "-136.4 mm",
+       "-36.5 mm",
+       "34.6 mm"
+      ],
+      [
+       "-136.4 mm",
+       "-36.5 mm",
+       "50.6 mm"
+      ],
+      [
+       "-136.4 mm",
+       "-36.5 mm",
+       "67.6 mm"
+      ]
+     ],
+     "d": "57 mm",
+     "color": "#5cc9a7",
+     "opacity": 0.75,
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "-99.8 mm",
+       "-99.8 mm",
+       "34.6 mm"
+      ],
+      [
+       "-99.8 mm",
+       "-99.8 mm",
+       "50.6 mm"
+      ],
+      [
+       "-99.8 mm",
+       "-99.8 mm",
+       "67.6 mm"
+      ]
+     ],
+     "d": "57 mm",
+     "color": "#b0002c",
+     "opacity": 0.75,
+     "ghost": true
+    }
+   ]
+  },
+  "essencias1": {
+   "at": [
+    "design",
+    0,
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "99.8 mm",
+       "-99.8 mm",
+       "178.6 mm"
+      ],
+      [
+       "99.8 mm",
+       "-99.8 mm",
+       "194.6 mm"
+      ],
+      [
+       "99.8 mm",
+       "-99.8 mm",
+       "211.6 mm"
+      ]
+     ],
+     "d": "57 mm",
+     "color": "#6f8f2a",
+     "opacity": 0.75,
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "136.4 mm",
+       "-36.5 mm",
+       "178.6 mm"
+      ],
+      [
+       "136.4 mm",
+       "-36.5 mm",
+       "194.6 mm"
+      ],
+      [
+       "136.4 mm",
+       "-36.5 mm",
+       "211.6 mm"
+      ]
+     ],
+     "d": "57 mm",
+     "color": "#d77fb0",
+     "opacity": 0.75,
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "-136.4 mm",
+       "-36.5 mm",
+       "178.6 mm"
+      ],
+      [
+       "-136.4 mm",
+       "-36.5 mm",
+       "194.6 mm"
+      ],
+      [
+       "-136.4 mm",
+       "-36.5 mm",
+       "211.6 mm"
+      ]
+     ],
+     "d": "57 mm",
+     "color": "#c98a00",
+     "opacity": 0.75,
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "-99.8 mm",
+       "-99.8 mm",
+       "178.6 mm"
+      ],
+      [
+       "-99.8 mm",
+       "-99.8 mm",
+       "194.6 mm"
+      ],
+      [
+       "-99.8 mm",
+       "-99.8 mm",
+       "211.6 mm"
+      ]
+     ],
+     "d": "57 mm",
+     "color": "#3aa655",
+     "opacity": 0.75,
+     "ghost": true
+    }
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "24 deg",
+   "16 deg"
+  ],
+  "at": [
+   "design",
+   0,
+   "-20 mm",
+   "150 mm"
+  ],
+  "span": "780 mm"
+ },
+ "scenes": [
+  {
+   "title": "De um andar para dois",
+   "duration": "12 s",
+   "expect": [
+    "design stays upright"
+   ],
+   "inputs": [
+    "casca.topo = 144 mm"
+   ],
+   "props": {
+    "copo": null,
+    "essencias0": null,
+    "essencias1": null
+   },
+   "camera": {
+    "from": [
+     "28 deg",
+     "14 deg"
+    ],
+    "at": [
+     "design",
+     0,
+     "-10 mm",
+     "215 mm"
+    ],
+    "span": "900 mm"
+   },
+   "steps": [
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "fios_b",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "leitora[1]",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "resistor",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "etiqueta",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "contatos",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "leitor",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "pino_guia",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "lago",
+     "shift": [
+      0,
+      0,
+      "-144 mm"
+     ]
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "pedra_a",
+     "shift": [
+      0,
+      0,
+      "-144 mm"
+     ]
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "pedra_b",
+     "shift": [
+      0,
+      0,
+      "-144 mm"
+     ]
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "pedra_c",
+     "shift": [
+      0,
+      0,
+      "-144 mm"
+     ]
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "pedra_d",
+     "shift": [
+      0,
+      0,
+      "-144 mm"
+     ]
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "base[1]",
+     "shift": [
+      0,
+      0,
+      "210 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "casca[1]",
+     "shift": [
+      0,
+      0,
+      "210 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "mesa[1]",
+     "shift": [
+      0,
+      0,
+      "210 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "torre[1]",
+     "shift": [
+      0,
+      0,
+      "210 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "pescoco[1]",
+     "shift": [
+      0,
+      0,
+      "210 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "motor_b[1]",
+     "shift": [
+      0,
+      0,
+      "210 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "eixo_garra",
+     "shift": [
+      0,
+      0,
+      "210 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "bomba[10]",
+     "shift": [
+      0,
+      0,
+      "210 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "bomba[11]",
+     "shift": [
+      0,
+      0,
+      "210 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "bomba[12]",
+     "shift": [
+      0,
+      0,
+      "210 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "bomba[13]",
+     "shift": [
+      0,
+      0,
+      "210 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "frascos[10]",
+     "shift": [
+      0,
+      0,
+      "210 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "frascos[11]",
+     "shift": [
+      0,
+      0,
+      "210 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "frascos[12]",
+     "shift": [
+      0,
+      0,
+      "210 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "frascos[13]",
+     "shift": [
+      0,
+      0,
+      "210 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "tampas_f[10]",
+     "shift": [
+      0,
+      0,
+      "210 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "tampas_f[11]",
+     "shift": [
+      0,
+      0,
+      "210 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "tampas_f[12]",
+     "shift": [
+      0,
+      0,
+      "210 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "tampas_f[13]",
+     "shift": [
+      0,
+      0,
+      "210 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "folha[5]",
+     "shift": [
+      0,
+      0,
+      "90 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "folha[6]",
+     "shift": [
+      0,
+      0,
+      "90 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "poste[0]",
+     "shift": [
+      0,
+      0,
+      "90 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "poste[1]",
+     "shift": [
+      0,
+      0,
+      "90 mm"
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "mang_b1",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "mang_b2",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "mang_b9",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "mang_b10",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "chicote_b",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "lamina[1]",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "eixo_b",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "hall",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "imas",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "driver[1]",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "drv[1]",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "cap[1]",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "m_mesa",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "m_mb",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "m_pescoco",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "m_eixo",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "m_casca",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "m_junta",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "fim_linha",
+     "opacity": 0
+    },
+    {
+     "t": "0 s",
+     "for": "0.05 s",
+     "change": "chave_f",
+     "opacity": 0
+    },
+    {
+     "t": "1.6 s",
+     "for": "1.6 s",
+     "change": "lago",
+     "shift": [
+      0,
+      0,
+      "250 mm"
+     ],
+     "button": "Tirar a tampa"
+    },
+    {
+     "t": "1.6 s",
+     "for": "1.6 s",
+     "change": "pedra_a",
+     "shift": [
+      0,
+      0,
+      "250 mm"
+     ]
+    },
+    {
+     "t": "1.6 s",
+     "for": "1.6 s",
+     "change": "pedra_b",
+     "shift": [
+      0,
+      0,
+      "250 mm"
+     ]
+    },
+    {
+     "t": "1.6 s",
+     "for": "1.6 s",
+     "change": "pedra_c",
+     "shift": [
+      0,
+      0,
+      "250 mm"
+     ]
+    },
+    {
+     "t": "1.6 s",
+     "for": "1.6 s",
+     "change": "pedra_d",
+     "shift": [
+      0,
+      0,
+      "250 mm"
+     ]
+    },
+    {
+     "t": "3.4 s",
+     "for": "1 s",
+     "change": "poste[0]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1,
+     "button": "Pôr postes e folhas"
+    },
+    {
+     "t": "3.4 s",
+     "for": "1 s",
+     "change": "poste[1]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "3.8 s",
+     "for": "1.2 s",
+     "change": "folha[5]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "3.8 s",
+     "for": "1.2 s",
+     "change": "folha[6]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "5.4 s",
+     "for": "2.4 s",
+     "change": "base[1]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1,
+     "button": "Descer o andar novo"
+    },
+    {
+     "t": "5.4 s",
+     "for": "2.4 s",
+     "change": "casca[1]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "5.4 s",
+     "for": "2.4 s",
+     "change": "mesa[1]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "5.4 s",
+     "for": "2.4 s",
+     "change": "torre[1]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "5.4 s",
+     "for": "2.4 s",
+     "change": "pescoco[1]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "5.4 s",
+     "for": "2.4 s",
+     "change": "motor_b[1]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "5.4 s",
+     "for": "2.4 s",
+     "change": "eixo_garra",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "5.4 s",
+     "for": "2.4 s",
+     "change": "bomba[10]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "5.4 s",
+     "for": "2.4 s",
+     "change": "bomba[11]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "5.4 s",
+     "for": "2.4 s",
+     "change": "bomba[12]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "5.4 s",
+     "for": "2.4 s",
+     "change": "bomba[13]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "5.4 s",
+     "for": "2.4 s",
+     "change": "frascos[10]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "5.4 s",
+     "for": "2.4 s",
+     "change": "frascos[11]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "5.4 s",
+     "for": "2.4 s",
+     "change": "frascos[12]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "5.4 s",
+     "for": "2.4 s",
+     "change": "frascos[13]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "5.4 s",
+     "for": "2.4 s",
+     "change": "tampas_f[10]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "5.4 s",
+     "for": "2.4 s",
+     "change": "tampas_f[11]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "5.4 s",
+     "for": "2.4 s",
+     "change": "tampas_f[12]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "5.4 s",
+     "for": "2.4 s",
+     "change": "tampas_f[13]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "8.2 s",
+     "for": "0.8 s",
+     "change": "mang_b1",
+     "opacity": 1,
+     "button": "Passar tubos e cabo"
+    },
+    {
+     "t": "8.2 s",
+     "for": "0.8 s",
+     "change": "mang_b2",
+     "opacity": 1
+    },
+    {
+     "t": "8.2 s",
+     "for": "0.8 s",
+     "change": "mang_b9",
+     "opacity": 1
+    },
+    {
+     "t": "8.2 s",
+     "for": "0.8 s",
+     "change": "mang_b10",
+     "opacity": 1
+    },
+    {
+     "t": "8.2 s",
+     "for": "0.8 s",
+     "change": "fios_b",
+     "opacity": 1
+    },
+    {
+     "t": "8.2 s",
+     "for": "0.8 s",
+     "change": "leitora[1]",
+     "opacity": 1
+    },
+    {
+     "t": "8.2 s",
+     "for": "0.8 s",
+     "change": "leitor",
+     "opacity": 1
+    },
+    {
+     "t": "8.2 s",
+     "for": "0.8 s",
+     "change": "etiqueta",
+     "opacity": 1
+    },
+    {
+     "t": "8.2 s",
+     "for": "0.8 s",
+     "change": "chicote_b",
+     "opacity": 1
+    },
+    {
+     "t": "9.4 s",
+     "for": "1.6 s",
+     "change": "lago",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "button": "Devolver a tampa"
+    },
+    {
+     "t": "9.4 s",
+     "for": "1.6 s",
+     "change": "pedra_a",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "9.4 s",
+     "for": "1.6 s",
+     "change": "pedra_b",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "9.4 s",
+     "for": "1.6 s",
+     "change": "pedra_c",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "9.4 s",
+     "for": "1.6 s",
+     "change": "pedra_d",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Dois sabores juntos",
+   "duration": "9 s",
+   "expect": [
+    "copo on bandeja",
+    "volume of copo over 164 ml",
+    "joint of gira_torre under 1 deg"
+   ],
+   "inputs": [
+    "casca.topo = 144 mm"
+   ],
+   "vessels": {
+    "copo": {
+     "volume": "160 ml",
+     "color": "#f2f8fa"
+    }
+   },
+   "taps": {
+    "baixo": {
+     "at": [
+      "bandeja",
+      "-7.5 mm",
+      "-131 mm",
+      "147 mm"
+     ],
+     "d": "2 mm",
+     "rate": "1.3 ml/s * a",
+     "color": "#c98a00"
+    },
+    "cima": {
+     "at": [
+      "bandeja",
+      "7.5 mm",
+      "-131 mm",
+      "147 mm"
+     ],
+     "d": "2 mm",
+     "rate": "1.3 ml/s * b",
+     "color": "#6f8f2a"
+    }
+   },
+   "steps": [
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "frascos",
+     "opacity": 0.3
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "casca",
+     "opacity": 0.18
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "lago",
+     "opacity": 0.18
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.6 s",
+     "drive": "gira_torre",
+     "to": 0,
+     "button": "Preparar a bebida"
+    },
+    {
+     "t": "2.8 s",
+     "for": "3 s",
+     "drive": "gira",
+     "to": "-3600 deg"
+    },
+    {
+     "t": "2.8 s",
+     "for": "3 s",
+     "drive": "gira_alta",
+     "to": "-3600 deg"
+    },
+    {
+     "t": "3.1 s",
+     "for": "0.1 s",
+     "set": "a",
+     "to": 1
+    },
+    {
+     "t": "3.1 s",
+     "for": "0.1 s",
+     "set": "b",
+     "to": 1
+    },
+    {
+     "t": "5.5 s",
+     "for": "0.1 s",
+     "set": "a",
+     "to": 0
+    },
+    {
+     "t": "5.5 s",
+     "for": "0.1 s",
+     "set": "b",
+     "to": 0
+    }
+   ]
+  },
+  {
+   "title": "Tubos, fios e torres",
+   "duration": "9 s",
+   "expect": [
+    "joint of gira_torre under 1 deg"
+   ],
+   "inputs": [
+    "casca.topo = 144 mm"
+   ],
+   "props": {
+    "copo": null,
+    "essencias0": null,
+    "essencias1": null
+   },
+   "camera": {
+    "from": [
+     "24 deg",
+     "20 deg"
+    ],
+    "at": [
+     "design",
+     0,
+     0,
+     "145 mm"
+    ],
+    "span": "660 mm"
+   },
+   "steps": [
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "casca",
+     "opacity": 0
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "lago",
+     "opacity": 0
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "etiqueta",
+     "opacity": 0
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "resistor",
+     "opacity": 0
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "frascos",
+     "opacity": 0
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "tampas_f",
+     "opacity": 0
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "m_junta",
+     "opacity": 0
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "m_casca",
+     "opacity": 0
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "pino_guia",
+     "opacity": 0
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "pedra_a",
+     "opacity": 0
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "pedra_b",
+     "opacity": 0
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "pedra_c",
+     "opacity": 0
+    },
+    {
+     "t": "0.2 s",
+     "for": "0.8 s",
+     "change": "pedra_d",
+     "opacity": 0
+    },
+    {
+     "t": "1.2 s",
+     "for": "3 s",
+     "drive": "gira_torre",
+     "to": "270 deg",
+     "button": "Dar a volta"
+    },
+    {
+     "t": "5 s",
+     "for": "3 s",
+     "drive": "gira_torre",
+     "to": 0,
+     "button": "Voltar"
+    }
+   ]
+  }
+ ]
+}

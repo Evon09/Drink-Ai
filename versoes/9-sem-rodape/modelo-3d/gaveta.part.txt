@@ -1,0 +1,35 @@
+partdown 3
+part "Gaveta da placa" {
+  material "PETG"
+  color "#f6f9fa"
+  made by print(walls: 4, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Entra por baixo do primeiro andar com a placa principal já ligada. Três parafusos.
+  let janela_f = formula(d, is: offset((rect(69.8 mm, 87 mm, center: [-0.1 mm, 0]) - rect(20 mm, 8 mm, center: [32 mm, -45.2 mm]) + rect(18 mm, 16 mm, center: [-38 mm, -24 mm]) + rect(42.5 mm, 13 mm, center: [-0.75 mm, -47.3 mm]) + rect(40 mm, 8 mm, center: [0, 43 mm])) & circle(r: 53.4 mm), d))
+  // Boca de saída dos dois cabos, para trás.
+  let boca = formula(d, is: rect(26 mm + d, 20 mm, center: [0, -54 mm]))
+  sketch prato_plano on xy(-2.4 mm) { outline = circle(r: 57 mm) - boca(0 mm) }
+  prato = extrude(prato_plano, 2.4 mm)
+  borda = chamfer(edges(prato.bottom, prato.sides), 0.8 mm)
+  // Aro que acha o lugar na janela da base.
+  sketch aro_plano on xy(-0.1 mm) { outline = janela_f(-0.5 mm) - janela_f(-1.8 mm) - rect(29 mm, 24 mm, center: [0, -54 mm]) }
+  aro = extrude(aro_plano, 2.9 mm)
+  // Berço da placa: a borda da esquerda entra sob duas abas; a da direita cai atrás de dois ressaltos.
+  sketch pes_plano on xy(-0.1 mm) { outline = rect(40 mm, 2.6 mm, center: [-7 mm, 38.7 mm]) + rect(56 mm, 2 mm, center: [-0.4 mm, -38.9 mm]) + rect(2.6 mm, 24 mm, center: [-28.7 mm, 20 mm]) + rect(2.6 mm, 24 mm, center: [-28.7 mm, -22 mm]) + rect(1.8 mm, 20 mm, center: [29.1 mm, -22 mm]) + rect(1.8 mm, 20 mm, center: [29.1 mm, 14 mm]) }
+  pes = extrude(pes_plano, 3.9 mm)
+  sketch batente_plano on xy(-0.1 mm) { outline = rect(2 mm, 16 mm, center: [-31.4 mm, 14 mm]) + rect(2 mm, 16 mm, center: [-31.4 mm, -20 mm]) + rect(14 mm, 2 mm, center: [-12 mm, 41.4 mm]) + rect(14 mm, 2 mm, center: [-12 mm, -41.4 mm]) }
+  batente = extrude(batente_plano, 7.9 mm)
+  sketch aba_plano on xy(5.7 mm) { outline = rect(3.4 mm, 12 mm, center: [-30.2 mm, 14 mm]) + rect(3.4 mm, 12 mm, center: [-30.2 mm, -20 mm]) }
+  aba = extrude(aba_plano, 2.1 mm)
+  sketch ressalto_plano on xy(-0.1 mm) { outline = rect(1.4 mm, 8 mm, center: [31 mm, 10 mm]) + rect(1.4 mm, 8 mm, center: [31 mm, 31 mm]) }
+  ressalto = extrude(ressalto_plano, 5.3 mm)
+  // Quatro orelhas para abraçadeira: as de trás seguram os cabos de 12 V e USB, as da frente a sobra dos cabos da torre.
+  sketch orelha_plano on xy(-0.1 mm) { outline = repeat(rect(3 mm, 8 mm), at: [[15.4 mm, -46.1 mm], [-15.4 mm, -46.1 mm]]) + repeat(rect(3 mm, 6 mm), at: [[14 mm, 44 mm], [-16 mm, 44 mm]]) }
+  orelha = extrude(orelha_plano, 10.1 mm)
+  sketch orelha_furo on yz(30 mm) { outline = repeat(slot(from: [-47.1 mm, 4.5 mm], to: [-45.1 mm, 4.5 mm], width: 3.6 mm), at: [[0, 0]]) + slot(from: [43.5 mm, 6 mm], to: [44.5 mm, 6 mm], width: 3.6 mm) }
+  orelha_f = cut(orelha_furo, depth: 60 mm)
+  m3 = hole(prato.bottom, at: [[0, -52.6 mm], [26.300 mm, 45.553 mm], [-45.553 mm, -26.300 mm]], d: 3.4 mm, countersink_d: 6.2 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(prato.bottom, at: [0, 0])
+}

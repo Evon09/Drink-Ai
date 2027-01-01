@@ -1,0 +1,29 @@
+partdown 3
+part "Etiqueta do frasco" {
+  material "PETG"
+  color "#8cc56a"
+  made by print(walls: 3, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Cola sob o frasco com fita dupla-face. O resistor diz qual é o sabor.
+  sketch planta on xy(3 mm) { outline = circle(r: 29.2 mm) }
+  corpo = extrude(planta, 1.6 mm)
+  // Saia que abraça o leitor e faz o pingo cair longe do cobre.
+  sketch saia_plano on xy(3.2 mm) { outline = circle(r: 29.2 mm) - circle(r: 24.3 mm) }
+  saia = extrude(saia_plano, 1.6 mm, down: true)
+  // Dois anéis de fita de cobre, rentes: funcionam com o frasco virado para qualquer lado.
+  sketch aneis_plano on xy(3.2 mm) { outline = (circle(r: 10.2 mm) - circle(r: 4.6 mm)) + (circle(r: 19.4 mm) - circle(r: 13.6 mm)) }
+  aneis = cut(aneis_plano, depth: 0.2 mm)
+  color aneis.start "#c77b3b"
+  // Cova do resistor e os furos das pernas até os anéis.
+  sketch cova_plano on xy(4.6 mm) { outline = rect(3 mm, 9 mm, center: [26.6 mm, 0]) + rect(24 mm, 1 mm, center: [16 mm, 5 mm]) + rect(12 mm, 1 mm, center: [21 mm, -5 mm]) }
+  cova = cut(cova_plano, depth: 0.9 mm)
+  sketch cova_fundo on xy(4.6 mm) { outline = rect(3 mm, 7 mm, center: [26.6 mm, 0]) }
+  cova_f = cut(cova_fundo, depth: 2.4 mm)
+  sketch pernas_plano on xy(4.6 mm) { outline = repeat(circle(d: 1.2 mm), at: [[5.2 mm, 5 mm], [16 mm, -5 mm]]) }
+  pernas = cut(pernas_plano)
+  frame fundo = place(origin: [0, 0, 4.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame resistor = place(origin: [26.6 mm, 0, 3.4 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(corpo.end, at: [0, 0])
+}

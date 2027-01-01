@@ -1,0 +1,11 @@
+partdown 3
+part "Resistor da etiqueta" {
+  material "Ceramic" (density: 2400 kg/m3)
+  color "#d9c08a"
+  bought
+  designation "Resistor 1/4 W 1%, um valor por sabor (680 Ω a 47 kΩ)"
+
+  sketch plano on xy(-3.1 mm) { outline = circle(d: 2.3 mm) }
+  corpo = extrude(plano, 6.2 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

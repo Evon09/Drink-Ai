@@ -1,0 +1,27 @@
+partdown 3
+part "Suporte da chave do topo" {
+  material "PETG"
+  color "#2fb4cc"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Encaixa no pescoço do último andar; o pino do centro do lago aperta a chave.
+  // A chave liga no plugue de espera. Para somar um andar, troque esse plugue pelo cabo novo.
+  sketch prato_plano on xy(58 mm) { outline = circle(r: 27.6 mm) }
+  prato = extrude(prato_plano, 2.4 mm)
+  sketch caixa_plano on xy(58.2 mm) { outline = rect(24.4 mm, 10.8 mm) }
+  caixa = extrude(caixa_plano, 8.2 mm, down: true)
+  sketch vaga_plano on xy(60.4 mm) { outline = rect(20.5 mm, 6.9 mm) }
+  vaga = cut(vaga_plano, depth: 8.4 mm)
+  sketch fios_plano on xy(60.4 mm) { outline = repeat(circle(d: 9 mm), at: [[0, 14 mm], [0, -14 mm]]) + rect(16 mm, 3 mm) }
+  fios = cut(fios_plano)
+  // Rasgo aberto: a fita do andar passa e o plugue de espera deita em cima.
+  sketch fita_plano on xy(60.4 mm) { outline = rect(16 mm, 21 mm, center: [22.4 mm, 0]) }
+  fita = cut(fita_plano, depth: 2.5 mm)
+  // Pinos que impedem de girar; o lago prende por cima.
+  sketch pinos_plano on xy(58.2 mm) { outline = repeat(circle(d: 3.8 mm), at: [[0, 23 mm], [0, -23 mm]]) }
+  pinos = extrude(pinos_plano, 3 mm, down: true)
+  frame eixo = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame chave = place(origin: [0, 0, 52 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(prato.top, at: [0, 0])
+}

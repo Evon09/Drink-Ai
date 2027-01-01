@@ -1,0 +1,37 @@
+partdown 3
+part "Acoplador com fenda" {
+  material "PETG"
+  color "#2fb4cc"
+  made by print(walls: 5, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+
+  param disco_d = 22 mm in 20..22 mm "Diâmetro do disco"
+  param fenda = 10 mm in 9.6..10.4 mm "Largura da fenda"
+  let boca = fenda / 2 + 1.4 mm
+  // Disco sobre a bomba: a lâmina da torre atravessa a fenda.
+  sketch disco_plano on xy(-11 mm) { outline = circle(d: disco_d) }
+  disco = extrude(disco_plano, 10.2 mm)
+  // Ressalto que encosta só no anel interno do 608.
+  sketch ressalto_plano on xy(-1 mm) { outline = circle(d: 11.4 mm) }
+  ressalto = extrude(ressalto_plano, 3.2 mm)
+  // Eixo de 8 mm com duas faces planas que levam o torque ao rotor.
+  sketch eixo_plano on xy(2 mm) { outline = circle(d: 7.95 mm) }
+  eixo = extrude(eixo_plano, 7.7 mm)
+  // O degrau das faces fica 0,5 mm acima do 608 e segura o rotor na altura.
+  sketch chato_plano on xy(9 mm) { outline = circle(d: 7.95 mm) & rect(6.5 mm, 9 mm) }
+  chato = extrude(chato_plano, 13.8 mm)
+  // Travas na ponta: passam pelo rotor e abrem do outro lado.
+  sketch trava_perfil on xz { meio = polygon([[0, 22.55 mm], [4.5 mm, 22.55 mm], [4.5 mm, 23 mm], [3.5 mm, 24.4 mm], [0, 24.4 mm]]) }
+  trava = revolve(trava_perfil, axis: y)
+  sketch lados_plano on xy(24.6 mm) { outline = repeat(rect(4 mm, 12 mm), at: [[-5.25 mm, 0], [5.25 mm, 0]]) }
+  lados = cut(lados_plano, depth: 2.3 mm)
+  sketch mola_plano on xy(24.6 mm) { outline = rect(12 mm, 1.6 mm) }
+  mola = cut(mola_plano, depth: 16.2 mm)
+  // Fenda com entrada em V, que recentra a bomba se ela parou torta.
+  sketch fenda_plano on disco.start {
+    outline = rect(26 mm, fenda) + polygon([[-11.5 mm, -boca], [-7.5 mm, -fenda / 2], [-7.5 mm, fenda / 2], [-11.5 mm, boca]]) + polygon([[11.5 mm, -boca], [11.5 mm, boca], [7.5 mm, fenda / 2], [7.5 mm, -fenda / 2]])
+  }
+  fenda_corte = cut(fenda_plano, depth: 6.6 mm)
+  frame eixo_f = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, -11 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

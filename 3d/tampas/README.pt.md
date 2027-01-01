@@ -9,15 +9,15 @@ Nove tampas que entram no lugar do lago com pedras, no mesmo encaixe. **Cada pe�
 
 | Tampa | Peças, por cor |
 |---|---|
-| <img src="fotos/dunas.png" width="220" alt="Dunas"><br>**Dunas** · [3D](https://evon09.github.io/Drink-Ai/docs/modelo.html?v=7&tampa=dunas&lang=pt) | branco: [tampa-dunas](stl/tampa-dunas.stl) |
-| <img src="fotos/bolhas.png" width="220" alt="Bolhas"><br>**Bolhas** · [3D](https://evon09.github.io/Drink-Ai/docs/modelo.html?v=7&tampa=bolhas&lang=pt) | azul-claro: [tampa-bolhas](stl/tampa-bolhas.stl) |
-| <img src="fotos/carpas.png" width="220" alt="Carpas"><br>**Carpas** · [3D](https://evon09.github.io/Drink-Ai/docs/modelo.html?v=7&tampa=carpas&lang=pt) | azul-claro: [tampa-carpas](stl/tampa-carpas.stl)<br>branco: [carpa-branca](stl/carpa-branca.stl), [parafuso-prego](stl/parafuso-prego.stl) × 2<br>amarelo: [carpa-amarela](stl/carpa-amarela.stl) |
-| <img src="fotos/lotus.png" width="220" alt="Lótus"><br>**Lótus** · [3D](https://evon09.github.io/Drink-Ai/docs/modelo.html?v=7&tampa=lotus&lang=pt) | verde: [tampa-lotus](stl/tampa-lotus.stl)<br>branco: [flor](stl/flor.stl)<br>amarelo: [miolo](stl/miolo.stl) |
-| <img src="fotos/ondas.png" width="220" alt="Ondas"><br>**Ondas** · [3D](https://evon09.github.io/Drink-Ai/docs/modelo.html?v=7&tampa=ondas&lang=pt) | azul-água: [tampa-ondas](stl/tampa-ondas.stl) |
-| <img src="fotos/colinas.png" width="220" alt="Colinas"><br>**Colinas** · [3D](https://evon09.github.io/Drink-Ai/docs/modelo.html?v=7&tampa=colinas&lang=pt) | verde: [tampa-colinas](stl/tampa-colinas.stl) |
-| <img src="fotos/kumiko.png" width="220" alt="Kumiko"><br>**Kumiko** · [3D](https://evon09.github.io/Drink-Ai/docs/modelo.html?v=7&tampa=kumiko&lang=pt) | azul-claro: [tampa-kumiko](stl/tampa-kumiko.stl)<br>branco: [trelica](stl/trelica.stl), [parafuso-prego](stl/parafuso-prego.stl) × 3 |
-| <img src="fotos/nuvens.png" width="220" alt="Nuvens"><br>**Nuvens** · [3D](https://evon09.github.io/Drink-Ai/docs/modelo.html?v=7&tampa=nuvens&lang=pt) | azul-água: [tampa-nuvens](stl/tampa-nuvens.stl)<br>branco: [nuvens-brancas](stl/nuvens-brancas.stl), [parafuso-prego](stl/parafuso-prego.stl) × 3 |
-| <img src="fotos/vagalumes.png" width="220" alt="Vaga-lumes, com a luz da bomba 7 acesa"><br>**Vaga-lumes**, com luzes · [3D](https://evon09.github.io/Drink-Ai/docs/modelo.html?v=7&tampa=vagalumes&lang=pt) | transparente: [tampa-vagalumes](stl/tampa-vagalumes.stl)<br>branco: [areia](stl/areia.stl) |
+| <img src="fotos/dunas.png" width="220" alt="Dunas"><br>**Dunas** · [3D](https://evon09.github.io/Drink-Ai/docs/modelo.html?tampa=dunas&lang=pt) | branco: [tampa-dunas](stl/tampa-dunas.stl) |
+| <img src="fotos/bolhas.png" width="220" alt="Bolhas"><br>**Bolhas** · [3D](https://evon09.github.io/Drink-Ai/docs/modelo.html?tampa=bolhas&lang=pt) | azul-claro: [tampa-bolhas](stl/tampa-bolhas.stl) |
+| <img src="fotos/carpas.png" width="220" alt="Carpas"><br>**Carpas** · [3D](https://evon09.github.io/Drink-Ai/docs/modelo.html?tampa=carpas&lang=pt) | azul-claro: [tampa-carpas](stl/tampa-carpas.stl)<br>branco: [carpa-branca](stl/carpa-branca.stl), [parafuso-prego](stl/parafuso-prego.stl) × 2<br>amarelo: [carpa-amarela](stl/carpa-amarela.stl) |
+| <img src="fotos/lotus.png" width="220" alt="Lótus"><br>**Lótus** · [3D](https://evon09.github.io/Drink-Ai/docs/modelo.html?tampa=lotus&lang=pt) | verde: [tampa-lotus](stl/tampa-lotus.stl)<br>branco: [flor](stl/flor.stl)<br>amarelo: [miolo](stl/miolo.stl) |
+| <img src="fotos/ondas.png" width="220" alt="Ondas"><br>**Ondas** · [3D](https://evon09.github.io/Drink-Ai/docs/modelo.html?tampa=ondas&lang=pt) | azul-água: [tampa-ondas](stl/tampa-ondas.stl) |
+| <img src="fotos/colinas.png" width="220" alt="Colinas"><br>**Colinas** · [3D](https://evon09.github.io/Drink-Ai/docs/modelo.html?tampa=colinas&lang=pt) | verde: [tampa-colinas](stl/tampa-colinas.stl) |
+| <img src="fotos/kumiko.png" width="220" alt="Kumiko"><br>**Kumiko** · [3D](https://evon09.github.io/Drink-Ai/docs/modelo.html?tampa=kumiko&lang=pt) | azul-claro: [tampa-kumiko](stl/tampa-kumiko.stl)<br>branco: [trelica](stl/trelica.stl), [parafuso-prego](stl/parafuso-prego.stl) × 3 |
+| <img src="fotos/nuvens.png" width="220" alt="Nuvens"><br>**Nuvens** · [3D](https://evon09.github.io/Drink-Ai/docs/modelo.html?tampa=nuvens&lang=pt) | azul-água: [tampa-nuvens](stl/tampa-nuvens.stl)<br>branco: [nuvens-brancas](stl/nuvens-brancas.stl), [parafuso-prego](stl/parafuso-prego.stl) × 3 |
+| <img src="fotos/vagalumes.png" width="220" alt="Vaga-lumes, com a luz da bomba 7 acesa"><br>**Vaga-lumes**, com luzes · [3D](https://evon09.github.io/Drink-Ai/docs/modelo.html?tampa=vagalumes&lang=pt) | transparente: [tampa-vagalumes](stl/tampa-vagalumes.stl)<br>branco: [areia](stl/areia.stl) |
 
 ## Como imprimir
 

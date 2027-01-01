@@ -209,7 +209,7 @@ window.ver3d = function (el, op = {}) {
     corpos = corpos.filter(c => !c.id.startsWith('tampa.')).concat(guardadas); guardadas.forEach(c => raiz.add(c.g)); guardadas = []; escolhido = null;
     if (m) {
       const sai = c => /^(lago|pedra_)/.test(c.id); guardadas = corpos.filter(sai); guardadas.forEach(c => raiz.remove(c.g));
-      const novas = monta(m, 7); novas.forEach(c => raiz.add(c.g)); corpos = corpos.filter(c => !sai(c)).concat(novas);
+      const novas = monta(m, 9); novas.forEach(c => raiz.add(c.g)); corpos = corpos.filter(c => !sai(c)).concat(novas);
     }
     aplica(); op.aoEscolher?.(null); return true;
   }

@@ -1,0 +1,46 @@
+partdown 3
+part "Vitória-régia dos frascos" {
+  material "PETG"
+  color "#8cc56a"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  param frasco_d = 60 mm in 55..62 mm "Diâmetro do frasco"
+  param rb = 141.2 mm in 141..142 mm "Raio do círculo dos frascos"
+  let fx = rb * cos(15 deg)
+  let fy = rb * sin(15 deg)
+  let folha = formula(d, is: offset(round(repeat(circle(r: 33 mm), at: [[fx, -fy], [fx, fy]]) + circle(r: 13 mm, center: [157 mm, 0]) + polygon([[100 mm, -34 mm], [122 mm, -50 mm], [152 mm, -26 mm], [152 mm, 26 mm], [122 mm, 50 mm], [100 mm, 34 mm]]) - circle(r: 108.7 mm), 4 mm), d))
+  // Folha de duas pétalas: segura dois frascos e recolhe pingos.
+  sketch planta on xy(-4 mm) { outline = folha(0 mm) }
+  corpo = extrude(planta, 12 mm)
+  borda = chamfer(edges(corpo.top, corpo.sides), 0.8 mm)
+  sketch dentro on xy(8 mm) { outline = folha(-2 mm) }
+  fundo = cut(dentro, depth: 9.4 mm)
+  // Nervuras de folha centram os frascos.
+  sketch nervura_plano on xy(-2.5 mm) { outline = rect(20 mm, 2 mm, center: [122 mm, 0]) + rect(8 mm, 2 mm, center: [fx + 4 mm, 0]) }
+  nervura = extrude(nervura_plano, 5 mm)
+  // Miolo entre os dois frascos: liga a lingueta ao poste, e a folha aguenta um puxão.
+  sketch miolo_plano on xy(-3 mm) { outline = (rect(50 mm, 58 mm, center: [130 mm, 0]) - repeat(circle(r: 31.2 mm), at: [[fx, -fy], [fx, fy]])) & folha(-1 mm) }
+  miolo = extrude(miolo_plano, 9 mm)
+  // Lingueta entra sob a base e segura a folha no lugar.
+  sketch lingua_plano on xy(-4 mm) { outline = rect(17 mm, 60 mm, center: [102 mm, 0], corner: 3 mm) & circle(r: 110.4 mm) }
+  lingua = extrude(lingua_plano, 3.8 mm)
+  // Encaixe do poste: a mesma folha serve em qualquer andar.
+  sketch copo_plano on xy(-2.6 mm) { outline = circle(d: 20.6 mm, center: [157 mm, 0]) }
+  copo = extrude(copo_plano, 10.6 mm)
+  sketch cima_plano on xy(8 mm) { outline = circle(d: 16.3 mm, center: [157 mm, 0]) }
+  cima = cut(cima_plano, depth: 6.5 mm)
+  sketch baixo_plano on xy(0 mm) { outline = circle(d: 16.3 mm, center: [157 mm, 0]) }
+  baixo = cut(baixo_plano, depth: 5 mm)
+  // Canaleta dos fios das etiquetas, acima da linha dos pingos.
+  sketch canal_plano on xy(8.1 mm) { outline = rect(16 mm, 3.4 mm, center: [113 mm, 4 mm]) + rect(3.4 mm, 25 mm, center: [120 mm, 0]) }
+  canal = cut(canal_plano, depth: 6.7 mm)
+  // Furos cegos onde o leitor do frasco encaixa.
+  furos_leitor = hole(fundo.floor, at: [[fx - 3.5 mm, fy], [fx + 17.5 mm, fy], [fx + 17.5 mm * cos(247.60 deg), -fy + 17.5 mm * sin(247.60 deg)], [fx - 3.5 mm * cos(247.60 deg), -fy - 3.5 mm * sin(247.60 deg)]], d: 4.3 mm, depth: 1.4 mm)
+  frame leitor_a = place(origin: [fx, fy, -1.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame leitor_b = place(origin: [fx, -fy, -1.4 mm], z: [0, 0, 1], x: [cos(247.60 deg), sin(247.60 deg), 0])
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame frascos = place(origin: [fx, fy, -1.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame frascos_b = place(origin: [fx, -fy, -1.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(corpo.bottom, at: [0, 0])
+}

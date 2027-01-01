@@ -1,0 +1,2406 @@
+{
+ "title": "Build it",
+ "about": "Imprimir, comprar e montar por módulos",
+ "show": "build",
+ "format": "4.160",
+ "buy": [
+  {
+   "name": "Filamento {material} branco",
+   "parts": [
+    "base.part",
+    "casca.part",
+    "mesa_torre.part",
+    "pedra.part",
+    "bomba_tampa.part",
+    "rolete.part",
+    "gaveta.part",
+    "caixa_fonte.part"
+   ],
+   "note": "Cerca de {parts.mass as mass} para os dois andares mostrados, sem perdas. Compre 20% a mais.",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "Filamento {material} azul-água translúcido",
+   "parts": [
+    "lago.part",
+    "bandeja.part",
+    "bomba_corpo.part",
+    "torre.part",
+    "pescoco.part",
+    "eixo_garra.part",
+    "bucha.part",
+    "pino_guia.part",
+    "fim_linha.part",
+    "pinhao.part",
+    "lamina.part",
+    "acoplador.part",
+    "rotor.part",
+    "rotor_tampa.part",
+    "leitor.part",
+    "tampa_fonte.part",
+    "grampo_olhar.part"
+   ],
+   "note": "Cerca de {parts.mass as mass} para os dois andares mostrados, sem perdas. Compre 20% a mais.",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "Filamento {material} verde-folha",
+   "parts": [
+    "folha.part",
+    "poste.part",
+    "gomo.part",
+    "bico.part",
+    "broto.part",
+    "ponteira.part",
+    "etiqueta.part"
+   ],
+   "note": "Cerca de {parts.mass as mass} para os dois andares mostrados, sem perdas. Compre 20% a mais.",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "Tubo de silicone alimentício 2 × 4 mm",
+   "note": "Para as 14 bombas do desenho: 9,6 m medidos, 11,7 m já com 20% de sobra. Compre 12 m.\nUm andar cheio (10 bombas): 10 m. Dois andares cheios: 20 m."
+  },
+  {
+   "name": "Parafuso sem cabeça M3 × 5 mm",
+   "count": 2,
+   "note": "Um por andar: trava a lâmina no eixo do motor."
+  },
+  {
+   "name": "Conversor buck 12 V para 5 V, 1 A ou mais",
+   "count": 1
+  },
+  {
+   "name": "Placa perfurada 7 × 9 cm",
+   "count": 2,
+   "note": "Uma, cortada em 60 × 80 mm, para a placa principal. Da outra saem as placas dos andares (40 × 34 mm), as leitoras (45 × 16 mm) e as dos soquetes de espera (30 × 10 mm)."
+  },
+  {
+   "name": "Cabo de força com ficha e terra, H05VV-F 3 × 0,75 mm², pontas soltas",
+   "count": 1,
+   "note": "1,5 m. A ficha da sua tomada, com pino terra. O cabo tem 6 a 8 mm de grossura."
+  },
+  {
+   "name": "Prensa-cabo de nylon PG9, com porca",
+   "count": 1,
+   "note": "Para cabo de 4 a 8 mm. Furo de 15,6 mm."
+  },
+  {
+   "name": "Terminal garfo isolado M3, para fio de 0,75 mm²",
+   "count": 6,
+   "note": "Três para a tomada, dois para os 12 V e um de reserva."
+  },
+  {
+   "name": "Cabo de 12 V com plugue macho 5,5 × 2,1 mm e pontas soltas",
+   "count": 1,
+   "note": "1 m, 18 a 20 AWG, centro positivo. Vai da caixa da fonte até a máquina."
+  },
+  {
+   "name": "Rabicho com jack fêmea 5,5 × 2,1 mm",
+   "count": 1,
+   "note": "30 cm, 18 a 20 AWG, pontas soltas. Vai da placa principal até atrás da máquina."
+  },
+  {
+   "name": "Cabo micro-USB em L",
+   "count": 1,
+   "note": "Opcional. Fica ligado no ESP32, e você regrava sem abrir nada. Plugue com até 11 mm de fundo."
+  },
+  {
+   "name": "Porta-fusível de placa 5 × 20 mm, com fusível de 2,5 A retardado (T)",
+   "count": 1,
+   "note": "Na entrada dos 12 V da placa principal."
+  },
+  {
+   "name": "Cabo chato de 16 vias, passo 1,27 mm",
+   "note": "1,5 m para os dois andares. Cada andar a mais: 60 cm."
+  },
+  {
+   "name": "Plugue IDC fêmea de 16 vias",
+   "count": 6,
+   "note": "Três por andar."
+  },
+  {
+   "name": "Soquete de caixa de 16 vias, 2,54 mm",
+   "count": 7,
+   "note": "Um na placa principal e três por andar."
+  },
+  {
+   "name": "Cabo chato, plugues e soquetes de 10 vias",
+   "note": "Opcional, para as etiquetas: 1 m de cabo, 5 plugues e 6 soquetes."
+  },
+  {
+   "name": "Kit JST-XH de 2, 3 e 4 vias",
+   "count": 1,
+   "note": "Para motores, sensores e chaves. Compre com os contatos já nos fios e não precisa de alicate."
+  },
+  {
+   "name": "Barra de pinos fêmea 2,54 mm",
+   "count": 3,
+   "note": "Soquetes do ESP32 e dos três drivers. Assim eles saem sem ferro de solda."
+  },
+  {
+   "name": "Borne de parafuso de 2 vias, 5,08 mm",
+   "count": 1
+  },
+  {
+   "name": "Abraçadeiras de nylon pequenas",
+   "count": 10
+  },
+  {
+   "name": "Capacitor eletrolítico 100 µF, 35 V",
+   "count": 3,
+   "note": "Um por driver: um por andar e um da torre."
+  },
+  {
+   "name": "Resistor 10 kΩ",
+   "count": 5,
+   "note": "Um por sensor hall, um na linha SIG e um no EN de cada plaquinha leitora."
+  },
+  {
+   "name": "Resistor 4,7 kΩ",
+   "count": 1,
+   "note": "No EN, para 3V3."
+  },
+  {
+   "name": "Kit de resistores 1/4 W, 1%",
+   "count": 1,
+   "note": "Opcional, para as etiquetas. Um valor por sabor: 680 Ω, 1k, 1k5, 2k2, 3k3, 4k7, 6k8, 10k, 15k, 22k, 33k ou 47k."
+  },
+  {
+   "name": "Fita de cobre adesiva 5 mm, 5 m",
+   "count": 1,
+   "note": "Opcional, para os contatos das etiquetas."
+  },
+  {
+   "name": "Fio 28 AWG, em cores",
+   "note": "Opcional, para as etiquetas: 10 m, com um plugue de 3 vias por folha."
+  },
+  {
+   "name": "Fio de silicone 22 AWG e 26 AWG, termorretrátil",
+   "note": "50 cm de 22 AWG e 6 m de 26 AWG, em cores."
+  },
+  {
+   "name": "Cola para PETG, cola instantânea e cola quente"
+  },
+  {
+   "name": "Graxa branca de PTFE ou lítio"
+  },
+  {
+   "name": "Etiquetas à prova d'água e fita crepe"
+  },
+  {
+   "name": "Fita isolante preta",
+   "count": 1,
+   "note": "10 cm no miolo da roda do sensor. Ela quase não devolve infravermelho. Tinta preta fosca também serve."
+  }
+ ],
+ "tools": [
+  "Impressora 3D com mesa de 220 × 220 mm",
+  "Chaves Allen de 1,5, 2 e 2,5 mm",
+  "Chave de fenda pequena",
+  "Ferro de solda",
+  "Alicate de bico liso, para prensar os plugues chatos",
+  "Alicate de terminais",
+  "Multímetro",
+  "Paquímetro",
+  "Tesoura",
+  "Balança de cozinha"
+ ],
+ "inputs": [
+  "9 mm <= rolete.d <= 9.8 mm",
+  "18.6 mm <= bomba_corpo.pista_r <= 19.2 mm",
+  "acoplador.fenda >= lamina.espessura + 1.4 mm",
+  "casca.topo = 144 mm",
+  "nema17.corpo_c <= 43 mm",
+  "fonte.largura = 58 mm",
+  "fonte.comprimento = 85 mm",
+  "fonte.altura = 33 mm"
+ ],
+ "before": [
+  {
+   "title": "Escolha quantos andares fazer",
+   "note": "Comece com o andar de baixo: ele funciona sozinho, com o lago por cima.\nLimite: três andares, 30 essências. Com três, encoste numa parede e prenda o topo nela.\nMais que isso tomba fácil, e faltam furos na ponteira e vias no cabo."
+  },
+  {
+   "title": "Separe o que é de cada andar",
+   "note": "Cinco módulos, montados um de cada vez na bancada: caixa da fonte, bombas, torre, andar e topo.\nUma vez: caixa da fonte com tampa, gaveta com a placa principal, motor da torre, pinhão, bucha, bandeja, gomo, bico, ponteira, broto, lago e fim de linha.\nPor andar: base, casca, mesa, torre, pescoço, motor da bomba, placa do andar, sensor, dois ímãs, 1 a 10 bombas e uma folha com poste para cada dois frascos.\nPor andar de cima, mais: eixo com garra e quatro pinos-guia."
+  },
+  {
+   "title": "Meça os motores e a fonte",
+   "note": "O modelo supõe corpo de {nema17.corpo_c as length} e eixo de {nema17.eixo_c as length}.\nO corpo pode ter até 43 mm.\nEixo diferente: ajuste a lâmina e o pinhão antes de imprimir.\nMeça também a fonte: a caixa da fonte e a tampa dela seguem essas medidas."
+  },
+  {
+   "title": "Confira a mesa da impressora",
+   "note": "Base e casca cabem em 220 × 220 mm, mas sem aba (brim). A casca usa 219 mm: não a gire na mesa.\nImprima só a primeira camada da base e veja se ela não sai da mesa."
+  },
+  {
+   "title": "Vire cada peça para imprimir",
+   "note": "Casca, torre, tampa da bomba, leitor, etiqueta, pino-guia, fim de linha e tampa da caixa da fonte: topo na mesa.\nBico e grampo: deitados de lado. As outras peças: base na mesa.\nSó pedem suporte: os rebaixos rasos no topo da casca, a boca do gomo e o bico."
+  },
+  {
+   "title": "Imprima uma bomba e uma junta",
+   "note": "Imprima uma bomba completa, monte e teste com água: ela fecha só com encaixes.\nImprima também um pino-guia, um pescoço e um eixo com garra.\nO pino rosqueia com a mão e os cliques seguram? Então imprima o resto."
+  },
+  {
+   "title": "Meça o frasco antes de imprimir",
+   "note": "A folha supõe frasco cilíndrico de 250 ml, com até 62 mm de diâmetro e 128 mm de altura com tampa, ou 123 mm se usar a etiqueta.\nUse frasco próprio para alimentos.\nA etiqueta levanta o frasco em 5 mm."
+  },
+  {
+   "title": "Escolha se quer as etiquetas",
+   "note": "Leitores, etiquetas, plaquinha leitora e seus fios são opcionais. Sem eles a máquina funciona igual, e você diz ao aplicativo o que há em cada lugar.\nO sensor infravermelho da torre não depende deles."
+  }
+ ],
+ "steps": [
+  {
+   "title": "Solde a placa principal",
+   "note": "Toda a solda fica na bancada. Dentro da máquina, só plugues.\nO conversor vai embaixo do ESP32: acerte os 5,0 V antes de encaixar o ESP32, com o jumper dos 5 V fora.\nCorte a placa 7 × 9 cm em 60 × 80 mm: soquetes para o ESP32 e o driver, borne dos 12 V e seis plugues com nome.\nANDARES: 16 vias. FRASCOS: 10 vias. TORRE: 4. SENSOR: 3. ZERO e CASCA: 2.\nTORRE: driver com STEP 19 e DIR 18. Os 12 V passam pelo fusível de 2,5 A e vão ao VMOT e ao conversor. Os 5 V do conversor passam por um jumper até o VIN: tire o jumper quando usar USB e 12 V juntos.\nSENSOR: 3V3, GND e GPIO 36. ZERO: GPIO 33 e GND. CASCA: GPIO 27 e LAÇO.\nEN com 4,7 kΩ para 3V3. Una todos os GND.",
+   "moves": [
+    {
+     "on": "placa",
+     "up": "+z"
+    },
+    {
+     "add": "conversor",
+     "on": "placa",
+     "from": "+z"
+    },
+    {
+     "add": "cap[2]",
+     "on": "placa",
+     "from": "+z"
+    },
+    {
+     "add": "esp",
+     "on": "placa",
+     "from": "+z"
+    },
+    {
+     "add": "drv[2]",
+     "on": "placa",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Confira os dois plugues chatos",
+   "note": "Na mesma ordem em todas as placas, contando pelo fio vermelho.\nANDARES, 16 vias: 1 a 3 são 12 V; 4 a 6, GND; 7, 5 V; 8, LAÇO; 9, EN; 10, DIR; 11 a 13, STEP; 14 a 16, HALL.\nPinos: DIR 25, STEP 26, 17 e 16, HALL 32, 35 e 23, cada HALL com 10 kΩ para 3V3.\nFRASCOS, 10 vias: 3V3, GND, S0 a S3 em 13, 14, 21 e 22, SIG em 34 com 10 kΩ para 3V3, e EN em 4, 5 e 15.\nMeça com o multímetro: 12 V e GND não podem apitar entre si.",
+   "show": [
+    "placa"
+   ]
+  },
+  {
+   "title": "Solde as duas placas dos andares",
+   "note": "São iguais: corte duas de 40 × 34 mm.\nENTRA vem de baixo e SAI vai para cima. Cada andar usa o primeiro STEP e o primeiro HALL, e passa os outros uma posição adiante.\nPonha 100 µF entre VMOT e GND, e RST, SLP e M2 em 5 V.\nAntes de encaixar os três drivers, regule 0,50 V no trimpot de cada um: cerca de 1,0 A.",
+   "moves": [
+    {
+     "on": "driver[0]",
+     "up": "+z"
+    },
+    {
+     "add": "drv[0]",
+     "on": "driver[0]",
+     "from": "+z"
+    },
+    {
+     "add": "cap[0]",
+     "on": "driver[0]",
+     "from": "+z"
+    },
+    {
+     "on": "driver[1]",
+     "up": "+z"
+    },
+    {
+     "add": "drv[1]",
+     "on": "driver[1]",
+     "from": "+z"
+    },
+    {
+     "add": "cap[1]",
+     "on": "driver[1]",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Passe os cabos na caixa da fonte",
+   "note": "NADA ligado na parede. Se nunca mexeu com 230 V, peça a um eletricista.\nPonha o prensa-cabo no furo da ponta e aperte a porca por dentro. Passe o cabo da tomada e deixe 1 cm de capa para dentro.\nAperte a porca de fora até a capa não escorregar: puxe com força. Quem segura o cabo é a capa, nunca os fios.",
+   "moves": [
+    {
+     "on": "caixa_fonte",
+     "up": "+z"
+    },
+    {
+     "add": "prensa",
+     "on": "caixa_fonte",
+     "from": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "add": "porca_pg",
+     "on": "caixa_fonte",
+     "from": "+z",
+     "slide": [
+      "8 mm",
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ponha a fonte e ligue os fios",
+   "note": "Meça antes a sua fonte: o desenho supõe {fonte.comprimento as length} de comprimento, {fonte.largura as length} de largura e {fonte.altura as length} de altura. Outra medida: mude na caixa e na tampa.\nGarfos bem prensados em todos os fios. Marrom no L, azul no N, verde e amarelo no ⏚. O fio terra fica 2 cm mais longo: num puxão, ele é o último a soltar.\nDo outro lado da divisória: vermelho no +V, preto no -V. Prenda o cabo de 12 V na orelha com uma abraçadeira.\nPuxe cada fio: nenhum pode sair. Confira se a chavinha 115/230, quando existe, está na tensão da sua tomada.\nMeça com tudo fora da tomada: menos de 1 Ω entre o pino terra da ficha e a carcaça da fonte.",
+   "moves": [
+    {
+     "add": "fonte",
+     "on": "caixa_fonte",
+     "from": "+z"
+    },
+    {
+     "add": "cabo_forca",
+     "on": "fonte",
+     "from": "+z"
+    },
+    {
+     "add": "cabo_12v",
+     "on": "fonte",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Feche a caixa da fonte",
+   "note": "A aba da tampa entra na caixa, e quatro calços seguram a fonte por cima.\nQuatro M3 × 10. Quatro pés de borracha embaixo.\nSó abra de novo com o cabo fora da tomada.",
+   "moves": [
+    {
+     "add": "tampa_fonte",
+     "on": "caixa_fonte",
+     "from": "+z"
+    },
+    {
+     "add": "m_caixa[0]",
+     "on": "tampa_fonte",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "m_caixa[1]",
+     "on": "tampa_fonte",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "m_caixa[2]",
+     "on": "tampa_fonte",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "m_caixa[3]",
+     "on": "tampa_fonte",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "on": "caixa_fonte",
+     "up": "-z"
+    },
+    {
+     "add": "pe_caixa[0]",
+     "on": "caixa_fonte",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "add": "pe_caixa[1]",
+     "on": "caixa_fonte",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "add": "pe_caixa[2]",
+     "on": "caixa_fonte",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "add": "pe_caixa[3]",
+     "on": "caixa_fonte",
+     "from": "-z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Teste a fonte sozinha",
+   "note": "Peça a um eletricista para conferir a caixa antes da primeira vez. Use tomada com terra e protegida pelo diferencial do quadro.\nCom a caixa fechada, ligue na parede e meça no plugue: 12 V, positivo no centro.\nDeixe ligada meia hora. A caixa pode ficar morna; se não der para manter a mão, tire da parede e procure a causa.\nNão a cubra, e deixe-a atrás da máquina, longe da água.",
+   "show": [
+    "caixa_fonte",
+    "tampa_fonte"
+   ]
+  },
+  {
+   "title": "Encaixe a placa na gaveta",
+   "note": "Incline a placa, enfie a borda da esquerda sob as duas abas e deite: ela cai atrás de dois ressaltos. Não leva parafuso.\nRabicho: vermelho no + e preto no - do borne azul. Os fios contornam o canto da placa. Prenda a capa na orelha com uma abraçadeira.\nOpcional: ligue o cabo micro-USB em L no ESP32 e prenda na outra orelha.",
+   "moves": [
+    {
+     "on": "gaveta",
+     "up": "+z"
+    },
+    {
+     "add": "placa",
+     "on": "gaveta",
+     "from": "+z",
+     "by": "snap"
+    },
+    {
+     "add": "rabicho",
+     "on": "placa",
+     "from": "+z"
+    },
+    {
+     "add": "cabo_usb",
+     "on": "placa",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Acerte os 5 volts",
+   "note": "ESP32 e drivers fora dos soquetes, jumper dos 5 V fora.\nLigue o plugue da fonte no rabicho e meça 12 V no borne azul.\nGire o trimpot do conversor até ler 5,0 V na saída dele.\nTire da parede. Só agora ponha o jumper e encaixe os módulos.",
+   "show": [
+    "placa",
+    "rabicho"
+   ]
+  },
+  {
+   "title": "Encaixe o rolamento na bomba",
+   "note": "Aperte o 608 até o fundo, com o polegar.\nEle deve girar livre.",
+   "moves": [
+    {
+     "on": "bomba[0].corpo",
+     "up": "-z"
+    },
+    {
+     "add": "bomba[0].rolamento",
+     "on": "bomba[0].corpo",
+     "from": "-z",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Encaixe o acoplador e o rotor",
+   "note": "Passe o eixo pelo rolamento, por trás da bomba.\nAlinhe as faces planas e aperte o rotor até as travas estalarem.\nNão vai parafuso nem porca.",
+   "moves": [
+    {
+     "add": "bomba[0].acoplador",
+     "on": "bomba[0].rolamento",
+     "from": "+z"
+    },
+    {
+     "add": "bomba[0].rotor",
+     "on": "bomba[0].acoplador",
+     "from": "-z",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Ponha os roletes nos eixos",
+   "note": "Uma gota bem pequena de graxa em cada eixo. Limpe a sobra: graxa não pode encostar na mangueira.\nOs quatro devem girar soltos.",
+   "moves": [
+    {
+     "add": "bomba[0].roletes",
+     "on": "bomba[0].rotor",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Passe a mangueira pela bomba",
+   "note": "É uma mangueira só, sem emenda: do fundo do frasco, pela bomba, até o bico.\nCorte já com 20% de sobra. Andar de baixo, bombas 1 a 10: 80, 80, 90, 95, 95, 100, 95, 90, 85 e 80 cm.\nAndar de cima, bombas 1, 2, 9 e 10: 65, 65, 70 e 65 cm.\nDeixe 35 cm para fora em ENTRA, que é o lado do frasco. Deite o resto em volta do rotor, girando-o com a mão.\nA primeira dose enche a mangueira: de 2,5 a 3,1 ml ficam nela.",
+   "moves": [
+    {
+     "add": "mang_a1",
+     "on": "bomba[0].corpo",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Feche a tampa: ela trava a mangueira",
+   "note": "Ponha o segundo disco. Passe a ponta livre pelo rasgo SAI da tampa e aperte a tampa nos dois pinos.\nAo fechar, um pé morde a mangueira em ENTRA e uma cunha a prende em SAI.\nPuxe os dois lados: ela não pode escorregar.\nMergulhe a ponta ENTRA em água e gire no sentido da seta: a água sai por SAI e não volta.\nSe escorregar, aumente o aperto em 0,2 mm. Se a água não passar, diminua.",
+   "moves": [
+    {
+     "add": "bomba[0].disco",
+     "on": "bomba[0].rotor",
+     "from": "-z"
+    },
+    {
+     "add": "bomba[0].tampa",
+     "on": "bomba[0].corpo",
+     "from": "-z",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Monte e marque as outras bombas",
+   "note": "Todas são iguais e giram no mesmo sentido.\nCada andar aceita de 1 a 10: complete depois.\nMarque cada tubo SAI com o andar e a essência.",
+   "show": [
+    "bomba[0].corpo"
+   ]
+  },
+  {
+   "title": "Prenda os motores na torre de baixo",
+   "note": "Os dois motores entram por cima, com o fio para o centro.\nAperte oito M3 × 8 escareados, rentes à face.\nCada motor termina num plugue de 4 vias. Se o seu veio com outro, troque a ponta agora.",
+   "moves": [
+    {
+     "on": "torre[0]",
+     "up": "-z"
+    },
+    {
+     "add": "motor_t",
+     "on": "torre[0]",
+     "from": "+z"
+    },
+    {
+     "add": "motor_b[0]",
+     "on": "torre[0]",
+     "from": "+z"
+    },
+    {
+     "add": "m_mt",
+     "on": "torre[0]",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "m_mb[0]",
+     "on": "torre[0]",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "m_mb[1]",
+     "on": "torre[0]",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "m_mb[2]",
+     "on": "torre[0]",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "m_mb[3]",
+     "on": "torre[0]",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "eixo_t",
+     "on": "motor_t",
+     "from": "-z"
+    },
+    {
+     "add": "eixo_b[0]",
+     "on": "motor_b[0]",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Cole o sensor e os ímãs",
+   "note": "Ache o polo que aciona o sensor hall, com 5 V, antes de colar.\nCole os dois ímãs com esse MESMO polo para fora, rentes ao disco.\nCole o sensor no rebaixo da torre, com a face marcada para o disco.\nO sensor leva três fios de 15 cm e um plugue de 3 vias.",
+   "moves": [
+    {
+     "add": "hall[0]",
+     "on": "torre[0]",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "add": "imas[0]",
+     "on": "lamina[0]",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "imas[1]",
+     "on": "lamina[0]",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Ponha a lâmina e o pinhão",
+   "note": "Encaixe a lâmina até o fundo e trave com o M3 sem cabeça na face plana do eixo.\nAperte o pinhão no outro motor até ficar a 4,7 mm da face.",
+   "moves": [
+    {
+     "add": "lamina[0]",
+     "on": "motor_b[0]",
+     "from": "-z"
+    },
+    {
+     "add": "pinhao",
+     "on": "motor_t",
+     "from": "-z",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Deslize a placa no pescoço de baixo",
+   "note": "Ela corre nos trilhos, sem parafuso, com os plugues para o centro. Depois o motor não a deixa sair.",
+   "moves": [
+    {
+     "on": "pescoco[0]",
+     "up": "+z"
+    },
+    {
+     "add": "driver[0]",
+     "on": "pescoco[0]",
+     "from": [
+      0.9659,
+      0.2588,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Aparafuse o pescoço na torre de baixo",
+   "note": "Quatro M3 × 10 escareados: dois perto do centro e dois no braço.\nEles dobram a espessura do braço que segura o motor.",
+   "moves": [
+    {
+     "on": "torre[0]",
+     "up": "+z"
+    },
+    {
+     "add": "pescoco[0]",
+     "on": "torre[0]",
+     "from": "+z"
+    },
+    {
+     "add": "m_pescoco[0]",
+     "on": "pescoco[0]",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "m_pescoco[1]",
+     "on": "pescoco[0]",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "m_pescoco[2]",
+     "on": "pescoco[0]",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "m_pescoco[3]",
+     "on": "pescoco[0]",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Plugue os cabos da torre",
+   "note": "Prense antes os plugues do cabo chato, com um alicate de bico liso. O fio vermelho fica sempre no pino 1.\nCabo de ligação, 40 cm, com plugue nas duas pontas: passe uma ponta pela janela e ligue em ENTRA. A outra desce pelo centro.\nCabo de espera, 20 cm, com plugue de um lado e soquete do outro: ligue em SAI e deixe o soquete no alto do pescoço.\nLigue o motor da bomba e o sensor. O cabo do motor da torre desce pelo centro.",
+   "moves": [
+    {
+     "add": "chicote_a",
+     "on": "torre[0]",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Cole a chave de zero",
+   "note": "Solde dois fios de 40 cm, em C e NO, e crimpe as pontas.\nCole no rebaixo da frente, alavanca para cima e a ponta dela para o lado da bomba 1.\nPasse os fios pelo furo ao lado e só então clique as pontas no plugue de 2 vias. A ordem não importa.",
+   "moves": [
+    {
+     "on": "mesa[0]",
+     "up": "+z"
+    },
+    {
+     "add": "chave_z",
+     "on": "mesa[0]",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Regule o sensor infravermelho",
+   "note": "Corte 9 cm de fita isolante preta com 11 mm de largura e enrole no miolo da roda da bucha, por dentro dos dentes.\nEntorte as duas lâmpadas do HW-201 até ficarem em pé na placa, lado a lado, e os três pinos para o mesmo lado.\nFaça um cabo de 3 fios e 40 cm: soquete de pinos no módulo, plugue SENSOR na outra ponta. Não vai resistor.\nSegure o módulo a 10 mm da roda: a luz dele tem de acender no dente e apagar no vão. Deixe o trimpot no meio dessa faixa.\nRegule agora: depois de montado, o trimpot fica escondido.",
+   "show": [
+    "sensor_ir",
+    "bucha"
+   ]
+  },
+  {
+   "title": "Encaixe a torre e a bucha",
+   "note": "Pouca graxa na pista e no mancal. Passe os dois cabos pelo mancal e desça a torre com o braço longe da frente, girando até os dentes casarem.\nA bucha tem uma fenda: abrace os fios com ela, por baixo, e suba. Assim os plugues ficam prontos desde a bancada.\nAperte dois M3 × 8, um de cada lado do pescoço.\nA torre deve girar com um dedo e parar no batente dos dois lados da frente, sem tocar a casca.",
+   "moves": [
+    {
+     "add": "torre[0]",
+     "on": "mesa[0]",
+     "from": "+z"
+    },
+    {
+     "add": "bucha",
+     "on": "mesa[0]",
+     "from": "-z"
+    },
+    {
+     "add": "m_eixo[0]",
+     "on": "pescoco[0]",
+     "from": [
+      -0.2588,
+      0.9659,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "m_eixo[1]",
+     "on": "pescoco[0]",
+     "from": [
+      0.2588,
+      -0.9659,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Prepare a base de baixo",
+   "note": "Cole os seis pés por baixo.\nCole a chave da casca no apoio da frente, alavanca para cima.\nDesça o sensor infravermelho em pé, com as lâmpadas em cima e viradas para o centro. Só encaixa.\nOpcional, para as etiquetas: a leitora desce em pé nos dois rasgos do outro lado do poço. Deite os fios das folhas nos sulcos do piso, suba pelas calhas e ligue na ordem das bombas: os canais 0 a 9 são as bombas 1 a 10.",
+   "moves": [
+    {
+     "on": "base[0]",
+     "up": "-z"
+    },
+    {
+     "add": "pe[0]",
+     "on": "base[0]",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "add": "pe[1]",
+     "on": "base[0]",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "add": "pe[2]",
+     "on": "base[0]",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "add": "pe[3]",
+     "on": "base[0]",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "add": "pe[4]",
+     "on": "base[0]",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "add": "pe[5]",
+     "on": "base[0]",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "on": "base[0]",
+     "up": "+z"
+    },
+    {
+     "add": "chave_c",
+     "on": "base[0]",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "sensor_ir",
+     "on": "base[0]",
+     "from": "+z"
+    },
+    {
+     "add": "leitora[0]",
+     "on": "base[0]",
+     "from": "+z"
+    },
+    {
+     "add": "fios_a",
+     "on": "leitora[0]",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Encaixe as bombas de baixo",
+   "note": "Cada bomba desce no trilho da borda e num pino do fundo, sem parafuso.\nFenda alinhada de lado para o centro, para a lâmina passar.\nO tubo SAI deita numa raia dos pentes do piso e vai até a porta da frente, metade por cada lado.\nO tubo ENTRA encaixa no rasgo da borda.",
+   "moves": [
+    {
+     "add": "bomba[0]",
+     "on": "base[0]",
+     "from": "+z"
+    },
+    {
+     "add": "bomba[1]",
+     "on": "base[0]",
+     "from": "+z"
+    },
+    {
+     "add": "bomba[2]",
+     "on": "base[0]",
+     "from": "+z"
+    },
+    {
+     "add": "bomba[3]",
+     "on": "base[0]",
+     "from": "+z"
+    },
+    {
+     "add": "bomba[4]",
+     "on": "base[0]",
+     "from": "+z"
+    },
+    {
+     "add": "bomba[5]",
+     "on": "base[0]",
+     "from": "+z"
+    },
+    {
+     "add": "bomba[6]",
+     "on": "base[0]",
+     "from": "+z"
+    },
+    {
+     "add": "bomba[7]",
+     "on": "base[0]",
+     "from": "+z"
+    },
+    {
+     "add": "bomba[8]",
+     "on": "base[0]",
+     "from": "+z"
+    },
+    {
+     "add": "bomba[9]",
+     "on": "base[0]",
+     "from": "+z"
+    },
+    {
+     "add": "mang_a2",
+     "on": "base[0]",
+     "from": "+z"
+    },
+    {
+     "add": "mang_a3",
+     "on": "base[0]",
+     "from": "+z"
+    },
+    {
+     "add": "mang_a4",
+     "on": "base[0]",
+     "from": "+z"
+    },
+    {
+     "add": "mang_a5",
+     "on": "base[0]",
+     "from": "+z"
+    },
+    {
+     "add": "mang_a6",
+     "on": "base[0]",
+     "from": "+z"
+    },
+    {
+     "add": "mang_a7",
+     "on": "base[0]",
+     "from": "+z"
+    },
+    {
+     "add": "mang_a8",
+     "on": "base[0]",
+     "from": "+z"
+    },
+    {
+     "add": "mang_a9",
+     "on": "base[0]",
+     "from": "+z"
+    },
+    {
+     "add": "mang_a10",
+     "on": "base[0]",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Feche o poço com a mesa",
+   "note": "Alinhe antes todas as fendas e a lâmina, de lado para o centro.\nDesça a mesa com a chave de zero para a frente: a lâmina entra na fenda da bomba de baixo.\nAperte três M3 × 16, girando a torre para alcançá-los.\nOs cinco cabos ficam pendurados no poço: eles saem por baixo, pela janela.",
+   "moves": [
+    {
+     "add": "mesa[0]",
+     "on": "base[0]",
+     "from": "+z"
+    },
+    {
+     "add": "m_mesa[0]",
+     "on": "mesa[0]",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "m_mesa[1]",
+     "on": "mesa[0]",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "m_mesa[2]",
+     "on": "mesa[0]",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Teste a volta da torre",
+   "note": "Gire com a mão: a lâmina atravessa as dez fendas sem raspar.\nSe raspar, alinhe a fenda daquela bomba.",
+   "show": [
+    "torre[0]"
+   ]
+  },
+  {
+   "title": "Vista a casca do andar de baixo",
+   "note": "Desça reto, com a concha para a frente; os tubos ENTRA saem pelos arcos.\nAperte cada tubo no trilho da casca, com o dedo.\nAperte dois M3 × 8 escareados, um de cada lado, perto da borda de baixo.",
+   "moves": [
+    {
+     "add": "casca[0]",
+     "on": "base[0]",
+     "from": "+z"
+    },
+    {
+     "add": "m_casca[0]",
+     "on": "casca[0]",
+     "from": [
+      0.9986,
+      0.0523,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "m_casca[1]",
+     "on": "casca[0]",
+     "from": [
+      -0.9986,
+      -0.0523,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Plugue e feche a gaveta",
+   "note": "Fora da tomada. Deite o andar de lado sobre um pano, com a janela virada para você e a gaveta ao lado.\nLigue os seis plugues pelo nome: ANDARES, TORRE, SENSOR, ZERO, CASCA e, com etiquetas, FRASCOS. Nenhum entra ao contrário.\nDobre a sobra dos cabos no vão da frente da gaveta e prenda nas duas orelhas com uma abraçadeira. Fio solto na frente das lâmpadas engana o sensor.\nFeche a gaveta sem morder fio e aperte três M3 × 10. Ponha o andar em pé: os dois cabos saem por trás, entre os pés.\nPara mexer na placa depois, são só esses três parafusos.",
+   "moves": [
+    {
+     "add": "cabos_poco",
+     "on": "placa",
+     "from": "+z"
+    },
+    {
+     "on": "base[0]",
+     "up": "-z"
+    },
+    {
+     "add": "gaveta",
+     "on": "base[0]",
+     "from": "-z"
+    },
+    {
+     "add": "m_gaveta[0]",
+     "on": "gaveta",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "m_gaveta[1]",
+     "on": "gaveta",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "m_gaveta[2]",
+     "on": "gaveta",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Encaixe a bandeja e o bambu",
+   "note": "Levante um pouco a frente e empurre a lingueta da bandeja para baixo da base: dois ressaltos caem em duas covinhas. Sem parafuso.\nEncaixe o gomo na bandeja e o bico nele, até os botões estalarem.",
+   "moves": [
+    {
+     "on": "base[0]",
+     "up": "+z"
+    },
+    {
+     "add": "bandeja",
+     "on": "base[0]",
+     "from": "-z"
+    },
+    {
+     "add": "gomo",
+     "on": "bandeja",
+     "from": "+z",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "bico",
+     "on": "gomo",
+     "from": "+z",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Leve os tubos até a ponteira",
+   "note": "Junte as pontas com fita e suba o feixe por dentro do bambu.\nCada tubo entra num furo da ponteira, 3 mm para fora, na ordem das essências.\nA ponteira só encaixa, sem cola: sai quando você mexer nos andares.",
+   "moves": [
+    {
+     "add": "ponteira",
+     "on": "bico",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      "-40 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Encaixe as folhas de baixo",
+   "note": "Encha cada folha com 5 mm de água por uma hora. Se pingar, imprima com mais paredes.\nElas ficam na mesa. Empurre a lingueta para baixo da base e deite os fios da etiqueta no canal.\nO cabo de 12 V sai atrás, à direita, no vão entre duas folhas.",
+   "moves": [
+    {
+     "add": "folha[0]",
+     "on": "base[0]",
+     "from": [
+      0.866,
+      -0.5,
+      0
+     ]
+    },
+    {
+     "add": "folha[1]",
+     "on": "base[0]",
+     "from": [
+      0.866,
+      0.5,
+      0
+     ]
+    },
+    {
+     "add": "folha[2]",
+     "on": "base[0]",
+     "from": [
+      0.0,
+      1.0,
+      0
+     ]
+    },
+    {
+     "add": "folha[3]",
+     "on": "base[0]",
+     "from": [
+      -0.866,
+      0.5,
+      0
+     ]
+    },
+    {
+     "add": "folha[4]",
+     "on": "base[0]",
+     "from": [
+      -0.866,
+      -0.5,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Encaixe os leitores de baixo",
+   "note": "Opcional. Cole a fita nas duas linguetas, com um pingo de solda de 0,7 mm na ponta.\nSolde ali os fios e deite-os na canaleta. Cubra a solda com cola quente.\nO leitor encaixa em dois furos rasos da folha. A lingueta deve ceder e voltar.",
+   "moves": [
+    {
+     "add": "leitor[0]",
+     "on": "folha[0]",
+     "from": "+z"
+    },
+    {
+     "add": "contatos[0]",
+     "on": "leitor[0]",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "leitor[1]",
+     "on": "folha[0]",
+     "from": "+z"
+    },
+    {
+     "add": "contatos[1]",
+     "on": "leitor[1]",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "leitor[2]",
+     "on": "folha[1]",
+     "from": "+z"
+    },
+    {
+     "add": "contatos[2]",
+     "on": "leitor[2]",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "leitor[3]",
+     "on": "folha[1]",
+     "from": "+z"
+    },
+    {
+     "add": "contatos[3]",
+     "on": "leitor[3]",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "leitor[4]",
+     "on": "folha[2]",
+     "from": "+z"
+    },
+    {
+     "add": "contatos[4]",
+     "on": "leitor[4]",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "leitor[5]",
+     "on": "folha[2]",
+     "from": "+z"
+    },
+    {
+     "add": "contatos[5]",
+     "on": "leitor[5]",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "leitor[6]",
+     "on": "folha[3]",
+     "from": "+z"
+    },
+    {
+     "add": "contatos[6]",
+     "on": "leitor[6]",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "leitor[7]",
+     "on": "folha[3]",
+     "from": "+z"
+    },
+    {
+     "add": "contatos[7]",
+     "on": "leitor[7]",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "leitor[8]",
+     "on": "folha[4]",
+     "from": "+z"
+    },
+    {
+     "add": "contatos[8]",
+     "on": "leitor[8]",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "leitor[9]",
+     "on": "folha[4]",
+     "from": "+z"
+    },
+    {
+     "add": "contatos[9]",
+     "on": "leitor[9]",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Ponha postes e folhas de cima",
+   "note": "Os postes entram no olho das folhas de baixo.\nDeite a lingueta de cada folha no rebaixo do topo da casca.\nUm poste por folha: sem ele a folha não deve levar frascos.",
+   "moves": [
+    {
+     "add": "poste[0]",
+     "on": "folha[0]",
+     "from": "+z"
+    },
+    {
+     "add": "poste[1]",
+     "on": "folha[4]",
+     "from": "+z"
+    },
+    {
+     "add": "folha[5]",
+     "on": "casca[0]",
+     "from": "+z"
+    },
+    {
+     "add": "folha[6]",
+     "on": "casca[0]",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Encaixe os leitores de cima",
+   "note": "Opcional. Cole a fita nas duas linguetas, com um pingo de solda de 0,7 mm na ponta.\nSolde ali os fios e deite-os na canaleta. Cubra a solda com cola quente.\nO leitor encaixa em dois furos rasos da folha. A lingueta deve ceder e voltar.",
+   "moves": [
+    {
+     "add": "leitor[10]",
+     "on": "folha[5]",
+     "from": "+z"
+    },
+    {
+     "add": "contatos[10]",
+     "on": "leitor[10]",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "leitor[11]",
+     "on": "folha[5]",
+     "from": "+z"
+    },
+    {
+     "add": "contatos[11]",
+     "on": "leitor[11]",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "leitor[12]",
+     "on": "folha[6]",
+     "from": "+z"
+    },
+    {
+     "add": "contatos[12]",
+     "on": "leitor[12]",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "leitor[13]",
+     "on": "folha[6]",
+     "from": "+z"
+    },
+    {
+     "add": "contatos[13]",
+     "on": "leitor[13]",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Monte a torre de cima",
+   "note": "Igual à de baixo, só com o motor da ponta e sem pinhão.\nQuatro M3 × 8 no motor. Mesmo polo dos ímãs para fora.\nDeslize a placa no pescoço e aperte quatro M3 × 10.",
+   "moves": [
+    {
+     "on": "torre[1]",
+     "up": "-z"
+    },
+    {
+     "add": "motor_b[1]",
+     "on": "torre[1]",
+     "from": "+z"
+    },
+    {
+     "add": "m_mb[4]",
+     "on": "torre[1]",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "m_mb[5]",
+     "on": "torre[1]",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "m_mb[6]",
+     "on": "torre[1]",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "m_mb[7]",
+     "on": "torre[1]",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "eixo_b[1]",
+     "on": "motor_b[1]",
+     "from": "-z"
+    },
+    {
+     "add": "hall[1]",
+     "on": "torre[1]",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "add": "imas[2]",
+     "on": "lamina[1]",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "imas[3]",
+     "on": "lamina[1]",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "lamina[1]",
+     "on": "motor_b[1]",
+     "from": "-z"
+    },
+    {
+     "on": "pescoco[1]",
+     "up": "+z"
+    },
+    {
+     "add": "driver[1]",
+     "on": "pescoco[1]",
+     "from": [
+      0.9659,
+      0.2588,
+      0
+     ]
+    },
+    {
+     "on": "torre[1]",
+     "up": "+z"
+    },
+    {
+     "add": "pescoco[1]",
+     "on": "torre[1]",
+     "from": "+z"
+    },
+    {
+     "add": "m_pescoco[4]",
+     "on": "pescoco[1]",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "m_pescoco[5]",
+     "on": "pescoco[1]",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "m_pescoco[6]",
+     "on": "pescoco[1]",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "m_pescoco[7]",
+     "on": "pescoco[1]",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Monte a base de cima",
+   "note": "Rosqueie quatro pinos-guia por baixo.\nA leitora deste andar fica em pé no berço do poço. Deite os fios das folhas nos sulcos do piso e suba pelas calhas até ela. Depois, as bombas. Os tubos SAI saem todos pela porta da frente.",
+   "moves": [
+    {
+     "on": "base[1]",
+     "up": "-z"
+    },
+    {
+     "add": "pino_guia[0]",
+     "on": "base[1]",
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "pino_guia[1]",
+     "on": "base[1]",
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "pino_guia[2]",
+     "on": "base[1]",
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "pino_guia[3]",
+     "on": "base[1]",
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "on": "base[1]",
+     "up": "+z"
+    },
+    {
+     "add": "fios_b",
+     "on": "base[1]",
+     "from": "+z"
+    },
+    {
+     "add": "leitora[1]",
+     "on": "base[1]",
+     "from": "+z"
+    },
+    {
+     "add": "bomba[10]",
+     "on": "base[1]",
+     "from": "+z"
+    },
+    {
+     "add": "bomba[11]",
+     "on": "base[1]",
+     "from": "+z"
+    },
+    {
+     "add": "bomba[12]",
+     "on": "base[1]",
+     "from": "+z"
+    },
+    {
+     "add": "bomba[13]",
+     "on": "base[1]",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Ponha a torre e feche o poço",
+   "note": "Mesma graxa. Neste andar não há chave de zero nem sensor infravermelho.\nAlinhe as fendas e a lâmina, de lado para o centro, e aperte três M3 × 16.",
+   "moves": [
+    {
+     "on": "mesa[1]",
+     "up": "+z"
+    },
+    {
+     "add": "torre[1]",
+     "on": "mesa[1]",
+     "from": "+z"
+    },
+    {
+     "add": "mesa[1]",
+     "on": "base[1]",
+     "from": "+z"
+    },
+    {
+     "add": "m_mesa[3]",
+     "on": "mesa[1]",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "m_mesa[4]",
+     "on": "mesa[1]",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "m_mesa[5]",
+     "on": "mesa[1]",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Passe a fita e suba o eixo com garra",
+   "note": "Passe a fita de ligação pelo eixo ainda sem o plugue de baixo, e então prense o plugue. É o único que se prensa aqui.\nO eixo sobe por baixo da base até o pescoço. Aperte dois M3 × 8 de lado.\nTorre e garra giram juntas, sem folga.\nPlugue ENTRA, SAI, motor e sensor, como na torre de baixo.",
+   "moves": [
+    {
+     "add": "chicote_b",
+     "on": "pescoco[1]",
+     "from": "+z"
+    },
+    {
+     "add": "eixo_garra",
+     "on": "base[1]",
+     "from": "-z"
+    },
+    {
+     "add": "m_eixo[2]",
+     "on": "pescoco[1]",
+     "from": [
+      -0.2588,
+      0.9659,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "m_eixo[3]",
+     "on": "pescoco[1]",
+     "from": [
+      0.2588,
+      -0.9659,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Vista a casca do andar de cima",
+   "note": "Desça reto, com a concha para a frente; os tubos ENTRA saem pelos arcos.\nAperte dois M3 × 8 escareados, um de cada lado, perto da borda de baixo.",
+   "moves": [
+    {
+     "add": "casca[1]",
+     "on": "base[1]",
+     "from": "+z"
+    },
+    {
+     "add": "m_casca[2]",
+     "on": "casca[1]",
+     "from": [
+      0.9986,
+      0.0523,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "m_casca[3]",
+     "on": "casca[1]",
+     "from": [
+      -0.9986,
+      -0.0523,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Plugue e empilhe o andar",
+   "note": "Fora da tomada. Um segura o andar, o outro liga a fita no soquete que espera no alto do pescoço de baixo. Só entra de um jeito.\nDeite o par de plugues no copo do pescoço. Com etiquetas, ligue também o cabo de 10 vias: ele sai do poço pelo rasgo da frente, no alto da parede, e sobe por dentro do bambu.\nDesça com os quatro pinos nos copos: ele para 6 mm acima. Pelo furo do topo, gire a garra até ela cair no lugar. Só há uma posição.\nAperte dois M3 × 8 por fora. Só levante a máquina pela base de baixo, sem frascos.",
+   "moves": [
+    {
+     "add": "conector",
+     "on": "pescoco[0]",
+     "from": "+z"
+    },
+    {
+     "add": "base[1]",
+     "on": "casca[0]",
+     "from": "+z"
+    },
+    {
+     "add": "m_junta[0]",
+     "on": "casca[0]",
+     "from": [
+      1,
+      0,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "m_junta[1]",
+     "on": "casca[0]",
+     "from": [
+      -1,
+      0,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Passe os tubos do andar novo",
+   "note": "O feixe entra no bambu pela abertura de trás e desce até a ponteira. Cada tubo vai no furo da sua essência.\nFeche com o broto. Para um terceiro andar, troque o broto por um gomo de 138 mm.",
+   "moves": [
+    {
+     "add": "mang_b1",
+     "on": "bico",
+     "from": "-z"
+    },
+    {
+     "add": "mang_b2",
+     "on": "bico",
+     "from": "-z"
+    },
+    {
+     "add": "mang_b9",
+     "on": "bico",
+     "from": "-z"
+    },
+    {
+     "add": "mang_b10",
+     "on": "bico",
+     "from": "-z"
+    },
+    {
+     "add": "broto",
+     "on": "bico",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Ponha o fim de linha no topo",
+   "note": "Solde dois fios de 12 cm na microchave, em C e NO. Na outra ponta de cada fio, um contato solto do kit JST, coberto com termorretrátil: eles entram nos pinos 8 (LAÇO) e 9 (EN) do soquete que ficou livre. Os dois pinos ficam em diagonal, por isso um plugue de 2 vias não serve.\nO suporte só encaixa. Para somar um andar, tire esses dois contatos e ligue a fita nova no lugar.\nSem o lago, o laço abre e os drivers devem desligar.",
+   "moves": [
+    {
+     "add": "chave_f",
+     "on": "fim_linha",
+     "from": "+z"
+    },
+    {
+     "add": "fim_linha",
+     "on": "pescoco[1]",
+     "from": "+z",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Monte o lago e as pedras",
+   "note": "Rosqueie cinco pinos-guia por baixo, com a mão: quatro na borda e um no centro.\nO do centro aperta a chave.\nEmpilhe e cole as pedras. Pedras de verdade também servem.",
+   "moves": [
+    {
+     "on": "lago",
+     "up": "-z"
+    },
+    {
+     "add": "pino_guia[4]",
+     "on": "lago",
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "pino_guia[5]",
+     "on": "lago",
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "pino_guia[6]",
+     "on": "lago",
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "pino_guia[7]",
+     "on": "lago",
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "pino_guia[8]",
+     "on": "lago",
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "on": "lago",
+     "up": "+z"
+    },
+    {
+     "add": "pedra_a",
+     "on": "lago",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "pedra_b",
+     "on": "pedra_a",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "pedra_c",
+     "on": "pedra_b",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "pedra_d",
+     "on": "lago",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Feche a máquina com o lago",
+   "note": "É a mesma junta dos andares: dois M3 × 8 por fora.",
+   "moves": [
+    {
+     "add": "lago",
+     "on": "casca[1]",
+     "from": "+z"
+    },
+    {
+     "add": "m_junta[2]",
+     "on": "casca[1]",
+     "from": [
+      1,
+      0,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "m_junta[3]",
+     "on": "casca[1]",
+     "from": [
+      -1,
+      0,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Para olhar por dentro: o grampo",
+   "note": "Sem o lago, a chave do topo abre e a máquina para: assim ninguém põe a mão na lâmina girando.\nQuer ver funcionando? Tire o lago, encaixe o grampo nos dois furos do suporte do topo, e ele segura a chave apertada.\nO que fica descoberto é 12 V e peça girando: olhe, mas não ponha a mão. Prenda o cabelo e tire criança de perto.\nA alça passa da altura do lago: a máquina só fecha depois que você tira o grampo.",
+   "moves": [
+    {
+     "add": "grampo",
+     "on": "caixa_fonte",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Monte as etiquetas dos sabores",
+   "note": "Opcional. Um valor de resistor para cada sabor: anote na tampa.\nDeite o resistor na cova e passe as pernas pelos dois furos.\nCole os dois anéis de fita de cobre por baixo e solde uma perna em cada um.\nMeça entre os anéis: deve dar o valor do resistor.",
+   "moves": [
+    {
+     "on": "etiqueta[0]",
+     "up": "+z"
+    },
+    {
+     "add": "resistor[0]",
+     "on": "etiqueta[0]",
+     "from": "+z"
+    },
+    {
+     "add": "resistor[1]",
+     "on": "etiqueta[1]",
+     "from": "+z"
+    },
+    {
+     "add": "resistor[2]",
+     "on": "etiqueta[2]",
+     "from": "+z"
+    },
+    {
+     "add": "resistor[3]",
+     "on": "etiqueta[3]",
+     "from": "+z"
+    },
+    {
+     "add": "resistor[4]",
+     "on": "etiqueta[4]",
+     "from": "+z"
+    },
+    {
+     "add": "resistor[5]",
+     "on": "etiqueta[5]",
+     "from": "+z"
+    },
+    {
+     "add": "resistor[6]",
+     "on": "etiqueta[6]",
+     "from": "+z"
+    },
+    {
+     "add": "resistor[7]",
+     "on": "etiqueta[7]",
+     "from": "+z"
+    },
+    {
+     "add": "resistor[8]",
+     "on": "etiqueta[8]",
+     "from": "+z"
+    },
+    {
+     "add": "resistor[9]",
+     "on": "etiqueta[9]",
+     "from": "+z"
+    },
+    {
+     "add": "resistor[10]",
+     "on": "etiqueta[10]",
+     "from": "+z"
+    },
+    {
+     "add": "resistor[11]",
+     "on": "etiqueta[11]",
+     "from": "+z"
+    },
+    {
+     "add": "resistor[12]",
+     "on": "etiqueta[12]",
+     "from": "+z"
+    },
+    {
+     "add": "resistor[13]",
+     "on": "etiqueta[13]",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Encha e encaixe os frascos",
+   "note": "Fure cada tampa: 4 mm para o tubo e 1,5 mm para o ar.\nCole a etiqueta sob o frasco com fita dupla-face, bem no centro.\nEncha com até 250 ml e enfie o tubo até o fundo.\nEmbaixo, entre de lado por cima da borda da folha e desça. Lave a cada troca.",
+   "moves": [
+    {
+     "add": "frascos[0]",
+     "on": "etiqueta[0]",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "tampas_f[0]",
+     "on": "frascos[0]",
+     "from": "+z"
+    },
+    {
+     "add": "etiqueta[0]",
+     "on": "leitor[0]",
+     "from": [
+      0.7071,
+      -0.7071,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      "9 mm"
+     ]
+    },
+    {
+     "add": "frascos[1]",
+     "on": "etiqueta[1]",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "tampas_f[1]",
+     "on": "frascos[1]",
+     "from": "+z"
+    },
+    {
+     "add": "etiqueta[1]",
+     "on": "leitor[1]",
+     "from": [
+      0.9659,
+      -0.2588,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      "9 mm"
+     ]
+    },
+    {
+     "add": "frascos[2]",
+     "on": "etiqueta[2]",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "tampas_f[2]",
+     "on": "frascos[2]",
+     "from": "+z"
+    },
+    {
+     "add": "etiqueta[2]",
+     "on": "leitor[2]",
+     "from": [
+      0.9659,
+      0.2588,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      "9 mm"
+     ]
+    },
+    {
+     "add": "frascos[3]",
+     "on": "etiqueta[3]",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "tampas_f[3]",
+     "on": "frascos[3]",
+     "from": "+z"
+    },
+    {
+     "add": "etiqueta[3]",
+     "on": "leitor[3]",
+     "from": [
+      0.7071,
+      0.7071,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      "9 mm"
+     ]
+    },
+    {
+     "add": "frascos[4]",
+     "on": "etiqueta[4]",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "tampas_f[4]",
+     "on": "frascos[4]",
+     "from": "+z"
+    },
+    {
+     "add": "etiqueta[4]",
+     "on": "leitor[4]",
+     "from": [
+      0.2588,
+      0.9659,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      "9 mm"
+     ]
+    },
+    {
+     "add": "frascos[5]",
+     "on": "etiqueta[5]",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "tampas_f[5]",
+     "on": "frascos[5]",
+     "from": "+z"
+    },
+    {
+     "add": "etiqueta[5]",
+     "on": "leitor[5]",
+     "from": [
+      -0.2588,
+      0.9659,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      "9 mm"
+     ]
+    },
+    {
+     "add": "frascos[6]",
+     "on": "etiqueta[6]",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "tampas_f[6]",
+     "on": "frascos[6]",
+     "from": "+z"
+    },
+    {
+     "add": "etiqueta[6]",
+     "on": "leitor[6]",
+     "from": [
+      -0.7071,
+      0.7071,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      "9 mm"
+     ]
+    },
+    {
+     "add": "frascos[7]",
+     "on": "etiqueta[7]",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "tampas_f[7]",
+     "on": "frascos[7]",
+     "from": "+z"
+    },
+    {
+     "add": "etiqueta[7]",
+     "on": "leitor[7]",
+     "from": [
+      -0.9659,
+      0.2588,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      "9 mm"
+     ]
+    },
+    {
+     "add": "frascos[8]",
+     "on": "etiqueta[8]",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "tampas_f[8]",
+     "on": "frascos[8]",
+     "from": "+z"
+    },
+    {
+     "add": "etiqueta[8]",
+     "on": "leitor[8]",
+     "from": [
+      -0.9659,
+      -0.2588,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      "9 mm"
+     ]
+    },
+    {
+     "add": "frascos[9]",
+     "on": "etiqueta[9]",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "tampas_f[9]",
+     "on": "frascos[9]",
+     "from": "+z"
+    },
+    {
+     "add": "etiqueta[9]",
+     "on": "leitor[9]",
+     "from": [
+      -0.7071,
+      -0.7071,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      "9 mm"
+     ]
+    },
+    {
+     "add": "frascos[10]",
+     "on": "etiqueta[10]",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "tampas_f[10]",
+     "on": "frascos[10]",
+     "from": "+z"
+    },
+    {
+     "add": "etiqueta[10]",
+     "on": "leitor[10]",
+     "from": [
+      0.7071,
+      -0.7071,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      "9 mm"
+     ]
+    },
+    {
+     "add": "frascos[11]",
+     "on": "etiqueta[11]",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "tampas_f[11]",
+     "on": "frascos[11]",
+     "from": "+z"
+    },
+    {
+     "add": "etiqueta[11]",
+     "on": "leitor[11]",
+     "from": [
+      0.9659,
+      -0.2588,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      "9 mm"
+     ]
+    },
+    {
+     "add": "frascos[12]",
+     "on": "etiqueta[12]",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "tampas_f[12]",
+     "on": "frascos[12]",
+     "from": "+z"
+    },
+    {
+     "add": "etiqueta[12]",
+     "on": "leitor[12]",
+     "from": [
+      -0.9659,
+      -0.2588,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      "9 mm"
+     ]
+    },
+    {
+     "add": "frascos[13]",
+     "on": "etiqueta[13]",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "tampas_f[13]",
+     "on": "frascos[13]",
+     "from": "+z"
+    },
+    {
+     "add": "etiqueta[13]",
+     "on": "leitor[13]",
+     "from": [
+      -0.7071,
+      -0.7071,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      "9 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ligue a caixa e grave o programa",
+   "note": "Grave primeiro com a fonte fora da parede. USB e 12 V juntos, só sem o jumper dos 5 V.\nTire da parede antes de abrir a casca, a gaveta ou mexer num plugue.\nSe vazar, tire da parede primeiro e só depois seque.",
+   "moves": [
+    {
+     "add": "caixa_fonte",
+     "on": "base[0]",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Programe a ordem de partida",
+   "note": "Diga no programa quantos andares há. Ao ligar, nesta ordem:\n1. Não mova a torre. Em cada andar, gire devagar só o motor da bomba.\n2. Ache as duas bordas do sinal HALL e pare no meio: lâmina alinhada.\n3. Só com TODOS os andares alinhados, leve a torre até a chave de zero.\nSem sinal em 1,2 volta, pare tudo e mostre erro.",
+   "show": [
+    "hall"
+   ]
+  },
+  {
+   "title": "Acerte os movimentos no programa",
+   "note": "Entre bombas vizinhas, a torre anda 30°: 1600 micropassos. Meia volta da bomba também são 1600.\nChegue sempre pelo mesmo lado, para a folga das garras não contar.\nPasse um pouco e volte, para a lâmina ficar solta na fenda.\nO curso é de 270° e nunca cruza a frente.",
+   "show": [
+    "torre"
+   ]
+  },
+  {
+   "title": "Ensine o sensor da torre",
+   "note": "A roda tem seis dentes e seis vãos. O sinal troca 8° antes de cada parada: dente nas bombas ímpares, vão nas pares.\nO teste 10 anda devagar, mede as nove trocas e diz os números para o ajustes.h.\nChegue sempre girando para a frente. Se a troca não vier onde devia, o motor perdeu passo.\nO programa corrige ou zera de novo, e só então dosa.",
+   "show": [
+    "sensor_ir",
+    "bucha"
+   ]
+  },
+  {
+   "title": "Crie um modo montagem",
+   "note": "Um comando que alinha todas as lâminas e leva a torre à primeira bomba.\nUse-o sempre antes de desligar para pôr ou tirar um andar.",
+   "show": [
+    "pescoco"
+   ]
+  },
+  {
+   "title": "Lave e calibre cada bomba",
+   "note": "Passe água morna com detergente neutro e enxágue bem.\nDose 20 voltas de água num copo sobre a balança e divida os gramas por 20.\nEspere algo perto de 0,25 ml por volta. É estimativa: use o valor medido.",
+   "show": [
+    "bomba[0].tampa"
+   ]
+  }
+ ],
+ "flexible": [
+  "mang_a1",
+  "mang_a2",
+  "mang_a3",
+  "mang_a4",
+  "mang_a5",
+  "mang_a6",
+  "mang_a7",
+  "mang_a8",
+  "mang_a9",
+  "mang_a10",
+  "mang_b1",
+  "mang_b2",
+  "mang_b9",
+  "mang_b10",
+  "chicote_a",
+  "chicote_b",
+  "fios_a",
+  "fios_b",
+  "contatos",
+  "cabos_poco",
+  "rabicho",
+  "cabo_usb",
+  "cabo_forca",
+  "cabo_12v"
+ ]
+}

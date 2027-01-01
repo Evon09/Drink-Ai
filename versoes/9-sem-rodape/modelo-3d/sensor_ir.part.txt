@@ -1,0 +1,39 @@
+partdown 3
+part "Sensor infravermelho" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#23508f"
+  bought
+  designation "Módulo HW-201 com LM393, 32 x 14 mm"
+
+  // rough: módulo de obstáculo em pé, visto do centro da torre. As duas lâmpadas de 5 mm ficam retas, em ângulo reto com a placa.
+  sketch placa_plano on xy { outline = rect(14 mm, 1.6 mm, center: [0, 0.8 mm]) }
+  placa = extrude(placa_plano, 32 mm)
+  sketch trimpot_plano on xy(12 mm) { outline = rect(6.8 mm, 5.2 mm, center: [0, 4 mm]) }
+  trimpot = extrude(trimpot_plano, 6.8 mm)
+  sketch ci_plano on xy(5 mm) { outline = rect(5 mm, 1.8 mm, center: [0, 2.3 mm]) }
+  ci = extrude(ci_plano, 4 mm)
+  sketch pente_plano on xy(0.4 mm) { outline = rect(7.6 mm, 2.6 mm, center: [0, 2.7 mm]) }
+  pente = extrude(pente_plano, 2.6 mm)
+  pinos0 = tube(along: [[-2.54 mm, 3.5 mm, 1.7 mm], [-2.54 mm, 9.5 mm, 1.7 mm]], d: 0.7 mm)
+  pinos1 = tube(along: [[0, 3.5 mm, 1.7 mm], [0, 9.5 mm, 1.7 mm]], d: 0.7 mm)
+  pinos2 = tube(along: [[2.54 mm, 3.5 mm, 1.7 mm], [2.54 mm, 9.5 mm, 1.7 mm]], d: 0.7 mm)
+  pernas0 = tube(along: [[-4.7 mm, 1.4 mm, 29 mm], [-4.7 mm, 8 mm, 29 mm]], d: 0.6 mm)
+  pernas1 = tube(along: [[-2.2 mm, 1.4 mm, 29 mm], [-2.2 mm, 8 mm, 29 mm]], d: 0.6 mm)
+  pernas2 = tube(along: [[2.2 mm, 1.4 mm, 29 mm], [2.2 mm, 8 mm, 29 mm]], d: 0.6 mm)
+  pernas3 = tube(along: [[4.7 mm, 1.4 mm, 29 mm], [4.7 mm, 8 mm, 29 mm]], d: 0.6 mm)
+  led = tube(along: [[-3.45 mm, 7.6 mm, 29 mm], [-3.45 mm, 16.2 mm, 29 mm]], d: 5 mm)
+  foto = tube(along: [[3.45 mm, 7.6 mm, 29 mm], [3.45 mm, 16.2 mm, 29 mm]], d: 5 mm)
+  color trimpot "#2f6fd0"
+  color ci "#1b1d20"
+  color pente "#1b1d20"
+  color pinos0 "#d9c27a"
+  color pinos1 "#d9c27a"
+  color pinos2 "#d9c27a"
+  color pernas0 "#b9bec4"
+  color pernas1 "#b9bec4"
+  color pernas2 "#b9bec4"
+  color pernas3 "#b9bec4"
+  color led "#cfe9ef"
+  color foto "#1b1d20"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

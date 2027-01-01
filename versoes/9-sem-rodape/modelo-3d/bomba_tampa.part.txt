@@ -1,0 +1,44 @@
+partdown 3
+part "Tampa da bomba" {
+  material "PETG"
+  color "#f6f9fa"
+  made by print(walls: 3, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+
+  use corpo = part("bomba_corpo.part")
+  param espessura = 3.6 mm in 3.2..5 mm "Espessura"
+  let cunha = formula(is: round(polygon([[-(61 mm * tan(15 deg) - 0.2 mm), -21 mm], [61 mm * tan(15 deg) - 0.2 mm, -21 mm], [103 mm * tan(15 deg) - 0.2 mm, 21 mm], [-(103 mm * tan(15 deg) - 0.2 mm), 21 mm]]) & circle(r: 102.5 mm, center: [0, -82 mm]), 3 mm))
+  // Fecha a bomba por baixo e mantém o tubo na pista.
+  sketch placa_plano on xy { outline = cunha() }
+  placa = extrude(placa_plano, espessura)
+  // Mancal do lado de fora do rotor.
+  sketch mancal_plano on placa.bottom { outline = circle(d: 10.3 mm) }
+  mancal = cut(mancal_plano, depth: 2.4 mm)
+  // Saída: o tubo passa folgado. Ao fechar, a cunha do corpo entra aqui e o prende.
+  sketch saida_plano on placa.top { outline = rect(4.2 mm, 8.2 mm - corpo.aperto / 2, center: [-16.9 mm, 11.9 mm + corpo.aperto / 4]) }
+  saida = cut(saida_plano)
+  // A borda acompanha a curva do tubo, que já sai virado para o centro.
+  sketch curva_plano on yz(-14.8 mm) { outline = polygon([[9 mm, 1.3 mm], [7.8 mm + corpo.aperto / 2, 1.3 mm], [6.1 mm, 3.7 mm], [9 mm, 3.7 mm]]) + polygon([[9 mm, 0.5 mm], [7.8 mm + corpo.aperto / 2, 0.5 mm], [7.6 mm, -0.1 mm], [9 mm, -0.1 mm]]) }
+  curva = cut(curva_plano, depth: 4.2 mm)
+  // O rotor sempre gira no mesmo sentido: entra pela direita, sai pela esquerda.
+  sketch sentido_plano on placa.top {
+    seta = polygon([[3 mm, -9.4 mm], [-3.5 mm, -12.6 mm], [3 mm, -15.8 mm]])
+    sai = text("SAI", height: 3 mm, font: bold, at: [-9 mm, 11.5 mm], align: center)
+    entra = text("ENTRA", height: 3 mm, font: bold, at: [9.5 mm, 15 mm], align: center)
+  }
+  sentido = cut(sentido_plano, depth: 0.6 mm)
+  // Pinos fendidos: apertam no corpo só com a mão.
+  sketch pinos_plano on xy(0.5 mm) { outline = repeat(circle(d: 4.3 mm) - rect(6 mm, 1.1 mm), at: [[13.000 mm, -17.800 mm], [22.000 mm, 14.500 mm]]) }
+  pinos = extrude(pinos_plano, 8.3 mm, down: true)
+  pontas = chamfer(edges(pinos.end), 0.5 mm)
+  // Pé da trava da entrada: desce no canal e morde o tubo entre os dois dentes do corpo.
+  sketch pe_plano on xy(0.5 mm) { outline = rect(3.4 mm, 5.2 mm, center: [16.9 mm, 15 mm]) }
+  pe = extrude(pe_plano, 8 mm + 0.25 * corpo.aperto, down: true)
+  sketch mordida_plano on xy(-7.4 mm) { outline = rect(3.4 mm, 1.4 mm, center: [16.9 mm, 15 mm]) }
+  mordida = extrude(mordida_plano, 0.1 mm + corpo.aperto, down: true)
+  pino_base = hole(placa.top, at: [[-13.000 mm, -17.800 mm]], d: 4.9 mm)
+  sketch trilho_plano on xy(espessura) { outline = polygon([[-24.05 mm, 24 mm], [-24.05 mm, 17 mm], [-24.8 mm, 14.5 mm], [-20.4 mm, 14.5 mm], [-21.15 mm, 17 mm], [-21.15 mm, 24 mm]]) }
+  trilho = cut(trilho_plano)
+  frame dentro = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(placa.top, at: [0, 0])
+}

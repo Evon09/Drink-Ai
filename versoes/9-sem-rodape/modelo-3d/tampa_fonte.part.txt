@@ -1,0 +1,37 @@
+partdown 3
+part "Tampa da caixa da fonte" {
+  material "PETG"
+  color "#7fd6e8"
+  made by print(walls: 3, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Medidas da fonte metálica. Meça a sua antes de imprimir.
+  param fonte_c = 85 mm in 78..112 mm "Comprimento da fonte"
+  param fonte_l = 58 mm in 50..80 mm "Largura da fonte"
+  param fonte_a = 33 mm in 28..38 mm "Altura da fonte"
+  let h = (fonte_c + 65 mm) / 2
+  let w = fonte_l / 2 + 14 mm
+  let alto = fonte_a + 11 mm
+  let planta = formula(d, is: offset(rect(2 * h, 2 * w, corner: 26 mm), d))
+  let a = [15 mm - h, 8.4 mm - w]
+  let b = [h - 15 mm, w - 8.4 mm]
+  // Um laguinho: cada parafuso é uma gota, com as ondas em volta. Sem nenhum furo em cima.
+  sketch planta_p on xy { outline = planta(0.8 mm) }
+  corpo = extrude(planta_p, 5.4 mm)
+  borda = chamfer(edges(corpo.top, corpo.sides), 1.8 mm)
+  sketch ondas_plano on corpo.top {
+    limite = planta(-4.4 mm)
+    da_a = (circle(r: 10.6 mm, center: a) - circle(r: 9 mm, center: a)) + (circle(r: 17.6 mm, center: a) - circle(r: 16 mm, center: a)) + (circle(r: 24.6 mm, center: a) - circle(r: 23 mm, center: a)) + (circle(r: 31.6 mm, center: a) - circle(r: 30 mm, center: a)) + (circle(r: 38.6 mm, center: a) - circle(r: 37 mm, center: a)) + (circle(r: 45.6 mm, center: a) - circle(r: 44 mm, center: a)) + (circle(r: 52.6 mm, center: a) - circle(r: 51 mm, center: a)) + (circle(r: 59.6 mm, center: a) - circle(r: 58 mm, center: a)) + (circle(r: 66.6 mm, center: a) - circle(r: 65 mm, center: a)) + (circle(r: 73.6 mm, center: a) - circle(r: 72 mm, center: a)) + (circle(r: 80.6 mm, center: a) - circle(r: 79 mm, center: a)) + (circle(r: 87.6 mm, center: a) - circle(r: 86 mm, center: a)) + (circle(r: 94.6 mm, center: a) - circle(r: 93 mm, center: a))
+    da_b = (circle(r: 10.6 mm, center: b) - circle(r: 9 mm, center: b)) + (circle(r: 17.6 mm, center: b) - circle(r: 16 mm, center: b)) + (circle(r: 24.6 mm, center: b) - circle(r: 23 mm, center: b)) + (circle(r: 31.6 mm, center: b) - circle(r: 30 mm, center: b)) + (circle(r: 38.6 mm, center: b) - circle(r: 37 mm, center: b)) + (circle(r: 45.6 mm, center: b) - circle(r: 44 mm, center: b)) + (circle(r: 52.6 mm, center: b) - circle(r: 51 mm, center: b))
+    outline = ((da_a & limite) - circle(r: 57 mm, center: b)) + (da_b & limite)
+  }
+  ondas = cut(ondas_plano, depth: 0.9 mm)
+  // Aba que entra na caixa, e quatro apoios que seguram a fonte por cima.
+  sketch aba_plano on xy(0.1 mm) { outline = planta(-3 mm) - planta(-4.6 mm) - repeat(circle(d: 13 mm), at: [[h - 15 mm, w - 8.4 mm], [h - 15 mm, 8.4 mm - w], [15 mm - h, w - 8.4 mm], [15 mm - h, 8.4 mm - w]]) - rect(8 mm, 5 mm, center: [h - 2 mm, 12 mm]) }
+  aba = extrude(aba_plano, 3.1 mm, down: true)
+  sketch calco_plano on xy(0.1 mm) { outline = repeat(rect(8 mm, 8 mm), at: [[0 mm - h + 20 mm, fonte_l / 2 - 8 mm], [0 mm - h + 20 mm, 8 mm - fonte_l / 2], [fonte_c - h - 20 mm, fonte_l / 2 - 8 mm], [fonte_c - h - 20 mm, 8 mm - fonte_l / 2]]) }
+  calco = extrude(calco_plano, 4.1 mm, down: true)
+  m3 = hole(corpo.top, at: [[h - 15 mm, w - 8.4 mm], [h - 15 mm, 8.4 mm - w], [15 mm - h, w - 8.4 mm], [15 mm - h, 8.4 mm - w]], d: 3.4 mm, countersink_d: 6.4 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(corpo.top, at: [0, 0])
+}

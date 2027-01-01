@@ -1,0 +1,16 @@
+partdown 3
+part "Pedra do jardim" {
+  material "PETG"
+  color "#f6f9fa"
+  made by print(walls: 2, infill: 10)
+  or made by print(process: "SLS"), material "PA12"
+
+  param largura = 40 mm in 12..50 mm "Largura"
+  param altura = 14 mm in 5..24 mm "Altura"
+  // Seixo de base plana. Uma pedra de verdade também serve.
+  sketch perfil on xz { meio = path([0, 0], line([largura * 0.3, 0]), spline([[largura * 0.46, altura * 0.22], [largura * 0.5, altura * 0.48], [largura * 0.42, altura * 0.78], [largura * 0.22, altura * 0.96], [largura * 0.12, altura]]), line([0, altura])) }
+  corpo = revolve(perfil, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame topo = place(origin: [0, 0, altura], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

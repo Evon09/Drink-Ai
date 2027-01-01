@@ -1,0 +1,52 @@
+partdown 3
+part "Cabos da torre, segundo andar" {
+  material "Copper" (density: 3000 kg/m3)
+  color "#2b2e33"
+  bought
+  designation "Cabo chato de 16 vias, 40 cm, com dois plugues, e os cabos do motor e do sensor"
+  // A fita desce pelo eixo oco e pluga no andar de baixo.
+  tronco = tube(along: [[0, 0, -75.6 mm], [0, 0, 29 mm]], d: 6.5 mm)
+  sketch fita_desce_plano on yz(0.00 mm) { outline = round(polygon([[0.00 mm, -76.20 mm], [-12.45 mm, -76.20 mm], [-12.45 mm, -79.40 mm], [-13.35 mm, -79.40 mm], [-13.35 mm, -75.30 mm], [0.00 mm, -75.30 mm]]), 0.5 mm) }
+  fita_desce = extrude(fita_desce_plano, 10.00 mm, both: true)
+  color fita_desce "#9aa3ad"
+  sketch plugue_entra_plano on xy(21.80 mm) { outline = rect(6.20 mm, 25.40 mm, center: [23.70 mm, 0.00 mm]) }
+  plugue_entra = extrude(plugue_entra_plano, 6.00 mm)
+  color plugue_entra "#23262b"
+  sketch plugue_sai_plano on xy(21.80 mm) { outline = rect(6.20 mm, 25.40 mm, center: [33.70 mm, 0.00 mm]) }
+  plugue_sai = extrude(plugue_sai_plano, 6.00 mm)
+  color plugue_sai "#23262b"
+  sketch fita_entra_plano on xz(0.00 mm) { outline = round(polygon([[-0.90 mm, 26.00 mm], [-0.90 mm, 32.90 mm], [24.60 mm, 32.90 mm], [24.60 mm, 27.40 mm], [22.80 mm, 27.40 mm], [22.80 mm, 31.10 mm], [0.90 mm, 31.10 mm], [0.90 mm, 26.00 mm]]), 0.5 mm) }
+  fita_entra = extrude(fita_entra_plano, 5.00 mm, both: true)
+  color fita_entra "#9aa3ad"
+  sketch plugue_motor_plano on xy(19.60 mm) { outline = rect(12.40 mm, 5.75 mm, center: [47.30 mm, 7.40 mm]) }
+  plugue_motor = extrude(plugue_motor_plano, 5.00 mm)
+  color plugue_motor "#eef0ea"
+  sketch plugue_hall_plano on xy(19.60 mm) { outline = rect(9.90 mm, 5.75 mm, center: [45.20 mm, 13.20 mm]) }
+  plugue_hall = extrude(plugue_hall_plano, 5.00 mm)
+  color plugue_hall "#eef0ea"
+  motor0 = tube(along: [[60.80 mm, 11.20 mm, 38.00 mm], [51.05 mm, 11.20 mm, 38.00 mm], [51.05 mm, 7.40 mm, 30.00 mm], [51.05 mm, 7.40 mm, 24.20 mm]], d: 1.5 mm, bend: 2.2 mm)
+  color motor0.sides "#c0392b"
+  motor1 = tube(along: [[60.80 mm, 12.90 mm, 38.00 mm], [48.55 mm, 12.90 mm, 38.00 mm], [48.55 mm, 7.40 mm, 30.00 mm], [48.55 mm, 7.40 mm, 24.20 mm]], d: 1.5 mm, bend: 2.2 mm)
+  color motor1.sides "#2f6fd0"
+  motor2 = tube(along: [[60.80 mm, 14.60 mm, 38.00 mm], [46.05 mm, 14.60 mm, 38.00 mm], [46.05 mm, 7.40 mm, 30.00 mm], [46.05 mm, 7.40 mm, 24.20 mm]], d: 1.5 mm, bend: 2.2 mm)
+  color motor2.sides "#2e9e4f"
+  motor3 = tube(along: [[60.80 mm, 16.30 mm, 38.00 mm], [43.55 mm, 16.30 mm, 38.00 mm], [43.55 mm, 7.40 mm, 30.00 mm], [43.55 mm, 7.40 mm, 24.20 mm]], d: 1.5 mm, bend: 2.2 mm)
+  color motor3.sides "#e8e8e8"
+  hall = tube(along: [[82.00 mm, 17.00 mm, 0.10 mm], [82.00 mm, 22.10 mm, 0.10 mm], [82.00 mm, 22.10 mm, 9.40 mm], [57.00 mm, 22.10 mm, 9.40 mm], [57.00 mm, 22.10 mm, 28.00 mm], [45.20 mm, 13.20 mm, 29.00 mm], [45.20 mm, 13.20 mm, 24.20 mm]], d: 1.8 mm, bend: 1.5 mm)
+  color hall.sides "#d9a400"
+  sketch fita_sai_plano on xz(0.00 mm) { outline = round(polygon([[32.90 mm, 27.40 mm], [32.90 mm, 36.80 mm], [8.60 mm, 36.80 mm], [8.60 mm, 45.92 mm], [14.72 mm, 52.44 mm], [15.62 mm, 54.61 mm], [16.30 mm, 59.37 mm], [23.60 mm, 59.67 mm], [23.60 mm, 66.00 mm], [25.20 mm, 66.00 mm], [25.20 mm, 58.13 mm], [17.70 mm, 57.83 mm], [17.18 mm, 54.19 mm], [16.08 mm, 51.56 mm], [10.20 mm, 45.28 mm], [10.20 mm, 38.40 mm], [34.50 mm, 38.40 mm], [34.50 mm, 27.40 mm]]), 0.5 mm) }
+  fita_sai = extrude(fita_sai_plano, 5.00 mm, both: true)
+  color fita_sai "#9aa3ad"
+  sketch espera_plano on xy(60.70 mm) { outline = rect(9.20 mm, 27.90 mm, center: [17.00 mm, 0.00 mm]) }
+  espera = extrude(espera_plano, 8.90 mm)
+  color espera "#23262b"
+  sketch espera_placa_plano on xy(60.70 mm) { outline = rect(1.70 mm, 28.00 mm, center: [22.40 mm, 0.00 mm]) }
+  espera_placa = extrude(espera_placa_plano, 9.00 mm)
+  color espera_placa "#2f7d4f"
+  sketch plugue_topo_plano on xy(63.90 mm) { outline = rect(7.80 mm, 5.10 mm, center: [8.60 mm, -9.00 mm]) }
+  plugue_topo = extrude(plugue_topo_plano, 2.60 mm)
+  color plugue_topo "#1b1d20"
+  topo = tube(along: [[3.00 mm, 0.00 mm, 51.60 mm], [3.00 mm, 0.00 mm, 47.60 mm], [0.00 mm, -12.00 mm, 50.00 mm], [0.00 mm, -14.00 mm, 56.00 mm], [0.00 mm, -14.00 mm, 65.20 mm], [0.60 mm, -9.00 mm, 65.20 mm], [5.00 mm, -9.00 mm, 65.20 mm]], d: 1.8 mm, bend: 1.2 mm)
+  color topo.sides "#d9a400"
+  frame eixo = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

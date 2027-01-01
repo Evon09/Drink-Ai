@@ -1,0 +1,33 @@
+partdown 3
+part "Mesa da torre" {
+  material "PETG"
+  color "#f6f9fa"
+  made by print(walls: 4, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+
+  param coroa_dentes: count = 60 in 60..60 "Dentes da coroa"
+  // Tampa do poço seco: a borda passa da parede e pinga para fora.
+  sketch disco_plano on xy(40.8 mm) { outline = circle(r: 59.5 mm) }
+  disco = extrude(disco_plano, 13 mm)
+  // Coroa fixa: o pinhão do motor da torre anda por dentro dela; o topo é a pista de apoio.
+  sketch coroa_plano on xy(53.7 mm) { outline = circle(r: 49.5 mm) - gear(coroa_dentes, module: 1.5 mm, inside: true, backlash: 0.25 mm, pressure_angle: 27 deg, turn: 3 deg) }
+  coroa = extrude(coroa_plano, 9.1 mm)
+  // Mancal oco e largo: por dentro passam os fios e o eixo que desce ao andar de baixo.
+  sketch mancal_plano on xy(53.7 mm) { outline = circle(d: 28 mm) }
+  mancal = extrude(mancal_plano, 12.9 mm)
+  sketch oco_plano on xy(66.6 mm) { outline = circle(d: 22 mm) }
+  oco = cut(oco_plano)
+  // Vala para a ponta do eixo do motor da torre. O pedaço cheio atrás é o batente:
+  // a ponta do eixo encosta nele antes que o braço alcance a casca da frente.
+  sketch vala_plano on xy(53.8 mm) { outline = circle(r: 41.6 mm) - circle(r: 33.4 mm) - polygon([[0, 0], [37.004 mm, 47.231 mm], [0, 80 mm], [-37.004 mm, 47.231 mm]]) }
+  vala = cut(vala_plano, depth: 11 mm)
+  // Berço da chave de zero, na frente, onde a torre nunca para.
+  sketch zero_plano on xy(53.8 mm) { outline = rect(20.6 mm, 6.8 mm, center: [0, -53.6 mm]) }
+  zero_rebaixo = cut(zero_plano, depth: 4 mm)
+  // Passagem dos fios das duas chaves para dentro do poço seco.
+  fios = hole(disco.top.near([0, 55 mm, 53.8 mm]), at: [[-13.9 mm, -49.7 mm], [13.9 mm, -49.7 mm]], d: 3.5 mm)
+  parafusos = hole(disco.top.near([0, 55 mm, 53.8 mm]), at: [[0, 53.5 mm], [-26.750 mm, -46.332 mm], [26.750 mm, -46.332 mm]], d: 3.4 mm, counterbore_d: 6 mm, counterbore_depth: 8 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame eixo = place(origin: [0, 0, 62.8 mm], z: [0, 0, 1], x: [0.707107, -0.707107, 0])
+  frame print_bed = place(disco.bottom, at: [0, 0])
+}

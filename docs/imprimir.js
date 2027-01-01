@@ -1,5 +1,5 @@
 /* Que arquivo STL imprime cada peça do modelo 3D, por versão, e os ajustes de impressão da versão atual (iguais aos de 3d/README). */
-const PASTAS = ["","1-fuso-e-carrinho","2-casca-branca","3-jardim-zen","4-riacho","5-pedras-independentes","6-jardim-com-fuso","7-jardim-em-andares","8-baixo-custo"];
+const PASTAS = ["","1-fuso-e-carrinho","2-casca-branca","3-jardim-zen","4-riacho","5-pedras-independentes","6-jardim-com-fuso","7-jardim-em-andares","8-baixo-custo","9-sem-rodape"];
 /* peça do modelo -> arquivos; [] vale para qualquer número */
 const STL_DE = {
   1: {"base_motor":["base-motor-fuso"],"trilho[]":["trilho"],"fim_fuso":["fim-fuso"],"carrinho":["carrinho"],"eng_carrinho":["engrenagem-carrinho"],"base_bomba[]":["bomba-com-base"],"bomba[]":["bomba-com-base"],"b0.6":["bomba-com-base"],"b0.7":["bomba-com-base"],"b0.8":["bomba-com-base"],"b0.9":["bomba-com-base"]},
@@ -10,6 +10,7 @@ const STL_DE = {
   6: {"base":["base"],"mesa":["mesa"],"pinhao":["pinhao-eixo"],"roda_motor":["roda-fuso-motor"],"roda_fuso":["roda-fuso"],"anel_fuso":["anel-fuso"],"garfo":["garfo"],"sol":["sol"],"eixo_pe":["eixo-pe"],"eixo_trecho":["eixo-trecho"],"eixo_topo":["eixo-topo"],"andar[]":["andar"],"casca_meio":["casca-meio"],"casca":["casca"],"lago":["lago"],"bambu_fuso":["bambu-fuso"],"bandeja":["bandeja"],"bambu":["bambu"],"ponteira":["ponteira"],"folha[]":["folha"],"folha_alta[]":["folha"],"poste_b[]":["poste"],"poste[]":["poste-2"],"bomba[].corpo":["bomba-corpo"],"bomba[].roda":["engrenagem-bomba"],"bomba[].rotor":["rotor"],"bomba[].disco":["rotor-tampa"],"bomba[].roletes[]":["rolete"],"bomba[].tampa":["bomba-tampa"],"bomba[]":["bomba-corpo","engrenagem-bomba","rotor","rotor-tampa","rolete","bomba-tampa"],"bomba_alta[]":["bomba-corpo","engrenagem-bomba","rotor","rotor-tampa","rolete","bomba-tampa"],"pedra_a":["pedra"],"pedra_b":["pedra-2"],"pedra_c":["pedra-3"],"pedra_d":["pedra-4"]},
   7: {"base[]":["base"],"casca[]":["casca"],"mesa[]":["mesa-torre"],"torre[]":["torre"],"pescoco[]":["pescoco"],"bucha":["bucha"],"eixo_garra":["eixo-garra"],"pino_guia[]":["pino-guia"],"fim_linha":["fim-linha"],"pinhao":["pinhao"],"lamina[]":["lamina"],"lago":["lago"],"bandeja":["bandeja"],"gomo":["gomo"],"bico":["bico"],"broto":["broto"],"ponteira":["ponteira"],"folha[]":["folha"],"poste[]":["poste"],"leitor[]":["leitor"],"etiqueta[]":["etiqueta"],"rodape":["rodape"],"tampa_rede":["tampa-rede"],"telhado":["telhado"],"bomba[].corpo":["bomba-corpo"],"bomba[].acoplador":["acoplador"],"bomba[].rotor":["rotor"],"bomba[].disco":["rotor-tampa"],"bomba[].roletes[]":["rolete"],"bomba[].tampa":["bomba-tampa"],"bomba[]":["bomba-corpo","acoplador","rotor","rotor-tampa","rolete","bomba-tampa"],"pedra_a":["pedra"],"pedra_b":["pedra-2"],"pedra_c":["pedra-3"],"pedra_d":["pedra-4"]},
   8: {"base":["base"],"coluna":["coluna"],"prato":["prato"],"tampa":["tampa"],"braco":["braco"],"sol":["sol"],"lua":["lua"],"cobertura":["cobertura"],"rotores[]":["rotor"],"roletes[]":["rolete"],"aros[]":["aro"]},
+  9: {"base[]":["base"],"casca[]":["casca"],"mesa[]":["mesa-torre"],"torre[]":["torre"],"pescoco[]":["pescoco"],"bucha":["bucha"],"eixo_garra":["eixo-garra"],"pino_guia[]":["pino-guia"],"fim_linha":["fim-linha"],"pinhao":["pinhao"],"lamina[]":["lamina"],"lago":["lago"],"bandeja":["bandeja"],"gomo":["gomo"],"bico":["bico"],"broto":["broto"],"ponteira":["ponteira"],"folha[]":["folha"],"poste[]":["poste"],"leitor[]":["leitor"],"etiqueta[]":["etiqueta"],"bomba[].corpo":["bomba-corpo"],"bomba[].acoplador":["acoplador"],"bomba[].rotor":["rotor"],"bomba[].disco":["rotor-tampa"],"bomba[].roletes[]":["rolete"],"bomba[].tampa":["bomba-tampa"],"bomba[]":["bomba-corpo","acoplador","rotor","rotor-tampa","rolete","bomba-tampa"],"pedra_a":["pedra"],"pedra_b":["pedra-2"],"pedra_c":["pedra-3"],"pedra_d":["pedra-4"],"gaveta":["gaveta"],"caixa_fonte":["caixa-fonte"],"tampa_fonte":["tampa-fonte"],"grampo":["grampo-olhar"]},
 };
 /* arquivo: [nome, cor, paredes, preenchimento, suporte], cada um em português e inglês */
 const IMPRESSAO = {
@@ -26,19 +27,18 @@ const IMPRESSAO = {
   "lamina": [["Lâmina do motor","Motor blade"],["azul-água","aqua"],["6","6"],["100%","100%"],["",""]],
   "lago": [["Lago com ondas","Pond with ripples"],["azul translúcido","translucent blue"],["3","3"],["20%","20%"],["",""]],
   "bandeja": [["Laguinho do copo","Cup pond"],["azul translúcido","translucent blue"],["3","3"],["15%","15%"],["",""]],
-  "gomo": [["Gomo de bambu de 166 mm, nasce na mesa","166 mm bamboo segment, starts at the table"],["verde","green"],["4","4"],["30%","30%"],["sim","yes"]],
-  "gomo-138": [["Gomo de bambu de 138 mm","138 mm bamboo segment"],["verde","green"],["4","4"],["30%","30%"],["sim","yes"]],
+  "gomo": [["Gomo de bambu","Bamboo segment"],["verde","green"],["4","4"],["30%","30%"],["",""]],
   "bico": [["Bambu com bico","Bamboo with spout"],["verde","green"],["4","4"],["30%","30%"],["sim","yes"]],
   "broto": [["Broto do bambu","Bamboo shoot"],["verde","green"],["4","4"],["20%","20%"],["",""]],
   "ponteira": [["Ponteira de 32 tubos","32-tube nozzle"],["verde","green"],["4","4"],["40%","40%"],["",""]],
   "folha": [["Vitória-régia dos frascos","Bottle lily pad"],["verde","green"],["4","4"],["100%","100%"],["",""]],
-  "poste": [["Poste de bambu de 170 mm, nasce na mesa","170 mm bamboo post, starts at the table"],["verde","green"],["4","4"],["20%","20%"],["",""]],
-  "poste-142": [["Poste de bambu de 142 mm","142 mm bamboo post"],["verde","green"],["4","4"],["20%","20%"],["",""]],
+  "poste": [["Poste de bambu","Bamboo post"],["verde","green"],["4","4"],["20%","20%"],["",""]],
   "leitor": [["Leitor do frasco","Bottle reader"],["azul translúcido","translucent blue"],["3","3"],["40%","40%"],["",""]],
   "etiqueta": [["Etiqueta do frasco","Bottle tag"],["verde","green"],["3","3"],["100%","100%"],["",""]],
-  "rodape": [["Rodapé de energia","Power plinth"],["branco","white"],["4","4"],["15%","15%"],["",""]],
-  "tampa-rede": [["Tampa da rede elétrica","Mains cover"],["amarelo","yellow"],["4","4"],["60%","60%"],["",""]],
-  "telhado": [["Telhado da fonte","Supply roof"],["amarelo","yellow"],["4","4"],["60%","60%"],["",""]],
+  "gaveta": [["Gaveta da placa","Board tray"],["branco","white"],["4","4"],["20%","20%"],["",""]],
+  "caixa-fonte": [["Caixa da fonte","Supply box"],["branco","white"],["4","4"],["20%","20%"],["",""]],
+  "tampa-fonte": [["Tampa da caixa da fonte","Supply box lid"],["azul translúcido","translucent blue"],["3","3"],["25%","25%"],["",""]],
+  "grampo-olhar": [["Grampo de olhar","Peek clip"],["azul-água","aqua"],["4","4"],["100%","100%"],["",""]],
   "pedra": [["Pedra do jardim","Garden stone"],["branco","white"],["2","2"],["10%","10%"],["",""]],
   "pedra-2": [["Pedra do jardim","Garden stone"],["branco","white"],["2","2"],["10%","10%"],["",""]],
   "pedra-3": [["Pedra do jardim","Garden stone"],["branco","white"],["2","2"],["10%","10%"],["",""]],
@@ -50,20 +50,30 @@ const IMPRESSAO = {
   "rolete": [["Rolete","Roller"],["branco","white"],["4","4"],["100%, camada de 0,12 mm","100%, 0.12 mm layers"],["",""]],
   "bomba-tampa": [["Tampa da bomba","Pump cover"],["branco","white"],["3","3"],["30%","30%"],["",""]],
 };
+/* o que só a versão 7 tem, ou que nela é diferente */
+const IMPRESSAO7 = {
+  "gomo": [["Gomo de bambu de 166 mm, nasce na mesa","166 mm bamboo segment, starts at the table"],["verde","green"],["4","4"],["30%","30%"],["sim","yes"]],
+  "gomo-138": [["Gomo de bambu de 138 mm","138 mm bamboo segment"],["verde","green"],["4","4"],["30%","30%"],["sim","yes"]],
+  "poste": [["Poste de bambu de 170 mm, nasce na mesa","170 mm bamboo post, starts at the table"],["verde","green"],["4","4"],["20%","20%"],["",""]],
+  "poste-142": [["Poste de bambu de 142 mm","142 mm bamboo post"],["verde","green"],["4","4"],["20%","20%"],["",""]],
+  "rodape": [["Rodapé de energia","Power plinth"],["branco","white"],["4","4"],["15%","15%"],["",""]],
+  "tampa-rede": [["Tampa da rede elétrica","Mains cover"],["amarelo","yellow"],["4","4"],["60%","60%"],["",""]],
+  "telhado": [["Telhado da fonte","Supply roof"],["amarelo","yellow"],["4","4"],["60%","60%"],["",""]],
+};
 /* a de baixo custo sai toda de um rolo só, sem suporte: [paredes, preenchimento] */
 const IMPRESSAO8 = { base: [3, '20%'], coluna: [3, '15%'], prato: [3, '12%'], tampa: [3, '25%'], braco: [4, '60%'], sol: [4, '30%'], lua: [3, '30%'], cobertura: [3, '100%'], rotor: [4, '50%'], rolete: [4, '100%, 0,12 mm'], aro: [3, '20%'] };
-/* tampas trocáveis da versão 7, em 3d/tampas: [paredes, preenchimento]; todas sem suporte */
+/* tampas trocáveis das versões 7 e 9, em 3d/tampas: [paredes, preenchimento]; todas sem suporte */
 const IMPRESSAO_TAMPAS = { 'carpa-branca': [3, '15%'], 'carpa-amarela': [3, '15%'], flor: [3, '15%'], 'nuvens-brancas': [3, '15%'], trelica: [3, '20%'], miolo: [4, '100%'], areia: [3, '15%'], 'parafuso-prego': [4, '100%'] };
 const NOME_STL = {"bomba-com-base":["Bomba com a base, num arquivo só","Pump with its base, in a single file"],"engrenagem-bomba":["Engrenagem da bomba","Pump gear"],"pedra-base":["Pedra, parte de baixo","Stone, lower half"],"pedra-bomba":["Pedra, parte da bomba","Stone, pump half"],"pires":["Pires de musgo","Moss saucer"]};
 
 /* arquivos de uma peça: [{ arq, nome, url, como }]; lista vazia quando a peça é comprada */
-function imprime(id, v = 7) {
+function imprime(id, v = 9) {
   const l = window.lingua === 'en' ? 1 : 0, como = (p, q, sup) => ['PETG', p + (l ? ' walls' : ' paredes'), l ? 'infill ' + q.replace('0,12 mm', '0.12 mm layers') : 'preenchimento ' + q.replace('0,12 mm', 'camada de 0,12 mm'), sup && (l ? 'needs support' : 'com suporte')].filter(Boolean).join(', ');
   if (/^tampa\.(luz|fita-led|plugue-luz|capacitor-luz)/.test(id)) return [];   // comprados
   if (id.startsWith('tampa.')) { const arq = id.slice(6).replace(/\[.*/, ''), [p, q] = IMPRESSAO_TAMPAS[arq] ?? [3, '12%']; return [{ arq, url: `${BASE_STL}3d/tampas/stl/${arq}.stl`, como: como(p, q) }]; }
   if (/^vaga\d\.(tampa|seixo)/.test(id)) return [['tampa-vagalumes', 'Tampa Vaga-lumes, transparente', 'Fireflies lid, clear'], ['areia', 'Areia, branca', 'Sand, white']].map(([arq, pt, en]) => ({ ...imprime('tampa.' + arq)[0], nome: l ? en : pt }));
   const m = STL_DE[v] ?? {}; id = id.replace(/^rotor\./, 'bomba[0].').replace('fim_linha_1', 'fim_linha'); const fs = m[id.replace(/\[[-\d,]+\]/g, '[]')] ?? m[id] ?? [];
-  return fs.map(arq => { const q = v === 8 ? null : IMPRESSAO[arq]; return { arq, nome: q?.[0][l] ?? NOME_STL[arq]?.[l], url: `${BASE_STL}versoes/${PASTAS[v]}/3d/stl/${arq}.stl`,
-    como: v === 8 ? como(...IMPRESSAO8[arq]) : v === 7 && q ? ['PETG', q[1][l], q[2][l] + (l ? ' walls' : ' paredes'), (l ? 'infill ' : 'preenchimento ') + q[3][l], q[4][l] && (l ? 'needs support' : 'com suporte')].filter(Boolean).join(', ') : '' }; });
+  return fs.map(arq => { const q = v === 8 ? null : v === 7 && IMPRESSAO7[arq] || IMPRESSAO[arq]; return { arq, nome: q?.[0][l] ?? NOME_STL[arq]?.[l], url: `${BASE_STL}versoes/${PASTAS[v]}/3d/stl/${arq}.stl`,
+    como: v === 8 ? como(...IMPRESSAO8[arq]) : (v === 7 || v === 9) && q ? ['PETG', q[1][l], q[2][l] + (l ? ' walls' : ' paredes'), (l ? 'infill ' : 'preenchimento ') + q[3][l], q[4][l] && (l ? 'needs support' : 'com suporte')].filter(Boolean).join(', ') : '' }; });
 }
 const BASE_STL = document.currentScript.src.replace(/docs\/[^/]*$/, '');

@@ -1,0 +1,100 @@
+partdown 3
+part "Base seixo" {
+  material "PETG"
+  color "#f6f9fa"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param altura_poco = 45.8 mm in 45..49 mm "Altura do poço seco"
+  let seixo = formula(d, is: offset(round(circle(r: 108 mm) - circle(r: 63 mm, center: [0, -131 mm]), 5 mm), d))
+  // Prato em forma de seixo; a concha da frente abraça o copo.
+  sketch piso_plano on xy { outline = seixo(-0.2 mm) }
+  piso = extrude(piso_plano, 3 mm)
+  // Mureta que centra a casca e prende as bombas.
+  sketch mureta_plano on xy(2.8 mm) { outline = seixo(-2.3 mm) - seixo(-4.6 mm) }
+  mureta = extrude(mureta_plano, 31.2 mm)
+  // Degrau e nervuras: as bombas ficam altas e os tubos de saída passam por baixo.
+  sketch degrau_plano on xy(2.8 mm) { outline = seixo(-4.5 mm) - seixo(-6.6 mm) }
+  degrau = extrude(degrau_plano, 10 mm)
+  sketch nervuras_plano on xy(2.8 mm) { outline = turn(spin(rect(17 mm, 2.4 mm, center: [65 mm, 0]), count: 19, step: 15 deg), -45 deg) }
+  nervuras = extrude(nervuras_plano, 10 mm)
+  // why: poço seco separa a eletrônica de qualquer vazamento das bombas.
+  sketch poco_plano on xy(2.8 mm) { outline = circle(r: 57.3 mm) - circle(r: 55 mm) }
+  poco = extrude(poco_plano, altura_poco - 2.8 mm)
+  // Três colunas: por cima recebem os parafusos da mesa; por baixo, os da gaveta da placa.
+  sketch torres_plano on xy(2.8 mm) { outline = repeat(circle(d: 8.6 mm), at: [[0, 52.6 mm], [-26.300 mm, -45.553 mm], [26.300 mm, -45.553 mm]]) }
+  torres = extrude(torres_plano, altura_poco - 2.8 mm)
+  // Suporte da chave que desliga os motores quando a casca sai.
+  sketch chave_plano on xy(2.8 mm) { outline = move(turn(rect(21 mm, 3 mm, center: [0, 67.4 mm]), -20 deg), by: [0, -131 mm]) }
+  chave_haste = extrude(chave_plano, 34.2 mm)
+  sketch chave_a on xy(36 mm) { outline = move(turn(rect(21 mm, 3 mm, center: [0, 67.4 mm]), -20 deg), by: [0, -131 mm]) }
+  sketch chave_b on xy(43 mm) { outline = move(turn(rect(21 mm, 8 mm, center: [0, 69.9 mm]), -20 deg), by: [0, -131 mm]) }
+  chave_apoio = loft([chave_a, chave_b])
+  sketch encosto_plano on xy(42.9 mm) { outline = move(turn(rect(21 mm, 1.7 mm, center: [0, 66.2 mm]), -20 deg), by: [0, -131 mm]) }
+  encosto = extrude(encosto_plano, 9 mm)
+  // Cada tubo de entrada encaixa num rasgo da mureta.
+  sketch entradas_plano on xy(35 mm) { outline = turn(spin(rect(12 mm, 4.4 mm, center: [103 mm, 16.9 mm]), count: 10, step: 30 deg), -45 deg) }
+  entradas = cut(entradas_plano, depth: 11.2 mm)
+  // Porta dos tubos de saída, atrás do bambu.
+  sketch porta_plano on xy(35 mm) { outline = rect(23 mm, 9 mm, center: [0, -66 mm]) }
+  porta = cut(porta_plano, depth: 24 mm)
+  // Alívio nas duas pontas da concha para a primeira e a última bomba.
+  sketch alivio_plano on xy(34.5 mm) { outline = repeat(circle(d: 6 mm), at: [[-50.3 mm, -86.3 mm], [50.3 mm, -86.3 mm]]) }
+  alivio = cut(alivio_plano, depth: 21.7 mm)
+  furos_tampa = hole(torres.top, at: [[0, 53.5 mm], [-26.750 mm, -46.332 mm], [26.750 mm, -46.332 mm]], d: 2.6 mm, depth: 12 mm)
+  furos_gaveta = hole(piso.bottom, at: [[0, -52.6 mm], [-26.300 mm, 45.553 mm], [26.300 mm, 45.553 mm]], d: 2.6 mm, depth: 12 mm)
+  // Janela no meio do poço seco: no primeiro andar, a gaveta da placa entra por ela, por baixo; nos outros, passa o eixo com garra.
+  // A borda alta segura um vazamento.
+  let janela_f = formula(d, is: offset((rect(69.8 mm, 87 mm, center: [-0.1 mm, 0]) - rect(20 mm, 8 mm, center: [32 mm, -45.2 mm]) + rect(18 mm, 16 mm, center: [-38 mm, -24 mm]) + rect(42.5 mm, 13 mm, center: [-0.75 mm, -47.3 mm]) + rect(40 mm, 8 mm, center: [0, 43 mm])) & circle(r: 53.4 mm), d))
+  sketch janela_borda on xy(2.8 mm) { outline = turn(janela_f(1.7 mm) & circle(r: 55.4 mm), 150 deg) }
+  janela_b = extrude(janela_borda, 3.6 mm)
+  sketch janela_plano on xy(6.5 mm) { outline = turn(janela_f(0 mm), 150 deg) }
+  janela = cut(janela_plano, depth: 8 mm)
+  // Rasgo no alto da parede, na frente: por ele o cabo da leitora sobe para o andar de cima, por dentro do bambu.
+  sketch fita_plano on xy(altura_poco) { outline = rect(14 mm, 4 mm, center: [0, -56.2 mm]) }
+  fita = cut(fita_plano, depth: 2.4 mm)
+  // Duas covinhas embaixo seguram a lingueta da bandeja do copo.
+  covas = hole(piso.bottom, at: [[-12 mm, 62.5 mm], [12 mm, 62.5 mm]], d: 7 mm, depth: 1.5 mm)
+  // Quatro furos roscados por baixo: recebem os pinos-guia que encaixam no andar de baixo.
+  sketch guias_plano on xy(2.8 mm) { outline = repeat(circle(d: 13 mm), at: [[96.000 mm, 0.000 mm], [48.000 mm, 83.138 mm], [-48.000 mm, 83.138 mm], [-96.000 mm, 0.000 mm]]) }
+  guias = extrude(guias_plano, 3.4 mm)
+  furos_guia = hole(piso.bottom, at: [[96.000 mm, -0.000 mm], [48.000 mm, -83.138 mm], [-48.000 mm, -83.138 mm], [-96.000 mm, -0.000 mm]], d: 7.3 mm, depth: 5.2 mm)
+  rosca_guia0 = thread(furos_guia[0].wall, pitch: 1.5 mm, length: 4.6 mm, from: piso.bottom)
+  rosca_guia1 = thread(furos_guia[1].wall, pitch: 1.5 mm, length: 4.6 mm, from: piso.bottom)
+  rosca_guia2 = thread(furos_guia[2].wall, pitch: 1.5 mm, length: 4.6 mm, from: piso.bottom)
+  rosca_guia3 = thread(furos_guia[3].wall, pitch: 1.5 mm, length: 4.6 mm, from: piso.bottom)
+  frame lado0 = place(origin: [105.555 mm, 5.532 mm, 9.4 mm], z: [0.998630, 0.052336, 0])
+  casca_m3_0 = hole(lado0, at: [0, 0], d: 2.6 mm, depth: 5.5 mm)
+  frame lado3 = place(origin: [-105.555 mm, -5.532 mm, 9.4 mm], z: [-0.998630, -0.052336, 0])
+  casca_m3_3 = hole(lado3, at: [0, 0], d: 2.6 mm, depth: 5.5 mm)
+  // Cada bomba desce num trilho em cauda de andorinha e num pino: sem parafuso.
+  sketch trilhos_plano on xy(12.6 mm) { outline = turn(spin(polygon([[102.000 mm, -21.400 mm], [99.100 mm, -21.400 mm], [96.750 mm, -20.650 mm], [96.750 mm, -24.550 mm], [99.100 mm, -23.800 mm], [102.000 mm, -23.800 mm]]), count: 10, step: 30 deg), -45 deg) }
+  trilhos = extrude(trilhos_plano, 19.6 mm)
+  sketch pinos_plano on xy(2.8 mm) { outline = turn(spin(circle(d: 4.5 mm, center: [64.2 mm, -13 mm]), count: 10, step: 30 deg), -45 deg) }
+  pinos = extrude(pinos_plano, 20.4 mm)
+  pinos_ponta = chamfer(edges(pinos.end), 0.6 mm)
+  // Canaletas dos fios das etiquetas: vêm rentes no piso, por baixo dos tubos, e sobem a parede do poço.
+  sketch canal_plano on xy(3 mm) { outline = turn(spin(rect(54 mm, 3.6 mm, center: [84.4 mm, 4 mm]), count: 5, step: 60 deg), -30 deg) }
+  canal = cut(canal_plano, depth: 1.6 mm)
+  sketch calha_plano on xy(2.8 mm) { outline = turn(spin(polygon([[56.4 mm, 1 mm], [60.3 mm, 1 mm], [60.3 mm, 2.9 mm], [59.4 mm, 2.9 mm], [59.4 mm, 2.2 mm], [56.4 mm, 2.2 mm]]) + polygon([[56.4 mm, 7 mm], [60.3 mm, 7 mm], [60.3 mm, 5.1 mm], [59.4 mm, 5.1 mm], [59.4 mm, 5.8 mm], [56.4 mm, 5.8 mm]]), count: 5, step: 60 deg), -30 deg) }
+  calha = extrude(calha_plano, 38 mm)
+  // Entrada no poço, escondida sob a aba da mesa.
+  sketch boca_plano on xy(altura_poco) { outline = turn(spin(rect(12.4 mm, 3.6 mm, center: [53.2 mm, 4 mm]), count: 5, step: 60 deg), -30 deg) }
+  boca = cut(boca_plano, depth: 5 mm)
+  // Pentes: cada tubo de saída tem sua raia embaixo das bombas.
+  sketch pentes_plano on xy(2.8 mm) { outline = turn(rect(1.90 mm, 4.4 mm, center: [73.35 mm, 0]), -15 deg) + turn(rect(2.10 mm, 4.4 mm, center: [79.15 mm, 0]), -15 deg) + turn(rect(2.00 mm, 4.4 mm, center: [85.00 mm, 0]), -15 deg) + turn(rect(1.80 mm, 4.4 mm, center: [90.70 mm, 0]), -15 deg) + turn(rect(1.90 mm, 4.4 mm, center: [73.35 mm, 0]), 15 deg) + turn(rect(2.10 mm, 4.4 mm, center: [79.15 mm, 0]), 15 deg) + turn(rect(2.00 mm, 4.4 mm, center: [85.00 mm, 0]), 15 deg) + turn(rect(1.80 mm, 4.4 mm, center: [90.70 mm, 0]), 15 deg) + turn(rect(1.90 mm, 4.4 mm, center: [73.35 mm, 0]), 45 deg) + turn(rect(2.10 mm, 4.4 mm, center: [79.15 mm, 0]), 45 deg) + turn(rect(2.00 mm, 4.4 mm, center: [85.00 mm, 0]), 45 deg) + turn(rect(1.80 mm, 4.4 mm, center: [90.70 mm, 0]), 45 deg) + turn(rect(1.90 mm, 4.4 mm, center: [73.35 mm, 0]), 105 deg) + turn(rect(1.80 mm, 4.4 mm, center: [90.70 mm, 0]), 105 deg) + turn(rect(1.90 mm, 4.4 mm, center: [73.35 mm, 0]), 146 deg) + turn(rect(2.10 mm, 4.4 mm, center: [79.15 mm, 0]), 146 deg) + turn(rect(2.00 mm, 4.4 mm, center: [85.00 mm, 0]), 146 deg) + turn(rect(1.80 mm, 4.4 mm, center: [90.70 mm, 0]), 146 deg) + turn(rect(1.90 mm, 4.4 mm, center: [73.35 mm, 0]), 202 deg) + turn(rect(2.10 mm, 4.4 mm, center: [79.15 mm, 0]), 202 deg) + turn(rect(2.00 mm, 4.4 mm, center: [85.00 mm, 0]), 202 deg) + turn(rect(1.80 mm, 4.4 mm, center: [90.70 mm, 0]), 202 deg) }
+  pentes = extrude(pentes_plano, 4.6 mm)
+  // Berço da plaquinha que lê os resistores: desce em dois rasgos.
+  sketch leitor_plano on xy(2.8 mm) { outline = turn(rect(7 mm, 4 mm, center: [46.8 mm, -23.2 mm]) + rect(7 mm, 4 mm, center: [46.8 mm, 23.2 mm]) - rect(2 mm, 45.6 mm, center: [46.8 mm, 0]), 150 deg) }
+  leitor = extrude(leitor_plano, 17.2 mm)
+  // Degrau: a leitora fica alta, e os fios de 12 V passam por baixo dos plugues dela.
+  sketch degrau_l on xy(2.8 mm) { outline = turn(repeat(rect(7 mm, 4 mm), at: [[46.8 mm, -23.2 mm], [46.8 mm, 23.2 mm]]), 150 deg) }
+  leitor_pe = extrude(degrau_l, 4.6 mm)
+  // Trilhos do sensor infravermelho: a plaquinha desce de pé, com as duas lâmpadas para o centro.
+  sketch olho_plano on xy(2.8 mm) { outline = turn(repeat(rect(10.4 mm, 5 mm), at: [[-50.6 mm, -8.1 mm], [-50.6 mm, 8.1 mm]]), 150 deg) }
+  olho = extrude(olho_plano, 28 mm)
+  sketch olho_rasgo on xy(30.8 mm) { outline = turn(rect(2.1 mm, 15.4 mm, center: [-49 mm, 0]), 150 deg) }
+  olho_trilho = cut(olho_rasgo, depth: 22.8 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(piso.bottom, at: [0, 0])
+}

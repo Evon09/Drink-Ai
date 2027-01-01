@@ -1,0 +1,14 @@
+partdown 3
+part "Parafuso M3 escareado" {
+  material "304 stainless"
+  color "#b9bec4"
+  bought
+  designation "ISO 10642 M3 x {comprimento:mm}"
+  param comprimento = 16 mm in 8..20 mm "Comprimento"
+  // Cabeça que fica embutida.
+  sketch perfil on xz { meio = polygon([[0, 0], [2.9 mm, 0], [1.47 mm, -1.5 mm], [1.47 mm, -comprimento], [0, -comprimento]]) }
+  corpo = revolve(perfil, axis: y)
+  sketch chave_plano on xy { outline = ngon(6, across: 2 mm) }
+  chave = cut(chave_plano, depth: 1 mm)
+  frame assento = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
