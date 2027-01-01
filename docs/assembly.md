@@ -50,7 +50,7 @@ Solder everything first. The [guide](https://evon09.github.io/Drink-Ai/docs/circ
 ## The supply box
 
 > [!TIP]
-> **You can skip this whole part.** A ready-made, sealed 12 V 5 A adapter with a CE mark and a 5.5 × 2.1 mm plug, positive on the center, goes straight into the machine's pigtail. No printed box and no 230 V work. It is the route I recommend.
+> **You can skip this whole part.** A ready-made, sealed 12 V 5 A adapter with a CE mark and a 5.5 × 2.1 mm plug, positive on the center, goes straight into the machine's pigtail. No printed box and no 230 V work. It is the simpler route.
 >
 > If you use your own supply, print the box and its lid in a filament that does not spread flame (V-0). Ordinary PETG can feed a fire. Also check that it has a CE mark and names the EN 62368-1 standard. Without that, ask the electrician whether it is fit for use.
 

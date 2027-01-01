@@ -50,7 +50,7 @@ Solde tudo antes. O [guia](https://evon09.github.io/Drink-Ai/docs/circuito.html?
 ## A caixa da fonte
 
 > [!TIP]
-> **Dá para pular esta parte inteira.** Um carregador pronto e fechado de 12 V 5 A, com marca CE e plugue de 5,5 × 2,1 mm com o positivo no centro, entra direto no rabicho da máquina. Sem caixa impressa e sem mexer em 230 V. É o caminho que eu recomendo.
+> **Dá para pular esta parte inteira.** Um carregador pronto e fechado de 12 V 5 A, com marca CE e plugue de 5,5 × 2,1 mm com o positivo no centro, entra direto no rabicho da máquina. Sem caixa impressa e sem mexer em 230 V. É o caminho mais simples.
 >
 > Se for usar a sua fonte, imprima a caixa e a tampa num filamento que não propaga chama (V-0). PETG comum pode alimentar fogo. Confira também se ela tem marca CE e cita a norma EN 62368-1. Sem isso, pergunte ao eletricista se ela serve.
 
