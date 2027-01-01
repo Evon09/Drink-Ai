@@ -447,7 +447,7 @@
   },
   {
    "title": "Teste a fonte sozinha",
-   "note": "Peça a um eletricista para conferir a caixa antes da primeira vez. Use tomada com terra e protegida pelo diferencial do quadro.\nCom a caixa fechada, ligue na parede e meça no plugue: 12 V, positivo no centro.\nDeixe ligada meia hora. A caixa pode ficar morna; se não der para manter a mão, tire da parede e procure a causa.\nNão a cubra, e deixe-a atrás da máquina, longe da água.",
+   "note": "Peça a um eletricista para conferir a caixa antes da primeira vez. Use tomada com terra e protegida pelo diferencial do quadro.\nCom a caixa fechada, ligue na parede e meça no plugue: 12 V, positivo no centro.\nDeixe ligada meia hora. A caixa pode ficar morna; se não der para manter a mão, tire da parede e procure a causa.\nEsse teste é quase sem carga. Repita com a máquina pronta, bombeando água por uma hora, com alguém por perto.\nDeixe-a ao lado da máquina, a 50 cm ou mais dos frascos, nunca logo atrás nem embaixo deles. Não a cubra.",
    "show": [
     "caixa_fonte",
     "tampa_fonte"

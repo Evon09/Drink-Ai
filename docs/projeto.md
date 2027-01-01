@@ -115,7 +115,7 @@ O modelo desenha o primeiro andar inteiro e as bombas 1, 2, 9 e 10 do segundo. A
 
 A caixa da fonte fica à parte e mede 15 × 9 × 5 cm.
 
-**Limite: três andares.** Com três, encoste numa parede e prenda o topo nela, porque a máquina fica fácil de tombar. O cabo, a fonte e os 32 furos da ponteira também param em três.
+**Limite: três andares.** Com três, encoste numa parede e prenda o topo nela, porque a máquina fica fácil de tombar. O modelo ainda não tem furo nem suporte para isso: até lá, fique em dois. O cabo, a fonte e os 32 furos da ponteira também param em três.
 
 ## Ligações
 
@@ -154,7 +154,7 @@ A caixa da fonte fica à parte e mede 15 × 9 × 5 cm.
 2. **Neutro, azul:** do cabo ao borne N.
 3. **Terra, verde e amarelo:** do cabo ao borne de terra.
 
-O cabo é fixo e entra por um prensa-cabo, que segura a capa. Não há tecla: **para desligar, tire da tomada.** Tudo isso fica numa caixa impressa, fechada por quatro parafusos, atrás da máquina e longe da água. Uma divisória separa os 230 V do lado dos 12 V, e quatro calços da tampa seguram a fonte. Da caixa para a máquina só vão 12 V. Estas fontes costumam ter um fusível por dentro: peça ao eletricista para confirmar na sua.
+O cabo é fixo e entra por um prensa-cabo, que segura a capa. Não há tecla: **para desligar, tire da tomada.** Tudo isso fica numa caixa impressa, fechada por quatro parafusos, ao lado da máquina e a 50 cm ou mais dos frascos. Uma divisória separa os 230 V do lado dos 12 V, e quatro calços da tampa seguram a fonte. Da caixa para a máquina só vão 12 V. Estas fontes costumam ter um fusível por dentro: peça ao eletricista para confirmar na sua.
 
 ![A caixa da fonte, aberta e fechada](img/caixa-fonte.png)
 
@@ -212,7 +212,7 @@ O sensor **não evita** perder passo: ele descobre e corrige. Só não mede os �
 ## Cuidados
 
 - **Tire da tomada** antes de abrir, de mexer em qualquer plugue e de pôr ou tirar um andar.
-- **Há 230 V na caixa da fonte.** Só abra com o cabo fora da parede. Uma régua com chave ajuda no dia a dia, mas não basta para abrir. O terra é obrigatório, porque a carcaça da fonte é de metal. O PETG não é próprio para segurar fogo: se achar um filamento que não propaga chama, use-o na caixa e na tampa dela.
+- **Há 230 V na caixa da fonte.** Só abra com o cabo fora da parede. Uma régua com chave ajuda no dia a dia, mas não basta para abrir. O terra é obrigatório, porque a carcaça da fonte é de metal. PETG comum pode alimentar fogo: imprima a caixa e a tampa dela num filamento que não propaga chama (V-0). Mais simples ainda é um carregador pronto de 12 V 5 A, com plugue de 5,5 × 2,1 mm e positivo no centro: ele dispensa a caixa e toda a parte de 230 V.
 - **O laço das tampas é uma ajuda, não uma garantia.** Ele não percebe uma casca do meio solta e erguida junto com o que está em cima. Com o [grampo de olhar](montagem.md#para-olhar-por-dentro) ele fica fechado de propósito, e a lâmina gira descoberta.
 - **Não levante a máquina pelas folhas dos frascos.** Na simulação, a folha ficou abaixo da folga pedida quando puxada com 53 N. Tire os frascos e o copo, segure pela base de baixo com as duas mãos e peça a alguém para levar a bandeja junto: ela só encaixa, e os tubos passam por ela.
 - **Comida:** só o tubo e o frasco encostam na essência. Use os dois próprios para alimentos, só aroma alimentar, nunca óleo essencial, e lave a cada troca.

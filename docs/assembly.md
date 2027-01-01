@@ -49,6 +49,11 @@ Solder everything first. The [guide](https://evon09.github.io/Drink-Ai/docs/circ
 
 ## The supply box
 
+> [!TIP]
+> **You can skip this whole part.** A ready-made, sealed 12 V 5 A adapter with a CE mark and a 5.5 × 2.1 mm plug, positive on the center, goes straight into the machine's pigtail. No printed box and no 230 V work. It is the route I recommend.
+>
+> If you use your own supply, print the box and its lid in a filament that does not spread flame (V-0). Ordinary PETG can feed a fire. Also check that it has a CE mark and names the EN 62368-1 standard. Without that, ask the electrician whether it is fit for use.
+
 In 3D: [see these cables in the guide](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=en#passo-cabo).
 
 > [!CAUTION]
@@ -66,8 +71,11 @@ In 3D: [see these cables in the guide](https://evon09.github.io/Drink-Ai/docs/ci
 7. Close the lid with four M3 × 10. Its lip goes inside the box, and four pads hold the supply. Stick the four feet underneath.
 8. **Ask an electrician to check it.** Then plug into an earthed socket protected by a residual-current device. Measure at the round plug: 12 V, with + on the center.
 9. Leave it on for half an hour. The box may get warm. If you cannot keep your hand on it, unplug it and look for the cause.
+10. That test has almost no load. Repeat it with the finished machine pumping water for an hour, with someone nearby.
 
-Keep the box behind the machine, away from water, and do not cover it.
+Do not cover it. Keep it **beside the machine, 50 cm or more from the bottles**, never right behind or below them: a falling bottle must not land on the box. In the pictures it sits close only to fit the frame. Keep the round plug off a wet counter: tie the joint to a high spot behind the machine.
+
+Stick a label on the lid: **230 V, unplug before opening.**
 
 ![The supply box, open and closed](img/caixa-fonte.png)
 

@@ -49,6 +49,11 @@ Solde tudo antes. O [guia](https://evon09.github.io/Drink-Ai/docs/circuito.html?
 
 ## A caixa da fonte
 
+> [!TIP]
+> **Dá para pular esta parte inteira.** Um carregador pronto e fechado de 12 V 5 A, com marca CE e plugue de 5,5 × 2,1 mm com o positivo no centro, entra direto no rabicho da máquina. Sem caixa impressa e sem mexer em 230 V. É o caminho que eu recomendo.
+>
+> Se for usar a sua fonte, imprima a caixa e a tampa num filamento que não propaga chama (V-0). PETG comum pode alimentar fogo. Confira também se ela tem marca CE e cita a norma EN 62368-1. Sem isso, pergunte ao eletricista se ela serve.
+
 Em 3D: [veja estes cabos no guia](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=pt#passo-cabo).
 
 > [!CAUTION]
@@ -66,8 +71,11 @@ Em 3D: [veja estes cabos no guia](https://evon09.github.io/Drink-Ai/docs/circuit
 7. Feche a tampa com quatro M3 × 10. A aba dela entra na caixa, e quatro calços seguram a fonte. Cole os quatro pés embaixo.
 8. **Peça a um eletricista para conferir.** Depois ligue numa tomada com terra, protegida pelo diferencial do quadro. Meça no plugue redondo: 12 V, com o + no centro.
 9. Deixe ligada meia hora. A caixa pode ficar morna. Se não der para manter a mão nela, tire da parede e procure a causa.
+10. Esse teste é quase sem carga. Repita com a máquina pronta, bombeando água por uma hora, com alguém por perto.
 
-Deixe a caixa atrás da máquina, longe da água, e não a cubra.
+Não a cubra. Deixe-a **ao lado da máquina, a 50 cm ou mais dos frascos**, nunca logo atrás nem embaixo deles: um frasco que cai não pode acertar a caixa. Nas imagens ela aparece perto só para caber no quadro. O plugue redondo fica fora do balcão molhado: prenda a emenda num ponto alto, atrás da máquina.
+
+Cole na tampa uma etiqueta: **230 V, tire da tomada antes de abrir.**
 
 ![A caixa da fonte, aberta e fechada](img/caixa-fonte.png)
 

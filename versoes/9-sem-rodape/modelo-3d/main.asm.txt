@@ -92,7 +92,7 @@ assembly "DrinkAi jardim em andares" {
   use m_caixa = part("parafuso_chato.part", comprimento: 10 mm, copies: 4)
   use grampo = part("grampo_olhar.part")
   joint j_bandeja = fixed(world, bandeja.zero, same_way: true)
-  // Caixa da fonte: fica na mesa, atrás da máquina e longe da água.
+  // Caixa da fonte: fica na mesa, ao lado da máquina, a 50 cm ou mais dos frascos. Aqui ela aparece perto só para caber no desenho.
   frame qc = place(origin: [-20 mm, 250 mm, 0 mm], z: [0, 0, 1], x: [-1, 0, 0])
   joint j_caixa = fixed(qc, caixa_fonte.zero, same_way: true)
   joint j_tampa_f = fixed(caixa_fonte.topo, tampa_fonte.zero, same_way: true)

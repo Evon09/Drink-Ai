@@ -115,7 +115,7 @@ The model draws all of the first floor and pumps 1, 2, 9 and 10 of the second. T
 
 The supply box stands apart and measures 15 × 9 × 5 cm.
 
-**Limit: three floors.** With three, stand it against a wall and tie the top to it, because it becomes easy to tip over. The cable, the supply and the 32 nozzle holes also stop at three.
+**Limit: three floors.** With three, stand it against a wall and tie the top to it, because it becomes easy to tip over. The model has no hole or bracket for that yet: until it does, stay at two. The cable, the supply and the 32 nozzle holes also stop at three.
 
 ## Wiring
 
@@ -154,7 +154,7 @@ The supply box stands apart and measures 15 × 9 × 5 cm.
 2. **Neutral, blue:** from the cord to the N terminal.
 3. **Earth, green and yellow:** from the cord to the earth terminal.
 
-The cord is fixed and enters through a cable gland, which grips its jacket. There is no switch: **to turn it off, unplug it.** All of this sits in a printed box, closed by four screws, behind the machine and away from water. A divider keeps the 230 V apart from the 12 V side, and four pads on the lid hold the supply. Only 12 V goes from the box to the machine. These supplies usually have a fuse inside: ask the electrician to check yours.
+The cord is fixed and enters through a cable gland, which grips its jacket. There is no switch: **to turn it off, unplug it.** All of this sits in a printed box, closed by four screws, beside the machine and 50 cm or more from the bottles. A divider keeps the 230 V apart from the 12 V side, and four pads on the lid hold the supply. Only 12 V goes from the box to the machine. These supplies usually have a fuse inside: ask the electrician to check yours.
 
 ![The supply box, open and closed](img/caixa-fonte.png)
 
@@ -212,7 +212,7 @@ The sensor does **not prevent** lost steps: it finds and corrects them. It only 
 ## Watch out
 
 - **Unplug it** before opening it, before touching any plug, and before adding or removing a floor.
-- **There is 230 V in the supply box.** Open it only with the cord out of the wall. A power strip with a switch helps day to day, but is not enough for opening it. The earth wire is mandatory, because the supply has a metal case. PETG is not made to hold back fire: if you find a filament that does not spread flame, use it for the box and its lid.
+- **There is 230 V in the supply box.** Open it only with the cord out of the wall. A power strip with a switch helps day to day, but is not enough for opening it. The earth wire is mandatory, because the supply has a metal case. Ordinary PETG can feed a fire: print the box and its lid in a filament that does not spread flame (V-0). Simpler still is a ready-made 12 V 5 A adapter with a 5.5 × 2.1 mm plug, positive on the center: it does away with the box and all the 230 V work.
 - **The lid loop is a help, not a guarantee.** It does not notice a middle shell that was unscrewed and lifted together with everything above it. With the [peek clip](assembly.md#to-look-inside) it stays closed on purpose, and the blade turns uncovered.
 - **Do not lift the machine by the bottle pads.** In the simulation, a pad fell below the margin we want when pulled with 53 N. Take the bottles and the cup off, hold it by the lower base with both hands and have someone carry the cup tray along: it only clips on, and the tubes run through it.
 - **Food:** only the tube and the bottle touch the flavor. Use food-grade ones, food flavoring only, never essential oil, and wash them at every change.
