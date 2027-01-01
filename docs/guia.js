@@ -211,7 +211,7 @@ function etapa(id) { document.querySelectorAll('#etapas li').forEach(e => { cons
 async function serve() {
   const minha = ++sim.vez, n = sim.n, alvo = (n - 3) * 30, viva = () => minha === sim.vez && aba === 'sim', b = $('servir'); if (!palco) return; b.textContent = T('Parar', 'Stop');
   const fase = async (id, d, f = () => {}) => { etapa(id); await ate(d, f); return viva(); };
-  const longe = () => palco.foca(['rodape', 'casca[0]', 'espera_0'], [-.5, -1, .75], .98);
+  const longe = () => palco.foca(['base[0]', 'casca[0]', 'espera_0'], [-.5, -1, .75], .98);
   palco.lamina(0); palco.brilha([]); leitura({ dose: '0 ml', mot: T('desligados', 'off') }); longe();
   palco.acende(LACO, VOLTA); if (!await fase('laco', 2.4)) return;
   palco.acende(['andares.1', 'andares.8', 'doze.*'], ['andares.9', 'sai0.9']); leitura({ mot: T('ligados', 'on') }); if (!await fase('liga', 2)) return;
@@ -247,8 +247,8 @@ const modoLuz = m => { LUZ.modo = m; LUZ.onda = LUZ.t; };
 function para() { sim.vez++; sim.tarefa = null; modoLuz('espera'); const b = $('servir'); if (b) b.textContent = T('Servir', 'Pour'); }
 function cenaSim(op) {
   if (!palco) return; fechaFicha(); vez = null; poeTocador(); baixo = false; palco.porBaixo(false);
-  palco.mostra({ s: ['placa', 'conversor', 'cap[2]', 'esp', 'drv[2]', 'jumper', 'telhado', 'tampa_rede', 'driver[0]', 'drv[0]', 'cap[0]', 'motor_b[0]', 'motor_t', 'eixo_b[0]', 'eixo_t', 'pinhao', 'lamina[0]', 'hall[0]', 'imas[0]', 'imas[1]', 'rotor.*', 'sensor_ir', 'chave_z', 'chave_c', 'plugue_entra[0]', 'plugue_sai[0]', 'plugue_motor[0]', 'plugue_hall[0]', 'espera_0', 'laco_0.*', 'fim_linha_1', 'chave_f_1', ...(estado.luz ? ['vaga0.fita', 'vaga0.led[*]', 'vaga0.cap', 'vaga0.plugue'] : []), 'p_andares', 'p_torre', 'p_sensor', 'p_zero', 'p_casca', 'bucha'], v: [...(estado.luz ? ['vaga0.tampa'] : []), 'rodape', 'base[0]', 'mesa[0]', 'torre[0]', 'pescoco[0]', 'casca[0]', 'gomo', 'bico', `bomba[${sim.n - 1}]`, `frascos[${sim.n - 1}]`, `tampas_f[${sim.n - 1}]`, `folha[${sim.n - 1 >> 1}]`], vidro: .1,
-    a: ['andares.*', 'torre.*', 'sensor.*', 'zero.*', 'casca.*', 'motor0.*', 'hall0.*', 'sai0.*', 'topo0.*', `mang.${sim.n}`, 'doze.*', ...(estado.luz ? ['tira0.*'] : [])], velhos: .3, foco: ['rodape', 'casca[0]', 'espera_0'], d: [-.5, -1, .75], folga: .98, r: [] }, op);
+  palco.mostra({ s: ['placa', 'conversor', 'cap[2]', 'esp', 'drv[2]', 'jumper', 'driver[0]', 'drv[0]', 'cap[0]', 'motor_b[0]', 'motor_t', 'eixo_b[0]', 'eixo_t', 'pinhao', 'lamina[0]', 'hall[0]', 'imas[0]', 'imas[1]', 'rotor.*', 'sensor_ir', 'chave_z', 'chave_c', 'plugue_entra[0]', 'plugue_sai[0]', 'plugue_motor[0]', 'plugue_hall[0]', 'espera_0', 'laco_0.*', 'fim_linha_1', 'chave_f_1', ...(estado.luz ? ['vaga0.fita', 'vaga0.led[*]', 'vaga0.cap', 'vaga0.plugue'] : []), 'p_andares', 'p_torre', 'p_sensor', 'p_zero', 'p_casca', 'bucha'], v: [...(estado.luz ? ['vaga0.tampa'] : []), 'gaveta', 'base[0]', 'mesa[0]', 'torre[0]', 'pescoco[0]', 'casca[0]', 'gomo', 'bico', `bomba[${sim.n - 1}]`, `frascos[${sim.n - 1}]`, `tampas_f[${sim.n - 1}]`, `folha[${sim.n - 1 >> 1}]`], vidro: .1,
+    a: ['andares.*', 'torre.*', 'sensor.*', 'zero.*', 'casca.*', 'motor0.*', 'hall0.*', 'sai0.*', 'topo0.*', `mang.${sim.n}`, 'doze.*', ...(estado.luz ? ['tira0.*'] : [])], velhos: .3, foco: ['base[0]', 'casca[0]', 'espera_0'], d: [-.5, -1, .75], folga: .98, r: [] }, op);
   poeTorre(sim.graus); palco.vaga(sim.n - 1); palco.legenda(T('A máquina servindo uma bebida', 'The machine pouring a drink')); poeBotoes();
 }
 function telaSim() {

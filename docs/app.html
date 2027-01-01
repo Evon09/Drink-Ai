@@ -36,6 +36,7 @@ main{display:flex;flex-wrap:wrap;gap:40px;justify-content:center;align-items:cen
 </main>
 <script src="app.js"></script>
 <script>
+const nav = document.querySelector('nav.site'), mede = () => document.documentElement.style.setProperty('--barra', nav.offsetHeight + 'px'); mede(); new ResizeObserver(mede).observe(nav);
 const en = window.lingua === 'en', app = DrinkApp(document.getElementById('app'), { lingua: en ? 'en' : 'pt' }), ir = document.getElementById('ir');
 for (const [pt, ing, f] of [
   ['Pedir uma bebida sabor tacos', 'Ask for a drink that tastes like tacos', () => { app.vai('ia'); app.pede(en ? 'I want a drink that tastes like tacos' : 'Quero uma bebida sabor tacos'); }],

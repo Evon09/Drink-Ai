@@ -52,6 +52,7 @@ aside a{color:inherit;font-weight:700}
 <div id="palco"><div id="nome" aria-live="polite"></div></div>
 <aside>
 <h1>DrinkAi em 3D</h1>
+<p class="n">Nenhuma versão foi montada ainda.</p>
 <label>Versão<select id="v"></select></label>
 <div id="oculos"><span class="t">No óculos VR</span><div class="b"><button id="vr" hidden>Entrar em VR</button><button id="sala" hidden>Pôr na minha sala</button></div><p class="n" id="vrtxt">Abra esta página no navegador do óculos para ver a máquina em tamanho real e desmontar com as mãos.</p></div>
 <div><span class="t">Ver de</span><div class="b" id="vistas"></div></div>
@@ -71,7 +72,7 @@ aside a{color:inherit;font-weight:700}
 <script src="ver3d.js"></script>
 <script src="vr3d.js"></script>
 <script>
-const V = [['1-fuso-e-carrinho', 'Fuso e carrinho'], ['2-casca-branca', 'Casca branca'], ['3-jardim-zen', 'Jardim zen'], ['4-riacho', 'Riacho'], ['5-pedras-independentes', 'Pedras independentes'], ['6-jardim-com-fuso', 'Jardim com fuso'], ['7-jardim-em-andares', 'Jardim em andares'], ['8-baixo-custo', 'Baixo custo']], ATUAL = 7;
+const V = [['1-fuso-e-carrinho', 'Fuso e carrinho'], ['2-casca-branca', 'Casca branca'], ['3-jardim-zen', 'Jardim zen'], ['4-riacho', 'Riacho'], ['5-pedras-independentes', 'Pedras independentes'], ['6-jardim-com-fuso', 'Jardim com fuso'], ['7-jardim-em-andares', 'Jardim em andares'], ['8-baixo-custo', 'Baixo custo'], ['9-sem-rodape', 'Jardim sem rodapé']], ATUAL = 9;
 const $ = i => document.getElementById(i), palco = $('palco'), nome = $('nome');
 $('v').innerHTML = V.map((x, i) => `<option value="${i + 1}">${i + 1}. ${x[1]}${i === ATUAL - 1 ? ' (atual)' : ''}</option>`).reverse().join('');
 const q = +new URLSearchParams(location.search).get('v'); $('v').value = V[q - 1] ? q : ATUAL;

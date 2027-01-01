@@ -78,13 +78,12 @@ function planilha(est, en) {
   for (const [cor, g, k] of C.PECAS) { const [q, m = 1] = typeof k === 'number' ? ['1', k] : k.split('*'); (coef[cor] ??= Array(QUE.length).fill(0))[QUE.indexOf(q)] += g * m; }
   poe(ff, 'A1', t('Filamento PETG', 'PETG filament'), 'titulo');
   poe(ff, 'A2', t('Gramas das peças já impressas, tiradas do modelo 3D. Aqui não precisa mudar nada.', 'Grams of the printed parts, taken from the 3D model. Nothing to change here.'), 'nota');
-  poe(ff, 'A3', t('A tampa amarela da rede usa qualquer resto de filamento.', 'The yellow mains cover can use any scrap of filament.'), 'nota');
-  linha(ff, 5, 0, [t('Cor', 'Color'), ...(L ? ['Fixed', 'Per floor', 'Per extra floor', 'Per pump', 'Per leaf', 'Per long leaf', 'Per mid leaf', 'Per bamboo segment', 'Per tagged bottle', 'With the light lid', 'Grams', 'Kg with 10% waste'] : ['Fixo', 'Por andar', 'Por andar a mais', 'Por bomba', 'Por folha', 'Por folha longa', 'Por folha média', 'Por gomo de bambu', 'Por frasco com etiqueta', 'Com a tampa de luzes', 'Gramas', 'Kg com 10% de perdas'])], ['cab', ...Array(12).fill('cabd')]);
+  linha(ff, 5, 0, [t('Cor', 'Color'), ...(L ? ['Fixed', 'Per floor', 'Per extra floor', 'Per pump', 'Per leaf', 'Per post, floor 2', 'Per post, floor 3', 'Per bamboo segment', 'Per tagged bottle', 'With the light lid', 'Grams', 'Kg with 10% waste'] : ['Fixo', 'Por andar', 'Por andar a mais', 'Por bomba', 'Por folha', 'Por poste, andar 2', 'Por poste, andar 3', 'Por gomo de bambu', 'Por frasco com etiqueta', 'Com a tampa de luzes', 'Gramas', 'Kg com 10% de perdas'])], ['cab', ...Array(12).fill('cabd')]);
   const pares = a => `(${[0, 2, 4, 6, 8].map(i => `(${N.man}!${LETRA(2 + i)}${6 + 2 * a}+${N.man}!${LETRA(3 + i)}${6 + 2 * a}>0)`).join('+')})`;
   linha(ff, 6, 0, [t('Quantos', 'How many'), 1, F(nome.F, c.F), F(`${nome.F}-1`, c.cima), F(nome.P, c.P), F(`${pares(0)}+G6+H6`, c.folhas), F(`IF(${nome.F}>1,${pares(1)},0)`, c.longos), F(`IF(${nome.F}>2,${pares(2)},0)`, c.medios), F(`MAX(0,${nome.F}-2)`, c.gomos), F(`IF(${form('{E}')},${nome.P},0)`, c.E), F(`IF(${form('{L}')},1,0)`, c.L), '', ''], ['forte', ...Array(10).fill('nn'), 'txt', 'txt']);
-  const CORES = { branco: ['Branco', 'White'], agua: ['Azul', 'Blue'], translucido: ['Transparente', 'Clear'], verde: ['Verde', 'Green'], amarelo: ['Amarelo', 'Yellow'] };
+  const CORES = { branco: ['Branco', 'White'], agua: ['Azul', 'Blue'], translucido: ['Transparente', 'Clear'], verde: ['Verde', 'Green'] };
   Object.keys(coef).forEach((k, i) => { const l = 7 + i; linha(ff, l, 0, [x(CORES[k]), ...coef[k].map(v => +v.toFixed(3)), F(`SUMPRODUCT(B${l}:K${l},B$6:K$6)`, c.g[k]), F(`L${l}*1.1/1000`, c.g[k] * 1.1 / 1000)], ['forte', ...Array(10).fill('dado'), 'n', 'n2']); });
-  linha(ff, 12, 0, ['Total', ...Array(10).fill(''), F('SUM(L7:L11)', c.kg * 1000), F('SUM(M7:M11)', c.kg * 1.1)], ['total', ...Array(10).fill('total'), 'totaln', 'totalg']);
+  linha(ff, 11, 0, ['Total', ...Array(10).fill(''), F('SUM(L7:L10)', c.kg * 1000), F('SUM(M7:M10)', c.kg * 1.1)], ['total', ...Array(10).fill('total'), 'totaln', 'totalg']);
   ff.extra = { congela: [1, 5] };
 
   // ---------------- compras
@@ -135,7 +134,7 @@ function planilha(est, en) {
   fr.valida.push(['B6', 'list', '"1,2,3"', '1, 2, 3'], ['B7:B8', 'list', `"${SIM},${NAO}"`, `${SIM}, ${NAO}`], ['B9', 'list', '"4,1"', '4, 1']);
 
   // ---------------- arquivo
-  const folhas = [fr, fc, fm, ff], nomes = [[nome.F, `${N.res}!$B$6`], [nome.T, `${N.res}!$B$7`], [nome.Z, `${N.res}!$B$8`], [nome.C, `${N.res}!$B$9`], [nome.P, `${N.man}!$M$12`], [nome.M, `${N.man}!$N$12`], [nome.KT, `${N.fil}!$M$12`], [nome.KB, `${N.fil}!$M$7`], [nome.KA, `${N.fil}!$M$8`], [nome.KC, `${N.fil}!$M$9`], [nome.KV, `${N.fil}!$M$10`]];
+  const folhas = [fr, fc, fm, ff], nomes = [[nome.F, `${N.res}!$B$6`], [nome.T, `${N.res}!$B$7`], [nome.Z, `${N.res}!$B$8`], [nome.C, `${N.res}!$B$9`], [nome.P, `${N.man}!$M$12`], [nome.M, `${N.man}!$N$12`], [nome.KT, `${N.fil}!$M$11`], [nome.KB, `${N.fil}!$M$7`], [nome.KA, `${N.fil}!$M$8`], [nome.KC, `${N.fil}!$M$9`], [nome.KV, `${N.fil}!$M$10`]];
   const NS = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"', X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n', PR = 'http://schemas.openxmlformats.org/package/2006', OR = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
   const xmlFolha = (f, i) => {
     const porLinha = new Map(); let maior = 0;

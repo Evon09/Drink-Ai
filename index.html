@@ -25,6 +25,7 @@ h1{font-size:clamp(44px,7vw,84px);line-height:1;font-weight:800;margin:0 0 14px}
 h2{font-size:clamp(26px,3vw,34px);line-height:1.15;font-weight:800;margin:0 0 20px}
 h3{font-size:20px;line-height:1.25;font-weight:800;margin:14px 0 4px}
 .hero p{margin:0 0 22px;max-width:34ch}
+.hero .obs{font-weight:700;margin-top:-10px}
 .bt{display:flex;flex-wrap:wrap;gap:10px}
 .bt a{font-weight:700;text-decoration:none;border:2px solid var(--ink);border-radius:24px;padding:10px 20px}
 .bt a.v{background:#b5dc3a;border-color:#b5dc3a;color:#22380a}
@@ -50,6 +51,7 @@ main{padding-block:clamp(36px,5vw,64px)}
 <header class="hero"><div class="in">
 <div><h1>DrinkAi</h1>
 <p>A small garden that flavors sparkling water. Each bottle has its own printed pump, and one motor per floor drives all of them.</p>
+<p class="obs">Still a design: this machine has not been printed or built yet.</p>
 <div class="bt"><a class="v" href="docs/modelo.html">See it in 3D or VR</a><a href="docs/circuito.html">See the circuit</a><a href="docs/app.html">Try the app</a></div></div>
 <div id="m"></div>
 </div></header>
@@ -82,7 +84,7 @@ main{padding-block:clamp(36px,5vw,64px)}
 <script src="docs/ver3d.js"></script>
 <script>
 const foto = () => { document.getElementById('m').innerHTML = '<img src="docs/img/maquina.png" alt="The two-floor machine with its bottles">'; };
-try { ver3d(document.getElementById('m'), { zoom: false }).abre(7).catch(foto); } catch { foto(); }
+try { ver3d(document.getElementById('m'), { zoom: false }).abre(9).catch(foto); } catch { foto(); }
 </script>
 </body>
 </html>

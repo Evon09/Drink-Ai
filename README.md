@@ -13,13 +13,13 @@
 </p>
 
 <p align="center">
-  <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?lang=en"><img src="docs/img/explode.gif" width="600" alt="The machine spins while its parts come apart and go back together. Click to open it in 3D"></a>
+  <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?lang=en"><img src="docs/img/explode.gif" width="500" alt="The machine spins while its parts come apart and go back together. Click to open it in 3D"></a>
 </p>
 
 Each flavor sits in a 250 ml bottle with its own printed pump. Instead of one motor per pump, a tower turns in the middle of the floor, stops over the pump you chose and pours a few ml into the cup. Need more flavors? Print another floor and put it on top.
 
 > [!WARNING]
-> **Work in progress.** The design, the circuit and the [test sketches](codigo) are ready, but this machine has not been printed or built yet, and most of the sketches have not run on a real board. [Help is welcome](#help-wanted).
+> **Work in progress.** The design, the circuit and the [test sketches](codigo) are ready, but this machine has not been printed or built yet, and most of the sketches have not run on a real board. One pump of the first version was printed and it moved water. The pump of this model still has to be tested. [Help is welcome](#help-wanted).
 
 ## How it works
 
@@ -41,15 +41,15 @@ Take off the lid, lower the new floor, plug in one connector, pass the tubes and
 - **An infrared sensor on the tower**, which notices lost steps and corrects them before pouring
 - **Bottle tags**, optional: a resistor under each bottle tells the machine which flavor is there
 - **Rails and channels** for the tubes and wires
-- **The supply inside**, in a slim 28 mm plinth, under the tower. The cup and the bottles sit right on the table
+- **The supply outside**, in a small printed box. Only a 12 V cable with a round plug goes to the machine. The cup and the bottles sit right on the table
 - **A modular circuit:** boards, motors and sensors are joined by plugs, with no soldering inside the machine
 - **One ESP32** and common DRV8825 drivers
 - **No rails or special bearings:** just one 608 per pump
-- **Only 27 screws on the first floor** and 18 on each extra one. The pumps click together
+- **Only 29 screws on the first floor**, counting the four of the supply box, and 18 on each extra one. The pumps click together
 - **Printed in PETG** on an Ender 3, one color per part
-- **A safety loop** that is meant to stop the motors when the lid opens
+- **A safety loop** that is meant to stop the motors when the lid opens, and a **peek clip** to watch the tower turn with the lid off
 
-One floor with 10 pumps costs **about €202** if you buy everything, in whole packs and before shipping. Filament is nearly a third of that, because it takes four spools, one per color. Prices are from December 28, 2026, and some are estimates. You can start with two or three pumps: the [Materials](https://evon09.github.io/Drink-Ai/docs/materiais.html?lang=en) page redoes the sums for your size and downloads the shopping list as a spreadsheet, with links to the shops.
+One floor with 10 pumps costs **about €206** if you buy everything, in whole packs and before shipping. Filament is nearly a third of that, because it takes four spools, one per color. Prices are from December 28, 2026, and some are estimates. You can start with two or three pumps: the [Materials](https://evon09.github.io/Drink-Ai/docs/materiais.html?lang=en) page redoes the sums for your size and downloads the shopping list as a spreadsheet, with links to the shops.
 
 | Two floors | A single floor | Back |
 |---|---|---|
@@ -57,15 +57,15 @@ One floor with 10 pumps costs **about €202** if you buy everything, in whole p
 
 ## Your colors, your lid
 
-<p align="center"><a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=7&cores=pb&lang=en"><img src="docs/img/cores.png" width="760" alt="The machine in four palettes: original, black and white, sakura and wood"></a></p>
+<p align="center"><a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?cores=pb&lang=en"><img src="docs/img/cores.png" width="760" alt="The machine in four palettes: original, black and white, sakura and wood"></a></p>
 
-The [3D model](https://evon09.github.io/Drink-Ai/docs/modelo.html?v=7&lang=en) has eight ready-made palettes, including a black and white one, and lets you pick your own. Each part uses a single color, so any palette prints on an ordinary printer, with one roll per color.
+The [3D model](https://evon09.github.io/Drink-Ai/docs/modelo.html?lang=en) has eight ready-made palettes, including a black and white one, and lets you pick your own. Each part uses a single color, so any palette prints on an ordinary printer, with one roll per color.
 
 <p align="center"><a href="3d/tampas"><img src="docs/img/tampas.png" width="760" alt="Nine lids: dunes, bubbles, koi, lotus, waves, hills, kumiko, clouds and fireflies"></a></p>
 
 The top lid swaps too: there are [nine designs](3d/tampas) without the stones. The ornaments are separate parts, held by printed screws, with no glue.
 
-The ninth, [Fireflies](https://evon09.github.io/Drink-Ai/docs/modelo.html?v=7&tampa=vagalumes&lang=en), is optional and lights up: an LED strip glows in the pebble above the pump that is pouring, in the color of the flavor. It uses wires that already climb the tower, and works with one or two floors.
+The ninth, [Fireflies](https://evon09.github.io/Drink-Ai/docs/modelo.html?tampa=vagalumes&lang=en), is optional and lights up: an LED strip glows in the pebble above the pump that is pouring, in the color of the flavor. It uses wires that already climb the tower, and works with one or two floors.
 
 ## Want to spend less?
 
@@ -105,7 +105,7 @@ Open the [3D model](https://evon09.github.io/Drink-Ai/docs/modelo.html?lang=en) 
 
 The [3D guide](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=en) shows the build part by part and cable by cable, from the bare perfboard to the last check:
 
-- **Step by step:** 38 steps, plus 12 if you want the second floor and the bottle tags. It starts with cutting the boards, soldering the sockets and crimping the plugs
+- **Step by step:** 41 steps, plus 15 if you want the second floor, the bottle tags and the light lid. It starts with cutting the boards, soldering the sockets and crimping the plugs
 - **Wire by wire:** the board becomes a map, with letters for columns and numbers for rows. Every wire shows the pin and the hole it leaves from and the ones it reaches, on both sides of the board
 - **Parts:** what each one is, what it is for and what happens if it goes wrong
 - **Real photos:** hover over a part, or tap it, to see what it looks like in real life
@@ -117,7 +117,7 @@ The [3D guide](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=en) sho
 Before you connect anything:
 
 - **Unplug it** to touch the plugs and to add or remove a floor.
-- **There is 230 V in the plinth.** It stays in a closed box, and the earth wire is mandatory. Ask an electrician to check that part before you power it.
+- **There is 230 V in the supply box.** Four screws keep it closed, and the earth wire is mandatory. Ask an electrician to check that part before you power it.
 - **Set the drivers** to 0.50 V before connecting the motors. A hot motor softens the plastic.
 - **Get a second opinion:** the circuit has not been tested yet. Show it to someone who knows electronics before you power it.
 
@@ -146,7 +146,8 @@ The site also works offline: download everything from **Code > Download ZIP** an
 - [x] Write a [test sketch](codigo) for each step
 - [x] Put the model in 3D and VR
 - [x] Design the app screens
-- [ ] Print one pump and measure the ml per turn
+- [x] Print one pump of the first version and see it move water
+- [ ] Print one pump of this model and measure the ml per turn
 - [ ] Print and build one floor
 - [ ] Build the second floor
 - [ ] Test the tower sensor and the tags for real
@@ -165,9 +166,10 @@ Click a version to spin it in 3D.
 
 | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=1&lang=en"><img src="versoes/1-fuso-e-carrinho/foto.png" width="200" alt="Leadscrew and carriage"></a><br>1. Leadscrew and carriage | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=2&lang=en"><img src="versoes/2-casca-branca/foto.png" width="200" alt="White shell"></a><br>2. White shell | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=3&lang=en"><img src="versoes/3-jardim-zen/foto.png" width="200" alt="Zen garden"></a><br>3. Zen garden | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=4&lang=en"><img src="versoes/4-riacho/foto.png" width="200" alt="Stream"></a><br>4. Stream |
 |---|---|---|---|
-| <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=5&lang=en"><img src="versoes/5-pedras-independentes/foto.png" width="200" alt="Independent stones"></a><br>5. Independent stones | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=6&lang=en"><img src="versoes/6-jardim-com-fuso/foto.png" width="200" alt="Garden with a leadscrew"></a><br>6. Garden with a leadscrew | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=7&lang=en"><img src="versoes/7-jardim-em-andares/foto.png" width="200" alt="Stacked garden (current)"></a><br>7. Stacked garden (current) | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=8&lang=en"><img src="versoes/8-baixo-custo/foto.png" width="200" alt="Low cost"></a><br>8. Low cost |
+| <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=5&lang=en"><img src="versoes/5-pedras-independentes/foto.png" width="200" alt="Independent stones"></a><br>5. Independent stones | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=6&lang=en"><img src="versoes/6-jardim-com-fuso/foto.png" width="200" alt="Garden with a leadscrew"></a><br>6. Garden with a leadscrew | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=7&lang=en"><img src="versoes/7-jardim-em-andares/foto.png" width="200" alt="Stacked garden"></a><br>7. Stacked garden | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=8&lang=en"><img src="versoes/8-baixo-custo/foto.png" width="200" alt="Low cost"></a><br>8. Low cost |
+| <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?lang=en"><img src="versoes/9-sem-rodape/foto.png" width="200" alt="Garden without the plinth (current)"></a><br>9. Garden without the plinth (current) | | | |
 
-All eight versions are kept in [versoes](versoes), with their print files.
+All nine versions are kept in [versoes](versoes), with their print files.
 
 ## License
 

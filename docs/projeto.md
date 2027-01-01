@@ -28,6 +28,7 @@ A lâmina sempre termina alinhada com a fenda. Por isso a dose anda de meia em m
 | Driver DRV8825 | 2 | 7,8 |
 | Fonte chaveada metálica 12 V 5 A, com borne de 5 parafusos, 85 × 58 × 33 mm | 1 | 9 |
 | Cabo de força com ficha e terra, 3 × 0,75 mm², prensa-cabo PG9 com porca e terminais garfo vermelhos | 1 | 6,1 |
+| Cabo de 12 V de 1 m com plugue macho 5,5 × 2,1 mm, e rabicho de 30 cm com o jack fêmea, os dois de 18 ou 20 AWG | 1 | 3,5 |
 | Mini conversor de 12 V para 5 V, 22 × 17 mm | 1 | 1,4 |
 | Placa perfurada de 9 × 15 cm: dela saem a principal, de 60 × 80 mm, e as dos andares | 1 | 1,6 |
 | Cabo chato de 16 vias, 3 plugues e 4 soquetes IDC, plugues JST-XH e barras de pinos fêmea | | 14,2 |
@@ -37,12 +38,12 @@ A lâmina sempre termina alinhada com a fenda. Por isso a dose anda de meia em m
 | Rolamento 608 | 10 | 6,9 |
 | Tubo de silicone alimentício, 2 mm por dentro e 4 mm por fora | 10 m | 9 |
 | Frasco PET de 250 ml, próprio para alimentos, até 62 mm de diâmetro | 10 | 10 |
-| Parafusos M3 | 27 | 2,9 |
-| Fios de 0,5 mm² e 26 AWG, abraçadeiras, 6 pés adesivos, graxa branca, cola, termorretrátil e fita isolante preta | | 14,3 |
+| Parafusos M3 | 29 | 3,4 |
+| Fios de 0,5 mm² e 26 AWG, abraçadeiras, 10 pés adesivos, graxa branca, cola, termorretrátil e fita isolante preta | | 14,3 |
 | Filamento PETG, um rolo de 1 kg de cada cor. Vão 2,1 kg, já com as perdas | 4 rolos | 64 |
-| **Total, sem o frete** | | **202** |
+| **Total, sem o frete** | | **206** |
 
-Os preços são de 28/12/2026, com IVA e em pacotes fechados. A maior parte foi vista na Mauser e na Botnroll. Fonte, ímãs, cabo chato, fios, tubo, frascos e parte dos parafusos são estimativas. Numa cor só de filamento, o total cai para uns 186 €. Dá para começar com 2 ou 3 bombas e completar depois.
+Os preços são de 28/12/2026, com IVA e em pacotes fechados. A maior parte foi vista na Mauser e na Botnroll. Fonte, cabos de 12 V, ímãs, cabo chato, fios, tubo, frascos e parte dos parafusos são estimativas. Numa cor só de filamento, o total cai para uns 190 €. Dá para começar com 2 ou 3 bombas e completar depois. Um cabo micro-USB em L, com plugue de até 11 mm de fundo, é opcional: ele fica ligado no ESP32, e você regrava o programa sem abrir nada.
 
 **Cada andar a mais:** 1 NEMA17, 1 DRV8825 com capacitor, 1 sensor hall, 2 ímãs, 1 placa de 40 × 34 mm com os seus plugues, 60 cm de cabo chato e o que as bombas pedem (rolamento, tubo e frasco).
 
@@ -76,12 +77,12 @@ Vão também um capacitor de 100 µF e três contatos JST-XH, dos pacotes que vo
 
 ### Parafusos M3
 
-Um andar usa 27 e cada andar a mais usa 18. As bombas não levam nenhum: fecham com encaixes.
+Um andar usa 29, e quatro deles fecham a caixa da fonte. Cada andar a mais usa 18. As bombas não levam nenhum: fecham com encaixes.
 
 | Tipo | Um andar | Cada andar a mais |
 |---|---|---|
-| Escareado × 8 | 16 | 10 |
-| Escareado × 10 | 7 | 4 |
+| Escareado × 8 | 14 | 10 |
+| Escareado × 10 | 11 | 4 |
 | Cabeça cilíndrica × 16 | 3 | 3 |
 | Sem cabeça × 5 | 1 | 1 |
 
@@ -107,9 +108,12 @@ O modelo desenha o primeiro andar inteiro e as bombas 1, 2, 9 e 10 do segundo. A
 | | Um andar | Dois andares |
 |---|---|---|
 | Largura × fundo | 34 × 35 cm | 34 × 35 cm |
-| Altura, com as pedras | cerca de 22 cm | cerca de 36 cm |
+| Altura, com as pedras | cerca de 19 cm | cerca de 34 cm |
 | Essências | 10 | 20 |
-| Filamento | cerca de 1,9 kg | cerca de 3,1 kg, com 14 bombas |
+| Copo | até 85 mm de diâmetro e 130 mm de altura | igual |
+| Filamento, sem as perdas | cerca de 1,9 kg | cerca de 3,0 kg, com 14 bombas |
+
+A caixa da fonte fica à parte e mede 15 × 9 × 5 cm.
 
 **Limite: três andares.** Com três, encoste numa parede e prenda o topo nela, porque a máquina fica fácil de tombar. O cabo, a fonte e os 32 furos da ponteira também param em três.
 
@@ -132,9 +136,9 @@ O modelo desenha o primeiro andar inteiro e as bombas 1, 2, 9 e 10 do segundo. A
 | Chave de zero | 33 | microchave e GND |
 | Laço das tampas | 27 | chave da casca, cabos dos andares, chave do topo e EN |
 
-- **EN:** une todos os drivers, com 4,7 kΩ para 3V3. Cada DRV8825 já puxa esse pino um pouco para baixo, então um resistor maior deixa o sinal no limite com três andares.
-- **Fonte:** fica dentro do rodapé, embaixo de tudo. O modelo supõe 85 × 58 × 33 mm. Meça a sua: o rodapé, o telhado e a tampa mudam com ela.
-- **5 V:** passam por um jumper até o VIN do ESP32. Tire o jumper para usar o USB com os 12 V ligados.
+- **EN:** une todos os drivers, com 4,7 kΩ para 3V3. Cada DRV8825 já puxa esse pino um pouco para baixo, então um resistor maior deixa o sinal no limite com três andares. Com dois ou três, 2,2 kΩ dá mais folga. Peça a quem entende de eletrônica para conferir.
+- **Fonte:** fica do lado de fora, numa caixa impressa, e se liga à máquina por um plugue redondo de 12 V, com o + no centro. O modelo supõe 85 × 58 × 33 mm. Meça a sua: a caixa e a tampa dela mudam com ela.
+- **5 V:** passam por um jumper até o VIN do ESP32. Só ponha a capinha depois de medir 5,0 V, e tire-a para usar o USB com os 12 V ligados.
 - **Fusível de 2,5 A, retardado (T):** na entrada dos 12 V da placa principal. Num curto, ele deve abrir antes de os fios finos esquentarem. Não use um mais forte: a fonte é de 5 A e pode não queimar um de 4 A.
 - **Drivers:** são todos iguais, um DRV8825 com capacitor por motor. O da torre fica na placa principal, e o de cada andar na placa do andar, ao lado do motor. Todos em soquete: saem sem ferro de solda.
 - **Modo dos drivers:** RST, SLP e M2 em nível alto dão 1/16 de passo. Use 3V3 no da torre e 5 V nos dos andares.
@@ -142,7 +146,7 @@ O modelo desenha o primeiro andar inteiro e as bombas 1, 2, 9 e 10 do segundo. A
 - **Leitora das etiquetas:** alimente em 3V3, nunca em 5 V, porque a leitura vai direto ao ESP32.
 - **Corrente:** ajuste o trimpot em 0,50 V, cerca de 1,0 A por motor. Mais que isso esquenta o motor e pode amolecer o PETG.
 
-![A placa principal, a placa do andar e a fonte](img/eletronica.png)
+![A placa principal na gaveta e a placa do andar ao lado do motor](img/eletronica.png)
 
 ### O que vai na rede de 230 V
 
@@ -150,9 +154,9 @@ O modelo desenha o primeiro andar inteiro e as bombas 1, 2, 9 e 10 do segundo. A
 2. **Neutro, azul:** do cabo ao borne N.
 3. **Terra, verde e amarelo:** do cabo ao borne de terra.
 
-O cabo é fixo e entra por um prensa-cabo, que segura a capa. Não há tecla: **para desligar, tire da tomada.** A fonte fica embaixo da torre, no poço seco, longe das bombas. Um telhado amarelo cobre a fonte inteira, e uma tampa de três parafusos fecha os bornes da rede e prende o telhado. Uma lâmina do telhado desce entre os 230 V e os 12 V, e o piso tem furos para escoar pingos. Estas fontes costumam ter um fusível por dentro: peça ao eletricista para confirmar na sua.
+O cabo é fixo e entra por um prensa-cabo, que segura a capa. Não há tecla: **para desligar, tire da tomada.** Tudo isso fica numa caixa impressa, fechada por quatro parafusos, atrás da máquina e longe da água. Uma divisória separa os 230 V do lado dos 12 V, e quatro calços da tampa seguram a fonte. Da caixa para a máquina só vão 12 V. Estas fontes costumam ter um fusível por dentro: peça ao eletricista para confirmar na sua.
 
-![O rodapé aberto e fechado](img/rodape.png)
+![A caixa da fonte, aberta e fechada](img/caixa-fonte.png)
 
 ### Os plugues
 
@@ -198,8 +202,8 @@ O sensor **não evita** perder passo: ele descobre e corrige. Só não mede os �
 ![Tubos e fios no lugar, sem a casca](img/tubos.png)
 
 - **Fios:** o cabo chato de 16 vias sobe pelo centro oco da torre, então gira junto com ela e não se enrola. Em cada andar, ele sai pela janela do pescoço até a placa do andar, ao lado do motor, e volta para subir ao próximo.
-- **No rodapé:** uma abraçadeira na base prende os cabos ao lado da abertura. Eles torcem só dentro do pescoço oco da torre, no máximo 270°.
-- **Fios das etiquetas:** saem de cada leitor por uma canaleta na folha. No primeiro andar, correm em sulcos no piso do rodapé até a leitora, que fica ali deitada. Nos outros, correm no piso da base e sobem por calhas até a leitora, no poço.
+- **Na gaveta:** a placa principal fica embaixo do andar, numa gaveta presa por três parafusos. A sobra dos cabos dobra no vão da frente e prende em duas orelhas. Os cabos torcem só dentro do pescoço oco da torre, no máximo 270°.
+- **Fios das etiquetas:** saem de cada leitor por uma canaleta na folha, correm em sulcos no piso da base e sobem por calhas até a leitora, em pé no poço. É igual em todos os andares.
 - **Mangueiras:** cada uma é um pedaço só, do frasco ao bico. Desce do frasco num trilho por fora da casca, entra na bomba, dá a volta no rotor e sai por baixo. Não há emenda nem conexão. A tampa da bomba trava a mangueira na entrada e na saída, para os roletes não a puxarem. Depois ela deita numa raia dos pentes do piso, metade por cada lado, e sobe por dentro do bambu até o bico. Nenhuma passa perto da torre.
 - **Curvas:** as mais fechadas têm cerca de 5,5 mm de raio, onde a mangueira entra na bomba e no alto do trilho. Se a sua dobrar ali, deixe um pouco mais de sobra.
 
@@ -208,12 +212,12 @@ O sensor **não evita** perder passo: ele descobre e corrige. Só não mede os �
 ## Cuidados
 
 - **Tire da tomada** antes de abrir, de mexer em qualquer plugue e de pôr ou tirar um andar.
-- **Há 230 V no rodapé.** Só abra a tampa e o telhado amarelos com o cabo fora da parede. Uma régua com chave ajuda no dia a dia, mas não basta para abrir. O terra é obrigatório, porque a carcaça da fonte é de metal. O PETG não é próprio para segurar fogo: se achar um filamento que não propaga chama, use-o no telhado e na tampa.
-- **O laço das tampas é uma ajuda, não uma garantia.** Ele não percebe uma casca do meio solta e erguida junto com o que está em cima.
-- **Não levante a máquina pelas folhas dos frascos.** Na simulação, a folha ficou abaixo da folga pedida quando puxada com 53 N. Tire os frascos e o copo, levante pelo rodapé com as duas mãos e peça a alguém para levar a bandeja junto: ela só se apoia, e os tubos passam por ela.
-- **Comida:** só o tubo e o frasco encostam na essência. Use os dois próprios para alimentos e lave a cada troca.
+- **Há 230 V na caixa da fonte.** Só abra com o cabo fora da parede. Uma régua com chave ajuda no dia a dia, mas não basta para abrir. O terra é obrigatório, porque a carcaça da fonte é de metal. O PETG não é próprio para segurar fogo: se achar um filamento que não propaga chama, use-o na caixa e na tampa dela.
+- **O laço das tampas é uma ajuda, não uma garantia.** Ele não percebe uma casca do meio solta e erguida junto com o que está em cima. Com o [grampo de olhar](montagem.md#para-olhar-por-dentro) ele fica fechado de propósito, e a lâmina gira descoberta.
+- **Não levante a máquina pelas folhas dos frascos.** Na simulação, a folha ficou abaixo da folga pedida quando puxada com 53 N. Tire os frascos e o copo, segure pela base de baixo com as duas mãos e peça a alguém para levar a bandeja junto: ela só encaixa, e os tubos passam por ela.
+- **Comida:** só o tubo e o frasco encostam na essência. Use os dois próprios para alimentos, só aroma alimentar, nunca óleo essencial, e lave a cada troca.
 - **Peça uma segunda opinião:** mostre o circuito para alguém que entende de eletrônica, e a parte de 230 V para um eletricista, antes de ligar.
 
 ## O que ainda é suposição
 
-O modelo supõe motor com corpo de 40 mm e eixo de 22 mm, e frasco de 60 × 130 mm. Meça os seus antes de imprimir. A fonte de 85 × 58 × 33 mm também é uma medida comum, não a da sua. A dose de 0,25 ml por volta também é conta: o [teste 3](../codigo/README.pt.md) mostra a de verdade. O encaixe do HW-201 supõe uma placa de 32 × 14 mm, com até 15 mm de largura e 2 mm de espessura, e as lâmpadas de 5 mm lado a lado numa ponta. Confira a sua antes de imprimir a base.
+O modelo supõe motor com corpo de 40 mm e eixo de 22 mm, e frasco de até 62 mm de diâmetro e 128 mm de altura com a tampa, ou 123 mm com etiqueta. Meça os seus antes de imprimir. A fonte de 85 × 58 × 33 mm também é uma medida comum, não a da sua. A dose de 0,25 ml por volta também é conta: o [teste 3](../codigo/README.pt.md) mostra a de verdade. O encaixe do HW-201 supõe uma placa de 32 × 14 mm, com até 15 mm de largura e 2 mm de espessura, e as lâmpadas de 5 mm lado a lado numa ponta. Confira a sua antes de imprimir a base.
