@@ -5,7 +5,7 @@
 Um código para cada etapa da montagem, do ESP32 sozinho até a máquina completa. Ligue uma coisa, grave o teste dela, e só siga quando der certo. O resultado aparece no monitor serial.
 
 > [!WARNING]
-> Todos compilam, mas não rodaram na máquina montada. O teste 2 é o mesmo programa que já existia para o motor. Se algo não bater com a tabela, abra uma [issue](https://github.com/Evon09/Drink-Ai/issues).
+> Todos compilam, mas não rodaram na máquina montada. A biblioteca também passou por uma [simulação no computador](simulacao/simula.cpp). Se algo não bater com a tabela, abra uma [issue](https://github.com/Evon09/Drink-Ai/issues).
 
 ## Preparar o Arduino IDE
 
@@ -19,24 +19,35 @@ Abra o teste em **File > Sketchbook**, clique em **Upload** e abra o **Serial Mo
 > [!IMPORTANT]
 > Não ligue o cabo USB com a fonte de 12 V na tomada: o conversor e o USB brigariam pelos 5 V. Para testar com os motores, tire o jumper dos 5 V da placa principal.
 
+## As tampas cortam os motores
+
+O fio que liga os drivers (EN) passa pela chave da casca e pela chave do topo. Com uma delas aberta, nenhum motor gira: é para ninguém encostar na lâmina girando, e vale mesmo se o programa travar. Na bancada, sem casca e sem lago, feche o caminho com dois jumpers:
+
+| Onde | Testes |
+|---|---|
+| No plugue **CASCA** da placa principal | 2, 3, 4, 6 e 10 |
+| Entre **LAÇO** e **EN**, as vias 8 e 9: no plugue ANDARES da placa principal, ou no soquete de espera do alto do pescoço, se o cabo já estiver ligado | 2, 3, 4, 6 e 10 |
+
+Tire os dois ao montar a casca e o lago. Com a máquina pronta, para olhar por dentro com ela funcionando, use o [grampo de olhar](../3d/README.pt.md) no lugar do lago.
+
+Em qualquer teste, escreva `p` e Enter para parar no meio.
+
 ## Os testes
 
 | Teste | O que ligar | Tem de acontecer | Se der errado |
 |---|---|---|---|
 | [01-esp](01-esp/01-esp.ino) | Só o ESP32 | O LED pisca e o monitor mostra o chip | Sem LED no GPIO 2: siga, algumas placas não têm |
-| [02-motor](02-motor/02-motor.ino) | Um DRV8825 e um motor: STEP 19, DIR 18, RST e SLP em 3V3 | Uma volta para cada lado, sem tremer | Treme: pares do motor trocados. Perde força: trimpot em 0,50 V |
+| [02-motor](02-motor/02-motor.ino) | Um DRV8825 e um motor: STEP 19, DIR 18, RST e SLP em 3V3 | Uma volta para cada lado, sem tremer | Nem se mexe na placa principal: faltam os dois jumpers. Treme: pares do motor trocados. Perde força: trimpot em 0,50 V |
 | [03-bomba](03-bomba/03-bomba.ino) | O mesmo, com a lâmina encaixada numa bomba e uma balança | 20 voltas dão perto de 5 g de água | Não puxa: roletes 0,2 mm maiores. Escreva o valor em `ML_POR_VOLTA` |
-| [04-lamina](04-lamina/04-lamina.ino) | Driver e sensor do andar 1, com a torre na bancada | A lâmina para sempre na mesma posição | "Não viu o ímã": polo trocado ou resistor de 10 kΩ |
+| [04-lamina](04-lamina/04-lamina.ino) | Driver e sensor do andar 1, com a torre na bancada | A lâmina para sempre na mesma posição | "Tampa aberta": faltam os dois jumpers. "Não viu o ímã": polo trocado ou resistor de 10 kΩ |
 | [05-chaves](05-chaves/05-chaves.ino) | As chaves e o laço das tampas | Abrir uma tampa mostra "ABERTO" | Sempre aberto: resistor de 4,7 kΩ do EN, ou chave no contato errado |
 | [06-torre](06-torre/06-torre.ino) | A torre na base, **sem as bombas** | Vai de 1 a 10 e para reta em cada vaga | Foge da chave: `TORRE_INVERTE`. Para torta: `TORRE_ZERO` |
-| [07-um-andar](07-um-andar/07-um-andar.ino) | Um andar completo, com água | `3 5` dá 5 ml da bomba 3 | Dose errada: repita o teste 3. "Perdeu passo": bomba dura demais |
+| [07-um-andar](07-um-andar/07-um-andar.ino) | Um andar completo, com água | `3 5` dá 5 ml da bomba 3. A primeira dose enche o tubo e sai menor | Dose errada: repita o teste 3. "Não girou" ou "perdeu passo": bomba dura demais ou driver fraco |
 | [08-dois-andares](08-dois-andares/08-dois-andares.ino) | O segundo andar, com `ANDARES` em 2 | Duas essências caem ao mesmo tempo | Só um gira: cabo ANDARES mal prensado, ou STEP A e STEP B trocados na placa do andar |
-| [09-maquina-completa](09-maquina-completa/09-maquina-completa.ino) | Tudo | Escolha a receita no monitor e beba | Volte ao teste da parte que falhou |
+| [09-maquina-completa](09-maquina-completa/09-maquina-completa.ino) | Tudo | Escreva `encher` uma vez, escolha a receita no monitor e beba | Volte ao teste da parte que falhou |
 | [10-sensor-torre](10-sensor-torre/10-sensor-torre.ino) | O sensor infravermelho, com a torre na base e **sem as bombas**. Faça logo depois do teste 6 | Ele diz os números para pôr em `ajustes.h`, e a torre acha o lugar nas dez paradas | Trocas a mais ou a menos: ajuste o trimpot do HW-201, ou tire os fios da frente dele |
 | [11-etiquetas](11-etiquetas/11-etiquetas.ino) | A leitora e um frasco com etiqueta (opcional) | O monitor diz o sabor ao pôr o frasco, e "sem frasco" ao tirar | Sempre "sem frasco": lingueta sem tocar o cobre. Defeito: curto ou molhado |
 | [12-luzes](12-luzes/12-luzes.ino) | A tampa Vaga-lumes, com `LUZES` em 1 (opcional) | `4` acende a pedrinha da bomba 4, e `passeio` faz a luz andar em volta | Nada acende: diodo ao contrário ou contato no pino errado. Só a primeira: fita ao contrário. Conta ao contrário: `LUZES_INVERTE` |
-
-Enquanto a chave do topo não existe, ponha um jumper entre LAÇO e EN no soquete de espera, no alto do pescoço, nos testes 4 a 6. Tire esse jumper quando montar o lago.
 
 ## Ajustes
 
@@ -48,13 +59,15 @@ Tudo que muda de uma máquina para outra está em [ajustes.h](libraries/DrinkAi/
 - **De uma bomba para a vizinha** são 30°, ou 1600 micropassos. Ela chega sempre pelo mesmo lado, para a folga dos dentes não contar.
 - **A dose anda de meia em meia volta** da bomba, perto de 0,125 ml, para a lâmina acabar na fenda.
 - **Ao alinhar, a bomba que está embaixo da lâmina gira um pouco.** Deixe um copo na bandeja.
-- **Se abrirem a tampa no meio**, os motores devem parar, e o programa pede para alinhar e zerar de novo.
+- **Se abrirem a tampa no meio**, os motores perdem a força na hora. O programa percebe em cerca de 30 ms e para de contar. Fechar a tampa não faz nada andar sozinho: é preciso mandar alinhar e zerar de novo.
+- **A dose é conferida.** Os dois ímãs da lâmina passam pelo sensor a cada volta. Se não passarem na hora certa, o programa diz que a dose não saiu, em vez de fingir que serviu.
+- **O tubo vazio engole a primeira dose**, até 3 ml. Por isso o teste 9 lembra quais tubos já estão cheios e pede `encher` antes.
 
 ## O sensor da torre
 
 Ele vem desligado. Passe no teste 10, escreva os números que ele mostrar e mude `TORRE_SENSOR` para 1. A partir daí a torre conta as trocas do sinal, usa a última antes de cada bomba para se corrigir e, se perder a conta, volta ao zero e tenta de novo. Se falhar duas vezes, ela para e avisa.
 
-Numa simulação no computador, com passos perdidos de propósito, a torre sem sensor errou boa parte das paradas. Com o sensor ela chegou certo ou parou com aviso. Numa placa de verdade isso ainda não foi testado.
+Na simulação, com passos perdidos de propósito, a torre sem sensor errou boa parte das paradas. Com o sensor ela chegou certo ou parou com aviso. Numa placa de verdade isso ainda não foi testado.
 
 ## As luzes da tampa
 

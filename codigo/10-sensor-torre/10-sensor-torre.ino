@@ -2,6 +2,7 @@
 // Ligue o módulo HW-201: VCC em 3V3 (nunca em 5 V), GND no GND e OUT no GPIO 36. Não vai resistor.
 // Antes de montar: aponte o módulo para a roda, a 10 mm. A luz dele tem de acender no dente e apagar no vão.
 // Deixe o trimpot no meio entre o ponto em que o dente apaga e o ponto em que o vão acende.
+// As tampas estão fora: ponha um jumper no plugue CASCA e outro entre LAÇO e EN no soquete de espera.
 // Faça com a torre na base e SEM as bombas. Aperte m para medir: o teste diz o que escrever em ajustes.h.
 #include <DrinkAi.h>
 using namespace drinkai;
@@ -9,7 +10,7 @@ using namespace drinkai;
 void mede() {
   Serial.println("Alinhando e zerando...");
   if (!alinhaTodas() || !zera()) { diz(false, ""); return; }
-  andaTorre(TORRE_ZERO);
+  if (!andaTorre(TORRE_ZERO)) { diz(false, ""); return; }
   delay(100);
   const bool comeco = irDente(false);          // na bomba 1 tem de haver um dente na frente
   long onde[20];
@@ -52,8 +53,9 @@ void loop() {
   if (millis() - antes > 1000) { antes = millis(); Serial.println(irDente(false) ? "sensor: dente" : "sensor: vao"); }
   if (!Serial.available()) return;
   const String s = linha();
-  if (s == "m") { mede(); return; }
+  if (s == "m") { mede(); desliga(); return; }
   if (!torreSabe && !(alinhaTodas() && zera())) { diz(false, ""); return; }
   // Com TORRE_SENSOR em 1, segure a torre com a mão no meio do caminho: ela tem de perceber e corrigir.
   diz(vaiPara(s.toInt()), "Chegou.");
+  desliga();
 }

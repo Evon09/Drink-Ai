@@ -1,5 +1,6 @@
 // Teste 4: motor da bomba do andar 1 com os dois ímãs e o sensor hall.
 // Ligue: STEP no 26, DIR no 25, sensor no 32 com 10 kΩ para 3V3, EN no 27 com 4,7 kΩ para 3V3.
+// Com a torre na bancada as tampas não existem: ponha um jumper no plugue CASCA e outro entre LAÇO e EN no soquete de espera.
 // Faça com a torre fora da máquina. Certo: a lâmina para sempre na mesma posição.
 #include <DrinkAi.h>
 using namespace drinkai;

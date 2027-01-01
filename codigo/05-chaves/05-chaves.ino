@@ -1,4 +1,5 @@
 // Teste 5: a chave de zero e o laço das tampas. Nenhum motor gira.
+// O caminho é um só: GPIO 27, chave da casca, chave do topo, EN dos drivers. Ele só fecha com as duas apertadas.
 // Certo: abrir qualquer tampa, ou soltar um conector, muda "fechado" para "ABERTO".
 #include <DrinkAi.h>
 using namespace drinkai;

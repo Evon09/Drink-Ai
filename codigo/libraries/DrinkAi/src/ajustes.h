@@ -7,6 +7,8 @@
 
 // ---- Dose ----
 #define ML_POR_VOLTA 0.25         // estimativa. Meça com o teste 3 e troque
+#define DOSE_MAXIMA 50            // ml por bomba em um pedido. Acima disso o programa recusa
+#define TUBO_ML 3.5               // o que cabe no tubo mais longo, do frasco até o copo, com um pouco de sobra
 
 // ---- Torre ----
 #define TORRE_INVERTE 0           // 1 se a torre fugir da chave de zero
@@ -23,7 +25,7 @@
 // ---- Bombas ----
 #define BOMBA_INVERTE 0           // 1 se a água sair pelo lado ENTRA
 #define BOMBA_RPM 60              // mais rápido dá mais ml por minuto, mas o motor pode perder passo
-#define LAMINA_FOLGA 30           // micropassos que a lâmina volta no fim, para ficar solta na fenda
+#define LAMINA_FOLGA 50           // micropassos que a lâmina volta no fim, para ficar solta no meio da fenda
 
 // ---- Sensor hall ----
 #define HALL_ATIVO LOW            // o A3144 vai para LOW perto do ímã
