@@ -45,6 +45,14 @@ Solde tudo antes. O [guia](https://evon09.github.io/Drink-Ai/docs/circuito.html?
 5. **Regule os drivers** fora da máquina, com 12 V e sem motor: 0,50 V no trimpot. **[Testes 1 e 2](../codigo/README.pt.md)**.
 6. **Cabos chatos.** Prense os plugues com um alicate de bico liso. O fio vermelho fica sempre na via 1.
 
+**Trilhas e jumpers.** A placa perfurada vem sem trilhas: você as faz com fio sem capa, deitado e soldado furo por furo, no lado da solda. Onde uma cruza outra, entra um jumper: fio com capa, soldado só nas pontas, por cima das trilhas. São 27 na placa principal e 12 em cada placa de andar. O [guia](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=pt#passo-trilhas) mostra um por um, com o corte de cada fio.
+
+| Placa principal, lado da solda | Placa do andar, lado da solda |
+|---|---|
+| ![Mapa das trilhas e dos jumpers da placa principal](img/trilhas-principal.png) | ![Mapa das trilhas e dos jumpers da placa do andar](img/trilhas-andar.png) |
+
+Você está olhando a placa por baixo: a linha 1 fica embaixo, e as letras seguem na mesma ordem.
+
 ![A placa principal na gaveta e a placa do andar ao lado do motor](img/eletronica.png)
 
 ## A caixa da fonte

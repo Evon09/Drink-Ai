@@ -1,10 +1,10 @@
-/* Palco 3D do guia do circuito, com three.js. As peças e os fios ficam em modelos/circuito.js.
+/* Palco 3D do guia do circuito, com three.js. As peças e os fios ficam em modelos/circuito.js, ou em circuito7.js quando a fonte vai dentro do rodapé.
    Cada fio é um caminho: ele cresce de uma ponta à outra e mostra para que lado a corrente ou o sinal anda. */
 (() => {
 const T = window.THREE, base = document.currentScript.src.replace(/[^/]*$/, ''), calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let modelo = null, vindo = null; window.drinkaiCircuito = m => { modelo = m; window.drinkaiLigacoes = { lig: m.lig, furo: m.furo }; };
 const carrega = () => vindo ??= new Promise((ok, erro) => {
-  const s = document.createElement('script'); s.src = base + 'modelos/circuito.js';
+  const s = document.createElement('script'); s.src = base + 'modelos/circuito' + (window.fonte?.dentro ? '7' : '') + '.js';
   s.onload = () => modelo ? ok(modelo) : erro(new Error('modelo vazio')); s.onerror = () => { vindo = null; s.remove(); erro(new Error('modelo não encontrado')); };
   document.head.append(s);
 });
@@ -27,27 +27,70 @@ function tubo(f, k) {
     }
   }
   const g = new T.BufferGeometry(), at = (nome, v, q) => g.setAttribute(nome, new T.BufferAttribute(new Float32Array(v), q));
-  at('position', pos, 3); at('normal', nor, 3); at('s', S, 1); at('mm', MM, 1); g.setIndex(new T.BufferAttribute(new Uint32Array(ix), 1));
+  at('position', pos, 3); at('normal', nor, 3); at('s', S, 1); at('mm', MM, 1); at('prata', S.map(() => 0), 1); g.setIndex(new T.BufferAttribute(new Uint32Array(ix), 1));
   return { g, P, comp: comp.map(x => x / L), L };
 }
+/* Ligação soldada na placa, feita de partes: t trilha (fio sem capa, deitado de furo em furo), j jumper (fio com capa, por cima das trilhas) e r resistor.
+   Trilhas e jumpers ficam na face da solda, embaixo da placa; o corpo do resistor fica na face das peças. Os pontos vêm em mm, no plano da placa M. */
+const GROSSA = 1.6;
+function ligacao(f, M) {
+  const pos = [], nor = [], mm = [], prata = [], ix = [], P = [], comp = []; let andou = 0, corpo = null;
+  const anel = (q, a, b, R, m, pr) => { for (let j = 0; j <= R; j++) { const w = j / R * Math.PI * 2, c = Math.cos(w), s = Math.sin(w), n = a[0].clone().multiplyScalar(c / a[1]).addScaledVector(b[0], s / b[1]).normalize(); pos.push(...q.clone().addScaledVector(a[0], a[1] * c).addScaledVector(b[0], b[1] * s)); nor.push(...n); mm.push(m); prata.push(pr); } };
+  const costura = (ini, aneis, R) => { for (let i = 1; i < aneis; i++) for (let j = 1; j <= R; j++) { const q = ini + i * (R + 1) + j; ix.push(q - R - 2, q - R - 1, q, q - R - 2, q, q - 1); } };
+  const V = (u, v, z) => new T.Vector3(u, v, z), Z = V(0, 0, 1);
+  /* pingo de solda: meia bola achatada, com o topo para baixo */
+  const pingo = (u, v, m, r, h) => { const ini = nor.length / 3; for (let i = 0; i <= 4; i++) { const a = i / 4 * Math.PI / 2, rr = Math.max(.01, r * Math.cos(a)), z = -GROSSA - h * Math.sin(a); for (let j = 0; j <= 12; j++) { const w = j / 12 * Math.PI * 2; pos.push(u + rr * Math.cos(w), v + rr * Math.sin(w), z); nor.push(...V(Math.cos(a) * Math.cos(w) / r, Math.cos(a) * Math.sin(w) / r, -Math.sin(a) / h).normalize()); mm.push(m); prata.push(1); } } costura(ini, 5, 12); };
+  const tubo = (Q, r, nu) => {   // Q = pontos; nu = quantos mm de cada ponta estão sem capa
+    const T0 = Q.reduce((a, q, i) => a + (i ? q.distanceTo(Q[i - 1]) : 0), 0), pr = d => d < nu || d > T0 - nu, R = [Q[0]]; let d = 0;   // pontos a mais onde a capa começa e acaba
+    for (let i = 1; i < Q.length; i++) { const l = Q[i].distanceTo(Q[i - 1]); for (const x of [nu - .02, nu + .02, T0 - nu - .02, T0 - nu + .02]) if (x > d + .005 && x < d + l - .005) R.push(Q[i - 1].clone().lerp(Q[i], (x - d) / l)); R.push(Q[i]); d += l; } Q = R;
+    const c = [0]; for (let i = 1; i < Q.length; i++) c.push(c[i - 1] + Q[i].distanceTo(Q[i - 1])); const L = c.at(-1), ini = nor.length / 3, N = V(0, 0, 1);
+    Q.forEach((q, i) => { const t = Q[Math.min(Q.length - 1, i + 1)].clone().sub(Q[Math.max(0, i - 1)]).normalize(); if (Math.abs(N.dot(t)) > .95) N.set(Math.abs(t.x) > .5 ? 0 : 1, Math.abs(t.x) > .5 ? 1 : 0, 0); N.addScaledVector(t, -N.dot(t)).normalize(); const k = pr(c[i]); anel(q, [N.clone(), k ? r * .55 : r], [t.clone().cross(N), k ? r * .55 : r], 8, andou + c[i], +k); P.push(q.clone()); comp.push(andou + c[i]); });
+    costura(ini, Q.length, 8); return L;
+  };
+  const redondo = (Q, R) => { const o = [Q[0]]; for (let i = 1; i < Q.length - 1; i++) { const a = Q[i - 1].clone().sub(Q[i]), b = Q[i + 1].clone().sub(Q[i]), q = Math.min(R, a.length() * .45, b.length() * .45), A = Q[i].clone().addScaledVector(a.normalize(), q), B = Q[i].clone().addScaledVector(b.normalize(), q); for (let t = 0; t <= 4; t++) o.push(A.clone().lerp(Q[i], t / 4).lerp(Q[i].clone().lerp(B, t / 4), t / 4)); } return [...o, Q.at(-1)]; };
+  const larga = f.w ? 1.16 : .92, pr = f.w ? 1.1 : .95, fio = f.w ? .85 : .56;
+  for (const [tipo, q] of f.t) {
+    const n = q.length / 2, U = Array.from({ length: n }, (_, i) => [q[i * 2], q[i * 2 + 1]]);
+    if (tipo === 't') {
+      const ini = nor.length / 3, c0 = andou; let c = andou;
+      U.forEach(([u, v], i) => {
+        if (i) c += Math.hypot(u - U[i - 1][0], v - U[i - 1][1]); const d = [U[i - 1], U[i + 1]].map((w, k) => w && V(...(k ? [w[0] - u, w[1] - v] : [u - w[0], v - w[1]]), 0).normalize()), t = (d[0] ?? d[1]).clone().add(d[1] ?? d[0]).normalize(), lado = V(-t.y, t.x, 0), abre = 1 / Math.max(.5, t.dot(d[0] ?? d[1]));
+        anel(V(u, v, -GROSSA), [lado, larga * abre], [V(0, 0, -1), .55], 12, c, 0); P.push(V(u, v, -GROSSA - .5)); comp.push(c);
+      });
+      costura(ini, n, 12); let m = c0; U.forEach(([u, v], i) => { if (i) m += Math.hypot(u - U[i - 1][0], v - U[i - 1][1]); pingo(u, v, m, pr * .6, .78); }); andou = c;
+    } else if (tipo === 'j') {
+      /* deitado numa altura, em pé na outra: onde dois jumpers se cruzam, um passa por cima do outro */
+      const alto = i => -GROSSA - (Math.abs(U[i][1] - U[i - 1][1]) < .01 ? 1.5 : 2.55), Q = [V(...U[0], -GROSSA - .3)]; for (let i = 1; i < n; i++) Q.push(V(...U[i - 1], alto(i)), V(...U[i], alto(i))); Q.push(V(...U[n - 1], -GROSSA - .3));
+      const m = andou; pingo(...U[0], m, pr * 1.08, 1); const L = tubo(redondo(Q, .7), fio, 2.2); andou += L; pingo(...U[n - 1], andou, pr * 1.08, 1);
+    } else {
+      const [a, b] = U, m = andou; pingo(...a, m, 1, .85); const L = tubo(redondo([V(...a, -GROSSA - .4), V(...a, 1.25), V(...b, 1.25), V(...b, -GROSSA - .4)], .7), .55, 99); andou += L; pingo(...b, andou, 1, .85);
+      const A = V(...a, 1.25), B = V(...b, 1.25), meio = A.clone().lerp(B, .5); corpo = [meio.clone().applyMatrix4(M).toArray(), meio.clone().add(B.sub(A).normalize()).applyMatrix4(M).toArray(), 6.3];
+    }
+  }
+  const g = new T.BufferGeometry(), at = (nome, v, q) => g.setAttribute(nome, new T.BufferAttribute(new Float32Array(v), q)), L = andou || 1;
+  at('position', pos, 3); at('normal', nor, 3); at('s', mm.map(x => x / L), 1); at('mm', mm, 1); at('prata', prata, 1); g.setIndex(new T.BufferAttribute(new Uint32Array(ix), 1)); g.applyMatrix4(M);
+  P.forEach(p => p.applyMatrix4(M)); return { g, P, comp: comp.map(x => x / L), L, corpo };
+}
 /* Só o que é da torre torce junto com ela: o tronco vai de z = 32 (parado) a z = 62 (gira inteiro). */
-function materialFio(cor, torre) {
-  const u = { ini: { value: 0 }, fim: { value: 1 }, fluxo: { value: 0 }, sent: { value: 1 }, gordo: { value: 0 }, torre: { value: torre ? 1 : 0 } };
+function materialFio(cor, torre, igual) {
+  const u = igual ?? { ini: { value: 0 }, fim: { value: 1 }, fluxo: { value: 0 }, sent: { value: 1 }, gordo: { value: 0 }, torre: { value: torre ? 1 : 0 } };
   const m = new T.MeshStandardMaterial({ color: cor, roughness: .42, metalness: 0, side: T.DoubleSide, transparent: true });
   m.onBeforeCompile = p => {
     Object.assign(p.uniforms, u, { tempo: comum.tempo, giro: comum.giro });
     p.vertexShader = p.vertexShader.replace('#include <common>', `#include <common>
-attribute float s; attribute float mm; varying float vS; varying float vMm; uniform float giro, torre, gordo;
+attribute float s; attribute float mm; attribute float prata; varying float vS; varying float vMm; varying float vPr; uniform float giro, torre, gordo;
 mat2 torce(float z){ float a = giro * torre * smoothstep(32.0, 62.0, z), c = cos(a), q = sin(a); return mat2(c, q, -q, c); }`)
       .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nobjectNormal.xy = torce(position.z) * objectNormal.xy;')
-      .replace('#include <begin_vertex>', 'vec3 transformed = position + normal * gordo; transformed.xy = torce(position.z) * transformed.xy; vS = s; vMm = mm;');
-    p.fragmentShader = p.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vS; varying float vMm; uniform float tempo, ini, fim, fluxo, sent;')
+      .replace('#include <begin_vertex>', 'vec3 transformed = position + normal * gordo; transformed.xy = torce(position.z) * transformed.xy; vS = s; vMm = mm; vPr = prata;');
+    p.fragmentShader = p.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vS; varying float vMm; varying float vPr; uniform float tempo, ini, fim, fluxo, sent;')
+      .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(.5, .54, .55), step(.5, vPr));')
       .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\nif (vS < ini || vS > fim) discard;')
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
 float onda = fract(vMm / 26.0 - tempo * sent * 1.25); onda = smoothstep(.0, .12, onda) * smoothstep(.46, .2, onda);
 totalEmissiveRadiance += mix(diffuse, vec3(1.0, 1.0, .82), mix(.1, .62, smoothstep(.02, .3, dot(diffuse, vec3(.3, .6, .1))))) * onda * fluxo;`);
+    if (igual) p.fragmentShader = p.fragmentShader.replace('step(.5, vPr)', '0.0').replace('#include <opaque_fragment>', 'outgoingLight = diffuseColor.rgb;\n#include <opaque_fragment>');   // sombra: cor lisa, sem luz
   };
-  m.customProgramCacheKey = () => 'fio'; m.userData.u = u; return m;
+  m.customProgramCacheKey = () => 'fio' + !!igual; m.userData.u = u; return m;
 }
 
 /* Placa perfurada: os furos e as ilhas de cobre são pintados pela conta da grade de 2,54 mm.
@@ -84,7 +127,7 @@ function pintaMapa(q, furo, pre, lado) {
     const [ax, ay] = mm(a, b), [bx, by] = mm(d, e); c.beginPath(); c.roundRect(X(ax), Math.min(Y(ay), Y(by)), (bx - ax) * E, (by - ay) * E, 1.1 * E); c.fillStyle = '#ffffff8c'; c.fill(); c.lineWidth = .28 * E; c.strokeStyle = risco; c.stroke();
     texto(EN[n] ?? n, ...mm(tx, ty), 2, '#173540', al, g, 800);
   }
-  for (const [k, [, u, v]] of Object.entries(furo)) if (k.startsWith(pre + '.')) { c.beginPath(); c.arc(X(u), Y(v), .82 * E, 0, 7); c.fillStyle = '#f2c230'; c.fill(); c.lineWidth = .2 * E; c.strokeStyle = '#7a5a08'; c.stroke(); }
+  for (const [k, [, u, v]] of Object.entries(furo)) if (k.startsWith(pre + '.') && k[2] !== '@') { c.beginPath(); c.arc(X(u), Y(v), .82 * E, 0, 7); c.fillStyle = '#f2c230'; c.fill(); c.lineWidth = .2 * E; c.strokeStyle = '#7a5a08'; c.stroke(); }
   for (const [n, a, b, g, al] of q.tx) texto(EN[n] ?? n, ...mm(a, b), 1.5, '#24474f', al, g);
   return tela;
 }
@@ -119,32 +162,42 @@ window.palco3d = async function (el, op = {}) {
     cil(2.3, L, 0, '#e2c58f'); (/^4/.test(valor) ? ['#e8c21f', '#7a4fb5', '#c0302b', '#b98a1e'] : /^330/.test(valor) ? ['#e8851f', '#e8851f', '#6b3e1e', '#b98a1e'] : ['#6b3e1e', '#1d1d1d', '#e07b1f', '#b98a1e']).map((cor, i) => [cor, [-.3, -.12, .06, .3][i]]).forEach(([cor, y]) => cil(2.42, L * .08, y * L, cor));
     const p = new T.Vector3(...meio); g.position.copy(p); g.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), new T.Vector3(...outro).sub(p).normalize()); pai.add(g); return mats;
   }
-  for (const f of m.fios) {
-    const t = tubo(f, m.k), mat = materialFio(f.c, f.g === 'torre'), a = new T.Mesh(t.g, mat); a.visible = false; a.frustumCulled = false; cena.add(a);
-    F.set(f.id, { id: f.id, a, mat, u: mat.userData.u, P: t.P, comp: t.comp, L: t.L, cor: f.c, propria: new T.Color(f.c), chata: /^(andares|sai\d|andar2|frascos)\./.test(f.id) ? new T.Color(/\.1$/.test(f.id) ? '#c9302c' : '#8f9ba0') : null, cinza: false, op: 0, alvo: 0, r: f.r, fl: 0, torre: f.g === 'torre', corpo: f.rc && corpo(f.rc, a, f.r) });
+  /* o que está atrás da placa aparece fraquinho, como se ela fosse de vidro: a mesma forma, desenhada só onde algo a esconde (6 = GreaterDepth) */
+  function sombra(f, torre) {
+    const mat = materialFio(f.cor, torre, f.u), o = new T.Mesh(f.a.geometry, mat); f.sombra = [mat]; f.a.add(o);
+    if (f.corpo) { const g = f.a.children[0].clone(); g.children.forEach(x => { x.material = x.material.clone(); f.sombra.push(x.material); }); g.children.forEach(x => { x.renderOrder = 1.5; }); f.a.add(g); }
+    o.renderOrder = 1.5; o.frustumCulled = false; f.sombra.forEach(x => { x.depthFunc = 6; x.depthWrite = false; x.transparent = true; x.side = T.FrontSide; });
   }
-  /* ---- mapas das placas, pintados só quando aparecem */
+  for (const f of m.fios) {
+    const t = f.t ? ligacao(f, new T.Matrix4().fromArray(m.quadros[f.q].m)) : tubo(f, m.k), mat = materialFio(f.c, f.g === 'torre'), a = new T.Mesh(t.g, mat); a.visible = false; a.frustumCulled = false; cena.add(a); if (t.corpo) f.rc = t.corpo;
+    F.set(f.id, { id: f.id, a, mat, u: mat.userData.u, P: t.P, comp: t.comp, L: t.L, cor: f.c, propria: new T.Color(f.c), chata: /^(andares|sai\d|andar2|frascos)\./.test(f.id) ? new T.Color(/\.1$/.test(f.id) ? '#c9302c' : '#8f9ba0') : null, cinza: false, op: 0, alvo: 0, r: f.r, fl: 0, torre: f.g === 'torre', corpo: f.rc && corpo(f.rc, a, f.r), placa: f.q });
+    if (f.t) sombra(F.get(f.id), f.g === 'torre');
+  }
+  /* ---- mapas das placas, pintados só quando aparecem. Cada face tem o seu, e só se vê do lado dela. */
   const mapas = {}; let mapa = null; const alvos = new T.Group(); cena.add(alvos);
-  const GROSSA = 1.6, noMapa = (k, u, v, z = 0) => new T.Vector3(u, v, baixo ? -GROSSA - z : z).applyMatrix4(mapas[k].M);
+  const noMapa = (k, u, v, z = -GROSSA / 2) => new T.Vector3(u, v, z).applyMatrix4(mapas[k].M);
+  /* quatro cantos (u, v) numa das faces: lado 1 é a das peças, lado -1 a da solda */
+  const folha = (k, lado, cantos, z, mat) => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(cantos.flatMap(([u, v]) => noMapa(k, u, v, lado > 0 ? z : -GROSSA - z).toArray())), 3)); g.setIndex(lado > 0 ? [0, 1, 2, 0, 2, 3] : [0, 2, 1, 0, 3, 2]); return new T.Mesh(g, mat); };
   function poeMapa(k) {
-    mapa = k ?? null; if (k && !mapas[k]) mapas[k] = { M: new T.Matrix4().fromArray(m.quadros[k].m) };
-    const face = k + (baixo ? '-' : '+'); if (k && !mapas[k][face]) {
-      const q = m.quadros[k], [x0, y0, x1, y1] = q.b, tx = new T.CanvasTexture(pintaMapa(q, m.furo, k, baixo ? -1 : 1)), g = new T.BufferGeometry(); tx.colorSpace = T.SRGBColorSpace; tx.anisotropy = 8;
-      const P4 = [[x0 - REGUA, y0 - REGUA], [x1 + REGUA, y0 - REGUA], [x1 + REGUA, y1 + REGUA], [x0 - REGUA, y1 + REGUA]].flatMap(([u, v]) => noMapa(k, u, v, .06).toArray()), a = baixo ? 1 : 0;
-      g.setAttribute('position', new T.BufferAttribute(new Float32Array(P4), 3)); g.setAttribute('uv', new T.BufferAttribute(new Float32Array([0, a, 1, a, 1, 1 - a, 0, 1 - a]), 2)); g.setIndex([0, 1, 2, 0, 2, 3]);
-      const o = new T.Mesh(g, new T.MeshBasicMaterial({ map: tx, transparent: true, side: T.DoubleSide, depthWrite: false, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })); o.renderOrder = 1; mapas[k][face] = o; cena.add(o);
+    mapa = k ?? null;
+    if (k && !mapas[k]) {
+      const q = m.quadros[k], [x0, y0, x1, y1] = q.b; mapas[k] = { M: new T.Matrix4().fromArray(q.m), faces: [] };
+      for (const lado of k === 'l' ? [1] : [1, -1]) {
+        const tx = new T.CanvasTexture(pintaMapa(q, m.furo, k, lado)), a = lado > 0 ? 0 : 1; tx.colorSpace = T.SRGBColorSpace; tx.anisotropy = 8;
+        const o = folha(k, lado, [[x0 - REGUA, y0 - REGUA], [x1 + REGUA, y0 - REGUA], [x1 + REGUA, y1 + REGUA], [x0 - REGUA, y1 + REGUA]], .06, new T.MeshBasicMaterial({ map: tx, transparent: true, side: k === 'l' ? T.DoubleSide : T.FrontSide, depthWrite: false, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
+        o.geometry.setAttribute('uv', new T.BufferAttribute(new Float32Array([0, a, 1, a, 1, 1 - a, 0, 1 - a]), 2)); o.renderOrder = 1; mapas[k].faces.push(o); cena.add(o);
+      }
     }
-    for (const [n, x] of Object.entries(mapas)) for (const f of '+-') if (x[n + f]) x[n + f].visible = n + f === face;
-    /* na face da solda, os fios passam para o outro lado da placa */
-    const espelho = new T.Matrix4(); if (k && baixo) { const n = new T.Vector3(0, 0, 1).transformDirection(mapas[k].M), c = n.dot(new T.Vector3().setFromMatrixPosition(mapas[k].M)) - GROSSA / 2, w = [n.x, n.y, n.z], e = espelho.elements; for (let a = 0; a < 3; a++) { for (let b = 0; b < 3; b++) e[b * 4 + a] = +(a === b) - 2 * w[a] * w[b]; e[12 + a] = 2 * c * w[a]; } }
-    for (const id in m.lig) { const f = F.get(id); if (f) { f.a.matrixAutoUpdate = false; f.a.matrix.copy(espelho); f.a.matrixWorldNeedsUpdate = true; } }
+    for (const [n, x] of Object.entries(mapas)) for (const o of x.faces) o.visible = n === k;
     poeAlvos([]);
   }
+  /* de que lado da placa a câmera está: quem gira o desenho com a mão também troca de lado */
+  const deBaixo = () => cam.position.clone().applyMatrix4(mapas[mapa].M.clone().invert()).z < -GROSSA / 2;
   /* mira: marca a letra e o número do furo na régua, e liga os dois ao pino */
   function poeAlvos(L) {
     alvos.children.forEach(o => { o.geometry.dispose(); o.material.dispose(); }); alvos.clear(); if (!mapa) return;
     const q = m.quadros[mapa], [x0, y0, x1, y1] = q.b;
-    const faixa = (a, b, c, d, cor, op, z) => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array([[a, b], [c, b], [c, d], [a, d]].flatMap(([u, v]) => noMapa(mapa, u, v, z).toArray())), 3)); g.setIndex([0, 1, 2, 0, 2, 3]); const o = new T.Mesh(g, new T.MeshBasicMaterial({ color: cor, transparent: true, opacity: op, side: T.DoubleSide, depthWrite: false, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 })); o.renderOrder = 2; alvos.add(o); };
+    const faixa = (a, b, c, d, cor, op, z) => { for (const lado of mapa === 'l' ? [1] : [1, -1]) { const o = folha(mapa, lado, [[a, b], [c, b], [c, d], [a, d]], z, new T.MeshBasicMaterial({ color: cor, transparent: true, opacity: op, side: T.FrontSide, depthWrite: false, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 })); o.renderOrder = 2; alvos.add(o); } };
     for (const k of L) {
       const f = m.furo[k]; if (!f || !/^[A-Z]\d+$/.test(f[0])) continue; const [, u, v] = f, alto = v > (y0 + y1) / 2, dir = u > (x0 + x1) / 2, h = 1.27, l = .14;
       faixa(u - h, alto ? y1 : y0 - REGUA, u + h, alto ? y1 + REGUA : y0, 0xa6d61f, .6, .1); faixa(dir ? x1 : x0 - REGUA, v - h, dir ? x1 + REGUA : x0, v + h, 0xa6d61f, .6, .1);
@@ -248,7 +301,7 @@ window.palco3d = async function (el, op = {}) {
   const cxR = document.createElement('div'); cxR.className = 'rotulos'; const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); cxR.append(svg); el.append(cxR);
   function ponto(q) {
     if (Array.isArray(q)) return new T.Vector3(...q);
-    if (mapa && m.furo[q] && q.startsWith(mapa + '.')) return noMapa(mapa, m.furo[q][1], m.furo[q][2], .3);
+    if (mapa && m.furo[q] && q.startsWith(mapa + '.')) return noMapa(mapa, m.furo[q][1], m.furo[q][2]);
     if (m.pts[q]) return new T.Vector3(...m.pts[q]);
     if (F.has(q)) { const f = F.get(q); return f.P[f.P.length >> 1].clone(); }
     const [id, onde] = q.split('@'), f = F.get(id); if (f) return f.P[Math.round((f.P.length - 1) * +onde)].clone();
@@ -301,12 +354,12 @@ window.palco3d = async function (el, op = {}) {
       for (const a of p.linhas) a.opacity = cheio ? .3 : Math.min(.3, .1 + p.op * .6) * Math.min(1, p.op * 9);
     }
     for (const f of F.values()) {
-      const eu = !so || so.has(f.id), quer = eu ? (so ? 1 : f.alvo) : f.alvo * .12; f.op += (quer - f.op) * q; if (Math.abs(quer - f.op) < .004) f.op = quer; f.a.visible = f.op > .004; if (!f.a.visible) continue;
-      f.mat.opacity = f.op; f.mat.depthWrite = f.op > .4; f.corpo?.forEach(a => { a.opacity = f.op * suave((f.u.fim.value - .5) * 4); a.depthWrite = f.op > .4; }); f.u.fluxo.value += ((eu && (f.fl || so) ? 1 : 0) - f.u.fluxo.value) * q * .6; f.u.gordo.value += ((so && eu ? .35 : f.cinza ? .1 : 0) - f.u.gordo.value) * q;
+      const eu = !so || so.has(f.id), quer = eu ? (so ? 1 : f.alvo) : f.alvo * (mapa ? .3 : .12); f.op += (quer - f.op) * q; if (Math.abs(quer - f.op) < .004) f.op = quer; f.a.visible = f.op > .004; if (!f.a.visible) continue;
+      f.mat.opacity = f.op; f.mat.depthWrite = f.op > .4; f.sombra?.forEach((a, i) => { a.opacity = f.op * (so && eu ? .5 : .3) * (i ? suave((f.u.fim.value - .5) * 4) : 1); a.color.copy(i ? a.color : f.mat.color); }); f.corpo?.forEach(a => { a.opacity = f.op * suave((f.u.fim.value - .5) * 4); a.depthWrite = f.op > .4; }); f.u.fluxo.value += ((eu && (f.fl || so) ? 1 : 0) - f.u.fluxo.value) * q * .6; f.u.gordo.value += ((so && eu ? .35 : f.cinza ? .1 : 0) - f.u.gordo.value) * q;
       f.mat.color.lerp(f.cinza && !(so && eu) ? f.chata : f.propria, q);
-      const raioX = !!so && eu && !mapa; if (f.mat.depthTest === raioX) { f.mat.depthTest = !raioX; f.mat.side = raioX ? 0 : T.DoubleSide; f.a.renderOrder = raioX ? 5 : 0; f.mat.needsUpdate = true; }
+      const raioX = !!so && eu && !mapa; if (f.mat.depthTest === raioX) { f.mat.depthTest = !raioX; f.mat.side = raioX ? 0 : T.DoubleSide; f.mat.needsUpdate = true; } f.a.renderOrder = raioX ? 5 : mapa ? 3 : 0; if (f.corpo) f.a.children[0].children.forEach(a => { a.renderOrder = mapa ? 3 : 0; });
     }
-    poeGiro(); mov.update(); ilumina(mov.target); r.render(cena, cam); poeRotulos();
+    poeGiro(); mov.update(); if (mapa && mapa !== 'l' && !voo) { const b = deBaixo(); if (b !== baixo) { baixo = b; op.aoVirar?.(b); } } ilumina(mov.target); r.render(cena, cam); poeRotulos();
   }
   function acorda() { if (!rodando && visivel && !document.hidden) { rodando = true; antes = performance.now(); requestAnimationFrame(quadro); } }
   document.addEventListener('visibilitychange', acorda);
@@ -318,7 +371,7 @@ window.palco3d = async function (el, op = {}) {
   const raio = new T.Raycaster(); let ini = null;
   function embaixo(e) {
     const b = tela.getBoundingClientRect(); raio.setFromCamera(new T.Vector2((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2), cam);
-    const fa = raio.intersectObjects([...F.values()].filter(f => f.op > .3 && !f.torre || f.op > .3 && !comum.giro.value).map(f => f.a), false).find(h => { const f = [...F.values()].find(x => x.a === h.object), i = Math.floor(h.face.a / (h.object.geometry.attributes.s.count / f.P.length)); h.f = f; return f.comp[i] >= f.u.ini.value && f.comp[i] <= f.u.fim.value; });
+    const fa = raio.intersectObjects([...F.values()].filter(f => f.op > .3 && !f.torre || f.op > .3 && !comum.giro.value).map(f => f.a), false).find(h => { const f = [...F.values()].find(x => x.a === h.object), s = h.object.geometry.attributes.s.getX(h.face.a); h.f = f; return s >= f.u.ini.value && s <= f.u.fim.value; });
     const acha = f => raio.intersectObjects([...P.values()].filter(f).flatMap(p => p.g.children.filter(o => o.isMesh)), false)[0], alvo = acha(p => p.op > .6);
     if (fa && (!alvo || fa.distance < alvo.distance + 1.5)) return { fio: fa.f.id };
     const a = alvo ?? acha(p => p.op > .05); return { peca: a ? a.object.userData.c.id : null, vidro: !alvo };   // sem peça inteira ali, vale a de vidro

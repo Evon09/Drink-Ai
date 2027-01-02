@@ -45,6 +45,14 @@ Solder everything first. The [guide](https://evon09.github.io/Drink-Ai/docs/circ
 5. **Set the drivers** outside the machine, at 12 V and with no motor: 0.50 V at the trimpot. **[Tests 1 and 2](../codigo)**.
 6. **Flat cables.** Press the plugs on with smooth-jaw pliers. The red wire is always way 1.
 
+**Tracks and jumpers.** Perfboard comes with no tracks: you make them with bare wire, laid flat and soldered hole by hole, on the solder side. Where one crosses another, use a jumper: insulated wire, soldered only at its ends, over the tracks. There are 27 on the main board and 12 on each floor board. The [guide](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=en#passo-trilhas) shows them one by one, with the length to cut.
+
+| Main board, solder side | Floor board, solder side |
+|---|---|
+| ![Map of the tracks and jumpers of the main board](img/trilhas-principal.png) | ![Map of the tracks and jumpers of the floor board](img/trilhas-andar.png) |
+
+You are looking at the board from below: row 1 is at the bottom, and the letters keep the same order.
+
 ![The main board in its tray and a floor board next to the motor](img/eletronica.png)
 
 ## The supply box
