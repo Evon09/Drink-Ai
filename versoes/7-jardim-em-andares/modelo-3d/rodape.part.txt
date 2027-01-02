@@ -48,15 +48,16 @@ part "Rodapé de energia" {
   frame gf2 = place(origin: [13.8564 mm, 8.0000 mm, 0], z: [0.8660254, 0.5, 0], x: [-0.5, 0.8660254, 0])
   sketch garra_p2 on gf2 { outline = polygon([[fim - 7.7 mm, -25.8 mm], [fim - 5.7 mm, -25.8 mm], [fim - 5.7 mm, -5.5 mm], [fim - 2.4 mm, -2.2 mm], [fim - 2.4 mm, -0.6 mm], [fim - 7.7 mm, -0.6 mm]]) }
   garra2 = extrude(garra_p2, 12 mm)
+  // Os apoios ficam só na borda: embaixo da placa passam as trilhas e os jumpers, em 3,8 mm de altura.
   // Berço da placa principal: a borda de fora entra sob duas abas, a de dentro cai atrás de dois ressaltos.
-  sketch pes_plano on xy(-25.8 mm) { outline = turn(rect(40 mm, 3 mm, center: [-68.5 mm, 34.5 mm]) + rect(56 mm, 3 mm, center: [-61.9 mm, -41.5 mm]) + rect(3 mm, 24 mm, center: [-89.5 mm, 16.5 mm]) + rect(3 mm, 24 mm, center: [-89.5 mm, -25.5 mm]) + rect(3 mm, 20 mm, center: [-34.5 mm, -25.5 mm]) + rect(3 mm, 20 mm, center: [-34.5 mm, 8.5 mm]), 30 deg) & seixo(-6 mm) }
-  pes = extrude(pes_plano, 3.2 mm)
+  sketch pes_plano on xy(-25.8 mm) { outline = turn(rect(40 mm, 2.6 mm, center: [-68.5 mm, 35.2 mm]) + rect(56 mm, 2 mm, center: [-61.9 mm, -42.4 mm]) + rect(2.6 mm, 24 mm, center: [-90.2 mm, 16.5 mm]) + rect(2.6 mm, 24 mm, center: [-90.2 mm, -25.5 mm]) + rect(2.1 mm, 20 mm, center: [-32.25 mm, -25.5 mm]) + rect(2.1 mm, 20 mm, center: [-32.25 mm, 10.5 mm]), 30 deg) & seixo(-6 mm) }
+  pes = extrude(pes_plano, 4 mm)
   sketch batente_plano on xy(-25.8 mm) { outline = turn(rect(2 mm, 16 mm, center: [-92.9 mm, 10.5 mm]) + rect(2 mm, 16 mm, center: [-92.9 mm, -23.5 mm]) + rect(14 mm, 2 mm, center: [-81.5 mm, 37.9 mm]) + rect(14 mm, 2 mm, center: [-81.5 mm, -44.9 mm]), 30 deg) & seixo(-5 mm) }
-  batente = extrude(batente_plano, 7.2 mm)
-  sketch aba_plano on xy(-20.7 mm) { outline = turn(rect(3.4 mm, 12 mm, center: [-91.7 mm, 10.5 mm]) + rect(3.4 mm, 12 mm, center: [-91.7 mm, -23.5 mm]), 30 deg) }
+  batente = extrude(batente_plano, 8 mm)
+  sketch aba_plano on xy(-19.9 mm) { outline = turn(rect(3.4 mm, 12 mm, center: [-91.7 mm, 10.5 mm]) + rect(3.4 mm, 12 mm, center: [-91.7 mm, -23.5 mm]), 30 deg) }
   aba = extrude(aba_plano, 2.1 mm)
   sketch ressalto_plano on xy(-25.8 mm) { outline = turn(rect(1.4 mm, 8 mm, center: [-30.5 mm, 1.0 mm]) + rect(1.4 mm, 8 mm, center: [-30.5 mm, -29.5 mm]), 30 deg) }
-  ressalto = extrude(ressalto_plano, 4.6 mm)
+  ressalto = extrude(ressalto_plano, 5.4 mm)
   // Trilhos da leitora das etiquetas (opcional): ela desliza deitada.
   sketch trilho_l on xy(-25.8 mm) { outline = turn(rect(20 mm, 4.4 mm, center: [48.4 mm, 24.1 mm]) + rect(20 mm, 4.4 mm, center: [48.4 mm, -24.1 mm]) + rect(2 mm, 50 mm, center: [38.3 mm, 0 mm]), 30 deg) }
   trilho = extrude(trilho_l, 8.4 mm)

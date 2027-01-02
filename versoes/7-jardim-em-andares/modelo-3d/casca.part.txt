@@ -53,5 +53,5 @@ part "Casca do andar" {
   rampa = cut(rampa_plano, axis: y)
   frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   // Girada na mesa: os trilhos ficam de cada lado dos eixos e a casca cabe em 220 mm.
-  frame print_bed = place(origin: [0, 0, topo], z: [0, 0, -1], x: [0.986996, 0.160743, 0])
+  frame print_bed = place(origin: [0, 0, topo], z: [0, 0, 1], x: [0.986996, 0.160743, 0])
 }

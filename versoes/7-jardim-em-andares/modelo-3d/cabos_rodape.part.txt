@@ -10,35 +10,35 @@ part "Cabos na placa principal" {
   sketch fita_andares_plano on xz(-18.50 mm) { outline = round(polygon([[3.28 mm, 20.36 mm], [-2.85 mm, 17.70 mm], [-27.83 mm, 17.70 mm], [-37.80 mm, 12.57 mm], [-37.80 mm, -6.10 mm], [-39.20 mm, -6.10 mm], [-39.20 mm, 13.43 mm], [-28.17 mm, 19.10 mm], [-3.15 mm, 19.10 mm], [2.72 mm, 21.64 mm]]), 0.5 mm) }
   fita_andares = extrude(fita_andares_plano, 10.00 mm, both: true)
   color fita_andares "#9aa3ad"
-  sketch p_andares_plano on xy(-11.70 mm) { outline = rect(6.20 mm, 25.40 mm, center: [-38.50 mm, 18.50 mm]) }
+  sketch p_andares_plano on xy(-10.90 mm) { outline = rect(6.20 mm, 25.40 mm, center: [-38.50 mm, 18.50 mm]) }
   p_andares = extrude(p_andares_plano, 6.00 mm)
   color p_andares "#23262b"
   cabo_torre = tube(along: [[-1.00 mm, -2.00 mm, 24.00 mm], [-3.00 mm, 2.00 mm, 15.20 mm], [-24.00 mm, 8.00 mm, 15.20 mm], [-41.20 mm, 14.00 mm, 13.00 mm], [-41.20 mm, 20.00 mm, 6.00 mm], [-41.20 mm, 24.50 mm, 1.00 mm], [-41.20 mm, 24.50 mm, -3.50 mm], [-47.90 mm, 24.50 mm, -3.50 mm], [-47.90 mm, 24.50 mm, -9.30 mm]], d: 3.6 mm, bend: 2 mm)
   color cabo_torre.sides "#2b2e33"
-  sketch p_torre_plano on xy(-13.90 mm) { outline = rect(5.75 mm, 12.40 mm, center: [-47.90 mm, 24.50 mm]) }
+  sketch p_torre_plano on xy(-13.10 mm) { outline = rect(5.75 mm, 12.40 mm, center: [-47.90 mm, 24.50 mm]) }
   p_torre = extrude(p_torre_plano, 5.00 mm)
   color p_torre "#eef0ea"
   cabo_sensor = tube(along: [[-34.20 mm, 13.40 mm, -3.00 mm], [-34.20 mm, 13.40 mm, -7.40 mm], [-34.20 mm, 3.40 mm, -7.40 mm], [-47.90 mm, 3.40 mm, -7.40 mm], [-47.90 mm, 11.50 mm, -6.40 mm], [-47.90 mm, 11.50 mm, -9.30 mm]], d: 2 mm, bend: 1.1 mm)
   color cabo_sensor.sides "#7b4fc4"
-  sketch p_sensor_plano on xy(-13.90 mm) { outline = rect(5.75 mm, 9.90 mm, center: [-47.90 mm, 11.50 mm]) }
+  sketch p_sensor_plano on xy(-13.10 mm) { outline = rect(5.75 mm, 9.90 mm, center: [-47.90 mm, 11.50 mm]) }
   p_sensor = extrude(p_sensor_plano, 5.00 mm)
   color p_sensor "#eef0ea"
   cabo_zero = tube(along: [[-34.30 mm, 16.40 mm, -3.00 mm], [-34.30 mm, 16.40 mm, -4.90 mm], [-32.30 mm, 13.90 mm, -6.80 mm], [-32.30 mm, 1.10 mm, -6.80 mm], [-56.50 mm, 1.10 mm, -6.60 mm], [-56.50 mm, 6.70 mm, -6.00 mm], [-56.50 mm, 6.70 mm, -9.30 mm]], d: 1.6 mm, bend: 1.2 mm)
   color cabo_zero.sides "#d9a400"
-  sketch p_zero_plano on xy(-13.90 mm) { outline = rect(7.40 mm, 5.75 mm, center: [-56.50 mm, 6.70 mm]) }
+  sketch p_zero_plano on xy(-13.10 mm) { outline = rect(7.40 mm, 5.75 mm, center: [-56.50 mm, 6.70 mm]) }
   p_zero = extrude(p_zero_plano, 5.00 mm)
   color p_zero "#eef0ea"
   cabo_casca = tube(along: [[-34.20 mm, 19.40 mm, -3.00 mm], [-34.20 mm, 19.40 mm, -4.90 mm], [-30.20 mm, 16.60 mm, -6.80 mm], [-30.20 mm, -1.10 mm, -6.80 mm], [-66.50 mm, -1.10 mm, -7.00 mm], [-66.50 mm, 6.70 mm, -6.00 mm], [-66.50 mm, 6.70 mm, -9.30 mm]], d: 1.6 mm, bend: 1.2 mm)
   color cabo_casca.sides "#2e9e4f"
-  sketch p_casca_plano on xy(-13.90 mm) { outline = rect(7.40 mm, 5.75 mm, center: [-66.50 mm, 6.70 mm]) }
+  sketch p_casca_plano on xy(-13.10 mm) { outline = rect(7.40 mm, 5.75 mm, center: [-66.50 mm, 6.70 mm]) }
   p_casca = extrude(p_casca_plano, 5.00 mm)
   color p_casca "#eef0ea"
-  sketch p_leitora_plano on xy(-10.40 mm) { outline = rect(6.20 mm, 17.40 mm, center: [46.30 mm, 10.80 mm]) }
+  sketch p_leitora_plano on xy(-10.40 mm) { outline = rect(6.20 mm, 17.40 mm, center: [48.20 mm, 10.80 mm]) }
   p_leitora = extrude(p_leitora_plano, 6.00 mm)
   color p_leitora "#23262b"
-  cabo_frascos = tube(along: [[44.20 mm, 10.80 mm, -6.50 mm], [38.00 mm, 10.80 mm, -7.50 mm], [34.40 mm, 4.00 mm, -9.00 mm], [34.40 mm, -38.00 mm, -9.00 mm], [27.00 mm, -55.90 mm, -10.50 mm], [-8.00 mm, -57.00 mm, -11.50 mm], [-26.00 mm, -51.60 mm, -10.00 mm], [-36.50 mm, -43.50 mm, -7.40 mm], [-36.50 mm, -37.50 mm, -7.30 mm], [-36.50 mm, -33.50 mm, -7.30 mm]], d: 3 mm, bend: 3 mm)
+  cabo_frascos = tube(along: [[46.10 mm, 10.80 mm, -6.50 mm], [38.00 mm, 10.80 mm, -7.50 mm], [34.40 mm, 4.00 mm, -9.00 mm], [34.40 mm, -38.00 mm, -9.00 mm], [27.00 mm, -55.90 mm, -10.50 mm], [-8.00 mm, -57.00 mm, -11.50 mm], [-26.00 mm, -51.60 mm, -10.00 mm], [-36.50 mm, -43.50 mm, -7.40 mm], [-36.50 mm, -37.50 mm, -7.30 mm], [-36.50 mm, -33.50 mm, -7.30 mm]], d: 3 mm, bend: 3 mm)
   color cabo_frascos.sides "#9aa3ad"
-  sketch p_frascos_plano on xy(-11.70 mm) { outline = rect(6.20 mm, 17.40 mm, center: [-36.50 mm, -28.50 mm]) }
+  sketch p_frascos_plano on xy(-10.90 mm) { outline = rect(6.20 mm, 17.40 mm, center: [-36.50 mm, -28.50 mm]) }
   p_frascos = extrude(p_frascos_plano, 6.00 mm)
   color p_frascos "#23262b"
   frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

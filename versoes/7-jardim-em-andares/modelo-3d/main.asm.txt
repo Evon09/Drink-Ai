@@ -510,7 +510,7 @@ assembly "DrinkAi jardim em andares" {
   joint j_rede = fixed(qe, fios_rede.zero, same_way: true, offset_a: place(origin: [0 mm, 0 mm, 0 mm], z: [0, 0, 1], x: [1, 0, 0]))
   joint j_doze = fixed(qe, fios_12v.zero, same_way: true, offset_a: place(origin: [0 mm, 0 mm, 0 mm], z: [0, 0, 1], x: [1, 0, 0]))
   joint j_tampa_rede = fixed(qe, tampa_rede.zero, same_way: true, offset_a: place(origin: [0 mm, 0 mm, -2.50 mm], z: [0, 0, 1], x: [1, 0, 0]))
-  joint j_placa = fixed(qe, placa.base, same_way: true, offset_a: place(origin: [-61.5 mm, -3.5 mm, -22.60 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint j_placa = fixed(qe, placa.base, same_way: true, offset_a: place(origin: [-61.5 mm, -3.5 mm, -21.80 mm], z: [0, 0, 1], x: [1, 0, 0]))
   joint j_modulo2 = fixed(placa.drv, drv[2].base, same_way: true)
   joint j_cap2 = fixed(placa.cap, cap[2].base, same_way: true)
   joint j_esp = fixed(placa.esp, esp.base, same_way: true)

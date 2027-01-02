@@ -27,6 +27,6 @@ part "Placa do andar" {
   hall = extrude(hall_plano, 7 mm)
   color hall "#eef0ea"
   frame drv = place(origin: [10.5 mm, -6 mm, 10.1 mm], z: [0, 0, 1], x: [1, 0, 0])
-  frame cap = place(origin: [16 mm, 13.2 mm, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame cap = place(origin: [16.5 mm, 13 mm, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

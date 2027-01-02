@@ -29,9 +29,12 @@ part "Pescoço da torre" {
   sketch janela2_plano on xz(16.5 mm) { outline = rect(11 mm, 11 mm, center: [0, 34 mm], corner: 5 mm) }
   janela2 = cut(janela2_plano, depth: 8 mm)
   // Berço da placa do andar: ela entra deslizando, e o motor a trava no lugar.
-  sketch berco_plano on yz(58.6 mm) { outline = polygon([[13.4 mm, 7.8 mm], [19.1 mm, 7.8 mm], [19.1 mm, 15 mm], [16.3 mm, 15 mm], [16.3 mm, 14 mm], [17.3 mm, 12.95 mm], [17.3 mm, 11 mm], [13.4 mm, 11 mm]]) }
+  sketch berco_plano on yz(58.6 mm) { outline = polygon([[14.2 mm, 7.8 mm], [19.1 mm, 7.8 mm], [19.1 mm, 15 mm], [16.3 mm, 15 mm], [16.3 mm, 14 mm], [17.3 mm, 12.95 mm], [17.3 mm, 11 mm], [14.2 mm, 11 mm]]) }
   berco = extrude(berco_plano, 40.4 mm, down: true)
   berco_b = mirror(berco, across: xz)
+  // Deste lado a faixa de apoio para no meio: ali passam as soldas da última fileira de furos da placa.
+  sketch soldas_plano on xy(11 mm) { outline = rect(20 mm, 4.3 mm, center: [51.7 mm, -15.15 mm]) }
+  soldas = cut(soldas_plano, depth: 3.2 mm)
   sketch batente_plano on xy(7.8 mm) { outline = rect(2 mm, 38.2 mm, center: [17.2 mm, 0]) }
   batente = extrude(batente_plano, 5 mm)
   // Passagem da cabeça dos dois parafusos da frente, rente ao berço.
