@@ -41,7 +41,7 @@ Take off the lid, lower the new floor, plug in one connector, pass the tubes and
 - **An infrared sensor on the tower**, which notices lost steps and corrects them before pouring
 - **Bottle tags**, optional: a resistor under each bottle tells the machine which flavor is there
 - **Rails and channels** for the tubes and wires
-- **The supply outside**, in a small printed box. Only a 12 V cable with a round plug goes to the machine. The cup and the bottles sit right on the table
+- **The supply outside**, in a small printed box. Only a 12 V cable with a round plug goes to the machine. The cup and the bottles sit right on the table. Want it all in one piece? There is a [version with the supply inside](#supply-outside-or-inside)
 - **A modular circuit:** boards, motors and sensors are joined by plugs, with no soldering inside the machine
 - **One ESP32** and common DRV8825 drivers
 - **No rails or special bearings:** just one 608 per pump
@@ -54,6 +54,18 @@ One floor with 10 pumps costs **about €206** if you buy everything, in whole p
 | Two floors | A single floor | Back |
 |---|---|---|
 | ![Two-floor machine](docs/img/maquina.png) | ![A single floor](docs/img/um-andar.png) | ![Back of the machine](docs/img/costas.png) |
+
+## Supply outside or inside
+
+It is the same machine in two versions. Pick one before you print:
+
+| Supply outside (current) | Supply inside |
+|---|---|
+| <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=9&lang=en"><img src="versoes/9-sem-rodape/foto.png" width="380" alt="Two-floor machine with its supply in a box beside it"></a> | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=7&lang=en"><img src="versoes/7-jardim-em-andares/foto.png" width="380" alt="Two-floor machine with its supply in the plinth"></a> |
+| The 230 V stays in a small box, away from the bottles. The machine is 28 mm lower. | A single piece on the counter, with the supply in a plinth. Takes a cup up to 160 mm tall. |
+| [3D](https://evon09.github.io/Drink-Ai/docs/modelo.html?v=9&lang=en) · [Cables](https://evon09.github.io/Drink-Ai/docs/circuito.html?fonte=fora&lang=en) · [Shopping](https://evon09.github.io/Drink-Ai/docs/materiais.html?fonte=fora&lang=en) · [Assembly](docs/assembly.md) | [3D](https://evon09.github.io/Drink-Ai/docs/modelo.html?v=7&lang=en) · [Cables](https://evon09.github.io/Drink-Ai/docs/circuito.html?fonte=dentro&lang=en) · [Shopping](https://evon09.github.io/Drink-Ai/docs/materiais.html?fonte=dentro&lang=en) · [Assembly](versoes/7-jardim-em-andares/README.md) |
+
+If in doubt, choose the one outside: if a bottle leaks, the water falls away from the 230 V.
 
 ## Your colors, your lid
 
@@ -105,8 +117,8 @@ Open the [3D model](https://evon09.github.io/Drink-Ai/docs/modelo.html?lang=en) 
 
 The [3D guide](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=en) shows the build part by part and cable by cable, from the bare perfboard to the last check:
 
-- **Step by step:** 41 steps, plus 15 if you want the second floor, the bottle tags and the light lid. It starts with cutting the boards, soldering the sockets and crimping the plugs
-- **Wire by wire:** the board becomes a map, with letters for columns and numbers for rows. Every wire shows the pin and the hole it leaves from and the ones it reaches, on both sides of the board
+- **Step by step:** 42 steps, plus 15 if you want the second floor, the bottle tags and the light lid. It starts with cutting the boards, soldering the sockets and crimping the plugs
+- **Wire by wire:** the board becomes a map, with letters for columns and numbers for rows. Every wire shows the pin and the hole it leaves from and the ones it reaches, on both sides of the board. The tracks and the jumpers show up hole by hole, on the solder side
 - **Parts:** what each one is, what it is for and what happens if it goes wrong
 - **Real photos:** hover over a part, or tap it, to see what it looks like in real life
 - **See it work:** pick a pump and follow the signals until the drink pours
@@ -166,8 +178,8 @@ Click a version to spin it in 3D.
 
 | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=1&lang=en"><img src="versoes/1-fuso-e-carrinho/foto.png" width="200" alt="Leadscrew and carriage"></a><br>1. Leadscrew and carriage | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=2&lang=en"><img src="versoes/2-casca-branca/foto.png" width="200" alt="White shell"></a><br>2. White shell | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=3&lang=en"><img src="versoes/3-jardim-zen/foto.png" width="200" alt="Zen garden"></a><br>3. Zen garden | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=4&lang=en"><img src="versoes/4-riacho/foto.png" width="200" alt="Stream"></a><br>4. Stream |
 |---|---|---|---|
-| <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=5&lang=en"><img src="versoes/5-pedras-independentes/foto.png" width="200" alt="Independent stones"></a><br>5. Independent stones | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=6&lang=en"><img src="versoes/6-jardim-com-fuso/foto.png" width="200" alt="Garden with a leadscrew"></a><br>6. Garden with a leadscrew | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=7&lang=en"><img src="versoes/7-jardim-em-andares/foto.png" width="200" alt="Stacked garden"></a><br>7. Stacked garden | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=8&lang=en"><img src="versoes/8-baixo-custo/foto.png" width="200" alt="Low cost"></a><br>8. Low cost |
-| <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?lang=en"><img src="versoes/9-sem-rodape/foto.png" width="200" alt="Garden without the plinth (current)"></a><br>9. Garden without the plinth (current) | | | |
+| <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=5&lang=en"><img src="versoes/5-pedras-independentes/foto.png" width="200" alt="Independent stones"></a><br>5. Independent stones | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=6&lang=en"><img src="versoes/6-jardim-com-fuso/foto.png" width="200" alt="Garden with a leadscrew"></a><br>6. Garden with a leadscrew | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=7&lang=en"><img src="versoes/7-jardim-em-andares/foto.png" width="200" alt="Stacked garden, supply inside"></a><br>7. Stacked garden, supply inside | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=8&lang=en"><img src="versoes/8-baixo-custo/foto.png" width="200" alt="Low cost"></a><br>8. Low cost |
+| <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?lang=en"><img src="versoes/9-sem-rodape/foto.png" width="200" alt="Stacked garden, supply outside (current)"></a><br>9. Stacked garden, supply outside (current) | | | |
 
 All nine versions are kept in [versoes](versoes), with their print files.
 

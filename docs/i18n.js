@@ -21,8 +21,31 @@ const PARES = [
 ['Pedras independentes', 'Independent stones'],
 ['Jardim com fuso', 'Garden with a leadscrew'],
 ['Jardim em andares', 'Stacked garden'],
-['Jardim sem rodapé', 'Garden without the plinth'],
-['9. Jardim sem rodapé', '9. Garden without the plinth'],
+
+/* supply inside or outside */
+['Jardim em andares, fonte dentro', 'Stacked garden, supply inside'],
+['Jardim em andares, fonte fora', 'Stacked garden, supply outside'],
+['Fonte de 12 V', '12 V supply'],
+['Fora, numa caixa (atual)', 'Outside, in a box (current)'],
+['Dentro, no rodapé', 'Inside, in the plinth'],
+['Ligar os cabos desta versão', 'Connect the cables of this version'],
+['Lista de compras dela', 'Its shopping list'],
+['Ligar os cabos', 'Connect the cables'],
+['Montagem', 'Assembly'],
+['Cabos', 'Cables'],
+['Fonte fora ou dentro', 'Supply outside or inside'],
+['É a mesma máquina em duas versões. A fonte de 12 V pode ficar numa caixinha ao lado, ou num rodapé embaixo dela.', 'It is the same machine in two versions. The 12 V supply can stay in a small box next to it, or in a plinth under it.'],
+['Fonte fora', 'Supply outside'],
+['A atual. Os 230 V ficam longe dos frascos, e a máquina é 28 mm mais baixa.', 'The current one. The mains voltage stays away from the bottles, and the machine is 28 mm lower.'],
+['Fonte dentro', 'Supply inside'],
+['Uma peça só na bancada: dela só sai o cabo de força. Também aceita um copo mais alto, de até 160 mm.', 'A single piece on the counter: only the power cord comes out. It also takes a taller cup, up to 160 mm.'],
+['Ver em 3D', 'See it in 3D'],
+['Máquina de dois andares com a fonte numa caixa ao lado', 'Two-floor machine with its supply in a box beside it'],
+['Máquina de dois andares com a fonte no rodapé', 'Two-floor machine with its supply in the plinth'],
+['Com a fonte dentro da máquina', 'With the supply inside the machine'],
+['Lista da versão 7: a fonte vai num rodapé embaixo da máquina, e não leva o cabo de 12 V nem a caixa.', 'List for version 7: the supply goes in a plinth under the machine, with no 12 V cable and no box.'],
+['Copo: até 85 mm de diâmetro e 160 mm de altura.', 'Cup: up to 85 mm in diameter and 160 mm tall.'],
+['Fonte: 85 × 58 × 33 mm. Se a sua for outra, mude o rodapé, o telhado e a tampa da rede antes de imprimir.', 'Supply: 85 × 58 × 33 mm. If yours is different, change the plinth, the roof and the mains cover before printing.'],
 
 /* materials */
 ['Materiais', 'Materials'],
@@ -167,7 +190,7 @@ const PARES = [
 ['Módulos em linha, com 4 bombas cada. Cresce para o lado, sempre com dois motores.', 'Modules in a line, with 4 pumps each. It grows sideways, always with two motors.'],
 ['Cada essência é uma pedra com o seu motorzinho. É a mais fácil de aumentar, e a que usa mais motores.', 'Each flavor is a stone with its own small motor. It is the easiest to expand, and the one with the most motors.'],
 ['Dois motores fixos para qualquer número de andares: o fuso sobe uma engrenagem até a bomba certa.', 'Two fixed motors for any number of floors: the leadscrew lifts a gear up to the right pump.'],
-['Andares iguais que empilham, com 1 a 10 bombas cada. Um motor por andar e um para girar as torres. A fonte fica num rodapé de 28 mm, embaixo de tudo.', 'Identical floors that stack, with 1 to 10 pumps each. One motor per floor and one to turn the towers. The supply sits in a 28 mm plinth, under everything.'],
+['Andares iguais que empilham, com 1 a 10 bombas cada. Um motor por andar e um para girar as torres. A fonte fica dentro da máquina, num rodapé de 28 mm embaixo de tudo.', 'Identical floors that stack, with 1 to 10 pumps each. One motor per floor and one to turn the towers. The supply sits inside the machine, in a 28 mm plinth under everything.'],
 ['A atual: o jardim em andares, 28 mm mais baixo. A fonte foi para uma caixinha do lado de fora, e a placa fica numa gaveta embaixo do andar. Tem um grampo para olhar por dentro com a máquina ligada.', 'The current one: the stacked garden, 28 mm lower. The supply moved to a small box outside, and the board sits in a tray under the floor. It has a clip to look inside while the machine runs.'],
 
 /* part names in the models */

@@ -80,7 +80,8 @@ table,tbody,tfoot{display:block}thead{display:none}
 <p class="s">As medidas saíram do modelo 3D. Ele desenha o andar 1 inteiro e as bombas 1, 2, 9 e 10 do andar 2. As outras são por comparação.</p></div></div></section>
 <section><h2>Lista de compras</h2>
 <p>Marque o que você já tem, e ele sai do total. Os preços são de 28 a 31 de dezembro de 2026, com IVA e em pacotes fechados. O frete é à parte.</p>
-<div class="bt nao"><button id="etq" aria-pressed="false">Com etiquetas nos frascos</button><button id="luz" aria-pressed="false">Com a tampa de luzes</button><button id="uma" aria-pressed="false">Filamento de uma cor só</button></div>
+<div class="bt nao"><button id="dentro" aria-pressed="false">Com a fonte dentro da máquina</button><button id="etq" aria-pressed="false">Com etiquetas nos frascos</button><button id="luz" aria-pressed="false">Com a tampa de luzes</button><button id="uma" aria-pressed="false">Filamento de uma cor só</button></div>
+<p class="s nao" id="comdentro" style="margin-top:10px" hidden>Lista da versão 7: a fonte vai num rodapé embaixo da máquina, e não leva o cabo de 12 V nem a caixa.</p>
 <p class="s nao" id="semluz" style="margin-top:10px" hidden>A tampa de luzes só serve com um ou dois andares: com três, falta fio livre no cabo.</p>
 <div class="bt nao baixa"><button id="baixa">Baixar a planilha</button><button id="copia">Copiar a lista</button><span id="ok" role="status"></span></div>
 <p class="s nao">A planilha leva o tamanho e as marcas que você escolheu aqui, com o total de cada loja. Mude um número nela e as contas se refazem.</p>
@@ -98,11 +99,12 @@ table,tbody,tfoot{display:block}thead{display:none}
 <section><div class="dois"><div><h2>Um sabor a mais</h2>
 <p>Cada sabor que você junta a um andar pede:</p><ul id="mais"></ul></div>
 <div><h2>Meça antes de comprar</h2>
-<ul><li>Motor: corpo de até 43 mm e eixo de 22 mm.</li><li>Frasco: até 62 mm de diâmetro e 128 mm de altura com a tampa. Com etiqueta, até 123 mm.</li><li>Copo: até 85 mm de diâmetro e 130 mm de altura.</li><li>Fonte: 85 × 58 × 33 mm. Se a sua for outra, mude a caixa da fonte e a tampa dela antes de imprimir.</li><li>Impressora: mesa de 220 × 220 mm.</li></ul>
+<ul><li>Motor: corpo de até 43 mm e eixo de 22 mm.</li><li>Frasco: até 62 mm de diâmetro e 128 mm de altura com a tampa. Com etiqueta, até 123 mm.</li><li class="comfora">Copo: até 85 mm de diâmetro e 130 mm de altura.</li><li class="comfora">Fonte: 85 × 58 × 33 mm. Se a sua for outra, mude a caixa da fonte e a tampa dela antes de imprimir.</li><li class="comdentro" hidden>Copo: até 85 mm de diâmetro e 160 mm de altura.</li><li class="comdentro" hidden>Fonte: 85 × 58 × 33 mm. Se a sua for outra, mude o rodapé, o telhado e a tampa da rede antes de imprimir.</li><li>Impressora: mesa de 220 × 220 mm.</li></ul>
 <h2 style="margin-top:28px">O que pôr nos frascos</h2>
 <ul><li>Aroma alimentar líquido, próprio para bebidas, na dose do rótulo.</li><li>Óleo essencial não serve: não se mistura com água e pode fazer mal.</li><li>Lave as mangueiras a cada troca de sabor e antes de deixar a máquina parada.</li></ul>
 <p class="s" style="margin-top:14px">Ferramentas: ferro de solda, multímetro, alicate de crimpar JST, chave Phillips PH1, chaves Allen de 1,5, 2 e 2,5 mm, paquímetro e balança de cozinha.</p></div></div></section>
 </main>
+<script src="fonte.js"></script>
 <script src="compras.js"></script>
 <script src="planilha.js"></script>
 <script src="materiais.js"></script>

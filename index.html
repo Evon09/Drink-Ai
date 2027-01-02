@@ -42,8 +42,9 @@ main{padding-block:clamp(36px,5vw,64px)}
 .mais ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 28px}
 .mais li a{font-weight:700;display:inline-block;padding:6px 0}
 .av{margin-top:36px;max-width:75ch}
+.como p a{display:inline-block;padding:6px 0;text-decoration:underline}
 @media(max-width:820px){.hero .in,.g,.mais ul{grid-template-columns:minmax(0,1fr)}#m{height:min(56vh,420px)}}
-@media(min-width:620px){.g.dois{grid-template-columns:1fr 1fr}}@media(min-width:1000px){.g.dois{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:620px){.g.dois,.g.par{grid-template-columns:1fr 1fr}}@media(min-width:821px){.g.par{max-width:840px}}@media(min-width:1000px){.g.dois{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
@@ -62,6 +63,12 @@ main{padding-block:clamp(36px,5vw,64px)}
 <figure><img src="docs/img/por-dentro.png" alt="Inside of the machine: ten pumps around a tower" loading="lazy"><figcaption><h3>The tower picks</h3><p>It turns until its blade lines up with the slot of one pump.</p></figcaption></figure>
 <figure><img src="docs/img/bomba.png" alt="Printed peristaltic pump, taken apart" loading="lazy"><figcaption><h3>The pump doses</h3><p>Rollers squeeze a silicone tube, so the flavor only touches the tube. The motor steps set how many ml come out.</p></figcaption></figure>
 <figure><picture><source srcset="docs/img/andares.png" media="(prefers-reduced-motion: reduce)"><img src="docs/img/segundo-andar.gif" alt="Upper floor being lifted off the lower one" loading="lazy"></picture><figcaption><h3>The floors stack</h3><p>Need more flavors? Print another floor. All the floors use the same parts.</p><p><a href="docs/modelo.html?andares">Watch the second floor arrive</a></p></figcaption></figure>
+</div></section>
+<section class="como"><h2>Supply outside or inside</h2>
+<p>It is the same machine in two versions. The 12 V supply can stay in a small box next to it, or in a plinth under it.</p>
+<div class="g par">
+<figure><a href="docs/modelo.html?v=9"><img src="versoes/9-sem-rodape/foto.png" alt="Two-floor machine with its supply in a box beside it" loading="lazy"></a><figcaption><h3>Supply outside</h3><p>The current one. The mains voltage stays away from the bottles, and the machine is 28 mm lower.</p><p><a href="docs/modelo.html?v=9">See it in 3D</a> · <a href="docs/circuito.html?fonte=fora">Cables</a> · <a href="docs/materiais.html?fonte=fora">Shopping list</a></p></figcaption></figure>
+<figure><a href="docs/modelo.html?v=7"><img src="versoes/7-jardim-em-andares/foto.png" alt="Two-floor machine with its supply in the plinth" loading="lazy"></a><figcaption><h3>Supply inside</h3><p>A single piece on the counter: only the power cord comes out. It also takes a taller cup, up to 160 mm.</p><p><a href="docs/modelo.html?v=7">See it in 3D</a> · <a href="docs/circuito.html?fonte=dentro">Cables</a> · <a href="docs/materiais.html?fonte=dentro">Shopping list</a></p></figcaption></figure>
 </div></section>
 <div class="g dois">
 <a href="docs/modelo.html"><img src="docs/img/maquina.png" alt="The two-floor machine with its bottles" loading="lazy"><h3>3D model</h3><p>Look inside, change its colors and its lid, or see it at real size in VR.</p></a>

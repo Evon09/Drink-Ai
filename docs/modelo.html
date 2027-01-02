@@ -18,7 +18,7 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 "M PLUS Rounded 1c","Nunito","Segoe UI",sans-serif;display:flex;flex-direction:column}
-main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 320px;min-height:0}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 340px;min-height:0}
 #palco{position:relative;background:var(--studio);min-height:0;overflow:hidden}
 #palco canvas{display:block;cursor:grab;position:absolute;inset:0}#palco canvas:active{cursor:grabbing}#palco canvas:focus-visible{outline:3px solid var(--ink);outline-offset:-4px}
 #palco img{width:100%;height:100%;object-fit:contain}
@@ -30,7 +30,7 @@ aside{padding:20px;overflow:auto;display:flex;flex-direction:column;gap:20px}
 h1{font-size:28px;line-height:1.1;font-weight:800;margin:0}
 label,.t{font-weight:700;display:block}
 select,button{font:inherit;font-weight:700;color:inherit;background:var(--bg);border:2px solid var(--ink);border-radius:22px;min-height:44px;padding:6px 16px;cursor:pointer}
-select{width:100%;margin-top:6px}
+select{width:100%;margin-top:6px;padding-inline:12px 8px;font-size:15px;text-overflow:ellipsis}
 .b{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 button[aria-pressed=true]{background:#b5dc3a;border-color:#b5dc3a;color:#22380a}[hidden]{display:none!important}
 input[type=range]{width:100%;height:36px;accent-color:#7fae14;margin:0}
@@ -54,6 +54,7 @@ aside a{color:inherit;font-weight:700}
 <h1>DrinkAi em 3D</h1>
 <p class="n">Nenhuma versão foi montada ainda.</p>
 <label>Versão<select id="v"></select></label>
+<div id="lfonte" role="group" aria-labelledby="tfonte" hidden><span class="t" id="tfonte">Fonte de 12 V</span><div class="b"><button id="ffora">Fora, numa caixa (atual)</button><button id="fdentro">Dentro, no rodapé</button></div><p class="n" id="nfonte"></p></div>
 <div id="oculos"><span class="t">No óculos VR</span><div class="b"><button id="vr" hidden>Entrar em VR</button><button id="sala" hidden>Pôr na minha sala</button></div><p class="n" id="vrtxt">Abra esta página no navegador do óculos para ver a máquina em tamanho real e desmontar com as mãos.</p></div>
 <div><span class="t">Ver de</span><div class="b" id="vistas"></div></div>
 <div id="pilha" hidden><span class="t">Andares</span><div class="b"><button id="um">Só um andar</button><button id="dois">Pôr o segundo andar</button></div><p class="n">Veja a tampa subir, o andar novo descer e os tubos entrarem.</p></div>
@@ -72,9 +73,9 @@ aside a{color:inherit;font-weight:700}
 <script src="ver3d.js"></script>
 <script src="vr3d.js"></script>
 <script>
-const V = [['1-fuso-e-carrinho', 'Fuso e carrinho'], ['2-casca-branca', 'Casca branca'], ['3-jardim-zen', 'Jardim zen'], ['4-riacho', 'Riacho'], ['5-pedras-independentes', 'Pedras independentes'], ['6-jardim-com-fuso', 'Jardim com fuso'], ['7-jardim-em-andares', 'Jardim em andares'], ['8-baixo-custo', 'Baixo custo'], ['9-sem-rodape', 'Jardim sem rodapé']], ATUAL = 9;
+const V = [['1-fuso-e-carrinho', 'Fuso e carrinho'], ['2-casca-branca', 'Casca branca'], ['3-jardim-zen', 'Jardim zen'], ['4-riacho', 'Riacho'], ['5-pedras-independentes', 'Pedras independentes'], ['6-jardim-com-fuso', 'Jardim com fuso'], ['7-jardim-em-andares', 'Jardim em andares, fonte dentro'], ['8-baixo-custo', 'Baixo custo'], ['9-sem-rodape', 'Jardim em andares, fonte fora']], ATUAL = 9;
 const $ = i => document.getElementById(i), palco = $('palco'), nome = $('nome');
-$('v').innerHTML = V.map((x, i) => `<option value="${i + 1}">${i + 1}. ${x[1]}${i === ATUAL - 1 ? ' (atual)' : ''}</option>`).reverse().join('');
+$('v').innerHTML = V.map((x, i) => `<option value="${i + 1}">${i + 1}. ${x[1]}</option>`).reverse().join('');
 const q = +new URLSearchParams(location.search).get('v'); $('v').value = V[q - 1] ? q : ATUAL;
 const TAMPAS = [['', 'Lago com pedras'], ['dunas', 'Dunas'], ['bolhas', 'Bolhas'], ['carpas', 'Carpas'], ['lotus', 'Lótus'], ['ondas', 'Ondas'], ['colinas', 'Colinas'], ['kumiko', 'Kumiko'], ['nuvens', 'Nuvens'], ['vagalumes', 'Vaga-lumes, com luzes']];
 $('tampa').innerHTML = TAMPAS.map(([i, n]) => `<option value="${i}">${n}</option>`).join('');
@@ -99,9 +100,16 @@ function mostraNome(p) {
   else if (cena?.escondidas()) { d.append('Peças escondidas: ' + cena.escondidas()); bt('Mostrar tudo', () => cena.mostra()); }
   else { d.className = 's'; d.textContent = 'Clique numa peça para ver o nome e baixar o STL'; }
 }
+/* As versões 7 e 9 são a mesma máquina, com a fonte dentro ou fora: dois botões trocam de uma para a outra */
+function fonteDe(v) {
+  $('lfonte').hidden = v !== 7 && v !== 9; $('fdentro').setAttribute('aria-pressed', v === 7); $('ffora').setAttribute('aria-pressed', v === 9);
+  const a = (t, p) => { const e = document.createElement('a'); e.textContent = t; e.href = `${p}.html?fonte=${v === 7 ? 'dentro' : 'fora'}`; return e; };
+  $('nfonte').replaceChildren(a('Ligar os cabos desta versão', 'circuito'), ' · ', a('Lista de compras dela', 'materiais'));
+}
+for (const [b, n] of [['ffora', 9], ['fdentro', 7]]) $(b).onclick = () => { $('v').value = n; $('v').onchange(); };
 async function abre() {
   const v = +$('v').value, pasta = V[v - 1][0];
-  $('arq').href = `https://github.com/Evon09/Drink-Ai/tree/main/versoes/${pasta}/3d`;
+  fonteDe(v); $('arq').href = `https://github.com/Evon09/Drink-Ai/tree/main/versoes/${pasta}/3d`;
   try { cena ??= ver3d(palco, { aoEscolher: mostraNome }); const tem = await cena.abre(v); if (!tem) return; $('frascos').hidden = !tem.frascos; $('parafusos').hidden = !tem.parafusos; $('tubos').hidden = !tem.tubos; $('pilha').hidden = !tem.andares; $('ltampa').hidden = !tem.tampas; if (tem.tampas && $('tampa').value) await cena.tampa($('tampa').value); comLuz(); paleta(); if (tem.andares && new URLSearchParams(location.search).has('andares')) monta(2); }
   catch (e) { console.error(e); palco.innerHTML = `<img src="../versoes/${pasta}/foto.png" alt="Foto da versão ${v}">`; cena = null; }
 }

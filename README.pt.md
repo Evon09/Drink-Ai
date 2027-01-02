@@ -41,7 +41,7 @@ Tire a tampa, desça o andar novo, ligue um conector, passe os tubos e devolva a
 - **Um sensor infravermelho na torre**, que percebe passo perdido e corrige antes de dosar
 - **Etiquetas nos frascos**, opcionais: um resistor embaixo de cada um diz à máquina qual sabor está ali
 - **Trilhos e canaletas** para os tubos e os fios
-- **Fonte do lado de fora**, numa caixinha impressa. Para a máquina só vai um cabo de 12 V, com plugue redondo. Copo e frascos ficam direto na mesa
+- **Fonte do lado de fora**, numa caixinha impressa. Para a máquina só vai um cabo de 12 V, com plugue redondo. Copo e frascos ficam direto na mesa. Prefere tudo numa peça só? Há a [versão com a fonte dentro](#fonte-fora-ou-dentro)
 - **Circuito modular:** placas, motores e sensores se ligam por plugues, sem solda dentro da máquina
 - **Um ESP32** e drivers DRV8825 comuns
 - **Sem trilho nem rolamento especial:** só um 608 por bomba
@@ -54,6 +54,18 @@ Um andar com 10 bombas sai por **cerca de 206 €** comprando tudo, em pacotes f
 | Dois andares | Um andar só | Costas |
 |---|---|---|
 | ![Máquina de dois andares](docs/img/maquina.png) | ![Um andar só](docs/img/um-andar.png) | ![Costas da máquina](docs/img/costas.png) |
+
+## Fonte fora ou dentro
+
+É a mesma máquina em duas versões. Escolha uma antes de imprimir:
+
+| Fonte fora (a atual) | Fonte dentro |
+|---|---|
+| <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=9&lang=pt"><img src="versoes/9-sem-rodape/foto.png" width="380" alt="Máquina de dois andares com a fonte numa caixa ao lado"></a> | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=7&lang=pt"><img src="versoes/7-jardim-em-andares/foto.png" width="380" alt="Máquina de dois andares com a fonte no rodapé"></a> |
+| Os 230 V ficam numa caixinha, longe dos frascos. A máquina é 28 mm mais baixa. | Uma peça só na bancada, com a fonte num rodapé. Aceita copo de até 160 mm. |
+| [3D](https://evon09.github.io/Drink-Ai/docs/modelo.html?v=9&lang=pt) · [Cabos](https://evon09.github.io/Drink-Ai/docs/circuito.html?fonte=fora&lang=pt) · [Compras](https://evon09.github.io/Drink-Ai/docs/materiais.html?fonte=fora&lang=pt) · [Montagem](docs/montagem.md) | [3D](https://evon09.github.io/Drink-Ai/docs/modelo.html?v=7&lang=pt) · [Cabos](https://evon09.github.io/Drink-Ai/docs/circuito.html?fonte=dentro&lang=pt) · [Compras](https://evon09.github.io/Drink-Ai/docs/materiais.html?fonte=dentro&lang=pt) · [Montagem](versoes/7-jardim-em-andares/README.pt.md) |
+
+Na dúvida, prefira a de fora: se um frasco vazar, a água cai longe dos 230 V.
 
 ## Suas cores, sua tampa
 
@@ -105,8 +117,8 @@ Abra o [Modelo 3D](https://evon09.github.io/Drink-Ai/docs/modelo.html?lang=pt) n
 
 O [guia 3D](https://evon09.github.io/Drink-Ai/docs/circuito.html?lang=pt) mostra a montagem peça por peça e cabo por cabo, da placa perfurada vazia até a última conferida:
 
-- **Passo a passo:** 41 passos, mais 15 se você quiser o segundo andar, as etiquetas dos frascos e a tampa de luzes. Começa em como cortar as placas, soldar os soquetes e prensar os plugues
-- **Fio por fio:** a placa vira um mapa, com letras nas colunas e números nas linhas. Cada fio mostra o pino e o furo de onde sai e aonde chega, dos dois lados da placa
+- **Passo a passo:** 42 passos, mais 15 se você quiser o segundo andar, as etiquetas dos frascos e a tampa de luzes. Começa em como cortar as placas, soldar os soquetes e prensar os plugues
+- **Fio por fio:** a placa vira um mapa, com letras nas colunas e números nas linhas. Cada fio mostra o pino e o furo de onde sai e aonde chega, dos dois lados da placa. As trilhas e os jumpers aparecem furo por furo, no lado da solda
 - **Peças:** o que é cada uma, para que serve e o que acontece se der errado
 - **Fotos reais:** passe o mouse numa peça, ou toque nela, para ver como ela é de verdade
 - **Ver funcionando:** escolha uma bomba e acompanhe os sinais até a dose sair
@@ -166,8 +178,8 @@ Clique numa versão para girar em 3D.
 
 | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=1&lang=pt"><img src="versoes/1-fuso-e-carrinho/foto.png" width="200" alt="Fuso e carrinho"></a><br>1. Fuso e carrinho | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=2&lang=pt"><img src="versoes/2-casca-branca/foto.png" width="200" alt="Casca branca"></a><br>2. Casca branca | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=3&lang=pt"><img src="versoes/3-jardim-zen/foto.png" width="200" alt="Jardim zen"></a><br>3. Jardim zen | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=4&lang=pt"><img src="versoes/4-riacho/foto.png" width="200" alt="Riacho"></a><br>4. Riacho |
 |---|---|---|---|
-| <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=5&lang=pt"><img src="versoes/5-pedras-independentes/foto.png" width="200" alt="Pedras independentes"></a><br>5. Pedras independentes | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=6&lang=pt"><img src="versoes/6-jardim-com-fuso/foto.png" width="200" alt="Jardim com fuso"></a><br>6. Jardim com fuso | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=7&lang=pt"><img src="versoes/7-jardim-em-andares/foto.png" width="200" alt="Jardim em andares"></a><br>7. Jardim em andares | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=8&lang=pt"><img src="versoes/8-baixo-custo/foto.png" width="200" alt="Baixo custo"></a><br>8. Baixo custo |
-| <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?lang=pt"><img src="versoes/9-sem-rodape/foto.png" width="200" alt="Jardim sem rodapé (atual)"></a><br>9. Jardim sem rodapé (atual) | | | |
+| <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=5&lang=pt"><img src="versoes/5-pedras-independentes/foto.png" width="200" alt="Pedras independentes"></a><br>5. Pedras independentes | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=6&lang=pt"><img src="versoes/6-jardim-com-fuso/foto.png" width="200" alt="Jardim com fuso"></a><br>6. Jardim com fuso | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=7&lang=pt"><img src="versoes/7-jardim-em-andares/foto.png" width="200" alt="Jardim em andares, fonte dentro"></a><br>7. Jardim em andares, fonte dentro | <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?v=8&lang=pt"><img src="versoes/8-baixo-custo/foto.png" width="200" alt="Baixo custo"></a><br>8. Baixo custo |
+| <a href="https://evon09.github.io/Drink-Ai/docs/modelo.html?lang=pt"><img src="versoes/9-sem-rodape/foto.png" width="200" alt="Jardim em andares, fonte fora (atual)"></a><br>9. Jardim em andares, fonte fora (atual) | | | |
 
 As nove versões estão guardadas em [versoes](versoes/README.pt.md), com os arquivos de impressão.
 

@@ -1,5 +1,5 @@
 /* Faz a lista de compras em .xlsx dentro do navegador, sem servidor. Os itens e as contas vêm de compras.js.
-   planilha(est, en) devolve os bytes do arquivo. est é o mesmo estado da página: a andares, b bombas, e etiquetas, l tampa de luzes, u uma cor só, tem o que a pessoa já tem.
+   planilha(est, en) devolve os bytes do arquivo. est é o mesmo estado da página: d fonte dentro, a andares, b bombas, e etiquetas, l tampa de luzes, u uma cor só, tem o que a pessoa já tem.
    As células levam a fórmula e também o valor, para o arquivo abrir certo até em quem não recalcula. */
 (raiz => {
 const C = typeof module === 'object' ? require('./compras.js') : raiz.COMPRAS;
@@ -75,7 +75,7 @@ function planilha(est, en) {
 
   // ---------------- filamento: cada cor é uma soma de peças vezes quantas a máquina leva
   const ff = nova(N.fil, [18, 9, 9, 10, 9, 9, 9, 9, 9, 10, 10, 10, 13]), QUE = ['1', 'F', 'cima', 'P', 'folhas', 'longos', 'medios', 'gomos', 'E', 'L'], coef = {};
-  for (const [cor, g, k] of C.PECAS) { const [q, m = 1] = typeof k === 'number' ? ['1', k] : k.split('*'); (coef[cor] ??= Array(QUE.length).fill(0))[QUE.indexOf(q)] += g * m; }
+  for (const [cor, g, k] of C.pecas(est)) { const [q, m = 1] = typeof k === 'number' ? ['1', k] : k.split('*'); (coef[cor] ??= Array(QUE.length).fill(0))[QUE.indexOf(q)] += g * m; }
   poe(ff, 'A1', t('Filamento PETG', 'PETG filament'), 'titulo');
   poe(ff, 'A2', t('Gramas das peças já impressas, tiradas do modelo 3D. Aqui não precisa mudar nada.', 'Grams of the printed parts, taken from the 3D model. Nothing to change here.'), 'nota');
   linha(ff, 5, 0, [t('Cor', 'Color'), ...(L ? ['Fixed', 'Per floor', 'Per extra floor', 'Per pump', 'Per leaf', 'Per post, floor 2', 'Per post, floor 3', 'Per bamboo segment', 'Per tagged bottle', 'With the light lid', 'Grams', 'Kg with 10% waste'] : ['Fixo', 'Por andar', 'Por andar a mais', 'Por bomba', 'Por folha', 'Por poste, andar 2', 'Por poste, andar 3', 'Por gomo de bambu', 'Por frasco com etiqueta', 'Com a tampa de luzes', 'Gramas', 'Kg com 10% de perdas'])], ['cab', ...Array(12).fill('cabd')]);
@@ -92,7 +92,7 @@ function planilha(est, en) {
   poe(fc, 'A2', t('Escreva em “Já tenho” o que você já tem. Para ver o pedido de uma loja só, use o filtro da coluna Loja.', 'Type what you already own under “Have”. To see the order for a single shop, use the filter on the Shop column.'), 'nota');
   linha(fc, 4, 0, L ? ['Group', 'Part', 'What it is for', 'Need', 'Have', 'Unit', 'Sold in', 'Packs to buy', 'Price per pack', 'Total', 'Shop', 'Link', 'Price', 'Watch out'] : ['Grupo', 'Peça', 'Para que serve', 'Precisa', 'Já tenho', 'Un.', 'Vem em', 'Pacotes a comprar', 'Preço do pacote', 'Total', 'Loja', 'Link', 'Preço', 'Cuidado'],
     ['cab', 'cab', 'cab', 'cabd', 'cabd', 'cab', 'cabd', 'cabd', 'cabd', 'cabd', 'cab', 'cab', 'cab', 'cab']);
-  for (const i of C.ITENS) {
+  for (const i of C.itens(est)) {
     const q = +i.q(c).toFixed(6), quer = i.id === 'petg-b' && c.uma ? ['PETG de uma cor só', 'PETG in a single color'] : i.n, tem = est.tem?.[i.pai ?? i.id] ? (i.u === 'kg' ? Math.ceil(q) : q) : 0, pac = i.pacotes(c, tem), v = pac * i.e;
     soma += v; compra[i.l] += v;
     linha(fc, l, 0, [x(C.GRUPOS[i.g]), x(quer), x(i.o), /^\d+$/.test(i.f) ? q : F(form(i.f), q), tem, x(i.u), i.k, F(`IF(D${l}>E${l},ROUNDUP((D${l}-E${l})/G${l},0),0)`, pac), i.e, F(`H${l}*I${l}`, v), x(C.LOJAS[i.l][0]), i.link ? t('abrir', 'open') : '', i.link ? t('visto', 'checked') : t('estimativa', 'estimate'), x(i.c ?? '')],
@@ -106,7 +106,7 @@ function planilha(est, en) {
 
   // ---------------- resumo
   const fr = nova(N.res, [30, 15, 19, 19, 13, 14]), [d0, d1] = C.VISTO.map(d => d.split('-')), data = L ? `${d0[2]} to ${d1[2]} December ${d1[0]}` : `${d0[2]} a ${d1[2]}/${d1[1]}/${d1[0]}`;
-  poe(fr, 'A1', t('DrinkAi: o que comprar', 'DrinkAi: what to buy'), 'titulo');
+  poe(fr, 'A1', est.d ? t('DrinkAi com a fonte dentro: o que comprar', 'DrinkAi with the supply inside: what to buy') : t('DrinkAi: o que comprar', 'DrinkAi: what to buy'), 'titulo');
   poe(fr, 'A2', t('Mude só as células amarelas, em qualquer aba. O resto se calcula sozinho.', 'Change only the yellow cells, on any sheet. The rest works itself out.'), 'nota');
   poe(fr, 'A3', t(`Preços vistos de ${data}, com IVA. Onde diz “estimativa”, ninguém conferiu na loja.`, `Prices seen from ${data}, VAT included. Where it says “estimate”, nobody has checked a shop.`), 'nota');
   linha(fr, 5, 0, [t('Sua máquina', 'Your machine'), '', '', '', '', ''], 'cab');

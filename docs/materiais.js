@@ -1,19 +1,20 @@
 /* Página Materiais. As quantidades, lojas e preços estão em compras.js, e o arquivo de planilha sai de planilha.js. */
 (() => {
 const L = window.lingua === 'en' ? 1 : 0, t = (pt, en) => L ? en : pt, x = v => Array.isArray(v) ? v[L] : v, el = i => document.getElementById(i);
-const { CORTE, PECAS, LOJAS, GRUPOS, PAIS, ITENS, conta } = COMPRAS;
+const { CORTE, LOJAS, GRUPOS, PAIS, itens, pecas, conta } = COMPRAS;
 const num = (n, c = 0) => n.toLocaleString(L ? 'en' : 'pt-BR', { minimumFractionDigits: c, maximumFractionDigits: c });
 const COR = ['#c98a00', '#3aa655', '#f08a24', '#7b4fc4', '#e3476b', '#2f9fd0', '#d9c21c', '#8a4b2a', '#5cc9a7', '#b0002c'];
 const TINTA = { branco: ['#f6f9fa', 'Branco', 'White'], agua: ['#2fb4cc', 'Azul-água', 'Aqua'], translucido: ['#a5e6f2', 'Azul translúcido', 'Clear blue'], verde: ['#8cc56a', 'Verde', 'Green'] };
 
 let est = { a: 1, b: [0, 1, 2].map(() => Array(10).fill(true)), e: false, l: false, u: false, tem: {} };
 try { const g = JSON.parse(localStorage.getItem('drinkai.materiais')); if (g?.b?.length === 3 && g.a >= 1 && g.a <= 3) est = { ...est, ...g }; } catch { /* começa do zero */ }
+est.d = !!window.fonte?.dentro;                              // fonte dentro do rodapé, na versão 7
 const guarda = () => { try { localStorage.setItem('drinkai.materiais', JSON.stringify(est)); } catch { /* sem armazenamento */ } };
 
 // Linhas da tabela. Itens com pai (cores do filamento, plugues brancos, colas) viram uma linha só
 function lista(c) {
   const r = [];
-  for (const i of ITENS) {
+  for (const i of itens(est)) {
     const q = i.q(c); if (!q) continue;
     const pac = i.pacotes(c), f = { i, q, pac, e: pac * i.e }, ja = i.pai && r.find(l => l.id === i.pai);
     if (ja) { ja.f.push(f); ja.e += f.e; } else r.push({ id: i.pai ?? i.id, g: x(GRUPOS[i.g]), n: x(i.pai ? PAIS[i.pai][0] : i.n), o: x(i.pai ? PAIS[i.pai][1] : i.o), pai: i.pai, f: [f], e: f.e });
@@ -64,7 +65,7 @@ function mostra() {
     dado(t('Filamento', 'Filament'), num(c.kg, 1) + ' kg', 'PETG'),
     dado(t('Custo total', 'Total cost'), euro(l.reduce((s, i) => s + i.e, 0)), t('sem o frete', 'before shipping')));
   el('aneis').replaceChildren(...Array.from({ length: est.a }, (_, a) => anel(a, c)));
-  el('etq').setAttribute('aria-pressed', !!est.e); el('luz').setAttribute('aria-pressed', c.luz); el('luz').disabled = est.a > 2; el('semluz').hidden = est.a < 3; el('uma').setAttribute('aria-pressed', !!est.u);
+  el('dentro').setAttribute('aria-pressed', est.d); el('comdentro').hidden = !est.d; document.querySelectorAll('.comfora,.comdentro').forEach(e => { e.hidden = e.className === 'comfora' ? est.d : !est.d; }); el('etq').setAttribute('aria-pressed', !!est.e); el('luz').setAttribute('aria-pressed', c.luz); el('luz').disabled = est.a > 2; el('semluz').hidden = est.a < 3; el('uma').setAttribute('aria-pressed', !!est.u);
   const linhas = []; let g = '';
   for (const i of l) {
     if (i.g !== g) linhas.push(cria('tr', {}, cria('th', { class: 'g', colspan: 4, scope: 'rowgroup', texto: g = i.g })));
@@ -77,12 +78,13 @@ function mostra() {
   el('fil').replaceChildren(...Object.entries(c.g).flatMap(([k, v]) => [cria('span', { texto: TINTA[k][1 + L] }), cria('i', { style: `width:${100 * v / maior}%;background:${TINTA[k][0]}` }), cria('b', { texto: num(v) + ' g' })]));
   const rolos = Object.entries(c.g).reduce((x, [, v]) => x + Math.ceil(v * 1.1 / 1000), 0), um = Math.ceil(c.kg * 1.1);
   el('rolos').textContent = t(`Nas quatro cores são ${rolos} rolos de 1 kg, e sobra bastante. Numa cor só, ${um === 1 ? 'basta 1 rolo' : `bastam ${um}`}: use o botão da lista de compras para ver a diferença.`, `In the four colors that is ${rolos} spools of 1 kg, with plenty left over. In a single color, ${um === 1 ? '1 spool is' : `${um} are`} enough: use the button on the shopping list to see the difference.`);
-  const gb = PECAS.filter(p => String(p[2]).startsWith('P')).reduce((x, p) => x + p[1] * (+String(p[2]).split('*')[1] || 1), 0);
+  const gb = pecas(est).filter(p => String(p[2]).startsWith('P')).reduce((x, p) => x + p[1] * (+String(p[2]).split('*')[1] || 1), 0);
   el('mais').replaceChildren(...[t(`Uma bomba impressa, com ${num(gb)} g de PETG`, `One printed pump, ${num(gb)} g of PETG`), t('Um rolamento 608', 'One 608 bearing'), t('De 65 a 100 cm de mangueira', '65 to 100 cm of tube'), t('Um frasco de 250 ml', 'One 250 ml bottle'), t('Meia folha: cada folha impressa segura dois frascos', 'Half a leaf: each printed leaf holds two bottles')].map(x => cria('li', { texto: x })));
   copia.texto = `DrinkAi, ${c.P} ${t('sabores', 'flavors')}\n` + l.filter(i => !est.tem[i.id]).flatMap(i => i.f).map(f => `- ${f.i.u === 'kg' ? f.pac : num(f.q)} ${x(f.i.u)} ${x(f.i.n)}${f.i.link ? ': ' + f.i.link : ''}`).join('\n')
     + '\n' + t('Cortes da mangueira, em cm', 'Tube cuts, in cm') + ':\n' + c.cm.map((_, a) => `${t('Andar', 'Floor')} ${a + 1}: ` + est.b[a].map((x, i) => x ? `${i + 1}=${CORTE[a][i]}` : '').filter(Boolean).join(', ')).join('\n');
 }
 function copia() {}
+el('dentro').onclick = () => window.fonte.troca();
 el('etq').onclick = () => { est.e = !est.e; mostra(); };
 el('luz').onclick = () => { est.l = !est.l; mostra(); };
 el('uma').onclick = () => { est.u = !est.u; mostra(); };
